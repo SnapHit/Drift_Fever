@@ -11,6 +11,9 @@
      back (THUMB_HZ, THUMB_DAMP), so every move is late and too far;
    - now and then it lets go of the slider altogether for a moment
      (LETGO), and lands again a little off where it meant to (LAND);
+     and once the car points right again with the thumb well out, it
+     often lets go to centre the knob rather than sliding it back
+     (CENTRE_LETGO), as a thumb does when the knob springs back;
    - a wall touch freezes it where it is;
    - GO is held most of the time, from when the GO prompt has been
      read; coming into a corner fast it is lifted when unsure (LIFT),
@@ -36,6 +39,8 @@ export function makeSliderThumbs(track, seed, opts) {
     LETGO: [0.03, 0.15],        // chance a second of letting go of the slider
     LETGO_T: [0.2, 0.7],        // s off it
     LAND: [0.1, 0.35],          // how far off its aim the thumb lands again, as a share of the slider's half
+    CENTRE_LETGO: [0.3, 0.7],   // chance, once the car points right again with the thumb well out, that the thumb lets go to centre the knob (the spring does it) rather than sliding back
+    CENTRE_FROM: 0.3,           // the thumb this far out counts as well out
     WALL_FREEZE: [0.25, 0.6],
     DRIFT_BEFORE: 0.15, DRIFT_AFTER: [0.4, 0.8], DRIFT_AT: [-15, 10], DRIFT_HOLD: [0.3, 1.6],
     SLIDE_PUSH: [0.45, 1.0],    // how far a stranger pushes the slider into a slide
@@ -51,7 +56,7 @@ export function makeSliderThumbs(track, seed, opts) {
   const rnd = () => { s += 0x6D2B79F5; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const U = r => r[0] + (r[1] - r[0]) * rnd();
   const k = o.scale || 1;
-  const P = { react: U(T.REACT) * k, lead: U(T.LEAD), lookT: U(T.LOOK_T), dead: U(T.DEAD), full: U(T.FULL_AT), hz: U(T.THUMB_HZ) / k, damp: U(T.THUMB_DAMP), letgo: U(T.LETGO), land: U(T.LAND), wallFreeze: U(T.WALL_FREEZE), driftAfter: U(T.DRIFT_AFTER), unsure: U(T.UNSURE), read: U(T.READ) };
+  const P = { react: U(T.REACT) * k, lead: U(T.LEAD), lookT: U(T.LOOK_T), dead: U(T.DEAD), full: U(T.FULL_AT), hz: U(T.THUMB_HZ) / k, damp: U(T.THUMB_DAMP), letgo: U(T.LETGO), land: U(T.LAND), centre: U(T.CENTRE_LETGO), wallFreeze: U(T.WALL_FREEZE), driftAfter: U(T.DRIFT_AFTER), unsure: U(T.UNSURE), read: U(T.READ) };
   const C = track.centre, n = C.length, closed = track.kind === 'circuit', L = track.length;
   const at = i => closed ? ((i % n) + n) % n : Math.max(0, Math.min(n - 1, i));
   const corners = (track.corners || []).map(c => ({ from: c.from, to: c.to, dir: c.dir === 'left' ? -1 : 1 })).sort((a, b) => a.from - b.from);
@@ -118,6 +123,9 @@ export function makeSliderThumbs(track, seed, opts) {
     if (st.on && st.freeze <= 0 && !st.slide && rnd() < P.letgo * DT) { st.on = false; st.offT = U(T.LETGO_T); log.letgos++; }
     if (!st.on) { st.offT -= DT; if (st.offT <= 0) { st.on = true; st.landed = true; } }
     let want = Math.abs(e) > P.dead ? Math.max(-1, Math.min(1, e / P.full)) : 0;
+    /* pointing right again with the thumb well out: now and then the thumb just lets go, for the spring to centre it */
+    if (want === 0 && st.on && st.freeze <= 0 && !st.slide && !st.unsure && Math.abs(st.x) > T.CENTRE_FROM) { if (!st.centreAsked) { st.centreAsked = true; if (rnd() < P.centre) { st.on = false; st.offT = U(T.LETGO_T); log.centres = (log.centres || 0) + 1; } } }
+    else if (want !== 0) st.centreAsked = false;
     if (st.slide) { want = st.slide.dir * st.slide.push; out.hb = 1; st.slide.left -= DT; if (st.slide.left <= 0) st.slide = null; }
     else if (st.unsure) { out.hb = 1; want = 0; st.unsure.left -= DT; if (st.unsure.left <= 0) st.unsure = null; }
     if (st.freeze > 0) { st.freeze -= DT; }

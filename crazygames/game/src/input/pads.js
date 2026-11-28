@@ -15,7 +15,7 @@
    tunable is in PADS below. */
 export const PADS = {
   DEAD:     0.06,     // share of the slider's half either side of the centre that is no steering, so a thumb at rest on the knob does not steer
-  CURVE:    1.0,      // the slider's share to this power is the steering (1: straight)
+  CURVE:    1.6,      // the slider's share to this power is the steering, so half way is a gentle 0.33 and the end is full lock (1, straight, was tried first: the scripted strangers met 2.33 walls a lap, worst 12.7; at 1.6, 2, worst 6.7; game/test/newplay/pads.js)
   SPRING:   true,     // the knob back to the centre when the thumb lets go (the known answer turns it off: game/test/newplay/pads.js)
 };
 
@@ -100,7 +100,7 @@ export function createPads(root, onActive, onRestart) {
       out.handbrake = held.hb ? 1 : 0; out.go = held.go ? 1 : 0;
       return out;
     },
-    /* for the probes: a pedal by name ('go', 'hb', or the buttons' 'left' and 'right' as the slider's ends), and the slider to a value, as a thumb would put it (null lets go) */
+    /* for the probes: a pedal by name ('go', 'hb', or the buttons' 'left' and 'right' as the slider's ends), and the thumb on the slider at a place along it, -1 to +1 of the knob's travel, as a finger would put it (null lets go): the steering is then what the slider makes of that place */
     press(name, down) {
       if (name === 'left' || name === 'right') { this.slide(down ? (name === 'left' ? -1 : 1) : null); return; }
       pointers.set('probe-' + name, down ? name : null); if (!down) pointers.delete('probe-' + name); recount(); onActive();
@@ -109,8 +109,7 @@ export function createPads(root, onActive, onRestart) {
       if (v === null || v === undefined) { if (sliderPointer === 'probe') letGo(); onActive(); return; }
       sliderPointer = 'probe';
       const r = slider.getBoundingClientRect(), k = knob.getBoundingClientRect(), half = Math.max(1, (r.width - k.width) / 2);
-      const a = Math.abs(v), raw = Math.sign(v) * (a <= 0 ? 0 : PADS.DEAD + Math.pow(Math.min(1, a), 1 / PADS.CURVE) * (1 - PADS.DEAD));
-      setSteer(r.left + r.width / 2 + raw * half);
+      setSteer(r.left + r.width / 2 + Math.max(-1, Math.min(1, v)) * half);
       onActive();
     },
     get steer() { return steer; },

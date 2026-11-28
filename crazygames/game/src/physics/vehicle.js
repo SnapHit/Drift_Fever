@@ -375,10 +375,19 @@ export function stepVehicle(s, input, dt) {
      given as presses) and a stick under full never bleed anything, which
      halved what the scripted players earned with a thumb. 0 in TUNE:
      this never runs for a car without it. */
+  /* THE SLIDER'S PART STEER (briefs/NEW-PLAYER.md, the pedals' profile,
+     NEWPLAY.PADS): a thumb on the slider is never quite at full lock, so
+     the held turn's scrub never came and the car ran wide into the
+     corner at speed. With PART_FROM set, a steer held past PART_FROM
+     bleeds too, towards a cruise from PART_CRUISE (at PART_FROM) down to
+     HOLD_CRUISE (at full). PART_FROM is 0 in TUNE and in every other
+     profile, and then this is the held turn's scrub exactly as it was. */
   if (V.HOLD_SCRUB > 0) {
-    s.holdT = !s.drifting && Math.abs(input.steer) >= 1 ? s.holdT + dt : 0;
+    const sa = Math.abs(input.steer), part = V.PART_FROM > 0 && sa >= V.PART_FROM && sa < 1;
+    s.holdT = !s.drifting && (sa >= 1 || part) ? s.holdT + dt : 0;
+    const cruise = part ? V.HOLD_CRUISE + (V.PART_CRUISE - V.HOLD_CRUISE) * (1 - sa) / (1 - V.PART_FROM) : V.HOLD_CRUISE;
     const sp = Math.hypot(s.wvx, s.wvz);
-    if (s.holdT > V.HOLD_AFTER && sp > V.HOLD_CRUISE) { const k = Math.max(V.HOLD_CRUISE, sp - V.HOLD_SCRUB * dt) / sp; s.wvx *= k; s.wvz *= k; }
+    if (s.holdT > V.HOLD_AFTER && sp > cruise) { const k = Math.max(cruise, sp - V.HOLD_SCRUB * dt) / sp; s.wvx *= k; s.wvz *= k; }
   }
 
   /* ---- the low speed blend: below LOW_SPEED the car turns as a

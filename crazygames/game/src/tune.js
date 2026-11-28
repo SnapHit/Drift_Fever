@@ -81,6 +81,11 @@ export const TUNE = {
     WALL_KIND:          0,       // share of the speed it met a wall with that the car keeps along the wall (0: the wall as always)
     WALL_NOSE:          0,       // degrees the nose must point into a wall before it is turned along it
     WALL_TURN:          0,       // rad/s of yaw per radian the nose is off the wall's line, while it touches
+    /* THE SLIDER (briefs/NEW-PLAYER.md, ?pads=2): 0 here, so no car and
+       no other controls change; only the pedals' profile (NEWPLAY.PADS)
+       sets them, and only with the held turn's scrub (HOLD_SCRUB) on */
+    PART_FROM:          0,       // share of full steer from which a held part steer bleeds speed too (0: only a full steer, as always)
+    PART_CRUISE:        0,       // m/s it bleeds towards at PART_FROM, falling to HOLD_CRUISE at full steer
   },
   ASSIST: {
     LEVEL:              1.0,     // the hidden level: 0 is raw, 1 is the phone setting
@@ -365,7 +370,10 @@ export const NEWPLAY = {
      ghosts (pads: keys), so a change here leaves the old ones unraced */
   PADS: {
     rev: 1,
-    VEHICLE: {},
+    VEHICLE: {
+      PART_FROM:   0.3,    // a slider held past three tenths of the way bleeds speed as a held button does (first measured: with none, strangers on the slider averaged 24 m/s against 18 on the buttons and met 2.67 walls a lap)
+      PART_CRUISE: 27,     // m/s at three tenths, falling to HOLD_CRUISE (19) at the end of the slider
+    },
     ASSIST: {},
     SCALE: {},
   },
