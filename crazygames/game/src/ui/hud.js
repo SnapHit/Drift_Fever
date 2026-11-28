@@ -161,7 +161,7 @@ export function createHud(root) {
       if (on && tally !== undefined && tally !== pk.tally) { pk.tally = tally; plistN.textContent = tally; }
     },
     /* one line on what the park is, for a while */
-    parkTip(text, seconds) { parkTip.textContent = text; parkTip.hidden = false; pk.tipT = seconds || 5; },
+    parkTip(text, seconds, cls) { parkTip.textContent = text; parkTip.hidden = false; pk.tipT = seconds || 5; parkTip.className = cls || ''; },   // cls: 'loan' for play first's line (briefs/NEW-PLAYER.md), placed under the prompts' SKIP on a phone
     /* a level just won: { id, label, level (bronze, silver or gold), coins, seconds } */
     parkWon(w) { pk.wonT = w.seconds || 2.6; pk.wonLabel = w.label; pk.wonLevel = w.level; pk.wonCoins = w.coins; pk.wonId = w.id; },
     /* every frame in the park: live { id, value, level } from the judge, label and said its words, won the saved level of that challenge */

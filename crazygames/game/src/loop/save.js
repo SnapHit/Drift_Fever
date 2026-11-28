@@ -53,6 +53,20 @@ export function defaults() {
 /* Has this save ever finished a run: a career result or a daily result. */
 export function finishedRuns(state) { return Object.keys(state.career).length > 0 || typeof state.daily.date === 'string'; }
 
+/* Is there nothing in this save at all (briefs/NEW-PLAYER.md, play
+   first): no run finished, no coins, the park never visited and no level
+   of it won, no rival raced, no Lab code, no mission, no ghost, the
+   prompts never seen, and the garage as it came: the starter alone,
+   chosen, in its own paint, nothing bought for it. Anything else is a
+   returning player. Reads only. */
+export function untouched(state) {
+  const c = state.cars.starter, none = o => !o || Object.keys(o).length === 0;
+  return !finishedRuns(state) && !state.onboarded && state.coins === 0 && !(state.park && (state.park.seen || !none(state.park.won)))
+    && none(state.rivals) && none(state.lab && state.lab.codes) && none(state.missions) && none(state.ghosts)
+    && state.car === 'starter' && Object.keys(state.cars).length === 1 && !!c && c.paint === 'cyan'
+    && UPGRADE_STATS.every(k => !(c.up && c.up[k])) && KINDS.every(k => !(c.own && c.own[k] && c.own[k].length) && c[k] === STANDARD[k]);
+}
+
 const isNum = v => typeof v === 'number' && isFinite(v);
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const carIds = new Set(ROSTER.map(c => c.id));

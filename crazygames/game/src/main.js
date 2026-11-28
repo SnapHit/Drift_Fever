@@ -20,7 +20,7 @@
    that track, one click from driving it; ?controls=pro drives a keyboard
    or a gamepad with throttle, brake and handbrake, and ?pro=a, b or c
    picks the handling (briefs/PRO-CONTROLS.md, input/mode.js). */
-import { TUNE, LOOP, FIRST } from './tune.js';
+import { TUNE, LOOP, FIRST, NEWPLAY } from './tune.js';
 import { createWorld, STEP } from './physics/world.js';
 import { createDriver } from './physics/driver.js';
 import { groundByName } from './ground/track.js';
@@ -40,7 +40,7 @@ import { createSdk } from './sdk/crazygames.js';
 import { createOnboarding, cornerAhead } from './ui/onboard.js';
 import { createTunePanel, loadSavedTune } from './ui/tune.js';
 import { createDebug } from './ui/debug.js';
-import { createSave } from './loop/save.js';
+import { createSave, untouched } from './loop/save.js';
 import { createProgress } from './loop/progress.js';
 import { createRace } from './scoring/race.js';
 import { fullscreenSupported, toggleFullscreen, onFullscreenChange, fullscreenIcon } from './ui/fullscreen.js';
@@ -54,6 +54,7 @@ import { carById, carBox, carRev, carTune, upgradeLevels, ROSTER, UPGRADE_STATS,
 import { createShowroom } from './garage/showroom.js';
 import { lookOf, owns, isItem, KINDS, ITEMS, priceOf } from './garage/cosmetics.js';
 import { FIRST_ON } from './first.js';
+import { START_PARK } from './newplay.js';
 import { FX_ON } from './fx.js';
 import { createDirector } from './camera/director.js';
 import { createTitleCamera, createTitleGuard, freeLand, TITLE } from './camera/title.js';
@@ -121,6 +122,7 @@ const app = {
   parkVisits: 0, parkPaid: 0, inPark: false,   // visits this session (the park's time of day moves on with each), the judge's events already paid, and whether the list was opened from inside the park
   titleDriver: null, titleLand: null, titleLook: 0, titleStill: false,   // the live title (briefs/FIRST-MINUTE.md, ?first=2): its driver, the clear place for its car, frames since the title's layout was looked at, and whether its car has stopped for the visit
   profile: EASY,            // how the player's car is driven this run (briefs/PRO-CONTROLS.md): Easy, or Pro and its variant, chosen as the run starts (input/mode.js)
+  loan: null, loanDone: false,   // play first (briefs/NEW-PLAYER.md, ?start=park): the car lent for the park (NEWPLAY.LOAN) while the first visit to it lasts, never in the save; and whether a loan has ended this visit, for the title's line
 };
 const rivalPose = { x: 0, y: 0, z: 0, yaw: 0, car: null };
 let box = carBox('starter');
@@ -138,16 +140,21 @@ function quantise(rec) {
 
 /* ---- the world for a ground, with the chosen car ---- */
 /* start: in a race, the player's place on the grid (rivals/rival.js
-   gridStart); otherwise the track's own start */
-function setGround(ground, carId, paintId, start) {
+   gridStart); otherwise the track's own start. mine: the car's upgrades
+   and cosmetics when they are not the save's (the park's loan,
+   briefs/NEW-PLAYER.md); otherwise the save's */
+function setGround(ground, carId, paintId, start, mine) {
   app.ground = ground;
   app.rival = null; app.lead = null; scene.setRival(null);
   app.park = null; hud.setPark(false);
-  app.world = createWorld(start ? Object.assign({}, ground, { start }) : ground, { tune: handlingFor(carId, save.state.cars[carId] && save.state.cars[carId].up, app.profile) });
+  const own = mine || save.state.cars[carId];
+  app.world = createWorld(start ? Object.assign({}, ground, { start }) : ground, { tune: handlingFor(carId, own && own.up, app.profile) });
   box = carBox(carId);
   scene.setGround(ground);
   /* the car as it races: the cosmetics the save says it wears, never a garage preview (the dev drive has none) */
-  scene.setCar(carId, paintId, app.state === 'dev' ? null : lookOf(save.state.cars[carId]));
+  const look = app.state === 'dev' ? null : lookOf(mine ? mine.look : save.state.cars[carId]);
+  scene.setCar(carId, paintId, look);
+  app.carShown = { id: carId, paint: paintId, look, up: own ? upgradeLevels(own.up) : null };   // for the probes: the car on the ground now
   chase.setCeiling(deckCeiling(ground));
 }
 
@@ -382,7 +389,9 @@ function titleInfo() {
   const d = dailySpec();
   return { dailyDate: d.date, dailyName: d.date, dailyKind: d.kind === 'circuit' ? LOOP.LAPS + ' laps' : 'sprint', standIn: TRACK_STAND_IN, fresh: Object.keys(save.state.career).length === 0, missions: missionTally(save.state, CAREER.length), missionsOf: CAREER.length * 3, labCodes: Object.keys(save.state.lab.codes).length, storage: save.status.available, backPay: save.status.backPay || 0, sound: sound.available ? (sound.muted ? 'off' : 'on') : null, music: sound.music ? 'on' : 'off',
     /* the controls (briefs/PRO-CONTROLS.md): only when Pro is on the address; pro is what a keyboard or a gamepad drives with now */
-    controls: controls.available ? { pro: controls.proFor(inputSource()), source: inputSource() } : null };
+    controls: controls.available ? { pro: controls.proFor(inputSource()), source: inputSource() } : null,
+    /* play first (briefs/NEW-PLAYER.md): the park's loan has ended this visit and the career is not begun */
+    loanOver: app.loanDone && Object.keys(save.state.career).length === 0 };
 }
 function showMenu(name) {
   app.state = name; app.driver = null;
@@ -478,6 +487,7 @@ async function copyText(text, what) {
 }
 /* The title's backdrop: the chosen car on the daily track's line. */
 function menuGround() {
+  endLoan();
   const spec = FIRST_ON ? careerSpec(0) : dailySpec();   // the live title drives track 1, the newcomer's first (briefs/FIRST-MINUTE.md)
   app.spec = spec; app.track = trackFor(spec);
   scene.setTitle();   // ?look=2 draws the title's backdrop at floodlit dusk (render/scene.js); without it nothing changes
@@ -624,6 +634,7 @@ function freshGarage(S) {
 }
 
 function startRun(spec, opts) {
+  endLoan();
   app.spec = spec; app.key = spec.key;
   chooseProfile(opts);
   app.track = trackFor(spec);
@@ -818,14 +829,17 @@ function countCoins(delay) {
 /* FREE DRIFT IS THE STUNT PARK (briefs/PLAYGROUND.md): no timer, no
    results, nothing paid but the challenges' levels, once each. The
    park's time of day moves on with each visit. */
-function startFree() {
+function startFree(opts) {
+  endLoan();
+  app.loan = opts && opts.loan ? NEWPLAY.LOAN : null;   // play first (briefs/NEW-PLAYER.md): the drift build, lent for this visit to the park
   chooseProfile();
   onboard.el.classList.add('park');   // SKIP sits under the park's list button
   if (save.needsOnboarding()) onboard.start(inputSource(), app.profile.controls); else if (onboard.active) onboard.stop(false);   // a new player who picks the park first is shown the controls there
   app.spec = { mode: 'free', key: 'free', name: 'Stunt park' };
   app.track = freeGround(LOOP.PARK.PRESETS[app.parkVisits % LOOP.PARK.PRESETS.length]);
   app.parkVisits++;
-  setGround(app.track, save.state.car, save.state.cars[save.state.car].paint);
+  if (app.loan) setGround(app.track, app.loan.car, app.loan.paint, null, app.loan);
+  else setGround(app.track, save.state.car, save.state.cars[save.state.car].paint);
   app.progress = null; app.race = null; app.ghost = null; app.missions = null; hud.setMissions(null); scene.setGhost(null);
   app.park = createParkJudge(app.track); app.parkPaid = 0; app.inPark = false;
   app.state = 'free';
@@ -836,8 +850,10 @@ function startFree() {
   if (scene.park()) scene.park().setWon(save.state.park.won);
   resetRun();
   /* the first visit: one line on what the park is, once */
-  if (!save.state.park.seen) { hud.parkTip('The stunt park. No timer: drive to a place and try it. Each level of each challenge pays coins once.', LOOP.PARK.TIP_SHOWN); save.setParkSeen(); }
+  if (!save.state.park.seen) { hud.parkTip(app.loan ? 'The drift build, fully upgraded, on loan for the park. No timer: drive to a place and try it. Each level pays coins once.' : 'The stunt park. No timer: drive to a place and try it. Each level of each challenge pays coins once.', LOOP.PARK.TIP_SHOWN, app.loan ? 'loan' : ''); save.setParkSeen(); }
 }
+/* the loan is for the park and ends as the player leaves it: the title then says so, once a visit, until the career's first run */
+function endLoan() { if (app.loan) { app.loan = null; app.loanDone = true; } }
 function parkTallyText() { const t = parkTally(save.state.park.won); return t.won + '/' + t.of; }
 /* Every frame in the park: the levels the judge says were reached since
    the last frame are paid (the save pays each level once, and the lower
@@ -983,7 +999,9 @@ let running = false;
    pendingAction. Only a visit bound for the title (not a track link, the
    bench or the probes' ground) draws it early. */
 let pendingAction = null;
-if (!devGround && query.get('bench') !== '1' && !query.has('track')) {
+/* PLAY FIRST (briefs/NEW-PLAYER.md, ?start=park): a visitor with nothing in the save lands driving in the stunt park, no click, in the car lent for it; anyone else opens on the title */
+const playFirst = START_PARK && !devGround && query.get('bench') !== '1' && !query.has('track') && untouched(save.state);
+if (!devGround && query.get('bench') !== '1' && !query.has('track') && !playFirst) {
   try { screens.title(save.state, titleInfo()); } catch (e) { screens.hide(); }   // the title comes with the game if it cannot come sooner
 }
 function loop(t) { frame(t); requestAnimationFrame(loop); }
@@ -1027,6 +1045,8 @@ scene.ready.then(() => {
     if (r.error) { openLab(); app.lab.message = 'That link is not a track code: ' + r.error + '.'; app.lab.error = true; }
     else setLab(r.spec.settings, r.spec.seed, 'A shared track: ' + r.spec.code.slice(0, 4) + '-' + r.spec.code.slice(4, 8) + '-' + r.spec.code.slice(8));
     showMenu('lab');
+  } else if (playFirst) {
+    startFree({ loan: true });
   } else {
     /* every visit opens on the title, the first one too (the author's
        decision, 15 November 2026, after a friend played one track and one
@@ -1079,6 +1099,7 @@ window.__loop = {
   action: onAction, startRun, dailySpec, careerSpec, careerUnlocked, trackFor, battleSpec: id => battleSpec(rivalById(id)), RIVALS, TANDEM,
   get showroom() { return showroomNow(); }, garage: () => ({ picked: app.picked, tab: app.tab, preview: { ...app.preview } }),
   portraits,
+  carShown: () => app.carShown, loan: () => app.loan,   // briefs/NEW-PLAYER.md: the car on the ground, and the park's loan while it lasts
   park: () => app.park, parkList: { open: openParkList, close: closeParkList },
   rival: () => app.rival, tandem: () => app.tandem.state, lead: () => app.lead && app.lead.state,
   /* the probes: the next battle's rival with a start offset, a grip share or a driving number changed (rivals/rival.js opts); null for none */

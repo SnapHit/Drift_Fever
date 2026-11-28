@@ -347,6 +347,19 @@ export const FIRST = {
   SCALE: {},
 };
 
+/* THE NEW PLAYER (briefs/NEW-PLAYER.md, 29 November 2026, behind its
+   switches, src/newplay.js). LOAN is the car a brand new player drives
+   in the stunt park with ?start=park: the cover car, lent for the park
+   and never written to the save (main.js startFree). */
+export const NEWPLAY = {
+  LOAN: {
+    car:   'driftbuild',                                  // the drift build, the dearest car
+    paint: 'amber',                                       // as on the cover (brand/covers/hero-*)
+    up:    { power: 3, grip: 3, steer: 3 },               // every upgrade step
+    look:  { wheels: 'blades', glow: 'violet', smoke: 'standard' },   // tri-blade wheels and the violet underglow, as on the cover
+  },
+};
+
 /* What the ?tune=1 panel shows: path, label, min, max, step. */
 export const PANEL = [
   ['VEHICLE.ACCEL',          'accel m/s2',        3,   16,  0.5],
