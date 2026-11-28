@@ -147,6 +147,7 @@ export function createInput(root) {
     else {
       record.brake = 0;
       record.throttle = started && TUNE.CONTROLS.AUTO_THROTTLE ? 1 : 0;
+      if (record.source === 'touch' && touch.pads) record.throttle = tv.go ? 1 : 0;   // the pedals (briefs/NEW-PLAYER.md, ?pads=2): GO holds the throttle, let go the car rolls
     }
     record.restart = restartEdge;
     if (record.handbrake && !hbWas) actionEdge = true;

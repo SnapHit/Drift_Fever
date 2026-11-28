@@ -31,7 +31,7 @@ import { createChaseCamera, carOnScreen } from './camera/chase.js';
 import { LOOK as TRACK_LOOK } from './tracks/mesh.js';
 import { createInput } from './input/input.js';
 import { controls } from './input/mode.js';
-import { EASY, handlingFor, ghostFields, proVariant, firstStarter, profileOf } from './physics/profile.js';
+import { EASY, PADS, handlingFor, ghostFields, proVariant, firstStarter, profileOf } from './physics/profile.js';
 import { createScoring } from './scoring/drift.js';
 import { createHud } from './ui/hud.js';
 import { createScreens } from './ui/screens.js';
@@ -54,7 +54,8 @@ import { carById, carBox, carRev, carTune, upgradeLevels, ROSTER, UPGRADE_STATS,
 import { createShowroom } from './garage/showroom.js';
 import { lookOf, owns, isItem, KINDS, ITEMS, priceOf } from './garage/cosmetics.js';
 import { FIRST_ON } from './first.js';
-import { START_PARK } from './newplay.js';
+import { START_PARK, MAP_ON, PADS_ON } from './newplay.js';
+import { createMap } from './ui/map.js';
 import { FX_ON } from './fx.js';
 import { createDirector } from './camera/director.js';
 import { createTitleCamera, createTitleGuard, freeLand, TITLE } from './camera/title.js';
@@ -82,6 +83,7 @@ const hud = createHud(root);
    buttons used to stand on an empty screen while the renderer started
    (about half a second on a phone), which read as a broken splash */
 hud.setVisible(false); input.touch.setVisible(false);
+const map = MAP_ON ? createMap(hud.el) : null;   // the corner map (briefs/NEW-PLAYER.md, ?map=1): in the HUD, so it shows with it
 /* CrazyGames' SDK: nothing unless this build is their package (sdk/host.js) */
 const sdk = createSdk();
 const screens = createScreens(root, onAction);
@@ -151,6 +153,7 @@ function setGround(ground, carId, paintId, start, mine) {
   app.world = createWorld(start ? Object.assign({}, ground, { start }) : ground, { tune: handlingFor(carId, own && own.up, app.profile) });
   box = carBox(carId);
   scene.setGround(ground);
+  if (map) map.setGround(ground);
   /* the car as it races: the cosmetics the save says it wears, never a garage preview (the dev drive has none) */
   const look = app.state === 'dev' ? null : lookOf(mine ? mine.look : save.state.cars[carId]);
   scene.setCar(carId, paintId, look);
@@ -358,6 +361,7 @@ function frame(t) {
   }
   if (app.missionsShown > 0 && S === 'drive') { app.missionsShown -= dt; if (app.missionsShown <= 0) hud.setMissions(null); }
   hud.update(scoring, pose, scene.camera, THREE, view, dt, app.lead ? app.lead.state.player.total : 0);
+  if (map && (S === 'drive' || S === 'countdown' || S === 'free')) map.update(pose, app.progress ? app.progress.state : null, g, rv ? rv.pose : null);
   if (app.rival && (S === 'drive' || S === 'countdown')) {
     hud.battle(app.tandem.state, app.rival, scoring.state, rv, scene.camera, THREE, view, dt, S === 'countdown', app.lead.state, app.lead.margin);
     /* the first battle ever: one prompt, as he starts his first slide */
@@ -533,10 +537,12 @@ function ghostFor(key, track) {
   const rec = save.ghost(key);
   if (!rec || rec.gen !== (track.version || 1) || rec.rev !== carRev(rec.car, profileOf(rec.controls, rec.variant))) return null;
   /* a career slot whose seed was replaced: a ghost recorded on another seed, or with none on a slot that has had two, drove another layout */
-  const m = /^(?:first:)?(?:pro:)?career:(\d+)$/.exec(key), c = m ? CAREER[+m[1]] : null;
+  const m = /^(?:pads:)?(?:first:)?(?:pro:)?career:(\d+)$/.exec(key), c = m ? CAREER[+m[1]] : null;
   if (c && (rec.seed !== undefined ? rec.seed !== c.seed : c.was !== undefined)) return null;
   /* a Pro slot (briefs/PRO-CONTROLS.md) holds only a Pro run on a variant as it now is: one from before its numbers changed drove another car */
   if (/^(?:first:)?pro:/.test(key) && (rec.controls !== 'pro' || !proVariant(rec.variant) || rec.prorev !== proVariant(rec.variant).rev)) return null;
+  /* a pedals slot (briefs/NEW-PLAYER.md) holds only a run on the pedals' profile as it now is */
+  if (/^pads:/.test(key) && (rec.controls !== 'pads' || rec.padsrev !== NEWPLAY.PADS.rev)) return null;
   return rec;
 }
 /* The first minute's starter (briefs/FIRST-MINUTE.md, ?first=2) keeps
@@ -549,8 +555,9 @@ const firstKey = (key, profile) => firstStarter(save.state.car, profile) ? 'firs
    always. The first minute's starter races its own, else a ghost of
    another car on the plain key (a starter ghost there is of the old
    handling, and carRev turns it away). */
-function ghostKey(key) { return firstKey(app.profile.controls === 'pro' ? 'pro:' + key : key, app.profile); }
-function raceGhost(key, track) { return (app.profile.controls === 'pro' ? ghostFor(ghostKey(key), track) : null) || ghostFor(firstKey(key, EASY), track) || ghostFor(key, track); }
+function ghostKey(key) { return (app.profile.controls === 'pads' ? 'pads:' : '') + firstKey(app.profile.controls === 'pro' ? 'pro:' + key : key, app.profile); }
+/* the slider and the pedals (briefs/NEW-PLAYER.md) race only their own ghosts: an old one was driven by buttons on another handling */
+function raceGhost(key, track) { if (app.profile.controls === 'pads') return ghostFor(ghostKey(key), track); return (app.profile.controls === 'pro' ? ghostFor(ghostKey(key), track) : null) || ghostFor(firstKey(key, EASY), track) || ghostFor(key, track); }
 
 /* Which controls the prompts should draw: the source that moved last,
    or, before anything has, the touch pad if it is showing. */
@@ -601,6 +608,7 @@ function careerNews(index, wasOpen, nextChapterWasOpen) {
    made, which reads it. */
 function chooseProfile(opts) {
   app.profile = opts && opts.bench ? EASY : controls.profileFor(inputSource());
+  if (PADS_ON && app.profile === EASY && !(opts && opts.bench) && inputSource() === 'touch') app.profile = PADS;   // the slider and the pedals (briefs/NEW-PLAYER.md, ?pads=2): a touch run on their own profile
   input.setMode(app.profile.controls);
 }
 
@@ -1099,7 +1107,7 @@ window.__loop = {
   action: onAction, startRun, dailySpec, careerSpec, careerUnlocked, trackFor, battleSpec: id => battleSpec(rivalById(id)), RIVALS, TANDEM,
   get showroom() { return showroomNow(); }, garage: () => ({ picked: app.picked, tab: app.tab, preview: { ...app.preview } }),
   portraits,
-  carShown: () => app.carShown, loan: () => app.loan,   // briefs/NEW-PLAYER.md: the car on the ground, and the park's loan while it lasts
+  carShown: () => app.carShown, loan: () => app.loan, map, startFree: o => startFree(o),   // briefs/NEW-PLAYER.md: the car on the ground, and the park's loan while it lasts
   park: () => app.park, parkList: { open: openParkList, close: closeParkList },
   rival: () => app.rival, tandem: () => app.tandem.state, lead: () => app.lead && app.lead.state,
   /* the probes: the next battle's rival with a start offset, a grip share or a driving number changed (rivals/rival.js opts); null for none */

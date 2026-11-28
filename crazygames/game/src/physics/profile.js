@@ -12,11 +12,13 @@
    A profile is { controls: 'easy' } or { controls: 'pro', variant }, and
    a ghost records one of those, so it replays with the handling it was
    driven with (loop/ghost.js). */
-import { TUNE, PROFILES, FIRST } from '../tune.js';
+import { TUNE, PROFILES, FIRST, NEWPLAY } from '../tune.js';
 import { carTune } from '../garage/roster.js';
 import { FIRST_ON } from '../first.js';
 
 export const EASY = Object.freeze({ controls: 'easy' });
+/* the slider and the pedals on touch (briefs/NEW-PLAYER.md, ?pads=2): Easy's slide, with NEWPLAY.PADS over the car */
+export const PADS = Object.freeze({ controls: 'pads' });
 
 /* A set of numbers layered over a handling pair (or TUNE itself for
    null): VEHICLE and ASSIST set a number, SCALE multiplies the pair's
@@ -45,6 +47,7 @@ export function proVariant(v) { return PROFILES.PRO_VARIANTS.includes(v) ? PROFI
 /* A profile from anything (a ghost record's fields, the address), Easy
    when it is not a whole Pro one. */
 export function profileOf(controls, variant) {
+  if (controls === 'pads') return PADS;
   return controls === 'pro' && proVariant(variant) ? { controls: 'pro', variant } : EASY;
 }
 
@@ -55,6 +58,8 @@ export function handlingFor(carId, up, profile) {
   let base = carTune(carId, up);
   /* the first minute's starter, on Easy (briefs/FIRST-MINUTE.md) */
   if (firstStarter(carId, profile)) base = layer(base, FIRST);
+  /* the slider and the pedals (briefs/NEW-PLAYER.md), on any car */
+  if (profile && profile.controls === 'pads') return layer(base, NEWPLAY.PADS);
   const P = profile && profile.controls === 'pro' ? proVariant(profile.variant) : null;
   if (!P) return base;
   return layer(base, P);
@@ -64,6 +69,7 @@ export function handlingFor(carId, up, profile) {
    profile is Easy, as every ghost before this round is), else the
    variant and its revision. */
 export function ghostFields(profile) {
+  if (profile && profile.controls === 'pads') return { controls: 'pads', padsrev: NEWPLAY.PADS.rev };
   if (!profile || profile.controls !== 'pro') return {};
   return { controls: 'pro', variant: profile.variant, prorev: proVariant(profile.variant).rev };
 }

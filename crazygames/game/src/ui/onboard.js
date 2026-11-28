@@ -34,6 +34,9 @@ const TEXT = {
   chain: 'Straighten up to bank a drift chain. The longer the slide, the bigger the multiplier.',
   clean: 'A sector with no wall hits pays a clean bonus.',
 };
+/* THE SLIDER AND THE PEDALS (briefs/NEW-PLAYER.md, ?pads=2): GO first, then Easy's three in their words; the arrow points at the pedal or the slider */
+const PADS_TEXT = { go: 'Hold GO to drive', steer: 'Slide your thumb to steer', drift: 'Hold BRAKE / DRIFT while steering to slide', brake: 'BRAKE / DRIFT on its own brakes' };
+const PADS_AT = { go: ['at-right', 'go'], steer: ['at-left', ''], drift: ['at-right', 'hb'], brake: ['at-right', 'hb'] };
 /* Pro's five, in order; steer is Easy's */
 const PRO_STEPS = ['drive', 'steer', 'drift', 'hold', 'brake'];
 const PRO_KEYS = {
@@ -79,13 +82,15 @@ export function createOnboarding(root, onSkip) {
   };
   let lastPrompt = '', lastInfo = '', lastPos = '';
 
-  /* mode: 'pro' for Pro's five prompts, else Easy's three */
+  /* mode: 'pro' for Pro's five prompts, 'pads' for the pedals' four, else Easy's three */
   function start(source, mode) {
     st.active = true; st.step = null; st.stepT = 0; st.steerT = 0; st.hbT = 0; st.waitT = 0;
     st.done.steer = st.done.drift = st.done.brake = false; st.how = {}; st.shown.length = 0; st.infoT = 0; st.infoKind = null;
     st.chainShown = st.cleanShown = false; st.skipped = false; st.source = source || 'keys'; st.corners = 0; st.inCorner = false;
-    st.mode = mode === 'pro' ? 'pro' : 'easy';
+    st.mode = mode === 'pro' ? 'pro' : mode === 'pads' ? 'pads' : 'easy';
     if (st.mode === 'pro') st.done.drive = st.done.hold = false; else { delete st.done.drive; delete st.done.hold; }
+    if (st.mode === 'pads') st.done.go = false; else delete st.done.go;
+    el.classList.toggle('pads', st.mode === 'pads');
     el.hidden = false; skip.hidden = false;
     setPrompt('', '');
     setInfo('');
@@ -102,6 +107,7 @@ export function createOnboarding(root, onSkip) {
   function show(step) {
     st.step = step; st.stepT = 0; st.steerT = 0; st.hbT = 0; st.shown.push(step);
     const touch = st.source === 'touch', pad = st.source === 'pad';
+    if (st.mode === 'pads' && (touch || step === 'go')) { setPrompt('<b>' + PADS_TEXT[step] + '</b><span class="arrow ' + PADS_AT[step][1] + '">&#9660;</span>', PADS_AT[step][0]); return; }
     if (st.mode === 'pro' && !(touch && TEXT[step])) {
       /* Pro's words (a Pro run gone over to touch keeps them for drive and hold, which touch does not have) */
       const text = lettered(PRO_TEXT[step][pad ? 'pad' : 'keys']);
@@ -131,6 +137,7 @@ export function createOnboarding(root, onSkip) {
     if (st.infoKind) { st.infoT -= dt; if (st.infoT <= 0) { st.infoKind = null; setInfo(''); } }
     if (!st.chainShown && s.lastBank >= O.INFO_CHAIN_MIN && !st.infoKind) { st.chainShown = true; st.shown.push('chain'); st.infoKind = 'chain'; st.infoT = O.INFO_SHOWN; setInfo('<b>+' + s.lastBank + (s.lastBankMult > 1 ? ' x' + s.lastBankMult : '') + ' banked.</b> ' + TEXT.chain); }
     else if (!st.cleanShown && s.clean > 0 && !st.infoKind) { st.cleanShown = true; st.shown.push('clean'); st.infoKind = 'clean'; st.infoT = O.INFO_SHOWN; setInfo('<b>Clean sector.</b> ' + TEXT.clean); }
+    if (st.mode === 'pads' && !st.done.go && !st.step) show('go');   // the pedals: GO is shown over the countdown, so the car moves at GO
     if (!ctx.driving) return;
     const r = ctx.record;
     if (st.mode === 'pro') { proSteps(dt, ctx, r, s); return; }
@@ -138,15 +145,17 @@ export function createOnboarding(root, onSkip) {
       st.stepT += dt;
       const readable = st.stepT >= O.PROMPT_MIN;
       if (st.step === 'steer') { if (r.steer !== 0) st.steerT += dt; if (readable && st.steerT >= O.STEER_HOLD) finish('steer', 'done'); }
+      else if (st.step === 'go') { if (r.throttle > 0) st.steerT += dt; if (readable && st.steerT >= O.STEER_HOLD) finish('go', 'done'); }
       else if (st.step === 'drift') { if (s.drifting && r.handbrake && r.steer !== 0) st.hbT += dt; if (readable && st.hbT > 0) finish('drift', 'done'); }   // the player doing what it says, not a slide off a wall
       else if (st.step === 'brake') { if (r.handbrake && r.steer === 0) st.hbT += dt; else st.hbT = 0; if (readable && st.hbT >= O.BRAKE_HOLD) finish('brake', 'done'); }
       if (st.step && st.stepT >= O.PROMPT_MAX) finish(st.step, 'timeout');
-    } else if (!st.done.steer) show('steer');
+    } else if (st.mode === 'pads' && !st.done.go) show('go');
+    else if (!st.done.steer) show('steer');
     else if (!st.done.drift) { st.waitT += dt; if (firstDrift(ctx) ? firstDrift(ctx) === 'now' : ctx.cornerAhead <= O.DRIFT_LEAD || st.waitT >= O.DRIFT_WAIT) show('drift'); }
     else if (!st.done.brake) { st.waitT += dt; if (FIRST_ON && ctx.cornerAhead !== Infinity ? firstBrake(ctx) : st.waitT >= O.BRAKE_AFTER) show('brake'); }
     else if (st.chainShown && st.cleanShown && !st.infoKind) stop(false);
     /* the steps are done: the explanations can still come, but SKIP has nothing left to skip */
-    if (st.active && st.done.steer && st.done.drift && st.done.brake && !skip.hidden) skip.hidden = true;
+    if (st.active && taught() && !skip.hidden) skip.hidden = true;
   }
   /* Pro's five, each done by the player doing what it says: the throttle
      held, steering held, the handbrake with steering into a slide, a
@@ -169,7 +178,7 @@ export function createOnboarding(root, onSkip) {
     else if (st.chainShown && st.cleanShown && !st.infoKind) stop(false);
     if (st.active && taught() && !skip.hidden) skip.hidden = true;
   }
-  const taught = () => st.mode === 'pro' ? PRO_STEPS.every(k => st.done[k]) : st.done.steer && st.done.drift && st.done.brake;
+  const taught = () => st.mode === 'pro' ? PRO_STEPS.every(k => st.done[k]) : st.done.steer && st.done.drift && st.done.brake && st.done.go !== false;
   /* THE FIRST MINUTE'S PROMPTS (briefs/FIRST-MINUTE.md, ?first=2, Easy
      only): the slide prompt waits until FIRST.ONBOARD.DRIFT_AFTER
      corners are behind the car (on track 1 the first is taken at full

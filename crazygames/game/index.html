@@ -111,6 +111,12 @@
   @media (orientation: portrait) { #parktip.loan { top: calc(max(10px, env(safe-area-inset-top)) + 188px); } }   /* play first (briefs/NEW-PLAYER.md): the loan's line under the prompts' SKIP, which sits at 134 px in the park */
   #plist { position: absolute; right: max(12px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 80px); min-width: 84px; height: 44px; padding: 0 14px; border-radius: 22px; border: 2px solid rgba(255,211,77,0.6); background: rgba(10,14,30,0.6); color: #fff; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; pointer-events: auto; font-variant-numeric: tabular-nums; }
   #plist b { color: #ffd34d; }
+  /* the corner map (briefs/NEW-PLAYER.md, ?map=1; ui/map.js): top right, left of the speed, restart and list buttons; on a phone held upright under them. Clear of the score, the HUD buttons and the touch controls at 390x844, 844x390, 800x450 and 1280x720 (game/test/newplay/map.js) */
+  #map { position: absolute; right: calc(max(12px, env(safe-area-inset-right)) + 110px); top: calc(max(10px, env(safe-area-inset-top)) + 34px); width: 140px; height: 140px; box-sizing: border-box; border-radius: 14px; background: rgba(10,14,30,0.36); border: 1.5px solid rgba(255,255,255,0.16); pointer-events: none; overflow: hidden; }
+  #map[hidden] { display: none; }
+  #map canvas { position: absolute; left: 0; top: 0; }
+  @media (orientation: landscape) and (max-height: 500px) { #map { width: 96px; height: 96px; border-radius: 12px; } }
+  @media (orientation: portrait) { #map { right: max(12px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 132px); width: 108px; height: 108px; } #hud.inpark #map { top: calc(max(10px, env(safe-area-inset-top)) + 186px); } }   /* under the prompts' SKIP, which in the park sits under the list button */
   #vs .vsl { font-size: 10px; letter-spacing: 0.2em; opacity: 0.7; }
   #vsName { color: var(--rival); font-size: 13px; letter-spacing: 0.08em; }
   #vsN { font-size: clamp(18px, 4vw, 26px); font-variant-numeric: tabular-nums; }
@@ -520,6 +526,28 @@
   @media (orientation: portrait) {
     #touch button { width: min(22vw, 110px); height: min(26vw, 130px); }
   }
+
+  /* the slider and the pedals (briefs/NEW-PLAYER.md, ?pads=2; input/pads.js): the slider bottom left, BRAKE / DRIFT and GO bottom right, GO outermost under the thumb's rest */
+  #pads { position: absolute; inset: 0; display: none; }
+  #pads.on { display: block; }
+  #pads .slider { position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); width: min(44vw, 300px); height: min(22vw, 96px); box-sizing: border-box; border-radius: 999px; border: 2px solid rgba(255,255,255,0.25); background: rgba(10, 14, 30, 0.45); touch-action: none; }
+  #pads .slider .rail { position: absolute; left: 14%; right: 14%; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: rgba(255,255,255,0.22); }
+  #pads .slider .mark { position: absolute; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 18px; color: rgba(255,255,255,0.45); pointer-events: none; }
+  #pads .slider .mark.l { left: 7%; } #pads .slider .mark.r { right: 7%; }
+  #pads .slider .knob { position: absolute; left: 50%; top: 50%; width: calc(min(22vw, 96px) - 14px); height: calc(min(22vw, 96px) - 14px); border-radius: 50%; box-sizing: border-box; border: 3px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.18); transform: translate(calc(-50% + var(--kx, 0px)), -50%); pointer-events: none; }
+  #pads .slider.down { border-color: var(--cyan); }
+  #pads .slider.down .knob { border-color: var(--cyan); background: rgba(25, 216, 255, 0.4); }
+  #pads button { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); width: min(20vw, 96px); height: min(34vw, 150px); border-radius: 18px; box-sizing: border-box; border: 2px solid rgba(255,255,255,0.25); background: rgba(10, 14, 30, 0.45); color: #fff; font-weight: 900; font-size: 17px; letter-spacing: 0.06em; padding: 0; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  #pads button span { pointer-events: none; line-height: 1.15; }
+  #pads button small { font-size: 12px; font-weight: 800; }
+  #pads .go { right: max(12px, env(safe-area-inset-right)); border-color: rgba(93, 255, 154, 0.7); font-size: 22px; }
+  #pads .brake { right: calc(max(12px, env(safe-area-inset-right)) + min(20vw, 96px) + 10px); border-color: rgba(25, 216, 255, 0.6); }
+  #pads .go.down { background: rgba(93, 255, 154, 0.35); border-color: #5dff9a; }
+  #pads .brake.down { background: rgba(25, 216, 255, 0.35); border-color: var(--cyan); }
+  #onboard.pads .prompt.at-left, #onboard.pads .prompt.at-right { bottom: calc(max(14px, env(safe-area-inset-bottom)) + min(34vw, 150px) + 22px); }
+  #onboard.pads .prompt.at-left .arrow { left: min(22vw, 150px); }
+  #onboard.pads .prompt.at-right .arrow.go { right: calc(min(20vw, 96px) / 2); }
+  #onboard.pads .prompt.at-right .arrow.hb { right: calc(min(20vw, 96px) * 1.5 + 10px); }
 
   /* tune and debug */
   #tune { position: absolute; left: 0; right: 0; bottom: 0; max-height: 55%; display: flex; flex-direction: column; font-size: 12px; pointer-events: auto; }

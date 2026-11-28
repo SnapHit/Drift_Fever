@@ -358,6 +358,17 @@ export const NEWPLAY = {
     up:    { power: 3, grip: 3, steer: 3 },               // every upgrade step
     look:  { wheels: 'blades', glow: 'violet', smoke: 'standard' },   // tri-blade wheels and the violet underglow, as on the cover
   },
+  /* the touch profile of the slider and the pedals (?pads=2): the
+     player's car as a run driven by the slider handles it, layered on
+     the car as the garage tunes it and, for the starter, on FIRST's
+     handling, as FIRST is (physics/profile.js). rev is kept with its
+     ghosts (pads: keys), so a change here leaves the old ones unraced */
+  PADS: {
+    rev: 1,
+    VEHICLE: {},
+    ASSIST: {},
+    SCALE: {},
+  },
 };
 
 /* What the ?tune=1 panel shows: path, label, min, max, step. */

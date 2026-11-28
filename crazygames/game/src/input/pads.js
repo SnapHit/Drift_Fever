@@ -1,0 +1,118 @@
+/* THE SLIDER AND THE PEDALS (briefs/NEW-PLAYER.md priority 3, ?pads=2),
+   touch only, in place of the three buttons (input/touch.js): at the
+   bottom left a steering slider, whose knob follows the thumb from -1 to
+   +1 and springs back to the centre when the thumb lets go; at the
+   bottom right two pedals, big and labelled: BRAKE / DRIFT, which does
+   what DRIFT / BRAKE does on the buttons (on its own it brakes, with
+   steering it slides), and GO, which holds the throttle (let go, the car
+   rolls and slows). Keys and gamepads are unchanged.
+
+   The same shape as createTouch, so input.js reads it the same way:
+   read() gives steer (part steering, -1..1), handbrake, and go (the
+   throttle the pedal holds). A thumb that lands on the slider keeps it,
+   wherever it then moves, until it lifts; a thumb on the pedals can
+   slide from one to the other without lifting, as on the buttons. Every
+   tunable is in PADS below. */
+export const PADS = {
+  DEAD:     0.06,     // share of the slider's half either side of the centre that is no steering, so a thumb at rest on the knob does not steer
+  CURVE:    1.0,      // the slider's share to this power is the steering (1: straight)
+  SPRING:   true,     // the knob back to the centre when the thumb lets go (the known answer turns it off: game/test/newplay/pads.js)
+};
+
+export function createPads(root, onActive, onRestart) {
+  const el = document.createElement('div');
+  el.id = 'pads';
+  el.innerHTML = `
+    <div class="slider" aria-label="steer: slide left and right"><i class="rail"></i><i class="mark l">&#9664;</i><i class="mark r">&#9654;</i><b class="knob"></b></div>
+    <button type="button" class="brake" data-b="hb" aria-label="brake, or drift with steering"><span>BRAKE<br><small>/ DRIFT</small></span></button>
+    <button type="button" class="go" data-b="go" aria-label="go: hold to drive"><span>GO</span></button>`;
+  root.appendChild(el);
+  const slider = el.querySelector('.slider'), knob = el.querySelector('.knob');
+  const pedals = { hb: el.querySelector('.brake'), go: el.querySelector('.go') };
+  const held = { hb: 0, go: 0 };
+  const pointers = new Map();          // pointerId -> 'slider', a pedal's name, or null
+  let steer = 0, sliderPointer = null, shown = false;
+  const opts = { spring: PADS.SPRING };
+  function show() { if (!shown) { shown = true; el.classList.add('on'); } }
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) show();
+  window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') show(); }, { passive: true });
+
+  const inside = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  function pedalAt(x, y) { for (const k in pedals) if (inside(pedals[k].getBoundingClientRect(), x, y)) return k; return null; }
+  /* the slider's value for a thumb at x: the knob's centre follows it, the dead middle and the curve applied */
+  function steerAt(x) {
+    const r = slider.getBoundingClientRect(), k = knob.getBoundingClientRect(), half = Math.max(1, (r.width - k.width) / 2);
+    const raw = Math.max(-1, Math.min(1, (x - (r.left + r.width / 2)) / half));
+    const a = Math.abs(raw), v = a <= PADS.DEAD ? 0 : Math.pow((a - PADS.DEAD) / (1 - PADS.DEAD), PADS.CURVE);
+    return { raw, v: Math.sign(raw) * v, half };
+  }
+  function setSteer(x) { const s = steerAt(x); steer = Math.round(s.v * 1000) / 1000; knob.style.setProperty('--kx', (s.raw * s.half).toFixed(1) + 'px'); slider.classList.toggle('down', true); }
+  function letGo() {
+    sliderPointer = null; slider.classList.remove('down');
+    if (opts.spring) { steer = 0; knob.style.setProperty('--kx', '0px'); }
+  }
+  function recount() {
+    held.hb = 0; held.go = 0;
+    for (const v of pointers.values()) if (v === 'hb' || v === 'go') held[v] = 1;
+    for (const k in pedals) pedals[k].classList.toggle('down', !!held[k]);
+  }
+  el.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    let name = null;
+    if (sliderPointer === null && inside(slider.getBoundingClientRect(), e.clientX, e.clientY)) { name = 'slider'; sliderPointer = e.pointerId; setSteer(e.clientX); }
+    else name = pedalAt(e.clientX, e.clientY);
+    if (name === null && e.pointerType === 'mouse') return;
+    pointers.set(e.pointerId, name);
+    try { el.setPointerCapture(e.pointerId); } catch (err) { /* capture is a nicety */ }
+    recount(); onActive();
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    if (pointers.get(e.pointerId) === 'slider') { setSteer(e.clientX); onActive(); }
+    else { const name = pedalAt(e.clientX, e.clientY); if (name !== pointers.get(e.pointerId)) { pointers.set(e.pointerId, name); recount(); onActive(); } }
+    e.preventDefault();
+  });
+  const up = e => {
+    if (!pointers.has(e.pointerId)) return;
+    if (pointers.get(e.pointerId) === 'slider') letGo();
+    pointers.delete(e.pointerId); recount(); onActive();
+  };
+  el.addEventListener('pointerup', up);
+  el.addEventListener('pointercancel', up);
+  el.addEventListener('lostpointercapture', up);
+  el.addEventListener('contextmenu', e => e.preventDefault());
+
+  const restart = document.createElement('button');
+  restart.id = 'restart';
+  restart.type = 'button';
+  restart.textContent = '↻';
+  restart.setAttribute('aria-label', 'restart');
+  restart.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); onRestart(); });
+  root.appendChild(restart);
+
+  const out = { steer: 0, throttle: 0, brake: 0, handbrake: 0, go: 0 };
+  return {
+    el, show, restartButton: restart, pads: true, opts,
+    setVisible(v) { el.classList.toggle('hidden', !v); restart.classList.toggle('hidden', !v); if (!v) { pointers.clear(); letGo(); recount(); } },
+    read() {
+      out.steer = steer; out.throttle = 0; out.brake = 0;
+      out.handbrake = held.hb ? 1 : 0; out.go = held.go ? 1 : 0;
+      return out;
+    },
+    /* for the probes: a pedal by name ('go', 'hb', or the buttons' 'left' and 'right' as the slider's ends), and the slider to a value, as a thumb would put it (null lets go) */
+    press(name, down) {
+      if (name === 'left' || name === 'right') { this.slide(down ? (name === 'left' ? -1 : 1) : null); return; }
+      pointers.set('probe-' + name, down ? name : null); if (!down) pointers.delete('probe-' + name); recount(); onActive();
+    },
+    slide(v) {
+      if (v === null || v === undefined) { if (sliderPointer === 'probe') letGo(); onActive(); return; }
+      sliderPointer = 'probe';
+      const r = slider.getBoundingClientRect(), k = knob.getBoundingClientRect(), half = Math.max(1, (r.width - k.width) / 2);
+      const a = Math.abs(v), raw = Math.sign(v) * (a <= 0 ? 0 : PADS.DEAD + Math.pow(Math.min(1, a), 1 / PADS.CURVE) * (1 - PADS.DEAD));
+      setSteer(r.left + r.width / 2 + raw * half);
+      onActive();
+    },
+    get steer() { return steer; },
+  };
+}

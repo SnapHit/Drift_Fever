@@ -3,6 +3,7 @@
    data-action and an optional data-arg, and one click handler hands them
    to the host. Big targets for thumbs: everything is reachable in
    390x844 portrait and in landscape. No images, no fonts, system text. */
+import { PADS_ON } from '../newplay.js';
 import { ROSTER, PAINTS, carById, upgradeLevels, UPGRADE_STATS, UPGRADE_NAMES } from '../garage/roster.js';
 import { CAREER, CHAPTERS, careerUnlocked, careerStars, chapterStars, chapterOpen, chapterNeeds } from '../loop/modes.js';
 import { missionTally } from '../loop/missions.js';
@@ -85,7 +86,7 @@ export function createScreens(root, onAction) {
      it always was; with it, the keys or the pad as they drive now, the
      letters as this keyboard prints them. */
   function hintLine(c) {
-    const easy = 'Steer left and right. DRIFT / BRAKE with steering throws the tail out; on its own it brakes. The car drives itself.';
+    const easy = PADS_ON ? 'Slide to steer, hold GO to drive. BRAKE / DRIFT with steering throws the tail out; on its own it brakes.' : 'Steer left and right. DRIFT / BRAKE with steering throws the tail out; on its own it brakes. The car drives itself.';   // the pedals (briefs/NEW-PLAYER.md, ?pads=2)
     if (!c || c.source === 'touch') return easy;
     const L = q => keyLabel('Key' + q, q), pad = c.source === 'pad';
     if (c.pro) return pad

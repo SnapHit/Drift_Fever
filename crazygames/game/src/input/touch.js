@@ -6,7 +6,10 @@
    not bound to the element it landed on. A restart button sits at the
    top right. The buttons appear on the first touch, or at once on a
    device whose pointer is coarse. */
+import { PADS_ON } from '../newplay.js';
+import { createPads } from './pads.js';
 export function createTouch(root, onActive, onRestart) {
+  if (PADS_ON) return createPads(root, onActive, onRestart);   // the slider and the pedals instead (briefs/NEW-PLAYER.md, ?pads=2)
   const el = document.createElement('div');
   el.id = 'touch';
   el.innerHTML = `
