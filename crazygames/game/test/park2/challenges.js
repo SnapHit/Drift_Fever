@@ -18,7 +18,8 @@
      - the trap's speed made again from the positions agrees, and a
        crossing outside the piers is not a crossing.
 
-   node game/test/park2/challenges.js <part>    part: ring trap old known
+   node game/test/park2/challenges.js <part>    part: ring trap old slalom gate known
+   (old: the donut, the eight, the wall, the slide and the chain, the tour)
    writes review/park2/challenge-<part>.json */
 import * as P from './lib.js';
 import * as N from '../park/count.js';
@@ -39,9 +40,9 @@ const box = (() => { const b = carBox('driftbuild'); return { hl: b.halfLength, 
 function again(d, g) {
   const C = N.chains(d.rec, S);
   const gates = N.gatePasses(d.rec, g, C, K.GATE_ANGLE, K.GATE_CLEAN).filter(p => p.counts), banked = N.chainPoints(d.rec, g, C, S, box), traps = N2.trapPasses(d.rec, g);
-  return { donut: N.donuts(d.rec, g, C, K.GRACE), eight: N.eights(d.rec, g, C), slalom: N.slalom(d.rec, g, C, K.SLALOM_REACH), wall: N.wallRide(d.rec, g, C, K.WALL_NEAR, K.GRACE, box), gate: gates.length ? Math.max(...gates.map(p => p.kmh)) : 0, slide: N.longSlide(d.rec, C), chain: banked.length ? Math.max(...banked) : 0, ring: N2.ring(d.rec, g, C, K), trap: traps.length ? Math.max(...traps.map(p => p.kmh)) : 0 };
+  return { tour: N2.tour2(d.rec, g, C, K, box), donut: N.donuts(d.rec, g, C, K.GRACE), eight: N.eights(d.rec, g, C), slalom: N.slalom(d.rec, g, C, K.SLALOM_REACH), wall: N.wallRide(d.rec, g, C, K.WALL_NEAR, K.GRACE, box), gate: gates.length ? Math.max(...gates.map(p => p.kmh)) : 0, slide: N.longSlide(d.rec, C), chain: banked.length ? Math.max(...banked) : 0, ring: N2.ring(d.rec, g, C, K), trap: traps.length ? Math.max(...traps.map(p => p.kmh)) : 0 };
 }
-const close = (id, a, b) => ['donut', 'eight', 'slalom', 'ring'].includes(id) ? a === b : ['gate', 'trap'].includes(id) ? Math.abs(a - b) <= 1.5 : Math.abs(a - b) <= Math.max(1.5, 0.03 * Math.max(a, b));
+const close = (id, a, b) => ['donut', 'eight', 'slalom', 'ring', 'tour'].includes(id) ? a === b : ['gate', 'trap'].includes(id) ? Math.abs(a - b) <= 1.5 : Math.abs(a - b) <= Math.max(1.5, 0.03 * Math.max(a, b));
 let ground = null;
 /* one drive in the loan */
 async function go(id, label, o, check = true) {
@@ -83,13 +84,17 @@ if (part === 'ring') {
   const plan = [
     ['donut', 'round the pillar eleven times', { line: 'donut', args: [11], seconds: 100 }],
     ['eight', 'nine loops of the eight', { line: 'eight', args: [9], seconds: 110 }],
-    ['slalom', 'the weave', { line: 'slalom', args: [5.5, 4], seconds: 45, hands: { cones: true } }],
+
     ['wall', 'five laps round the inside of the curve', { line: 'wall', args: [5.2], seconds: 130 }],
-    ['gate', 'round and back south through the first gate', { line: 'gate', args: [true, { off: -3, lead: 16, dir: -1 }], seconds: 26, tail: 0.5 }],
+
     ['slide', 'eleven turns on the open floor', { line: 'open', args: [11], seconds: 110, tail: 3 }],
-    ['tour', 'one chain round the old places', { line: 'tour', seconds: 70 }],
+    ['tour', 'one chain round the old places and on into the big loop', { line: 'tour2', seconds: 90 }],
   ];
   for (const [id, label, o] of plan) { const a = await go(id, label, o); reached(id, [a.row]); if (id === 'slide') { const row = Object.assign({}, a.row, { id: 'chain', judge: a.row.all.chain, level: levelOf('chain', a.row.all.chain) }); out.drives.push(row); reached('chain', [row]); } }
+} else if (part === 'slalom' || part === 'gate') {
+  /* the slalom and the gate, as the playground searched them: the weave's width and lead, and the gate's run and flick, until the level is reached */
+  if (part === 'slalom') { const rows = []; for (const [amp, lag] of [[5.5, 4], [4, 4], [6.5, 0], [6.5, 12], [5.5, 8], [6.5, 4], [4, 0], [4, 8]]) { const a = await go('slalom', 'the weave ' + amp + ' m wide, drawn ' + lag + ' m early', { line: 'slalom', args: [amp, lag], seconds: 45, hands: { cones: true } }); rows.push(a.row); if (a.row.level >= 3) break; } reached('slalom', rows); }
+  if (part === 'gate') { const rows = []; for (const [long, o] of [[false, { off: -2, lead: 10, dir: 1 }], [false, { off: 2, lead: 12, dir: -1 }], [true, { off: -3, lead: 16, dir: -1 }], [true, { off: 0, lead: 16, dir: -1 }], [true, { off: 2, lead: 22, dir: -1 }], [true, { off: -3, lead: 22, dir: -1 }], [true, { off: 1, lead: 19, dir: -1 }], [true, { off: 0, lead: 13, dir: -1 }]]) { const a = await go('gate', (long ? 'round and back south through the first gate' : 'north through the first gate from the start') + ', a flick ' + o.lead + ' m before, ' + o.off + ' m off its centre', { line: 'gate', args: [long, o], seconds: long ? 26 : 14, tail: 0.5 }); rows.push(a.row); if (a.row.level >= 3) break; } reached('gate', rows); }
 } else if (part === 'known') {
   /* 1. a cone of the loop knocked: the line drawn through the cones' own circle */
   const through = await go('ring', 'round the loop on the cones\' own circle', { line: 'ring', args: [1.5, 30], seconds: 60, hands: { CONE_SAFE: 0, CONE_COST: 0 } }, false);
@@ -100,7 +105,11 @@ if (part === 'ring') {
   /* 2. outside the lane counts nothing: two laps sliding inside the ring of cones */
   const inner = await go('ring', 'round the loop inside its cones', { line: 'ring', args: [2, ground.park.ring.r - 7], seconds: 80 }, false);
   out.known.inside = { best: inner.d.best.ring, again: inner.re.ring, sliding: inner.d.best.slide, cones: inner.d.cones };
-  P.say(inner.d.best.ring === 0 && inner.re.ring === 0 && inner.d.best.slide > 100, 'known answer: outside the lane counts nothing: two laps (' + inner.d.best.slide.toFixed(0) + ' m of slide) inside the cones count ' + inner.d.best.ring + ' (made again ' + inner.re.ring + ')');
+  /* inside the cones the count never grows: at most the cone passed on the way in through the lane, against 16 a lap in it */
+  const insideSeries = inner.d.rec.map(r => r[col('ring')]), deep = inner.d.rec.map((r, i) => Math.hypot(r[N.X] - ground.park.ring.x, r[N.Z] - ground.park.ring.z) < ground.park.ring.r ? i : -1).filter(i => i >= 0);
+  const grew = deep.some(i => i > 0 && insideSeries[i] > insideSeries[i - 1]);
+  out.known.inside.grewInside = grew;
+  P.say(!grew && inner.d.best.ring <= 1 && inner.re.ring === inner.d.best.ring && inner.d.best.slide > 100, 'known answer: out of the lane counts nothing: two laps (' + inner.d.best.slide.toFixed(0) + ' m of slide) inside the cones never add a cone (best ' + inner.d.best.ring + ', the one passed in the lane on the way in; made again ' + inner.re.ring + '), against 16 a lap in the lane');
   /* 3. a crossing of the trap's line outside the piers is not a crossing: the runway driven 22 m north of its middle */
   const off = await go('trap', 'past the trap, outside its piers', { line: 'trap', args: [], seconds: 60, tail: 1, meddle: null }, false);
   out.known.trap = { judge: off.d.best.trap, again: off.re.trap };

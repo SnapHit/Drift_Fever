@@ -25,7 +25,7 @@ export async function loadLines2(page) {
   await page.evaluate(async ls => {
     const mod = src => import(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
     const L = await mod(ls), P = await import('/src/park/layout.js');
-    window.__hands.lines2 = L.parkLines2(P.PARK, P.PARK2, window.__hands.H);
+    window.__hands.lines2 = L.parkLines2(P.PARK, P.PARK2, window.__hands.H, window.__hands.lines);
     Object.assign(window.__hands.lines, window.__hands.lines2);
   }, ls);
 }

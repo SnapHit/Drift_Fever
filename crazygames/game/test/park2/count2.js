@@ -2,7 +2,7 @@
    the recorded positions of a drive, by means that are not the judge's,
    in the form of game/test/park/count.js. Geometry from the ground the
    page sent. ids: the judge's challenge ids in the recording's order. */
-import { X, Z, V, CONES, chains } from '../park/count.js';
+import { X, Z, V, CONES, chains, wallOutline, bodyGap } from '../park/count.js';
 export { chains };
 const STEP = 1 / 120;
 
@@ -38,4 +38,27 @@ export function trapPasses(rec, g) {
     out.push({ i, kmh: Math.hypot(rec[i][X] - rec[i - 1][X], rec[i][Z] - rec[i - 1][Z]) / STEP * 3.6 });
   }
   return out;
+}
+
+/* the grand tour in the park twice the size: the playground's count of the six old places (park/count.js tour) with the big loop (sliding in its lane) and the speed trap (its line crossed between the piers) as two more, per chain */
+export function tour2(rec, g, C, K, box) {
+  const P = wallOutline(g), G = g.park; let best = 0, id = 0, seen = new Set();
+  for (let i = 1; i < rec.length; i++) {
+    if (C.chain[i] !== id) { id = C.chain[i]; seen = new Set(); }
+    if (!id) continue;
+    const r = rec[i];
+    if (C.sliding[i]) {
+      if (Math.hypot(r[X] - G.donut.x, r[Z] - G.donut.z) <= G.donut.tour) seen.add('donut');
+      if (Math.hypot(r[X] - G.eight.a.x, r[Z] - G.eight.a.z) <= G.eight.tour || Math.hypot(r[X] - G.eight.b.x, r[Z] - G.eight.b.z) <= G.eight.tour) seen.add('eight');
+      if (Math.abs(r[Z] - G.slalom.z) <= K.TOUR_SLALOM && r[X] >= G.slalom.x[0] - 5 && r[X] <= G.slalom.x[G.slalom.n - 1] + 5) seen.add('slalom');
+      if (Math.hypot(r[X] - G.wall.x, r[Z] - G.wall.z) < G.wall.r + 14 && bodyGap(P, r, box.hl, box.hw) <= K.TOUR_WALL) seen.add('wall');
+      if (G.ring) { const d = Math.hypot(r[X] - G.ring.x, r[Z] - G.ring.z); if (d >= G.ring.r + K.RING_IN && d <= G.ring.out) seen.add('ring'); }
+    }
+    if (C.chain[i - 1] === id) {
+      for (const gt of G.gates) { const u0 = gt.along === 'z' ? rec[i - 1][Z] - gt.z : rec[i - 1][X] - gt.x, u1 = gt.along === 'z' ? r[Z] - gt.z : r[X] - gt.x, v = gt.along === 'z' ? r[X] - gt.x : r[Z] - gt.z; if ((u0 > 0) !== (u1 > 0) && Math.abs(v) <= gt.gap / 2) seen.add('gate-' + gt.id); }
+      if (G.trap) { const u0 = rec[i - 1][Z] - G.trap.z, u1 = r[Z] - G.trap.z; if ((u0 > 0) !== (u1 > 0) && Math.abs(r[X] - G.trap.x) <= G.trap.gap / 2) seen.add('trap'); }
+    }
+    best = Math.max(best, seen.size);
+  }
+  return best;
 }
