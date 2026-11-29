@@ -4,7 +4,8 @@
    and replays with that handling; a ghost driven on the buttons is never
    raced against it, nor it against the buttons; saves are additive. As
    round 2's first/ghosts.js, in one browser profile:
-   1. on the buttons (the game as it ships, ?first=2), the careful
+   1. on the buttons (?first=2&pads=1: the pedals are the default since
+      30 November 2026), the careful
       scripted driver runs career track 1: a ghost under first:career:0;
    2. with ?pads=2 on touch a run of track 1 races no ghost, and the
       buttons' ghost is still in the save, unchanged;
@@ -46,7 +47,7 @@ try {
     await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
     return { page, errors };
   };
-  let p = await open('first=2');
+  let p = await open('first=2&pads=1');
   await p.page.evaluate(() => { try { localStorage.clear(); } catch (e) { /* none */ } window.__loop.save.reset(); });
   out.plain = await p.page.evaluate(new Function(RUN));
   await p.page.close();
@@ -69,7 +70,7 @@ try {
   /* the known answer: the new ghost's revision put back to the old handling's */
   out.known = await p.page.evaluate(new Function(`return (() => { const L = window.__loop, g = L.save.state.ghosts['pads:first:career:0']; const was = g.padsrev; g.padsrev = was + 1; const r = (${RACES.replace(/^return /, '').replace(/;$/, '')}); g.padsrev = was; return r; })();`));
   const errFirst = p.errors.slice(); await p.page.close();
-  p = await open('first=2');
+  p = await open('first=2&pads=1');
   out.plainAfter = await p.page.evaluate(new Function(RACES));
   out.keysAfter = await p.page.evaluate(() => ({ keys: Object.keys(window.__loop.save.state), ghosts: Object.keys(window.__loop.save.state.ghosts) }));
   out.errors = [...errFirst, ...p.errors];

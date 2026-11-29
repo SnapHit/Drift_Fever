@@ -53,6 +53,8 @@
     body.fx .results .card.split .col.b { align-items: stretch; }
     body.fx .results .card.split .col.b .unlock, body.fx .results .card.split .col.b .chapnote { text-align: center; }
   }
+  #splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  #splash img { height: clamp(60px, 17vh, 180px); width: auto; max-width: 86vw; }
   #fail { position: fixed; left: 16px; right: 16px; top: 40%; text-align: center; font-size: 16px; }
 
   /* the HUD */
@@ -528,7 +530,7 @@
     #touch button { width: min(22vw, 110px); height: min(26vw, 130px); }
   }
 
-  /* the slider and the pedals (briefs/NEW-PLAYER.md, ?pads=2; input/pads.js): the slider bottom left, BRAKE / DRIFT and GO bottom right, GO outermost under the thumb's rest */
+  /* the slider and the pedals (briefs/NEW-PLAYER.md, ?pads=2; input/pads.js): the slider bottom left, BRAKE and GO bottom right, GO outermost under the thumb's rest */
   #pads { position: absolute; inset: 0; display: none; }
   #pads.on { display: block; }
   #pads .slider { position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); width: min(44vw, 300px); height: min(22vw, 96px); box-sizing: border-box; border-radius: 999px; border: 2px solid rgba(255,255,255,0.25); background: rgba(10, 14, 30, 0.45); touch-action: none; }

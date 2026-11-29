@@ -1390,3 +1390,33 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   overlaps the map on a phone; nothing seen on a real phone. For his
   phone, in a private tab: driftfever.com/?start=park&map=1&pads=2,
   then without `&pads=2`.
+- 30 November 2026, after the author played the new player round on
+  his phone: the slider and pedals are "definitely the way forward".
+  **All three switches are the default** (`src/newplay.js`), by his
+  word: a first visit lands driving in the stunt park in the loaned
+  drift build, the corner map shows in every run and the park, and
+  touch drives on the slider and pedals. Each one's old state is on the
+  address: `?start=title`, `?map=0`, `?pads=1`. While the park loads, a
+  first visit sees the wordmark alone on the dark ground (`#splash`),
+  never the title or a control. **The pedal reads BRAKE** (was BRAKE /
+  DRIFT), with the prompts and HOW TO PLAY to match, and **BRAKE
+  reverses a stopped car** (`BRAKE_REVERSE` in `NEWPLAY.PADS`, 0.25 s;
+  `brakeReverse` in `physics/world.js`, 0 in `TUNE`): held with GO let
+  go and the car not rolling forward, the handbrake becomes the
+  physics' own reverse. Nose square on a wall it backs off 6.7 m in 2 s
+  from 0.45 s, before the stuck recovery's 1.2 s; at speed it stops the
+  car first, then reverses; GO and BRAKE together never reverse
+  (`game/test/newplay/reverse.js`; known answer: the buttons never
+  reverse, caught). Keys and gamepads do not reverse (unchanged). The
+  pedals' ghosts are revision 2 (`NEWPLAY.PADS.rev`), so the few
+  recorded on revision 1 are not raced. **The probes' harness asks for
+  `start=title&map=0&pads=1`** unless a probe names them
+  (`feel/lib.js`), as their presses and tapes predate the switches.
+  `start/boot.js` opens its title checks with `?start=title` and adds
+  the shipped landing (known answer: f26a501 with `?start=park` shows
+  only the dark ground). Rerun by the reviewer: `park/same.js`,
+  `controls/easy.js`, `look/switch.js`, `newplay/start.js` as shipped,
+  `start/boot.js`, `newplay/ghosts.js`, `controls/default.js`,
+  `start/check.js`. `SUBMISSION.md`'s mobile controls are the slider,
+  GO and BRAKE. Running in its own session: `briefs/PARK-2.md`, the park
+  twice the area and filled, and the loan about 30 per cent faster.

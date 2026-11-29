@@ -5,46 +5,55 @@
    "hud": 0,
    "touch": 0,
    "title": 3,
-   "firstTitle": 628,
-   "looks": 48,
+   "firstTitle": 442,
+   "looks": 35,
    "pressed": {
     "readyAtPress": false,
     "stateAfter": "countdown"
    },
+   "splash": 0,
+   "pads": 0,
    "after": {
     "title": false,
     "state": "countdown",
-    "backend": "webgpu"
+    "backend": "webgpu",
+    "splashLeft": false
    },
    "errors": []
   },
   "desktop": {
    "hud": 0,
    "touch": 0,
-   "title": 3,
-   "firstTitle": 584,
-   "looks": 41,
+   "title": 2,
+   "firstTitle": 400,
+   "looks": 27,
    "pressed": null,
+   "splash": 0,
+   "pads": 0,
    "after": {
     "title": true,
     "state": "title",
-    "backend": "webgpu"
+    "backend": "webgpu",
+    "splashLeft": false
    },
    "errors": []
   }
  },
  "then": {
   "phone": {
-   "hud": 4,
-   "touch": 4,
+   "hud": 3,
+   "touch": 3,
    "title": 0,
    "firstTitle": null,
-   "looks": 30,
+   "looks": 21,
    "pressed": null,
+   "splash": 0,
+   "pads": 0,
    "after": {
     "title": true,
     "state": "title",
-    "backend": "webgpu"
+    "backend": "webgpu",
+    "splashLeft": false
    },
    "errors": []
   },
@@ -53,12 +62,87 @@
    "touch": 0,
    "title": 0,
    "firstTitle": null,
-   "looks": 51,
+   "looks": 19,
    "pressed": null,
+   "splash": 0,
+   "pads": 0,
    "after": {
     "title": true,
     "state": "title",
-    "backend": "webgpu"
+    "backend": "webgpu",
+    "splashLeft": false
+   },
+   "errors": []
+  }
+ },
+ "play": {
+  "phone": {
+   "hud": 0,
+   "touch": 0,
+   "title": 0,
+   "firstTitle": null,
+   "looks": 30,
+   "pressed": null,
+   "splash": 2,
+   "pads": 0,
+   "after": {
+    "title": false,
+    "state": "free",
+    "backend": "webgpu",
+    "splashLeft": false
+   },
+   "errors": []
+  },
+  "desktop": {
+   "hud": 0,
+   "touch": 0,
+   "title": 0,
+   "firstTitle": null,
+   "looks": 27,
+   "pressed": null,
+   "splash": 2,
+   "pads": 0,
+   "after": {
+    "title": false,
+    "state": "free",
+    "backend": "webgpu",
+    "splashLeft": false
+   },
+   "errors": []
+  }
+ },
+ "dark": {
+  "phone": {
+   "hud": 0,
+   "touch": 0,
+   "title": 0,
+   "firstTitle": null,
+   "looks": 42,
+   "pressed": null,
+   "splash": 0,
+   "pads": 0,
+   "after": {
+    "title": false,
+    "state": "free",
+    "backend": "webgpu",
+    "splashLeft": false
+   },
+   "errors": []
+  },
+  "desktop": {
+   "hud": 0,
+   "touch": 0,
+   "title": 0,
+   "firstTitle": null,
+   "looks": 24,
+   "pressed": null,
+   "splash": 0,
+   "pads": 0,
+   "after": {
+    "title": false,
+    "state": "free",
+    "backend": "webgpu",
+    "splashLeft": false
    },
    "errors": []
   }

@@ -1,0 +1,56 @@
+{
+ "pedals": {
+  "profile": "pads",
+  "wall": {
+   "touched": 101,
+   "moved": 0.16,
+   "recovered": 0,
+   "minFwd": -4.73,
+   "firstBackS": 1.15,
+   "touchingAfter": false
+  },
+  "square": {
+   "touchingBefore": true,
+   "backed": 6.74,
+   "recovered": 0,
+   "firstBackS": 0.45,
+   "touchingAfter": false
+  },
+  "open": {
+   "v0": 26.01,
+   "stopS": 2.67,
+   "backS": 3.13
+  },
+  "both": {
+   "minFwd": 0
+  },
+  "errors": []
+ },
+ "buttons": {
+  "profile": "easy",
+  "wall": {
+   "touched": 111,
+   "moved": 4.19,
+   "recovered": 0,
+   "minFwd": 0,
+   "firstBackS": null,
+   "touchingAfter": false
+  },
+  "square": {
+   "touchingBefore": true,
+   "backed": 0,
+   "recovered": 0,
+   "firstBackS": null,
+   "touchingAfter": true
+  },
+  "open": {
+   "v0": 24.79,
+   "stopS": 2.55,
+   "backS": null
+  },
+  "both": {
+   "minFwd": 0
+  },
+  "errors": []
+ }
+}

@@ -86,7 +86,7 @@ export function createScreens(root, onAction) {
      it always was; with it, the keys or the pad as they drive now, the
      letters as this keyboard prints them. */
   function hintLine(c) {
-    const easy = PADS_ON ? 'Slide to steer, hold GO to drive. BRAKE / DRIFT with steering throws the tail out; on its own it brakes.' : 'Steer left and right. DRIFT / BRAKE with steering throws the tail out; on its own it brakes. The car drives itself.';   // the pedals (briefs/NEW-PLAYER.md, ?pads=2)
+    const easy = PADS_ON ? 'Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses.' : 'Steer left and right. DRIFT / BRAKE with steering throws the tail out; on its own it brakes. The car drives itself.';   // the pedals (briefs/NEW-PLAYER.md, ?pads=2)
     if (!c || c.source === 'touch') return easy;
     const L = q => keyLabel('Key' + q, q), pad = c.source === 'pad';
     if (c.pro) return pad
