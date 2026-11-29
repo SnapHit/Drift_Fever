@@ -63,8 +63,8 @@ const CHALLENGES_ONE = [
 ];
 /* the park twice the size (briefs/PARK-2.md, ?park=2): two more, and the tour's line names every place */
 const TWO = [
-  { id: 'ring',   name: 'Big loop',     place: 'The cone ring',     what: 'Slide round outside the ring of cones, one way, in one chain. Knock none.', unit: 'cones', label: 'BIG LOOP' },
-  { id: 'trap',   name: 'Speed trap',   place: 'The runway',        what: 'Hold GO down the runway and through the trap, as fast as it goes.', unit: 'km/h', label: 'SPEED TRAP' },
+  { id: 'ring',   name: 'Big loop',     place: 'The cone ring',     what: 'Slide round outside the ring of cones, one way, in one chain. Knock none.', unit: 'cones', label: 'LOOP' },
+  { id: 'trap',   name: 'Speed trap',   place: 'The runway',        what: 'Hold GO down the runway and through the trap, as fast as it goes.', unit: 'km/h', label: 'TRAP' },
 ];
 const TOUR_TWO = 'Visit the places in one chain: pad, pillars, cones, wall, both gates, the loop and the trap.';
 /* the challenges of a park: main's eight, or ten in the park twice the size */

@@ -34,7 +34,7 @@ if (what === 'plan' || what === 'all') {
   console.log('review/park2/shots/plan.png');
 }
 if (what === 'start' || what === 'all') {
-  const loan = process.argv.includes('--loan'), q = process.argv.includes('--main') ? '' : 'park=2';
+  const loan = process.argv.includes('--loan'), q = (process.argv.includes('--main') ? '' : 'park=2') + (process.argv.includes('--shipped') ? (process.argv.includes('--main') ? '' : '&') + 'pads=2&map=1' : '');
   for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 720 }]) for (const preset of ['dusk', 'night']) {
     const pg = await P.parkPage(env, vp, (q ? q + '&' : '') + 'first=2&preset=' + preset, { touch: true }), page = pg.page;
     await page.evaluate(loan => { window.__loop.save.setParkSeen(); if (loan) { window.__loop.startFree({ loan: true }); } else window.__loop.action('free'); }, loan);
@@ -42,10 +42,24 @@ if (what === 'start' || what === 'all') {
     const tag = P.tag(vp) + (q ? '' : '-main');
     await page.screenshot({ path: path.join(P.shots2, tag + '-start-' + preset + '.png'), timeout: 180000 });
     /* a first press sets it off (the car waits on the line for one), then straight on for five seconds */
-    await page.evaluate(() => window.__feel.input.touch.press('right', true)); await P.runFrames(page, 4); await page.evaluate(() => window.__feel.input.touch.press('right', false));
+    await page.evaluate(() => { const I = window.__feel.input.touch; if (I.pads) I.press('go', true); else I.press('right', true); }); await P.runFrames(page, 4); await page.evaluate(() => { const I = window.__feel.input.touch; if (!I.pads) I.press('right', false); });
     await P.runFrames(page, 296);
     await page.screenshot({ path: path.join(P.shots2, tag + '-5s-' + preset + '.png'), timeout: 180000 });
     console.log(P.tag(vp), preset, pg.errors.slice(0, 3));
+    await pg.close();
+  }
+}
+if (what === 'readout') {
+  /* the readout as the loop and the trap count, on a phone at night, the shipped controls */
+  for (const [line, args, secs, name] of [['ring', [2], 26, 'ring'], ['trap', [{ diag: true }], 22.6, 'trap']]) {
+    const pg = await P.parkPage2(env, { width: 390, height: 844 }, 'first=2&pads=2&map=1&preset=night', { touch: true }), page = pg.page;
+    await page.evaluate(() => { const L = window.__loop; L.save.setParkSeen(); L.action('title'); L.startFree({ loan: true }); });
+    const meddle = name === 'trap' ? "const T = window.__loop.app.ground.park.trap, c = world.car; if (mem.done) return; if (c.z < T.z - 4) { mem.done = true; return; } if (c.z > T.z && c.x > -35 && c.z < 92) { const ax = -40, az = 88, bx = T.x + 4, bz = T.z, l = Math.hypot(bx - ax, bz - az), tx = bx + (bx - ax) / l * 40, tz = bz + (bz - az) / l * 40, fx = -Math.sin(c.yaw), fz = -Math.cos(c.yaw), lx = -Math.cos(c.yaw), lz = Math.sin(c.yaw), dx = tx - c.x, dz = tz - c.z, e = -Math.atan2(dx * lx + dz * lz, dx * fx + dz * fz) * 180 / Math.PI; if (Math.abs(e) < 45) { out.steer = Math.max(-0.6, Math.min(0.6, Math.round(e / 8 * 1000) / 1000)); out.handbrake = 0; out.throttle = 1; } }" : null;
+    await P.drive(page, { keep: true, line, args, seconds: secs, tail: 0, noRec: true, meddle });
+    await page.evaluate(() => { window.__feel.draw = true; });
+    await P.runFrames(page, 2);
+    await page.screenshot({ path: path.join(P.shots2, '390x844-readout-' + name + '.png'), timeout: 180000 });
+    console.log('readout', name, await page.evaluate(() => { const J = window.__loop.park().state; return JSON.stringify(J.live); }));
     await pg.close();
   }
 }
