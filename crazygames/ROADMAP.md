@@ -121,8 +121,14 @@ that small changes get the same answer.
 4. No known bug in the first ten minutes.
 5. Covers and video drawn from the game.
 
-## Where it stands (29 November 2026)
+## Where it stands (30 November 2026)
 
+- **The new player round is the default** since 30 November, by his
+  word after playing it ("definitely the way forward"): a first visit
+  lands in the stunt park in the loaned drift build, the corner map is
+  on, and touch drives on the slider, GO and BRAKE, which now reverses
+  a stopped car. In its own session: the park twice the area, filled,
+  and the loan about 30 per cent faster (`briefs/PARK-2.md`).
 - **The new player round is in behind three switches**
   (`briefs/NEW-PLAYER.md`, `review/newplay/REPORT.md`), after he shared
   the game around and had no positive feedback at all (nobody said
@@ -132,8 +138,7 @@ that small changes get the same answer.
   than the starter for scripted newcomers). `?map=1`: a see-through map
   top right. `?pads=2`: a steering slider and GO and BRAKE / DRIFT
   pedals on touch, which meet the buttons' bars exactly and no better.
-  Waiting for his play: driftfever.com/?start=park&map=1&pads=2 in a
-  private tab, then without `&pads=2`.
+  He played it on 30 November and made all three the default (above).
 - Found on the way: **round 2's handling is on the starter only**, so
   every car a player buys still has the old held button and walls that
   stop it dead. Not changed; a candidate for the next brief.
@@ -175,8 +180,6 @@ that small changes get the same answer.
 
 ## Decisions waiting on the author
 
-- The new player round: which of its three switches become the
-  default, by his play on the phone.
 - Whether every car gets round 2's handling (it changes how a bought
   car drives against the rivals, so it is a brief of its own).
 - Pro's rework is dropped from the plan (his word, 23 November). If

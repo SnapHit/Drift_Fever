@@ -35,7 +35,7 @@ const TEXT = {
   clean: 'A sector with no wall hits pays a clean bonus.',
 };
 /* THE SLIDER AND THE PEDALS (briefs/NEW-PLAYER.md, ?pads=2): GO first, then Easy's three in their words; the arrow points at the pedal or the slider */
-const PADS_TEXT = { go: 'Hold GO to drive', steer: 'Slide your thumb to steer', drift: 'Hold BRAKE / DRIFT while steering to slide', brake: 'BRAKE / DRIFT on its own brakes' };
+const PADS_TEXT = { go: 'Hold GO to drive', steer: 'Slide your thumb to steer', drift: 'Hold BRAKE while steering to slide', brake: 'BRAKE on its own slows you, and reverses when stopped' };
 const PADS_AT = { go: ['at-right', 'go'], steer: ['at-left', ''], drift: ['at-right', 'hb'], brake: ['at-right', 'hb'] };
 /* Pro's five, in order; steer is Easy's */
 const PRO_STEPS = ['drive', 'steer', 'drift', 'hold', 'brake'];

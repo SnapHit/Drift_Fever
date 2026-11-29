@@ -56,9 +56,10 @@ game-covers). Their portal is https://developer.crazygames.com/.
 >   to drift and brake
 >
 > Mobile
-> - The two arrow buttons steer
-> - The DRIFT / BRAKE button drifts while you steer and brakes on its
->   own
+> - Slide your thumb along the slider to steer
+> - Hold GO to drive
+> - Hold BRAKE while you steer to drift; on its own it brakes, and held
+>   when stopped it reverses
 
 **Category:** Driving (their racing and car games). **Tags to pick from
 what the portal offers:** drift, car, racing, 3D, driving, stunt,

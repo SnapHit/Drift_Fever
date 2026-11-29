@@ -72,7 +72,7 @@ export function createWorld(ground, opts) {
     layer: 0,                               // the layer of the car's sample: 1 on a bridge and its ramps
     surface: { y: 0, bank: 0, grade: 0, roll: 0, pitch: 0 },   // the road under the car: height, roll, slope along, and the body's tilt
     hit: null,                              // this step's hit, if any: { speed, hard, kind, x, z, wy (the wall's height there) }
-    respawned: false, recovered: false, stuckT: 0, lastTouch: -1, wallNx: 0, wallNz: 0, touching: false, hits: 0, hardHits: 0, conesKnocked: 0, nearest: Infinity, nearestClip: null,
+    respawned: false, recovered: false, stuckT: 0, revT: 0, lastTouch: -1, wallNx: 0, wallNz: 0, touching: false, hits: 0, hardHits: 0, conesKnocked: 0, nearest: Infinity, nearestClip: null,
     stepWorld, reset, hash, locate, clipDistance,
     /* another car the player's cannot drive through (briefs/RIVALS.md):
        null, or a function returning that car's body this step ({ x, z,
@@ -88,7 +88,7 @@ export function createWorld(ground, opts) {
     Object.assign(car, c);
     car.y = ground.start.y || 0;
     for (const k of cones) { k.x = k.x0; k.z = k.z0; k.vx = 0; k.vz = 0; k.knocked = 0; k.tilt = 0; k.tiltX = 0; k.tiltZ = 0; }
-    world.step = 0; world.time = 0; world.hit = null; world.touching = false; world.stuckT = 0; world.lastTouch = -1; world.recovered = false; world.hits = 0; world.hardHits = 0; world.conesKnocked = 0; world.respawned = false;
+    world.step = 0; world.time = 0; world.hit = null; world.touching = false; world.stuckT = 0; world.revT = 0; world.lastTouch = -1; world.recovered = false; world.hits = 0; world.hardHits = 0; world.conesKnocked = 0; world.respawned = false;
     world.centreIndex = 0; world.along = 0; world.lateral = 0; world.nearest = Infinity;
     world.bodyTouching = false; world.bodyHits = 0; world.bodyHardHits = 0; world.bodyDepth = 0; world.passThrough = false;
     locate(true);
@@ -406,9 +406,35 @@ export function createWorld(ground, opts) {
     world.respawned = true; world.recovered = true;
   }
 
+  /* THE BRAKE THAT REVERSES (the slider and the pedals' BRAKE, by the
+     author's word on 30 November 2026: a car stuck facing a wall). On
+     touch there was no reverse at all: DRIFT / BRAKE is the handbrake,
+     and only the stuck recovery got a car off a wall, 1.2 s later with
+     a camera cut. With BRAKE_REVERSE set, the handbrake held with no
+     throttle while the car is not rolling forward (under 0.3 m/s along
+     its nose, as the physics' own reverse asks) for BRAKE_REVERSE
+     seconds becomes the brake input instead, which at a standstill is
+     the reverse gear (vehicle.js, REVERSE_ACCEL to REVERSE_SPEED); it
+     stays so while held, and steering steers the car backwards. The
+     short wait keeps a stop from lurching straight into reverse. 0 in
+     TUNE: this never runs for a car without it. It reads only the
+     state and the input, so a run replays the same. */
+  const revIn = { steer: 0, throttle: 0, brake: 0, handbrake: 0 };
+  function brakeReverse(input) {
+    const V = car.tune ? car.tune.VEHICLE : TUNE.VEHICLE;
+    if (!(V.BRAKE_REVERSE > 0)) return input;
+    const forward = car.wvx * -Math.sin(car.yaw) + car.wvz * -Math.cos(car.yaw);
+    if (!(input.handbrake > 0) || input.throttle > 0 || forward > 0.3) { world.revT = 0; return input; }
+    world.revT += STEP;
+    if (world.revT < V.BRAKE_REVERSE) return input;
+    Object.assign(revIn, input); revIn.handbrake = 0; revIn.brake = 1;
+    return revIn;
+  }
+
   function stepWorld(input) {
     world.hit = null; world.respawned = false; world.recovered = false; world.boosted = 0;
     const wasDrifting = car.drifting;
+    input = brakeReverse(input);
     stepVehicle(car, input, STEP);
     const bodyHit = world.obstacle ? collideBody() : null;
     collideWalls();

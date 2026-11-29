@@ -47,7 +47,9 @@ export async function openPage(env, viewport, query, opts) {
      default on keys since 22 November 2026; game/test/controls/ asks for it by name), and the game
      before round 2 unless they ask for it (its starter and live title have been the default since 23
      November; game/test/first/ asks by name): their tapes, scans and bars were made on the old starter */
-  const q = 'renderer=webgl2' + (query ? '&' + query : '') + (/(^|&)(controls|pro)=/.test(query || '') ? '' : '&controls=easy') + (/(^|&)first=/.test(query || '') ? '' : '&first=1');
+  const q = 'renderer=webgl2' + (query ? '&' + query : '') + (/(^|&)(controls|pro)=/.test(query || '') ? '' : '&controls=easy') + (/(^|&)first=/.test(query || '') ? '' : '&first=1')
+    /* the new player's three switches, the default since 30 November 2026 (src/newplay.js): asked off unless a probe names them, as the probes' presses, tapes and empty profiles were made before them */
+    + (/(^|&)start=/.test(query || '') ? '' : '&start=title') + (/(^|&)map=/.test(query || '') ? '' : '&map=0') + (/(^|&)pads=/.test(query || '') ? '' : '&pads=1');
   await page.goto(env.url + '?' + q, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.__ready === true || (document.getElementById('fail') && !document.getElementById('fail').hidden), null, { timeout: 120000 });
   const failed = await page.evaluate(() => { const f = document.getElementById('fail'); return f && !f.hidden ? f.textContent : null; });

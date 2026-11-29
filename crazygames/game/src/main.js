@@ -1013,6 +1013,8 @@ const playFirst = START_PARK && !devGround && query.get('bench') !== '1' && !que
 if (!devGround && query.get('bench') !== '1' && !query.has('track') && !playFirst) {
   try { screens.title(save.state, titleInfo()); } catch (e) { screens.hide(); }   // the title comes with the game if it cannot come sooner
 }
+/* playing first, the wordmark alone on the dark ground until the park's first frame (it was the bare dark ground for up to 3 s on WebGPU in the sandbox), never the title's buttons */
+const splash = playFirst ? (() => { try { const d = document.createElement('div'); d.id = 'splash'; d.innerHTML = '<img src="assets/brand/drift-fever-wordmark.svg" alt="Drift Fever">'; document.body.appendChild(d); return d; } catch (e) { return null; } })() : null;
 function loop(t) { frame(t); requestAnimationFrame(loop); }
 scene.ready.then(() => {
   resize();
@@ -1056,6 +1058,7 @@ scene.ready.then(() => {
     showMenu('lab');
   } else if (playFirst) {
     startFree({ loan: true });
+    if (splash) splash.remove();
   } else {
     /* every visit opens on the title, the first one too (the author's
        decision, 15 November 2026, after a friend played one track and one
@@ -1072,6 +1075,7 @@ scene.ready.then(() => {
   if (pendingAction) { const [a, g] = pendingAction; pendingAction = null; onAction(a, g); }
 }).catch(e => {
   screens.hide();   // the early title would stand over the message
+  if (splash) splash.remove();
   const el = document.getElementById('fail');
   el.textContent = 'The 3D renderer could not start: ' + (e && e.message || e);
   el.hidden = false;

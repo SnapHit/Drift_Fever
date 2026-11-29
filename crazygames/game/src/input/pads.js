@@ -2,10 +2,13 @@
    touch only, in place of the three buttons (input/touch.js): at the
    bottom left a steering slider, whose knob follows the thumb from -1 to
    +1 and springs back to the centre when the thumb lets go; at the
-   bottom right two pedals, big and labelled: BRAKE / DRIFT, which does
-   what DRIFT / BRAKE does on the buttons (on its own it brakes, with
-   steering it slides), and GO, which holds the throttle (let go, the car
-   rolls and slows). Keys and gamepads are unchanged.
+   bottom right two pedals, big and labelled: BRAKE, which does what
+   DRIFT / BRAKE does on the buttons (on its own it brakes, with steering
+   it slides) and, held with the car stopped, reverses it (NEWPLAY.PADS
+   BRAKE_REVERSE, physics/world.js), and GO, which holds the throttle
+   (let go, the car rolls and slows). Keys and gamepads are unchanged.
+   Labelled BRAKE / DRIFT until 30 November 2026, when the author asked
+   for BRAKE alone.
 
    The same shape as createTouch, so input.js reads it the same way:
    read() gives steer (part steering, -1..1), handbrake, and go (the
@@ -24,7 +27,7 @@ export function createPads(root, onActive, onRestart) {
   el.id = 'pads';
   el.innerHTML = `
     <div class="slider" aria-label="steer: slide left and right"><i class="rail"></i><i class="mark l">&#9664;</i><i class="mark r">&#9654;</i><b class="knob"></b></div>
-    <button type="button" class="brake" data-b="hb" aria-label="brake, or drift with steering"><span>BRAKE<br><small>/ DRIFT</small></span></button>
+    <button type="button" class="brake" data-b="hb" aria-label="brake: drifts with steering, reverses when stopped"><span>BRAKE</span></button>
     <button type="button" class="go" data-b="go" aria-label="go: hold to drive"><span>GO</span></button>`;
   root.appendChild(el);
   const slider = el.querySelector('.slider'), knob = el.querySelector('.knob');

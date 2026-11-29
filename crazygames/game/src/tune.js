@@ -86,6 +86,7 @@ export const TUNE = {
        sets them, and only with the held turn's scrub (HOLD_SCRUB) on */
     PART_FROM:          0,       // share of full steer from which a held part steer bleeds speed too (0: only a full steer, as always)
     PART_CRUISE:        0,       // m/s it bleeds towards at PART_FROM, falling to HOLD_CRUISE at full steer
+    BRAKE_REVERSE:      0,       // s of the handbrake held with no throttle and the car not rolling forward before it reverses the car (0: never; the pedals' BRAKE sets it, physics/world.js)
   },
   ASSIST: {
     LEVEL:              1.0,     // the hidden level: 0 is raw, 1 is the phone setting
@@ -374,10 +375,11 @@ export const NEWPLAY = {
      handling, as FIRST is (physics/profile.js). rev is kept with its
      ghosts (pads: keys), so a change here leaves the old ones unraced */
   PADS: {
-    rev: 1,
+    rev: 2,                // 2 since 30 November 2026: BRAKE reverses a stopped car, so a run of rev 1 that held BRAKE at a standstill would not replay
     VEHICLE: {
       PART_FROM:   0.3,    // a slider held past three tenths of the way bleeds speed as a held button does (first measured: with none, strangers on the slider averaged 24 m/s against 18 on the buttons and met 2.67 walls a lap)
       PART_CRUISE: 27,     // m/s at three tenths, falling to HOLD_CRUISE (19) at the end of the slider
+      BRAKE_REVERSE: 0.25, // s of BRAKE held, GO let go and the car stopped before it reverses (the author, 30 November 2026: a car stuck facing a wall); short enough to feel at once, long enough that a stop does not lurch backwards
     },
     ASSIST: {},
     SCALE: {},
