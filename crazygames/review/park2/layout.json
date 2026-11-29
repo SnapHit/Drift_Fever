@@ -1,0 +1,71 @@
+{
+ "area": {
+  "main": 60000,
+  "two": 123250,
+  "ratio": 2.054,
+  "size": [
+   425,
+   290
+  ]
+ },
+ "two": {
+  "missed": {
+   "donut": 0,
+   "eight": 0,
+   "slalom": 0,
+   "wall": 0,
+   "gate-a": 0,
+   "gate-b": 0,
+   "ring": 0,
+   "trap": 0
+  },
+  "clash": [],
+  "cells": 471300,
+  "free": 471300,
+  "points": {
+   "donut": 32,
+   "eight": 32,
+   "slalom": 14,
+   "wall": 13,
+   "gate-a": 3,
+   "gate-b": 3,
+   "ring": 96,
+   "trap": 126
+  }
+ },
+ "mainSame": true,
+ "known": {
+  "ringOnEight": {
+   "clash": [
+    "solid eight-b in the big loop's lane",
+    "the big loop overlaps the eight-b's reach"
+   ],
+   "missed": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 0,
+    "wall": 0,
+    "gate-a": 0,
+    "gate-b": 0,
+    "ring": 2,
+    "trap": 0
+   }
+  },
+  "trapThroughNarrow": {
+   "clash": [
+    "solid gate-b-0 on the runway",
+    "solid gate-b-1 on the runway"
+   ],
+   "missed": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 0,
+    "wall": 0,
+    "gate-a": 0,
+    "gate-b": 0,
+    "ring": 0,
+    "trap": 4
+   }
+  }
+ }
+}

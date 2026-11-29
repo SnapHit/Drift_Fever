@@ -1,0 +1,66 @@
+{
+ "part": "ring",
+ "drives": [
+  {
+   "id": "ring",
+   "label": "3 laps round the loop at the lane's middle m",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "ring",
+   "args": [
+    3,
+    null
+   ],
+   "seconds": 41.6,
+   "judge": 42,
+   "again": 42,
+   "agree": true,
+   "level": 3,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 1,
+   "paid": 1670,
+   "steps": 4987,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 0,
+    "wall": 0,
+    "gate": 0,
+    "slide": 579.9,
+    "chain": 6984,
+    "tour": 1,
+    "ring": 42,
+    "trap": 0
+   }
+  }
+ ],
+ "reach": {
+  "ring": {
+   "bronze": {
+    "reached": true,
+    "target": 4,
+    "by": "3 laps round the loop at the lane's middle m",
+    "value": 42
+   },
+   "silver": {
+    "reached": true,
+    "target": 16,
+    "by": "3 laps round the loop at the lane's middle m",
+    "value": 42
+   },
+   "gold": {
+    "reached": true,
+    "target": 40,
+    "by": "3 laps round the loop at the lane's middle m",
+    "value": 42
+   }
+  }
+ },
+ "errors": []
+}

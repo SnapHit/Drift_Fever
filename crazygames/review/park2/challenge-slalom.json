@@ -1,0 +1,330 @@
+{
+ "part": "slalom",
+ "drives": [
+  {
+   "id": "slalom",
+   "label": "the weave 5.5 m wide, drawn 4 m early",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "slalom",
+   "args": [
+    5.5,
+    4
+   ],
+   "seconds": 22,
+   "judge": 3,
+   "again": 3,
+   "agree": true,
+   "level": 1,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 200,
+   "steps": 2639,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 3,
+    "wall": 0,
+    "gate": 0,
+    "slide": 79.7,
+    "chain": 1451,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "slalom",
+   "label": "the weave 4 m wide, drawn 4 m early",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "slalom",
+   "args": [
+    4,
+    4
+   ],
+   "seconds": 20.1,
+   "judge": 2,
+   "again": 2,
+   "agree": true,
+   "level": 0,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 80,
+   "steps": 2413,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 2,
+    "wall": 0,
+    "gate": 0,
+    "slide": 100.9,
+    "chain": 1395,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "slalom",
+   "label": "the weave 6.5 m wide, drawn 0 m early",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "slalom",
+   "args": [
+    6.5,
+    0
+   ],
+   "seconds": 21.6,
+   "judge": 3,
+   "again": 3,
+   "agree": true,
+   "level": 1,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 0,
+   "steps": 2595,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 3,
+    "wall": 0,
+    "gate": 0,
+    "slide": 87.9,
+    "chain": 1583,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "slalom",
+   "label": "the weave 6.5 m wide, drawn 12 m early",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "slalom",
+   "args": [
+    6.5,
+    12
+   ],
+   "seconds": 26.7,
+   "judge": 3,
+   "again": 3,
+   "agree": true,
+   "level": 1,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 250,
+   "steps": 3207,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 3,
+    "wall": 39.8,
+    "gate": 0,
+    "slide": 101.5,
+    "chain": 0,
+    "tour": 2,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "slalom",
+   "label": "the weave 5.5 m wide, drawn 8 m early",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "slalom",
+   "args": [
+    5.5,
+    8
+   ],
+   "seconds": 23.9,
+   "judge": 5,
+   "again": 5,
+   "agree": true,
+   "level": 2,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 300,
+   "steps": 2867,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 5,
+    "wall": 0.8,
+    "gate": 0,
+    "slide": 86.5,
+    "chain": 2100,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "slalom",
+   "label": "the weave 6.5 m wide, drawn 4 m early",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "slalom",
+   "args": [
+    6.5,
+    4
+   ],
+   "seconds": 21.4,
+   "judge": 4,
+   "again": 4,
+   "agree": true,
+   "level": 1,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 0,
+   "steps": 2573,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 4,
+    "wall": 2.6,
+    "gate": 0,
+    "slide": 75.4,
+    "chain": 1452,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "slalom",
+   "label": "the weave 4 m wide, drawn 0 m early",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "slalom",
+   "args": [
+    4,
+    0
+   ],
+   "seconds": 22.2,
+   "judge": 6,
+   "again": 6,
+   "agree": true,
+   "level": 2,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 0,
+   "steps": 2663,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 6,
+    "wall": 16,
+    "gate": 0,
+    "slide": 64.1,
+    "chain": 2179,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "slalom",
+   "label": "the weave 4 m wide, drawn 8 m early",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "slalom",
+   "args": [
+    4,
+    8
+   ],
+   "seconds": 21.6,
+   "judge": 5,
+   "again": 5,
+   "agree": true,
+   "level": 2,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 0,
+   "steps": 2593,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 5,
+    "wall": 18.7,
+    "gate": 0,
+    "slide": 82.3,
+    "chain": 1821,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  }
+ ],
+ "reach": {
+  "slalom": {
+   "bronze": {
+    "reached": true,
+    "target": 3,
+    "by": "the weave 5.5 m wide, drawn 4 m early",
+    "value": 3
+   },
+   "silver": {
+    "reached": true,
+    "target": 5,
+    "by": "the weave 5.5 m wide, drawn 8 m early",
+    "value": 5
+   },
+   "gold": {
+    "reached": false,
+    "target": 7
+   }
+  }
+ },
+ "errors": []
+}

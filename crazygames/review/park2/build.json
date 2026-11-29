@@ -1,0 +1,82 @@
+{
+ "webgl2 dusk": {
+  "drew": "webgl2",
+  "lamps": false,
+  "main": {
+   "ms": 7.5,
+   "meshes": 32,
+   "tri": 3680,
+   "bands": 8,
+   "lamps": 0,
+   "pools": 0
+  },
+  "two": {
+   "ms": 9.5,
+   "meshes": 40,
+   "tri": 5890,
+   "bands": 10,
+   "lamps": 0,
+   "pools": 0
+  }
+ },
+ "webgl2 night": {
+  "drew": "webgl2",
+  "lamps": true,
+  "main": {
+   "ms": 19.899999999906868,
+   "meshes": 35,
+   "tri": 4702,
+   "bands": 8,
+   "lamps": 20,
+   "pools": 31
+  },
+  "two": {
+   "ms": 22.899999999906868,
+   "meshes": 43,
+   "tri": 7422,
+   "bands": 10,
+   "lamps": 30,
+   "pools": 46
+  }
+ },
+ "webgpu dusk": {
+  "drew": "webgpu",
+  "lamps": false,
+  "main": {
+   "ms": 49.60000000009313,
+   "meshes": 32,
+   "tri": 3680,
+   "bands": 8,
+   "lamps": 0,
+   "pools": 0
+  },
+  "two": {
+   "ms": 90,
+   "meshes": 40,
+   "tri": 5890,
+   "bands": 10,
+   "lamps": 0,
+   "pools": 0
+  }
+ },
+ "webgpu night": {
+  "drew": "webgpu",
+  "lamps": true,
+  "main": {
+   "ms": 191.59999999962747,
+   "meshes": 35,
+   "tri": 4702,
+   "bands": 8,
+   "lamps": 20,
+   "pools": 31
+  },
+  "two": {
+   "ms": 164.5,
+   "meshes": 43,
+   "tri": 7422,
+   "bands": 10,
+   "lamps": 30,
+   "pools": 46
+  }
+ }
+}

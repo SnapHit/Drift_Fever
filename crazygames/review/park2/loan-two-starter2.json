@@ -1,0 +1,234 @@
+{
+ "runs": 1,
+ "seconds": 20,
+ "seeds": [
+  101
+ ],
+ "cars": [
+  "two",
+  "starter2"
+ ],
+ "summary": {
+  "two": {
+   "contacts": {
+    "median": 1,
+    "worst": 1
+   },
+   "hard": {
+    "median": 1,
+    "worst": 1
+   },
+   "spins": {
+    "median": 0,
+    "worst": 0
+   },
+   "putBack": {
+    "median": 0,
+    "worst": 0
+   },
+   "touchS": {
+    "median": 0,
+    "worst": 0
+   },
+   "meanSpeed": {
+    "median": 25.97
+   },
+   "maxKmh": {
+    "median": 170,
+    "worst": 170
+   },
+   "levels": {
+    "median": 0,
+    "worst": 0
+   },
+   "coins3": {
+    "median": 0,
+    "worst": 0,
+    "least": 0
+   },
+   "byLevel": {},
+   "loan": 1,
+   "car": "driftbuild",
+   "errors": []
+  },
+  "starter2": {
+   "contacts": {
+    "median": 0,
+    "worst": 0
+   },
+   "hard": {
+    "median": 0,
+    "worst": 0
+   },
+   "spins": {
+    "median": 0,
+    "worst": 0
+   },
+   "putBack": {
+    "median": 0,
+    "worst": 0
+   },
+   "touchS": {
+    "median": 0,
+    "worst": 0
+   },
+   "meanSpeed": {
+    "median": 22.57
+   },
+   "maxKmh": {
+    "median": 129,
+    "worst": 129
+   },
+   "levels": {
+    "median": 0,
+    "worst": 0
+   },
+   "coins3": {
+    "median": 0,
+    "worst": 0,
+    "least": 0
+   },
+   "byLevel": {},
+   "loan": 0,
+   "car": "starter",
+   "errors": []
+  }
+ },
+ "res": {
+  "two": [
+   {
+    "seed": 101,
+    "car": {
+     "id": "driftbuild",
+     "paint": "amber",
+     "look": {
+      "wheels": "blades",
+      "glow": "violet",
+      "smoke": "standard"
+     },
+     "up": {
+      "power": 3,
+      "grip": 3,
+      "steer": 3
+     }
+    },
+    "loan": true,
+    "P": {
+     "react": 0.19899070035200567,
+     "lead": 0.25296038999222215,
+     "dead": 3.6218249283265322,
+     "full": 17.716196979396045,
+     "hz": 1.9840809662360699,
+     "damp": 0.5233392299502156,
+     "letgo": 0.10050262908451259,
+     "land": 0.3408331101760268,
+     "centre": 0.3914371752180159,
+     "wallFreeze": 0.27718307661125435,
+     "slideTry": 0.523577690194361,
+     "unsure": 0.29851839111652223,
+     "read": 0.7739236862165852
+    },
+    "log": {
+     "slides": 1,
+     "unsure": 0,
+     "lifts": 0,
+     "letgos": 3,
+     "centres": 3,
+     "places": [
+      "gate-a",
+      "gate-a",
+      "eight"
+     ],
+     "gaveUp": 0,
+     "promptSlides": 1,
+     "promptBrakes": 0,
+     "freezes": 1
+    },
+    "m": {
+     "contacts": 1,
+     "hard": 1,
+     "spins": 0,
+     "putBack": 0,
+     "slides": 4,
+     "slideS": 3.5,
+     "frames": 1200,
+     "coins": [],
+     "levels": [],
+     "maxSpeed": 170,
+     "total": 107,
+     "touchS": 0,
+     "meanSpeed": 25.97
+    },
+    "won": {},
+    "errors": []
+   }
+  ],
+  "starter2": [
+   {
+    "seed": 101,
+    "car": {
+     "id": "starter",
+     "paint": "cyan",
+     "look": {
+      "wheels": "standard",
+      "glow": "off",
+      "smoke": "standard"
+     },
+     "up": {
+      "power": 0,
+      "grip": 0,
+      "steer": 0
+     }
+    },
+    "loan": false,
+    "P": {
+     "react": 0.19899070035200567,
+     "lead": 0.25296038999222215,
+     "dead": 3.6218249283265322,
+     "full": 17.716196979396045,
+     "hz": 1.9840809662360699,
+     "damp": 0.5233392299502156,
+     "letgo": 0.10050262908451259,
+     "land": 0.3408331101760268,
+     "centre": 0.3914371752180159,
+     "wallFreeze": 0.27718307661125435,
+     "slideTry": 0.523577690194361,
+     "unsure": 0.29851839111652223,
+     "read": 0.7739236862165852
+    },
+    "log": {
+     "slides": 0,
+     "unsure": 0,
+     "lifts": 0,
+     "letgos": 2,
+     "centres": 0,
+     "places": [
+      "gate-a",
+      "trap"
+     ],
+     "gaveUp": 0,
+     "promptSlides": 1,
+     "promptBrakes": 1,
+     "freezes": 0
+    },
+    "m": {
+     "contacts": 0,
+     "hard": 0,
+     "spins": 0,
+     "putBack": 0,
+     "slides": 2,
+     "slideS": 3.2,
+     "frames": 1200,
+     "coins": [],
+     "levels": [],
+     "maxSpeed": 129,
+     "total": 114,
+     "touchS": 0,
+     "meanSpeed": 22.57
+    },
+    "won": {},
+    "errors": []
+   }
+  ]
+ }
+}

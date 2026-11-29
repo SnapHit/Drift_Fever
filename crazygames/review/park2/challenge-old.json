@@ -1,0 +1,348 @@
+{
+ "part": "old",
+ "drives": [
+  {
+   "id": "donut",
+   "label": "round the pillar eleven times",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "donut",
+   "args": [
+    11
+   ],
+   "seconds": 100,
+   "judge": 11,
+   "again": 11,
+   "agree": true,
+   "level": 3,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 1580,
+   "steps": 11997,
+   "all": {
+    "donut": 11,
+    "eight": 0,
+    "slalom": 0,
+    "wall": 0,
+    "gate": 0,
+    "slide": 1291.6,
+    "chain": 0,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "eight",
+   "label": "nine loops of the eight",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "eight",
+   "args": [
+    9
+   ],
+   "seconds": 81.6,
+   "judge": 10,
+   "again": 10,
+   "agree": true,
+   "level": 3,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 1,
+   "paid": 1770,
+   "steps": 9789,
+   "all": {
+    "donut": 0,
+    "eight": 10,
+    "slalom": 0,
+    "wall": 0,
+    "gate": 0,
+    "slide": 161.5,
+    "chain": 17569,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "wall",
+   "label": "five laps round the inside of the curve",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "wall",
+   "args": [
+    5.2
+   ],
+   "seconds": 60.4,
+   "judge": 413.7,
+   "again": 413.4,
+   "agree": true,
+   "level": 3,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 950,
+   "steps": 7247,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 0,
+    "wall": 413.7,
+    "gate": 0,
+    "slide": 774.5,
+    "chain": 13221,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "slide",
+   "label": "eleven turns on the open floor",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "open",
+   "args": [
+    11
+   ],
+   "seconds": 73.2,
+   "judge": 1433.5,
+   "again": 1433.3,
+   "agree": true,
+   "level": 3,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 0,
+   "steps": 8777,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 0,
+    "wall": 0,
+    "gate": 0,
+    "slide": 1433.5,
+    "chain": 24606,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "chain",
+   "label": "eleven turns on the open floor",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "open",
+   "args": [
+    11
+   ],
+   "seconds": 73.2,
+   "judge": 24606,
+   "again": 1433.3,
+   "agree": true,
+   "level": 3,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 0,
+   "steps": 8777,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 0,
+    "wall": 0,
+    "gate": 0,
+    "slide": 1433.5,
+    "chain": 24606,
+    "tour": 1,
+    "ring": 0,
+    "trap": 0
+   }
+  },
+  {
+   "id": "tour",
+   "label": "one chain round the old places and on into the big loop",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "tour2",
+   "args": [],
+   "seconds": 59.7,
+   "judge": 6,
+   "again": 5,
+   "agree": true,
+   "level": 3,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 4,
+   "paid": 1580,
+   "steps": 7165,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 1,
+    "wall": 79.2,
+    "gate": 78.6,
+    "slide": 162.3,
+    "chain": 8912,
+    "tour": 6,
+    "ring": 14,
+    "trap": 0
+   }
+  }
+ ],
+ "reach": {
+  "donut": {
+   "bronze": {
+    "reached": true,
+    "target": 1,
+    "by": "round the pillar eleven times",
+    "value": 11
+   },
+   "silver": {
+    "reached": true,
+    "target": 4,
+    "by": "round the pillar eleven times",
+    "value": 11
+   },
+   "gold": {
+    "reached": true,
+    "target": 10,
+    "by": "round the pillar eleven times",
+    "value": 11
+   }
+  },
+  "eight": {
+   "bronze": {
+    "reached": true,
+    "target": 2,
+    "by": "nine loops of the eight",
+    "value": 10
+   },
+   "silver": {
+    "reached": true,
+    "target": 4,
+    "by": "nine loops of the eight",
+    "value": 10
+   },
+   "gold": {
+    "reached": true,
+    "target": 8,
+    "by": "nine loops of the eight",
+    "value": 10
+   }
+  },
+  "wall": {
+   "bronze": {
+    "reached": true,
+    "target": 15,
+    "by": "five laps round the inside of the curve",
+    "value": 413.7
+   },
+   "silver": {
+    "reached": true,
+    "target": 40,
+    "by": "five laps round the inside of the curve",
+    "value": 413.7
+   },
+   "gold": {
+    "reached": true,
+    "target": 90,
+    "by": "five laps round the inside of the curve",
+    "value": 413.7
+   }
+  },
+  "slide": {
+   "bronze": {
+    "reached": true,
+    "target": 100,
+    "by": "eleven turns on the open floor",
+    "value": 1433.5
+   },
+   "silver": {
+    "reached": true,
+    "target": 400,
+    "by": "eleven turns on the open floor",
+    "value": 1433.5
+   },
+   "gold": {
+    "reached": true,
+    "target": 1200,
+    "by": "eleven turns on the open floor",
+    "value": 1433.5
+   }
+  },
+  "chain": {
+   "bronze": {
+    "reached": true,
+    "target": 400,
+    "by": "eleven turns on the open floor",
+    "value": 24606
+   },
+   "silver": {
+    "reached": true,
+    "target": 2500,
+    "by": "eleven turns on the open floor",
+    "value": 24606
+   },
+   "gold": {
+    "reached": true,
+    "target": 10000,
+    "by": "eleven turns on the open floor",
+    "value": 24606
+   }
+  },
+  "tour": {
+   "bronze": {
+    "reached": true,
+    "target": 2,
+    "by": "one chain round the old places and on into the big loop",
+    "value": 6
+   },
+   "silver": {
+    "reached": true,
+    "target": 4,
+    "by": "one chain round the old places and on into the big loop",
+    "value": 6
+   },
+   "gold": {
+    "reached": true,
+    "target": 6,
+    "by": "one chain round the old places and on into the big loop",
+    "value": 6
+   }
+  }
+ },
+ "errors": []
+}
