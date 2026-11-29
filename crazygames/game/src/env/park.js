@@ -152,6 +152,8 @@ export function buildPark(THREE, ground, o) {
     for (const d of R2.chevrons) for (const sx of [-1, 1]) stroke(T.x + sx * 4.5, T.z + d + 3, T.x, T.z + d - 1.5, K.PAINT_W * 1.2, rgb, 'trap');
     stroke(T.x - T.gap / 2, T.z, T.x + T.gap / 2, T.z, K.PAINT_W * 2.2, rgb, 'trap');
   }
+  /* the park twice the size's solids stand on a dark foot painted round their base (main's pillars have a foot of their own) */
+  for (const q of G.solids) if (q.place === 'ring' || q.place === 'trap') { const rgb = rgbOf(K.PILLAR_FOOT); for (let k = 0; k < 4; k++) ring(q.x, q.z, q.r + 0.35 + k * 0.5, 0.55, rgb, 'bay'); }
   const paintGeo = keep(new THREE.BufferGeometry());
   paintGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   const base = new Float32Array(col), colours = new THREE.Float32BufferAttribute(col, 3);
@@ -225,21 +227,26 @@ export function buildPark(THREE, ground, o) {
     solids.push({ id: s.id, x: s.x, z: s.z, r: s.r, h: s.h, place: s.place, opacity: 1, mats });
   }
   /* THE PARK TWICE THE SIZE'S SOLIDS (briefs/PARK-2.md): the big loop's
-     pillar and the speed trap's two piers, each place one mesh, its
-     body and its dark foot in vertex colours, with one material, as the
-     paint is built (a vertex colour attribute, nothing of its own), so
-     the place adds one draw call where main's pieces take two a solid:
-     on WebGPU the submission grows with the draw calls
-     (game/test/park2/cost.js). A place's solids fade together. */
+     pillar and the speed trap's two piers, each place one mesh in the
+     pillars' own material (so the first frame compiles nothing main's
+     park does not: game/test/park2/pipelines.js), and their dark feet
+     painted on the ground in the paint's one mesh, so each place adds
+     one draw call where main's pieces take two a solid: on WebGPU the
+     submission grows with the draw calls (game/test/park2/cost.js). A
+     place's solids fade together. */
   const merged = place => {
     const list = G.solids.filter(q => q.place === place);
     if (!list.length) return null;
-    const pos = [], nor = [], colr = [], rgb = hex => { c3.setHex(hex); return [c3.r, c3.g, c3.b]; };
-    const add = (geo, x, y, z, col) => { const g = geo.toNonIndexed(), P = g.attributes.position.array, Nn = g.attributes.normal.array; for (let i = 0; i < P.length; i += 3) { pos.push(P[i] + x, P[i + 1] + y, P[i + 2] + z); nor.push(Nn[i], Nn[i + 1], Nn[i + 2]); colr.push(col[0], col[1], col[2]); } g.dispose(); geo.dispose(); };
-    for (const q of list) { add(new THREE.CylinderGeometry(q.r, q.r, q.h - K.FOOT_H, 20), q.x, K.FOOT_H + (q.h - K.FOOT_H) / 2, q.z, rgb(K.PILLAR)); add(new THREE.CylinderGeometry(q.r + 0.02, q.r + 0.02, K.FOOT_H, 20), q.x, K.FOOT_H / 2, q.z, rgb(K.PILLAR_FOOT)); }
+    const pos = [], nor = [], uvs = [];
+    for (const q of list) {
+      const g = new THREE.CylinderGeometry(q.r, q.r, q.h, 20).toNonIndexed(), P = g.attributes.position.array, Nn = g.attributes.normal.array, Uv = g.attributes.uv.array;
+      for (let i = 0; i < P.length; i += 3) { pos.push(P[i] + q.x, P[i + 1] + q.h / 2, P[i + 2] + q.z); nor.push(Nn[i], Nn[i + 1], Nn[i + 2]); }
+      for (let i = 0; i < Uv.length; i++) uvs.push(Uv[i]);
+      g.dispose();
+    }
     const geo = keep(new THREE.BufferGeometry());
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(colr, 3));
-    const mat = keep(new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true }));
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    const mat = keep(new THREE.MeshLambertMaterial({ color: K.PILLAR, transparent: true }));
     const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; m.name = 'park:pillar'; m.renderOrder = 2; group.add(m);
     const mats = [mat];
     for (const q of list) solids.push({ id: q.id, x: q.x, z: q.z, r: q.r, h: q.h, place: q.place, opacity: 1, mats, shared: place });
