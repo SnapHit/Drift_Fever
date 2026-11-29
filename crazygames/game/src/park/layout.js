@@ -16,7 +16,22 @@
    thinner wall would pull a car through from the other side.
 
    Units metres, x to the right and z towards the viewer on a plan, the
-   start facing -z. Every number of the park's shape is in PARK. */
+   start facing -z. Every number of the park's shape is in PARK, and of
+   the park twice the size in PARK2.
+
+   THE PARK TWICE THE SIZE (briefs/PARK-2.md, 30 November 2026), behind
+   ?park=2 until the author has played it; without the switch the park
+   is main's, to the bit. It keeps the eight places where they stand
+   (so the start sees what it always saw: the gate ahead, the donut
+   pillar to the left, the eight to the right) and adds 125 m to the
+   east and 45 m to the north and the south, 2.06 times the area, with
+   two new things to try in the added space: the big loop, a ring of
+   cones to link one slide all the way round, and the speed trap at the
+   end of a runway along the south side. Off in Node, where there is no
+   page to ask: a probe asks for it with stuntPark(true). */
+const query = (() => { try { return typeof location !== 'undefined' ? new URLSearchParams(location.search) : null; } catch (e) { return null; } })();
+export const PARK_TWO = !!query && query.get('park') === '2';
+
 export const PARK = {
   W:            300,          // m across (the car park it replaces was 150)
   H:            200,          // m deep (was 110): 3.6 times the area
@@ -37,6 +52,15 @@ export const PARK = {
   TOUR_EIGHT:   24,           // m from either of the eight's pillars that visits it
 };
 
+/* THE PARK TWICE THE SIZE (?park=2): PARK's places where they stand, in
+   a bigger wall, and the two new places. */
+export const PARK2 = {
+  BOUNDS:       { minX: -150, maxX: 275, minZ: -145, maxZ: 145 },   // 425 by 290 m, 2.05 times PARK's 300 by 200: the old park's west edge kept, 125 m added to the east, 45 m to the north and to the south
+  /* the big loop: a ring of cones round a pillar, to slide round outside the cones, in one chain. A held slide in the loan circles at 17 to 23 m (game/test/park2/radius.js), inside the cones, so it asks for a lighter thumb: a part steer on the slider, or a held button let go now and then */
+  RING:         { x: 205, z: -10, r: 30, out: 46, n: 16, h: 11 },   // the centre (a pillar, with the name on it), the cones' radius, the lane's outer edge (painted), the cones round it, the pillar's height
+  /* the speed trap: a runway along the south side, west to east, and the trap across it between two piers, with 180 m of open floor beyond it to the east to slow down in */
+  TRAP:         { x: 95, z: 122, gap: 26, h: 7, from: -140, lane: 16 },   // the trap's line across the runway (x), the runway's middle (z), the gap between the piers, their height, where the runway's paint starts (x) and its width
+};
 /* a round solid as a closed wall, its faces looking outwards */
 function round(x, z, r, sides, kind, place) {
   const pts = [];
@@ -66,10 +90,12 @@ export function wallGap(W, x, z) {
    places as the judge (park/challenges.js) and the scene (env/park.js)
    read them: solids (every round thing, with its height and the place
    it belongs to), and each place by name. */
-export function stuntPark() {
+export function stuntPark(two) {
+  if (two === undefined) two = PARK_TWO;
   const P = PARK, hw = P.W / 2, hh = P.H / 2, r = P.SOLID_R, n = P.SOLID_SIDES;
+  const B = two ? PARK2.BOUNDS : { minX: -hw, maxX: hw, minZ: -hh, maxZ: hh };
   /* the outer wall, running clockwise seen from above with the park on its right */
-  const ring = [{ x: -hw, y: 0, z: -hh }, { x: hw, y: 0, z: -hh }, { x: hw, y: 0, z: hh }, { x: -hw, y: 0, z: hh }, { x: -hw, y: 0, z: -hh }];
+  const ring = [{ x: B.minX, y: 0, z: B.minZ }, { x: B.maxX, y: 0, z: B.minZ }, { x: B.maxX, y: 0, z: B.maxZ }, { x: B.minX, y: 0, z: B.maxZ }, { x: B.minX, y: 0, z: B.minZ }];
   const walls = [{ points: ring, kind: 'tyres', side: 'left', place: 'edge' }];
   const solids = [];
   const pillar = (x, z, h, place, id) => { walls.push(round(x, z, r, n, 'pillar', place)); solids.push({ id, x, z, r, h, place }); };
@@ -94,5 +120,19 @@ export function stuntPark() {
     slalom: { z: P.SLALOM.z, x: cones.map(c => c.x), first: 0, n: P.SLALOM.n },
     places: ['donut', 'eight', 'slalom', 'wall', 'gate-a', 'gate-b'],
   };
-  return { name: 'stunt park', kind: 'park', length: 0, centre: [], walls, clips: [], start: { ...P.START }, checkpoints: [], bounds: { minX: -hw, maxX: hw, minZ: -hh, maxZ: hh }, cones, sections: {}, park };
+  if (two) {
+    /* the big loop: its pillar, and its cones after the slalom's */
+    const R = PARK2.RING, T = PARK2.TRAP;
+    pillar(R.x, R.z, R.h, 'ring', 'ring');
+    const first = cones.length;
+    for (let i = 0; i < R.n; i++) { const a = i / R.n * Math.PI * 2; cones.push({ x: R.x + Math.cos(a) * R.r, z: R.z + Math.sin(a) * R.r }); }
+    park.ring = { x: R.x, z: R.z, r: R.r, out: R.out, n: R.n, first };
+    /* the speed trap: two piers across the runway, the line between them driven through east or west */
+    const off = T.gap / 2 + r, piers = [{ x: T.x, z: T.z - off }, { x: T.x, z: T.z + off }];
+    piers.forEach((p, k) => pillar(p.x, p.z, T.h, 'trap', 'trap-' + k));
+    park.trap = { x: T.x, z: T.z, along: 'x', gap: T.gap, h: T.h, piers, from: T.from, lane: T.lane };
+    park.places.push('ring', 'trap');
+    park.two = true;
+  }
+  return { name: 'stunt park', kind: 'park', length: 0, centre: [], walls, clips: [], start: { ...P.START }, checkpoints: [], bounds: { minX: B.minX, maxX: B.maxX, minZ: B.minZ, maxZ: B.maxZ }, cones, sections: {}, park };
 }

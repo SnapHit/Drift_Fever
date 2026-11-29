@@ -1,0 +1,41 @@
+/* THE NEW PLACES' COUNTS MADE AGAIN (briefs/PARK-2.md measure 1), from
+   the recorded positions of a drive, by means that are not the judge's,
+   in the form of game/test/park/count.js. Geometry from the ground the
+   page sent. ids: the judge's challenge ids in the recording's order. */
+import { X, Z, V, CONES, chains } from '../park/count.js';
+export { chains };
+const STEP = 1 / 120;
+
+/* the big loop: the angle round its pillar unwrapped over each stretch in the lane and in one chain (gaps out of the lane up to grace), and the cones' angles counted between where the stretch's run one way began and where it got to. A knock of any cone ends the stretch */
+export function ring(rec, g, C, K) {
+  const R = g.park.ring, seg = 2 * Math.PI / R.n, inner = R.r + K.RING_IN;
+  const lane = i => { const d = Math.hypot(rec[i][X] - R.x, rec[i][Z] - R.z); return d >= inner && d <= R.out; };
+  let best = 0, on = false, out = 0, prev = null, total = 0, from = 0, dir = 0, start = 0;
+  const crossed = (a, b) => { const lo = Math.min(a, b), hi = Math.max(a, b); return Math.floor(hi / seg) - Math.floor(lo / seg); };
+  for (let i = 0; i < rec.length; i++) {
+    const a = Math.atan2(rec[i][Z] - R.z, rec[i][X] - R.x), knock = i > 0 && rec[i][CONES] > rec[i - 1][CONES];
+    if (!C.chain[i] || knock) { on = false; prev = null; continue; }
+    if (lane(i)) {
+      out = 0;
+      if (!on) { on = true; total = 0; start = 0; dir = 0; prev = a; from = a < 0 ? a + 2 * Math.PI : a; continue; }
+      let d = a - prev; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+      const was = total; total += d; prev = a;
+      if (d !== 0 && dir !== 0 && Math.sign(d) !== dir && crossed(from + was, from + total) > 0) { start = was; dir = Math.sign(d); }   // turned back round past a cone: the run starts again where it turned
+      if (dir === 0 && d !== 0) dir = Math.sign(d);
+      best = Math.max(best, crossed(from + start, from + total));
+    } else if (on) { out += STEP; prev = a; if (out > K.RING_GRACE) on = false; }
+  }
+  return best;
+}
+/* the speed trap: each crossing of its line between the piers, the speed from the distance between the positions either side */
+export function trapPasses(rec, g) {
+  const T = g.park.trap, out = [];
+  for (let i = 1; i < rec.length; i++) {
+    const u0 = rec[i - 1][X] - T.x, u1 = rec[i][X] - T.x;
+    if ((u0 > 0) === (u1 > 0)) continue;
+    const t = u0 / (u0 - u1), z = rec[i - 1][Z] + (rec[i][Z] - rec[i - 1][Z]) * t;
+    if (Math.abs(z - T.z) > T.gap / 2) continue;
+    out.push({ i, kmh: Math.hypot(rec[i][X] - rec[i - 1][X], rec[i][Z] - rec[i - 1][Z]) / STEP * 3.6 });
+  }
+  return out;
+}
