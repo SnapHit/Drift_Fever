@@ -57,7 +57,7 @@ async function go(id, label, o, check = true) {
   if (check) {
     P.say(car.id === 'driftbuild', id + ', ' + label + ': driven in the loan (' + car.id + ')');
     P.say(agree, id + ', ' + label + ': the judge (' + row.judge + ') and the count made again (' + row.again + ') agree');
-    P.say(d.guard === 0, id + ', ' + label + ': every input was a phone\'s: ' + d.guard + ' were not');
+    P.say(d.guard === 0, id + ', ' + label + ': every input was a phone\'s: ' + d.guard + ' were not' + (o.meddle ? ' (on the run, the slider held at most 0.6 of the way off centre)' : ''));
   }
   return { d, row, re };
 }
@@ -74,8 +74,10 @@ if (part === 'ring') {
   for (const [laps, rr] of [[3, null], [3, 40], [3, 37]]) { const a = await go('ring', laps + ' laps round the loop at ' + (rr || 'the lane\'s middle') + ' m', { line: 'ring', args: [laps, rr], seconds: 120 }); rows.push(a.row); if (a.row.level >= 3) break; }
   reached('ring', rows);
 } else if (part === 'trap') {
-  const a = await go('trap', 'the length of the runway, flat out', { line: 'trap', seconds: 60, tail: 1 });
-  reached('trap', [a.row]);
+  /* on the run itself the thumb holds the slider a little off centre toward the trap, as a thumb holds a straight (at most 0.6 of the way: at 220 km/h a fifth of the slider turns the car 2.5 degrees a second; the hands' own full lock or nothing cuts the drive at every correction): a phone's input on the slider */
+  const run = `const T = window.__loop.app.ground.park.trap, c = world.car; if (mem.done) return; if (c.z < T.z - 4) { mem.done = true; return; } if (c.z > T.z && c.x > -35 && c.z < 92) { const ax = -40, az = 88, bx = T.x + 4, bz = T.z, l = Math.hypot(bx - ax, bz - az), tx = bx + (bx - ax) / l * 40, tz = bz + (bz - az) / l * 40, fx = -Math.sin(c.yaw), fz = -Math.cos(c.yaw), lx = -Math.cos(c.yaw), lz = Math.sin(c.yaw), dx = tx - c.x, dz = tz - c.z, e = -Math.atan2(dx * lx + dz * lz, dx * fx + dz * fz) * 180 / Math.PI; if (Math.abs(e) < 45) { out.steer = Math.max(-0.6, Math.min(0.6, Math.round(e / 8 * 1000) / 1000)); out.handbrake = 0; out.throttle = 1; } }`;
+  const rows = [(await go('trap', 'a 330 m diagonal from south west of the start, flat out', { line: 'trap', args: [{ diag: true }], seconds: 60, tail: 1, meddle: run })).row];
+  reached('trap', rows);
 } else if (part === 'old') {
   /* the playground's eight in the new park, in the loan: its lines start from the same start and the places stand where they stood */
   const plan = [

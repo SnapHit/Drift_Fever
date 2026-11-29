@@ -61,8 +61,8 @@ export const PARK2 = {
   BOUNDS:       { minX: -150, maxX: 275, minZ: -190, maxZ: 100 },   // 425 by 290 m, 2.05 times PARK's 300 by 200: its west and south edges kept, 90 m added to the north and 125 m to the east
   /* the big loop, dead ahead of the start beyond the cones: a ring of cones round a pillar, to slide round outside the cones, in one chain. A held slide in the loan circles at 17 to 23 m (game/test/park2/radius.js), inside the cones, so it asks for a lighter thumb: a part steer on the slider, or a held button let go now and then */
   RING:         { x: 0, z: -136, r: 30, out: 44, n: 16, h: 14 },   // the centre (a pillar, with the name on it, taller than the others so it shows over the cones from the start), the cones' radius, the lane's outer edge (painted), the cones round it, the pillar's height
-  /* the speed trap: a runway up the east side, south to north, and the trap across it between two piers, with 120 m of open floor beyond it to slow down in or turn */
-  TRAP:         { x: 225, z: -70, gap: 26, h: 7, from: 92, lane: 16 },   // the runway's middle (x), the trap's line across it (z), the gap between the piers, their height, where the runway's paint starts (z, its south end) and its width
+  /* the speed trap: a runway up the east side, south to north, and the trap across it between two piers, with 115 m of open floor beyond it to slow down in or turn */
+  TRAP:         { x: 225, z: -75, gap: 26, h: 7, from: 92, lane: 16 },   // the runway's middle (x), the trap's line across it (z: 167 m up the runway, about 240 m on a diagonal from the south west, 115 m short of the north wall), the gap between the piers, their height, where the runway's paint starts (z, its south end) and its width
 };
 /* a round solid as a closed wall, its faces looking outwards */
 function round(x, z, r, sides, kind, place) {

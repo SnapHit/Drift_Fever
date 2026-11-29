@@ -534,7 +534,7 @@ export const LOOP = {
       tour:   [2, 4, 6],          // places visited in one chain (of 6, or of 8 in the park twice the size)
       /* the park twice the size (briefs/PARK-2.md, ?park=2): a save keeps these whatever the switch, so a level won stays won */
       ring:   [4, 16, 40],        // cones of the big loop passed outside, one way, in one chain (16 is once round)
-      trap:   [150, 200, 240],    // km/h through the speed trap
+      trap:   [150, 190, 225],    // km/h through the speed trap: the faster loan flat out from a standstill does 213 at the runway's 167 m and 224 at 190 (game/test/park2/challenges.js), so gold asks for a long run at it; main's loan 178 and 186, the starter 153 and 159
     },
     COINS: {
       donut:  [100, 250, 500],
