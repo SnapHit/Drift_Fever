@@ -1355,3 +1355,38 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   (`release.js`) are kept, not deleted, in case strangers on a desktop
   or CrazyGames ask for throttle control; the rework is dropped from the
   plan.
+- 29 November 2026, **the new player round, merged behind three
+  switches** (`briefs/NEW-PLAYER.md`, `review/newplay/REPORT.md`,
+  probes in `game/test/newplay/`), by the author's word after he shared
+  the game around and had no positive feedback at all. `?start=park`
+  (play first): a save with nothing in it (`untouched()` in
+  `loop/save.js`) opens driving in the stunt park, no click, in the
+  drift build fully upgraded in the cover's look, lent for the park
+  (`NEWPLAY.LOAN`) and never written to the save; leaving shows the
+  title with a line saying it was a loan and CAREER start here first;
+  any other save opens on the title. **At the review, by his word, the
+  loan drives on round 2's handling** (`NEWPLAY.LOAN.first`, `FIRST`
+  over the car, `handlingFor`'s fourth argument): as briefed, ten
+  scripted newcomers in the loan won 2 park levels in 3 minutes against
+  the starter's 4, earned 160 coins against 530 and were put back 5
+  times against 2; with it 4, 530 and 1. The cause: **round 2's
+  handling is on the starter only, so every bought car still has the
+  old held button and dead walls**; not changed. `?map=1`: a 2D canvas
+  map top right (`ui/map.js`), north up, outline drawn once per ground,
+  the player an arrow, a rival and a ghost dots, the next checkpoint a
+  bar; clear of the score, HUD buttons and touch controls at four
+  sizes, 0.04 ms a frame on WebGL 2 and 0.14 on WebGPU, low tier.
+  `?pads=2`: on touch a steering slider (springs back) and GO and BRAKE
+  / DRIFT pedals (`input/pads.js`), their own profile (`NEWPLAY.PADS`:
+  a part steer past 0.3 bleeds speed as a held button does, through
+  `PART_FROM` and `PART_CRUISE`, 0 in `TUNE`) and their own `pads:`
+  ghosts; the strangers meet the buttons' bars exactly (a star 9 in 10,
+  2 contacts a lap, 0 put backs), the worst of them 6.67 contacts a lap
+  against 4.67. Without the switches the game is main's: `park/same.js`,
+  `controls/easy.js`, `look/switch.js` and `newplay/start.js` rerun by
+  the reviewer before the merge. Open: with `?start=park` the page's
+  dark ground shows until the park's first frame (about 3 s on WebGPU
+  in the sandbox, where main shows the title at 0.3 s); the park's tip
+  overlaps the map on a phone; nothing seen on a real phone. For his
+  phone, in a private tab: driftfever.com/?start=park&map=1&pads=2,
+  then without `&pads=2`.

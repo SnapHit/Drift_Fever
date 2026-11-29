@@ -56,7 +56,7 @@ Ten scripted strangers in the park, first 3 minutes, median (worst). Touch and k
 
 The cause is not the drift build. Round 2 fixed the starter only. On the buttons every paid car still has the old held button (capped near 46 km/h) and walls that stop it dead. Other cars as loans (`loan-other-cars.json`): the hatch, tourer and fastback fully upgraded, and the drift build with no upgrades, all won 2 or 3 levels and were put back 4 to 6 times.
 
-**Decided at the review by the author: the loan gets round 2's handling** (right column). Its worst case on contacts (79, one stranger) is noted.
+**Decided at the review by the author: the loan gets round 2's handling** (right column). The reviewer reran it as shipped (`loan.js --only touch --cars loan,starter`, `loan-touch-loan-starter.json`): the same numbers to the last figure, no worse than the starter on contacts, spins, hard hits, put backs or levels. Its worst case on contacts (79, one stranger) is noted.
 
 Coins: at most 830 in 3 minutes, against the light hatch's 2,500. **No cap is needed.**
 

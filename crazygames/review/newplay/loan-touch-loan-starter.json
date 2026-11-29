@@ -1,0 +1,2051 @@
+{
+ "runs": 10,
+ "seconds": 180,
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110
+ ],
+ "cars": [
+  "loan",
+  "starter"
+ ],
+ "summary": {
+  "touch": {
+   "loan": {
+    "contacts": {
+     "median": 11,
+     "worst": 79
+    },
+    "hard": {
+     "median": 12,
+     "worst": 18
+    },
+    "spins": {
+     "median": 3,
+     "worst": 9
+    },
+    "putBack": {
+     "median": 1,
+     "worst": 5
+    },
+    "levels": {
+     "median": 4,
+     "worst": 1
+    },
+    "coins3": {
+     "median": 530,
+     "worst": 760,
+     "least": 80
+    },
+    "slideS": {
+     "median": 97.1
+    },
+    "meanSpeed": {
+     "median": 14.22
+    },
+    "touchS": {
+     "median": 1.9,
+     "worst": 5.9
+    },
+    "withLevel": 10,
+    "byLevel": {
+     "slide 1": 7,
+     "chain 1": 10,
+     "wall 1": 6,
+     "chain 2": 7,
+     "tour 1": 5,
+     "donut 1": 1,
+     "wall 2": 1
+    },
+    "errors": []
+   },
+   "starter": {
+    "contacts": {
+     "median": 15,
+     "worst": 28
+    },
+    "hard": {
+     "median": 16,
+     "worst": 27
+    },
+    "spins": {
+     "median": 3,
+     "worst": 8
+    },
+    "putBack": {
+     "median": 2,
+     "worst": 3
+    },
+    "levels": {
+     "median": 4,
+     "worst": 3
+    },
+    "coins3": {
+     "median": 530,
+     "worst": 830,
+     "least": 260
+    },
+    "slideS": {
+     "median": 94
+    },
+    "meanSpeed": {
+     "median": 16.26
+    },
+    "touchS": {
+     "median": 2.7,
+     "worst": 4
+    },
+    "withLevel": 10,
+    "byLevel": {
+     "slide 1": 10,
+     "chain 1": 10,
+     "wall 1": 4,
+     "donut 1": 2,
+     "chain 2": 7,
+     "tour 1": 7,
+     "slide 2": 2
+    },
+    "errors": []
+   },
+   "loanWorse": {
+    "on": [],
+    "fewerLevels": false
+   }
+  }
+ },
+ "res": {
+  "loan": {
+   "touch": [
+    {
+     "seed": 101,
+     "car": {
+      "id": "driftbuild",
+      "paint": "amber",
+      "look": {
+       "wheels": "blades",
+       "glow": "violet",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 3,
+       "grip": 3,
+       "steer": 3
+      }
+     },
+     "P": {
+      "react": 0.19899070035200567,
+      "lead": 0.25296038999222215,
+      "dead": 6.703041547210887,
+      "release": 0.3929049244849011,
+      "minHold": 0.11072647729888559,
+      "linger": 0.15093710716813802,
+      "short": 0.21750438180752096,
+      "wallFreeze": 0.5871663542464376,
+      "slideTry": 0.4528668221202679,
+      "unsure": 0.11941648329375312,
+      "read": 0.7700097403023392
+     },
+     "log": {
+      "presses": 183,
+      "slides": 27,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "slalom",
+       "eight",
+       "eight-a",
+       "gate-b",
+       "gate-a",
+       "wall",
+       "donut",
+       "gate-b",
+       "eight-a"
+      ],
+      "gaveUp": 1,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 15
+     },
+     "m": {
+      "contacts": 15,
+      "hard": 13,
+      "spins": 4,
+      "putBack": 5,
+      "slides": 22,
+      "slideS": 75,
+      "frames": 10800,
+      "coins": [
+       0,
+       160,
+       260
+      ],
+      "levels": [
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 81
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 83
+       },
+       {
+        "id": "wall",
+        "lv": 1,
+        "t": 134
+       }
+      ],
+      "maxSpeed": 21.1,
+      "total": 6018,
+      "touchS": 5.9,
+      "meanSpeed": 14.9
+     },
+     "coinsNow": 260,
+     "won": {
+      "slide": 1,
+      "chain": 1,
+      "wall": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 102,
+     "car": {
+      "id": "driftbuild",
+      "paint": "amber",
+      "look": {
+       "wheels": "blades",
+       "glow": "violet",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 3,
+       "grip": 3,
+       "steer": 3
+      }
+     },
+     "P": {
+      "react": 0.27633592776488514,
+      "lead": 0.20879426137544216,
+      "dead": 7.779948514420539,
+      "release": 0.4959511121734977,
+      "minHold": 0.15399356231093408,
+      "linger": 0.15340595122426748,
+      "short": 0.23714515948668122,
+      "wallFreeze": 0.5307582409004681,
+      "slideTry": 0.5707965443958528,
+      "unsure": 0.1397048132144846,
+      "read": 0.865381192183122
+     },
+     "log": {
+      "presses": 125,
+      "slides": 48,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "eight",
+       "donut",
+       "gate-b",
+       "wall",
+       "eight-a",
+       "slalom"
+      ],
+      "gaveUp": 1,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 11
+     },
+     "m": {
+      "contacts": 11,
+      "hard": 6,
+      "spins": 0,
+      "putBack": 0,
+      "slides": 23,
+      "slideS": 113.3,
+      "frames": 10800,
+      "coins": [
+       80,
+       80,
+       450
+      ],
+      "levels": [
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 34
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 146
+       },
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 180
+       }
+      ],
+      "maxSpeed": 21.4,
+      "total": 8910,
+      "touchS": 0.4,
+      "meanSpeed": 13.71
+     },
+     "coinsNow": 450,
+     "won": {
+      "chain": 2,
+      "tour": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 103,
+     "car": {
+      "id": "driftbuild",
+      "paint": "amber",
+      "look": {
+       "wheels": "blades",
+       "glow": "violet",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 3,
+       "grip": 3,
+       "steer": 3
+      }
+     },
+     "P": {
+      "react": 0.22009678786620496,
+      "lead": 0.28932249937206506,
+      "dead": 4.667211863910779,
+      "release": 0.4650851469952613,
+      "minHold": 0.10593874830752611,
+      "linger": 0.07358287069946529,
+      "short": 0.19522162163630127,
+      "wallFreeze": 0.25940182781778276,
+      "slideTry": 0.6837016789708287,
+      "unsure": 0.13704877832205967,
+      "read": 0.5325081632705405
+     },
+     "log": {
+      "presses": 159,
+      "slides": 51,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "eight-a",
+       "eight",
+       "wall",
+       "gate-b",
+       "gate-a",
+       "donut",
+       "slalom"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 0,
+      "promptBrakes": 1,
+      "freezes": 10
+     },
+     "m": {
+      "contacts": 10,
+      "hard": 12,
+      "spins": 2,
+      "putBack": 1,
+      "slides": 13,
+      "slideS": 113.8,
+      "frames": 10800,
+      "coins": [
+       380,
+       480,
+       580
+      ],
+      "levels": [
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 24
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 37
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 37
+       },
+       {
+        "id": "wall",
+        "lv": 1,
+        "t": 98
+       },
+       {
+        "id": "donut",
+        "lv": 1,
+        "t": 140
+       }
+      ],
+      "maxSpeed": 37.9,
+      "total": 13746,
+      "touchS": 2.1,
+      "meanSpeed": 13.73
+     },
+     "coinsNow": 580,
+     "won": {
+      "slide": 1,
+      "chain": 2,
+      "wall": 1,
+      "donut": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 104,
+     "car": {
+      "id": "driftbuild",
+      "paint": "amber",
+      "look": {
+       "wheels": "blades",
+       "glow": "violet",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 3,
+       "grip": 3,
+       "steer": 3
+      }
+     },
+     "P": {
+      "react": 0.319067152524367,
+      "lead": 0.2920812746044248,
+      "dead": 7.658520283643156,
+      "release": 0.2688635929021984,
+      "minHold": 0.11495735527947545,
+      "linger": 0.046510933414101605,
+      "short": 0.2718702247366309,
+      "wallFreeze": 0.4286518088309094,
+      "slideTry": 0.4370854321401566,
+      "unsure": 0.1137326826225035,
+      "read": 1.1723280394217
+     },
+     "log": {
+      "presses": 195,
+      "slides": 38,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "slalom",
+       "donut",
+       "eight-a",
+       "gate-b",
+       "wall",
+       "eight",
+       "gate-a"
+      ],
+      "gaveUp": 3,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 10
+     },
+     "m": {
+      "contacts": 10,
+      "hard": 10,
+      "spins": 3,
+      "putBack": 0,
+      "slides": 25,
+      "slideS": 104,
+      "frames": 10800,
+      "coins": [
+       450,
+       450,
+       550
+      ],
+      "levels": [
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 28
+       },
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 38
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 49
+       },
+       {
+        "id": "wall",
+        "lv": 1,
+        "t": 127
+       }
+      ],
+      "maxSpeed": 22.6,
+      "total": 11503,
+      "touchS": 0.2,
+      "meanSpeed": 14.8
+     },
+     "coinsNow": 550,
+     "won": {
+      "chain": 2,
+      "tour": 1,
+      "wall": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 105,
+     "car": {
+      "id": "driftbuild",
+      "paint": "amber",
+      "look": {
+       "wheels": "blades",
+       "glow": "violet",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 3,
+       "grip": 3,
+       "steer": 3
+      }
+     },
+     "P": {
+      "react": 0.1983476738259196,
+      "lead": 0.16206480073742568,
+      "dead": 8.709772287169471,
+      "release": 0.42663585001137105,
+      "minHold": 0.1291999101266265,
+      "linger": 0.08985099580138922,
+      "short": 0.26929722260683775,
+      "wallFreeze": 0.5705039626802317,
+      "slideTry": 0.6127985334955156,
+      "unsure": 0.16771870987722648,
+      "read": 1.1262627826305107
+     },
+     "log": {
+      "presses": 163,
+      "slides": 43,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "slalom",
+       "eight",
+       "gate-b",
+       "eight-a",
+       "gate-a",
+       "wall",
+       "donut"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 11
+     },
+     "m": {
+      "contacts": 11,
+      "hard": 13,
+      "spins": 2,
+      "putBack": 0,
+      "slides": 18,
+      "slideS": 97.1,
+      "frames": 10800,
+      "coins": [
+       530,
+       530,
+       530
+      ],
+      "levels": [
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 29
+       },
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 35
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 47
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 47
+       }
+      ],
+      "maxSpeed": 27.1,
+      "total": 8587,
+      "touchS": 0.9,
+      "meanSpeed": 14.22
+     },
+     "coinsNow": 530,
+     "won": {
+      "slide": 1,
+      "tour": 1,
+      "chain": 2
+     },
+     "errors": []
+    },
+    {
+     "seed": 106,
+     "car": {
+      "id": "driftbuild",
+      "paint": "amber",
+      "look": {
+       "wheels": "blades",
+       "glow": "violet",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 3,
+       "grip": 3,
+       "steer": 3
+      }
+     },
+     "P": {
+      "react": 0.20932885138783602,
+      "lead": 0.23096049642190336,
+      "dead": 4.590769620612264,
+      "release": 0.4389125978341326,
+      "minHold": 0.09945337871089578,
+      "linger": 0.13120300587266684,
+      "short": 0.2594271899666637,
+      "wallFreeze": 0.5305497856694273,
+      "slideTry": 0.36201254087500273,
+      "unsure": 0.1289130054297857,
+      "read": 0.91819575172849
+     },
+     "log": {
+      "presses": 167,
+      "slides": 31,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "gate-b",
+       "gate-a",
+       "donut",
+       "eight-a",
+       "eight",
+       "slalom",
+       "wall",
+       "wall",
+       "eight"
+      ],
+      "gaveUp": 1,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 79
+     },
+     "m": {
+      "contacts": 79,
+      "hard": 13,
+      "spins": 9,
+      "putBack": 5,
+      "slides": 23,
+      "slideS": 86.6,
+      "frames": 10800,
+      "coins": [
+       80,
+       80,
+       80
+      ],
+      "levels": [
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 53
+       }
+      ],
+      "maxSpeed": 20.4,
+      "total": 5849,
+      "touchS": 5.5,
+      "meanSpeed": 14.23
+     },
+     "coinsNow": 80,
+     "won": {
+      "chain": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 107,
+     "car": {
+      "id": "driftbuild",
+      "paint": "amber",
+      "look": {
+       "wheels": "blades",
+       "glow": "violet",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 3,
+       "grip": 3,
+       "steer": 3
+      }
+     },
+     "P": {
+      "react": 0.31310312217101455,
+      "lead": 0.17153674648143352,
+      "dead": 7.485919593367726,
+      "release": 0.3514496069168672,
+      "minHold": 0.15792928203940393,
+      "linger": 0.09367405712604523,
+      "short": 0.13243652326054872,
+      "wallFreeze": 0.5625255037797614,
+      "slideTry": 0.416046601627022,
+      "unsure": 0.18385492308298124,
+      "read": 0.5314254460390657
+     },
+     "log": {
+      "presses": 108,
+      "slides": 32,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "gate-a",
+       "gate-b",
+       "eight-a",
+       "donut",
+       "slalom",
+       "wall",
+       "eight"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 10
+     },
+     "m": {
+      "contacts": 10,
+      "hard": 10,
+      "spins": 2,
+      "putBack": 1,
+      "slides": 22,
+      "slideS": 90.5,
+      "frames": 10800,
+      "coins": [
+       310,
+       530,
+       630
+      ],
+      "levels": [
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 47
+       },
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 55
+       },
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 58
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 64
+       },
+       {
+        "id": "wall",
+        "lv": 1,
+        "t": 141
+       }
+      ],
+      "maxSpeed": 21,
+      "total": 7787,
+      "touchS": 1.9,
+      "meanSpeed": 14.66
+     },
+     "coinsNow": 630,
+     "won": {
+      "chain": 2,
+      "tour": 1,
+      "slide": 1,
+      "wall": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 108,
+     "car": {
+      "id": "driftbuild",
+      "paint": "amber",
+      "look": {
+       "wheels": "blades",
+       "glow": "violet",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 3,
+       "grip": 3,
+       "steer": 3
+      }
+     },
+     "P": {
+      "react": 0.23950189753435552,
+      "lead": 0.17294395198114215,
+      "dead": 7.733883913373575,
+      "release": 0.4492727259173989,
+      "minHold": 0.1216798895224929,
+      "linger": 0.08500601094216109,
+      "short": 0.18093495331704618,
+      "wallFreeze": 0.4016300603863783,
+      "slideTry": 0.3886363322730176,
+      "unsure": 0.30233662845566867,
+      "read": 0.8856761085335165
+     },
+     "log": {
+      "presses": 140,
+      "slides": 33,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "gate-a",
+       "wall",
+       "eight-a",
+       "gate-b",
+       "slalom",
+       "eight",
+       "donut"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 25
+     },
+     "m": {
+      "contacts": 25,
+      "hard": 18,
+      "spins": 5,
+      "putBack": 2,
+      "slides": 23,
+      "slideS": 87.6,
+      "frames": 10800,
+      "coins": [
+       80,
+       160,
+       160
+      ],
+      "levels": [
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 42
+       },
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 100
+       }
+      ],
+      "maxSpeed": 20.5,
+      "total": 6907,
+      "touchS": 3.3,
+      "meanSpeed": 14.2
+     },
+     "coinsNow": 160,
+     "won": {
+      "chain": 1,
+      "slide": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 109,
+     "car": {
+      "id": "driftbuild",
+      "paint": "amber",
+      "look": {
+       "wheels": "blades",
+       "glow": "violet",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 3,
+       "grip": 3,
+       "steer": 3
+      }
+     },
+     "P": {
+      "react": 0.3102779317228124,
+      "lead": 0.26321581555530427,
+      "dead": 7.023788599530235,
+      "release": 0.2457951949676499,
+      "minHold": 0.10594435008242727,
+      "linger": 0.12055474605411293,
+      "short": 0.2089053025469184,
+      "wallFreeze": 0.2870300005772151,
+      "slideTry": 0.5329276995151304,
+      "unsure": 0.2930125164799392,
+      "read": 0.788902470190078
+     },
+     "log": {
+      "presses": 158,
+      "slides": 35,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "slalom",
+       "gate-a",
+       "eight-a",
+       "donut",
+       "gate-b",
+       "wall",
+       "eight",
+       "slalom"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 1,
+      "promptBrakes": 0,
+      "freezes": 23
+     },
+     "m": {
+      "contacts": 23,
+      "hard": 8,
+      "spins": 3,
+      "putBack": 3,
+      "slides": 23,
+      "slideS": 98.9,
+      "frames": 10800,
+      "coins": [
+       160,
+       160,
+       760
+      ],
+      "levels": [
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 16
+       },
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 38
+       },
+       {
+        "id": "wall",
+        "lv": 1,
+        "t": 134
+       },
+       {
+        "id": "wall",
+        "lv": 2,
+        "t": 140
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 147
+       }
+      ],
+      "maxSpeed": 38.5,
+      "total": 7683,
+      "touchS": 4.3,
+      "meanSpeed": 14.44
+     },
+     "coinsNow": 760,
+     "won": {
+      "chain": 2,
+      "slide": 1,
+      "wall": 2
+     },
+     "errors": []
+    },
+    {
+     "seed": 110,
+     "car": {
+      "id": "driftbuild",
+      "paint": "amber",
+      "look": {
+       "wheels": "blades",
+       "glow": "violet",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 3,
+       "grip": 3,
+       "steer": 3
+      }
+     },
+     "P": {
+      "react": 0.1978472468117252,
+      "lead": 0.2538111233152449,
+      "dead": 8.13712841575034,
+      "release": 0.4270230876514688,
+      "minHold": 0.09919814003631473,
+      "linger": 0.10069597758352757,
+      "short": 0.24632919616997243,
+      "wallFreeze": 0.27098538938444106,
+      "slideTry": 0.7116119068465196,
+      "unsure": 0.26680182999698443,
+      "read": 0.6156940770335495
+     },
+     "log": {
+      "presses": 130,
+      "slides": 55,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "eight",
+       "gate-a",
+       "wall",
+       "slalom",
+       "eight-a",
+       "donut"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 9
+     },
+     "m": {
+      "contacts": 9,
+      "hard": 13,
+      "spins": 4,
+      "putBack": 1,
+      "slides": 22,
+      "slideS": 119.7,
+      "frames": 10800,
+      "coins": [
+       80,
+       410,
+       630
+      ],
+      "levels": [
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 31
+       },
+       {
+        "id": "wall",
+        "lv": 1,
+        "t": 74
+       },
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 94
+       },
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 94
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 147
+       }
+      ],
+      "maxSpeed": 23,
+      "total": 8258,
+      "touchS": 1.4,
+      "meanSpeed": 13.08
+     },
+     "coinsNow": 630,
+     "won": {
+      "chain": 2,
+      "wall": 1,
+      "slide": 1,
+      "tour": 1
+     },
+     "errors": []
+    }
+   ]
+  },
+  "starter": {
+   "touch": [
+    {
+     "seed": 101,
+     "car": {
+      "id": "starter",
+      "paint": "cyan",
+      "look": {
+       "wheels": "standard",
+       "glow": "off",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 0,
+       "grip": 0,
+       "steer": 0
+      }
+     },
+     "P": {
+      "react": 0.19899070035200567,
+      "lead": 0.25296038999222215,
+      "dead": 6.703041547210887,
+      "release": 0.3929049244849011,
+      "minHold": 0.11072647729888559,
+      "linger": 0.15093710716813802,
+      "short": 0.21750438180752096,
+      "wallFreeze": 0.5871663542464376,
+      "slideTry": 0.4528668221202679,
+      "unsure": 0.11941648329375312,
+      "read": 0.7700097403023392
+     },
+     "log": {
+      "presses": 128,
+      "slides": 45,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "eight-a",
+       "slalom",
+       "donut",
+       "wall",
+       "gate-a"
+      ],
+      "gaveUp": 3,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 14
+     },
+     "m": {
+      "contacts": 14,
+      "hard": 13,
+      "spins": 7,
+      "putBack": 2,
+      "slides": 17,
+      "slideS": 122.1,
+      "frames": 10800,
+      "coins": [
+       160,
+       160,
+       260
+      ],
+      "levels": [
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 14
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 19
+       },
+       {
+        "id": "wall",
+        "lv": 1,
+        "t": 166
+       }
+      ],
+      "maxSpeed": 23,
+      "total": 5711,
+      "touchS": 2.6,
+      "meanSpeed": 13.83
+     },
+     "coinsNow": 260,
+     "won": {
+      "slide": 1,
+      "chain": 1,
+      "wall": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 102,
+     "car": {
+      "id": "starter",
+      "paint": "cyan",
+      "look": {
+       "wheels": "standard",
+       "glow": "off",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 0,
+       "grip": 0,
+       "steer": 0
+      }
+     },
+     "P": {
+      "react": 0.27633592776488514,
+      "lead": 0.20879426137544216,
+      "dead": 7.779948514420539,
+      "release": 0.4959511121734977,
+      "minHold": 0.15399356231093408,
+      "linger": 0.15340595122426748,
+      "short": 0.23714515948668122,
+      "wallFreeze": 0.5307582409004681,
+      "slideTry": 0.5707965443958528,
+      "unsure": 0.1397048132144846,
+      "read": 0.865381192183122
+     },
+     "log": {
+      "presses": 139,
+      "slides": 43,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "gate-b",
+       "donut",
+       "slalom",
+       "eight",
+       "gate-a",
+       "eight-a",
+       "wall",
+       "eight"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 19
+     },
+     "m": {
+      "contacts": 19,
+      "hard": 16,
+      "spins": 5,
+      "putBack": 3,
+      "slides": 23,
+      "slideS": 114.7,
+      "frames": 10800,
+      "coins": [
+       260,
+       480,
+       580
+      ],
+      "levels": [
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 32
+       },
+       {
+        "id": "donut",
+        "lv": 1,
+        "t": 33
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 35
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 98
+       },
+       {
+        "id": "wall",
+        "lv": 1,
+        "t": 165
+       }
+      ],
+      "maxSpeed": 29.8,
+      "total": 7004,
+      "touchS": 4,
+      "meanSpeed": 15.81
+     },
+     "coinsNow": 580,
+     "won": {
+      "slide": 1,
+      "donut": 1,
+      "chain": 2,
+      "wall": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 103,
+     "car": {
+      "id": "starter",
+      "paint": "cyan",
+      "look": {
+       "wheels": "standard",
+       "glow": "off",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 0,
+       "grip": 0,
+       "steer": 0
+      }
+     },
+     "P": {
+      "react": 0.22009678786620496,
+      "lead": 0.28932249937206506,
+      "dead": 4.667211863910779,
+      "release": 0.4650851469952613,
+      "minHold": 0.10593874830752611,
+      "linger": 0.07358287069946529,
+      "short": 0.19522162163630127,
+      "wallFreeze": 0.25940182781778276,
+      "slideTry": 0.6837016789708287,
+      "unsure": 0.13704877832205967,
+      "read": 0.5325081632705405
+     },
+     "log": {
+      "presses": 140,
+      "slides": 37,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "eight-a",
+       "eight",
+       "wall",
+       "gate-b",
+       "gate-a",
+       "donut",
+       "slalom",
+       "gate-b"
+      ],
+      "gaveUp": 1,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 21
+     },
+     "m": {
+      "contacts": 21,
+      "hard": 19,
+      "spins": 8,
+      "putBack": 1,
+      "slides": 16,
+      "slideS": 92.4,
+      "frames": 10800,
+      "coins": [
+       230,
+       230,
+       530
+      ],
+      "levels": [
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 22
+       },
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 36
+       },
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 153
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 176
+       }
+      ],
+      "maxSpeed": 32.6,
+      "total": 6241,
+      "touchS": 2,
+      "meanSpeed": 15.76
+     },
+     "coinsNow": 530,
+     "won": {
+      "chain": 2,
+      "tour": 1,
+      "slide": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 104,
+     "car": {
+      "id": "starter",
+      "paint": "cyan",
+      "look": {
+       "wheels": "standard",
+       "glow": "off",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 0,
+       "grip": 0,
+       "steer": 0
+      }
+     },
+     "P": {
+      "react": 0.319067152524367,
+      "lead": 0.2920812746044248,
+      "dead": 7.658520283643156,
+      "release": 0.2688635929021984,
+      "minHold": 0.11495735527947545,
+      "linger": 0.046510933414101605,
+      "short": 0.2718702247366309,
+      "wallFreeze": 0.4286518088309094,
+      "slideTry": 0.4370854321401566,
+      "unsure": 0.1137326826225035,
+      "read": 1.1723280394217
+     },
+     "log": {
+      "presses": 108,
+      "slides": 33,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "slalom",
+       "donut",
+       "eight-a",
+       "gate-b",
+       "wall",
+       "eight"
+      ],
+      "gaveUp": 3,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 28
+     },
+     "m": {
+      "contacts": 28,
+      "hard": 16,
+      "spins": 3,
+      "putBack": 2,
+      "slides": 22,
+      "slideS": 85.6,
+      "frames": 10800,
+      "coins": [
+       230,
+       310,
+       310
+      ],
+      "levels": [
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 36
+       },
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 39
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 94
+       }
+      ],
+      "maxSpeed": 22.4,
+      "total": 2545,
+      "touchS": 3.4,
+      "meanSpeed": 16.88
+     },
+     "coinsNow": 310,
+     "won": {
+      "tour": 1,
+      "slide": 1,
+      "chain": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 105,
+     "car": {
+      "id": "starter",
+      "paint": "cyan",
+      "look": {
+       "wheels": "standard",
+       "glow": "off",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 0,
+       "grip": 0,
+       "steer": 0
+      }
+     },
+     "P": {
+      "react": 0.1983476738259196,
+      "lead": 0.16206480073742568,
+      "dead": 8.709772287169471,
+      "release": 0.42663585001137105,
+      "minHold": 0.1291999101266265,
+      "linger": 0.08985099580138922,
+      "short": 0.26929722260683775,
+      "wallFreeze": 0.5705039626802317,
+      "slideTry": 0.6127985334955156,
+      "unsure": 0.16771870987722648,
+      "read": 1.1262627826305107
+     },
+     "log": {
+      "presses": 122,
+      "slides": 37,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "slalom",
+       "donut",
+       "gate-a",
+       "eight-a",
+       "gate-b",
+       "wall",
+       "eight"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 25
+     },
+     "m": {
+      "contacts": 25,
+      "hard": 27,
+      "spins": 7,
+      "putBack": 2,
+      "slides": 22,
+      "slideS": 105.7,
+      "frames": 10800,
+      "coins": [
+       230,
+       430,
+       510
+      ],
+      "levels": [
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 25
+       },
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 27
+       },
+       {
+        "id": "slide",
+        "lv": 2,
+        "t": 79
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 132
+       }
+      ],
+      "maxSpeed": 28.3,
+      "total": 868,
+      "touchS": 3.2,
+      "meanSpeed": 17.28
+     },
+     "coinsNow": 510,
+     "won": {
+      "tour": 1,
+      "slide": 2,
+      "chain": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 106,
+     "car": {
+      "id": "starter",
+      "paint": "cyan",
+      "look": {
+       "wheels": "standard",
+       "glow": "off",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 0,
+       "grip": 0,
+       "steer": 0
+      }
+     },
+     "P": {
+      "react": 0.20932885138783602,
+      "lead": 0.23096049642190336,
+      "dead": 4.590769620612264,
+      "release": 0.4389125978341326,
+      "minHold": 0.09945337871089578,
+      "linger": 0.13120300587266684,
+      "short": 0.2594271899666637,
+      "wallFreeze": 0.5305497856694273,
+      "slideTry": 0.36201254087500273,
+      "unsure": 0.1289130054297857,
+      "read": 0.91819575172849
+     },
+     "log": {
+      "presses": 146,
+      "slides": 32,
+      "unsure": 1,
+      "places": [
+       "gate-a",
+       "gate-b",
+       "gate-a",
+       "donut",
+       "eight-a",
+       "eight",
+       "slalom",
+       "wall",
+       "wall"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 15
+     },
+     "m": {
+      "contacts": 15,
+      "hard": 13,
+      "spins": 5,
+      "putBack": 2,
+      "slides": 18,
+      "slideS": 110.5,
+      "frames": 10800,
+      "coins": [
+       310,
+       510,
+       830
+      ],
+      "levels": [
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 38
+       },
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 43
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 46
+       },
+       {
+        "id": "slide",
+        "lv": 2,
+        "t": 85
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 140
+       },
+       {
+        "id": "wall",
+        "lv": 1,
+        "t": 180
+       }
+      ],
+      "maxSpeed": 24.3,
+      "total": 7184,
+      "touchS": 2.7,
+      "meanSpeed": 18.14
+     },
+     "coinsNow": 830,
+     "won": {
+      "tour": 1,
+      "slide": 2,
+      "chain": 2,
+      "wall": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 107,
+     "car": {
+      "id": "starter",
+      "paint": "cyan",
+      "look": {
+       "wheels": "standard",
+       "glow": "off",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 0,
+       "grip": 0,
+       "steer": 0
+      }
+     },
+     "P": {
+      "react": 0.31310312217101455,
+      "lead": 0.17153674648143352,
+      "dead": 7.485919593367726,
+      "release": 0.3514496069168672,
+      "minHold": 0.15792928203940393,
+      "linger": 0.09367405712604523,
+      "short": 0.13243652326054872,
+      "wallFreeze": 0.5625255037797614,
+      "slideTry": 0.416046601627022,
+      "unsure": 0.18385492308298124,
+      "read": 0.5314254460390657
+     },
+     "log": {
+      "presses": 112,
+      "slides": 27,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "gate-a",
+       "gate-b",
+       "slalom",
+       "wall",
+       "eight-a",
+       "eight",
+       "donut"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 24
+     },
+     "m": {
+      "contacts": 24,
+      "hard": 22,
+      "spins": 1,
+      "putBack": 1,
+      "slides": 25,
+      "slideS": 77.1,
+      "frames": 10800,
+      "coins": [
+       0,
+       80,
+       380
+      ],
+      "levels": [
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 77
+       },
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 154
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 160
+       }
+      ],
+      "maxSpeed": 22.5,
+      "total": 4944,
+      "touchS": 2.7,
+      "meanSpeed": 16.26
+     },
+     "coinsNow": 380,
+     "won": {
+      "chain": 2,
+      "slide": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 108,
+     "car": {
+      "id": "starter",
+      "paint": "cyan",
+      "look": {
+       "wheels": "standard",
+       "glow": "off",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 0,
+       "grip": 0,
+       "steer": 0
+      }
+     },
+     "P": {
+      "react": 0.23950189753435552,
+      "lead": 0.17294395198114215,
+      "dead": 7.733883913373575,
+      "release": 0.4492727259173989,
+      "minHold": 0.1216798895224929,
+      "linger": 0.08500601094216109,
+      "short": 0.18093495331704618,
+      "wallFreeze": 0.4016300603863783,
+      "slideTry": 0.3886363322730176,
+      "unsure": 0.30233662845566867,
+      "read": 0.8856761085335165
+     },
+     "log": {
+      "presses": 136,
+      "slides": 32,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "eight-a",
+       "eight",
+       "donut",
+       "slalom",
+       "gate-b",
+       "gate-a"
+      ],
+      "gaveUp": 1,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 12
+     },
+     "m": {
+      "contacts": 12,
+      "hard": 13,
+      "spins": 2,
+      "putBack": 2,
+      "slides": 17,
+      "slideS": 94,
+      "frames": 10800,
+      "coins": [
+       530,
+       630,
+       630
+      ],
+      "levels": [
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 20
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 29
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 29
+       },
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 38
+       },
+       {
+        "id": "donut",
+        "lv": 1,
+        "t": 106
+       }
+      ],
+      "maxSpeed": 24.3,
+      "total": 13492,
+      "touchS": 2.9,
+      "meanSpeed": 17.38
+     },
+     "coinsNow": 630,
+     "won": {
+      "slide": 1,
+      "chain": 2,
+      "tour": 1,
+      "donut": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 109,
+     "car": {
+      "id": "starter",
+      "paint": "cyan",
+      "look": {
+       "wheels": "standard",
+       "glow": "off",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 0,
+       "grip": 0,
+       "steer": 0
+      }
+     },
+     "P": {
+      "react": 0.3102779317228124,
+      "lead": 0.26321581555530427,
+      "dead": 7.023788599530235,
+      "release": 0.2457951949676499,
+      "minHold": 0.10594435008242727,
+      "linger": 0.12055474605411293,
+      "short": 0.2089053025469184,
+      "wallFreeze": 0.2870300005772151,
+      "slideTry": 0.5329276995151304,
+      "unsure": 0.2930125164799392,
+      "read": 0.788902470190078
+     },
+     "log": {
+      "presses": 87,
+      "slides": 32,
+      "unsure": 0,
+      "places": [
+       "gate-a",
+       "slalom",
+       "gate-a",
+       "eight-a",
+       "donut",
+       "gate-b",
+       "wall"
+      ],
+      "gaveUp": 3,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 15
+     },
+     "m": {
+      "contacts": 15,
+      "hard": 5,
+      "spins": 2,
+      "putBack": 1,
+      "slides": 15,
+      "slideS": 91.1,
+      "frames": 10800,
+      "coins": [
+       380,
+       380,
+       530
+      ],
+      "levels": [
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 23
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 32
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 32
+       },
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 128
+       }
+      ],
+      "maxSpeed": 33.1,
+      "total": 19318,
+      "touchS": 1.6,
+      "meanSpeed": 18.07
+     },
+     "coinsNow": 530,
+     "won": {
+      "slide": 1,
+      "chain": 2,
+      "tour": 1
+     },
+     "errors": []
+    },
+    {
+     "seed": 110,
+     "car": {
+      "id": "starter",
+      "paint": "cyan",
+      "look": {
+       "wheels": "standard",
+       "glow": "off",
+       "smoke": "standard"
+      },
+      "up": {
+       "power": 0,
+       "grip": 0,
+       "steer": 0
+      }
+     },
+     "P": {
+      "react": 0.1978472468117252,
+      "lead": 0.2538111233152449,
+      "dead": 8.13712841575034,
+      "release": 0.4270230876514688,
+      "minHold": 0.09919814003631473,
+      "linger": 0.10069597758352757,
+      "short": 0.24632919616997243,
+      "wallFreeze": 0.27098538938444106,
+      "slideTry": 0.7116119068465196,
+      "unsure": 0.26680182999698443,
+      "read": 0.6156940770335495
+     },
+     "log": {
+      "presses": 136,
+      "slides": 49,
+      "unsure": 1,
+      "places": [
+       "gate-a",
+       "eight",
+       "gate-a",
+       "wall",
+       "slalom",
+       "eight-a",
+       "donut"
+      ],
+      "gaveUp": 2,
+      "promptSlides": 1,
+      "promptBrakes": 1,
+      "freezes": 14
+     },
+     "m": {
+      "contacts": 14,
+      "hard": 18,
+      "spins": 3,
+      "putBack": 2,
+      "slides": 24,
+      "slideS": 124.2,
+      "frames": 10800,
+      "coins": [
+       530,
+       630,
+       630
+      ],
+      "levels": [
+       {
+        "id": "tour",
+        "lv": 1,
+        "t": 10
+       },
+       {
+        "id": "slide",
+        "lv": 1,
+        "t": 18
+       },
+       {
+        "id": "chain",
+        "lv": 1,
+        "t": 26
+       },
+       {
+        "id": "chain",
+        "lv": 2,
+        "t": 26
+       },
+       {
+        "id": "wall",
+        "lv": 1,
+        "t": 78
+       }
+      ],
+      "maxSpeed": 24,
+      "total": 8735,
+      "touchS": 2.8,
+      "meanSpeed": 15.73
+     },
+     "coinsNow": 630,
+     "won": {
+      "tour": 1,
+      "slide": 1,
+      "chain": 2,
+      "wall": 1
+     },
+     "errors": []
+    }
+   ]
+  }
+ }
+}

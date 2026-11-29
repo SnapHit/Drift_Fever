@@ -121,8 +121,22 @@ that small changes get the same answer.
 4. No known bug in the first ten minutes.
 5. Covers and video drawn from the game.
 
-## Where it stands (23 November 2026)
+## Where it stands (29 November 2026)
 
+- **The new player round is in behind three switches**
+  (`briefs/NEW-PLAYER.md`, `review/newplay/REPORT.md`), after he shared
+  the game around and had no positive feedback at all (nobody said
+  why). `?start=park`: an empty save lands driving in the stunt park in
+  the drift build fully upgraded, on loan, on round 2's handling (his
+  pick at the review: as briefed, on its own handling, it did worse
+  than the starter for scripted newcomers). `?map=1`: a see-through map
+  top right. `?pads=2`: a steering slider and GO and BRAKE / DRIFT
+  pedals on touch, which meet the buttons' bars exactly and no better.
+  Waiting for his play: driftfever.com/?start=park&map=1&pads=2 in a
+  private tab, then without `&pads=2`.
+- Found on the way: **round 2's handling is on the starter only**, so
+  every car a player buys still has the old held button and walls that
+  stop it dead. Not changed; a candidate for the next brief.
 - **Round 1 is in and is the default** on driftfever.com since the
   evening of 22 November, by the author's word after playing the look
   on his phone: the look (`?look=1` for the old one) and Pro controls on
@@ -161,6 +175,10 @@ that small changes get the same answer.
 
 ## Decisions waiting on the author
 
+- The new player round: which of its three switches become the
+  default, by his play on the phone.
+- Whether every car gets round 2's handling (it changes how a bought
+  car drives against the rivals, so it is a brief of its own).
 - Pro's rework is dropped from the plan (his word, 23 November). If
   round 5's strangers on a desktop or CrazyGames ask for throttle
   control, its starting point is in `controls/release.js`: a slide that
