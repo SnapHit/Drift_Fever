@@ -150,7 +150,7 @@ function setGround(ground, carId, paintId, start, mine) {
   app.rival = null; app.lead = null; scene.setRival(null);
   app.park = null; hud.setPark(false);
   const own = mine || save.state.cars[carId];
-  app.world = createWorld(start ? Object.assign({}, ground, { start }) : ground, { tune: handlingFor(carId, own && own.up, app.profile) });
+  app.world = createWorld(start ? Object.assign({}, ground, { start }) : ground, { tune: handlingFor(carId, own && own.up, app.profile, !!(mine && mine.first)) });   // the loan may drive on round 2's handling (NEWPLAY.LOAN.first)
   box = carBox(carId);
   scene.setGround(ground);
   if (map) map.setGround(ground);

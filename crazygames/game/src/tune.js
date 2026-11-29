@@ -362,6 +362,7 @@ export const NEWPLAY = {
     paint: 'amber',                                       // as on the cover (brand/covers/hero-*)
     up:    { power: 3, grip: 3, steer: 3 },               // every upgrade step
     look:  { wheels: 'blades', glow: 'violet', smoke: 'standard' },   // tri-blade wheels and the violet underglow, as on the cover
+    first: true,                                          // it drives on round 2's handling (FIRST over the car), by the author's word on 29 November 2026: as briefed, without it, ten scripted newcomers won 2 park levels in 3 minutes against the starter's 4, earned 160 coins against 530 and were put back on the road 5 times against 2; with it 4 levels, 530 coins, 1 put back (game/test/newplay/loan.js, review/newplay/loan-with-round2-handling.json)
   },
   /* the touch profile of the slider and the pedals (?pads=2): the
      player's car as a run driven by the slider handles it, layered on

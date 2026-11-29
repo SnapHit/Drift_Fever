@@ -54,10 +54,12 @@ export function profileOf(controls, variant) {
 /* The handling the physics reads for the player's car, upgrades and
    profile. Easy returns exactly carTune's answer, the same object shape
    the game always built, so nothing about an Easy run changes. */
-export function handlingFor(carId, up, profile) {
+export function handlingFor(carId, up, profile, first) {
   let base = carTune(carId, up);
-  /* the first minute's starter, on Easy (briefs/FIRST-MINUTE.md) */
-  if (firstStarter(carId, profile)) base = layer(base, FIRST);
+  /* the first minute's starter, on Easy (briefs/FIRST-MINUTE.md); and
+     any car asked for with first, as the park's loan is
+     (briefs/NEW-PLAYER.md, NEWPLAY.LOAN.first) */
+  if (firstStarter(carId, profile) || (first && FIRST_ON && !(profile && profile.controls === 'pro'))) base = layer(base, FIRST);
   /* the slider and the pedals (briefs/NEW-PLAYER.md), on any car */
   if (profile && profile.controls === 'pads') return layer(base, NEWPLAY.PADS);
   const P = profile && profile.controls === 'pro' ? proVariant(profile.variant) : null;
