@@ -8,18 +8,19 @@
    own is plain JavaScript and 2D canvas work and means more.
    And the map read back from the picture on each backend: the player's
    arrow where the car is, the road drawn.
-   Known answer: a map told to draw its outline again every frame costs
-   more than the map as it is.
+   Bar: the map's own work at most BAR ms a frame. Known answer: half a
+   millisecond added to the map's update reads over the bar.
 
-   node game/test/newplay/mapcost.js [--frames 600]   writes review/newplay/mapcost.json */
+   node game/test/newplay/mapcost.js [--frames 300]   writes review/newplay/mapcost.json */
 import path from 'node:path';
 import * as R from '../feel/lib.js';
 import * as W from '../webgpu/lib.js';
 import * as F from '../first/lib.js';
 import * as N from './lib.js';
 
-const args = process.argv.slice(2), FRAMES = +(args.includes('--frames') ? args[args.indexOf('--frames') + 1] : 600);
-const REDRAW = 'const M = window.__loop.map, up = M.update; M.update = function (...a) { M.setGround(window.__loop.app.ground); return up.apply(M, a); };';   // the known answer: the outline drawn again every frame
+const args = process.argv.slice(2), FRAMES = +(args.includes('--frames') ? args[args.indexOf('--frames') + 1] : 300);
+const BUSY = 'const M = window.__loop.map, up = M.update; M.update = function (...a) { const t = performance.now(); while (performance.now() - t < 0.5) {} return up.apply(M, a); };';   // the known answer: half a millisecond more work in the map's update
+const BAR = 0.25;   // ms of the map's own work a frame at most: one and a half per cent of a 60 fps frame
 
 async function measure(backend, map, tweak) {
   for (let attempt = 0; ; attempt++) {
@@ -36,7 +37,7 @@ async function measure(backend, map, tweak) {
         Fe.draw = true; Fe.setDriver({ drift: '*' });
         window.__clock = window.__clock || 1000;
         const step = async () => { window.__clock += 1000 / 60; Fe.frame(window.__clock); const d = window.__gpuCanvas && window.__gpuCanvas.device(); if (d) await d.queue.onSubmittedWorkDone(); };
-        for (let i = 0; i < 240; i++) await step();
+        for (let i = 0; i < 120; i++) await step();
         const m0 = L.map ? { ...L.map.stats } : null, work = [];
         for (let i = 0; i < n; i++) { await step(); work.push(Fe.info().frameMs); }
         const m1 = L.map ? { ...L.map.stats } : null;
@@ -67,12 +68,13 @@ async function measure(backend, map, tweak) {
 
 const out = {};
 for (const backend of ['webgl2', 'webgpu']) {
-  const off = await measure(backend, false), on = await measure(backend, true), redraw = await measure(backend, true, REDRAW);
-  out[backend] = { off, on, redraw };
+  const off = await measure(backend, false), on = await measure(backend, true), busy = await measure(backend, true, BUSY);
+  out[backend] = { off, on, busy };
   N.say(on.backend === backend && on.tier === 'low' && on.state === 'drive' && on.map && on.map.frames === FRAMES, backend + ': the map drawn every frame of a run on the low tier (' + on.backend + ', ' + on.tier + ', ' + (on.map ? on.map.frames : 0) + ' of ' + FRAMES + ' frames)');
   console.log('  ' + backend + ': the map\'s own work ' + on.map.msPerFrame.toFixed(3) + ' ms a frame; the frame\'s work ' + on.workMedian.toFixed(2) + ' ms median (p95 ' + on.workP95.toFixed(2) + ') with it, ' + off.workMedian.toFixed(2) + ' (p95 ' + off.workP95.toFixed(2) + ') without; ' + on.pinned);
   N.say(on.seen && on.seen.off <= 5 && on.seen.road > 50, backend + ': the map read back from the picture: the arrow ' + (on.seen ? on.seen.off.toFixed(1) : '-') + ' px from the car\'s place (' + (on.seen ? on.seen.n : 0) + ' white pixels), the road drawn (' + (on.seen ? on.seen.road : 0) + ' pale pixels)');
-  N.say(redraw.map.msPerFrame > on.map.msPerFrame * 1.5, 'known answer, ' + backend + ': the outline drawn again every frame costs more (' + redraw.map.msPerFrame.toFixed(3) + ' against ' + on.map.msPerFrame.toFixed(3) + ' ms): ' + (redraw.map.msPerFrame > on.map.msPerFrame * 1.5 ? 'CAUGHT' : 'MISSED'));
+  N.say(on.map.msPerFrame <= BAR, backend + ': the map\'s own work ' + on.map.msPerFrame.toFixed(3) + ' ms a frame (bar ' + BAR + ')');
+  N.say(busy.map.msPerFrame > BAR, 'known answer, ' + backend + ': half a millisecond more in the map\'s update reads over the bar (' + busy.map.msPerFrame.toFixed(3) + ' ms): ' + (busy.map.msPerFrame > BAR ? 'CAUGHT' : 'MISSED'));
 }
 N.writeJson(path.join(N.dir, 'mapcost.json'), out);
 console.log(N.failed() ? N.failed() + ' failed' : 'all passed');

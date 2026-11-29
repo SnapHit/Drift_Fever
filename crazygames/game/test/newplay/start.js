@@ -52,7 +52,7 @@ async function run(sideName, opts) {
         const r = { boot, errors };
         out[size] = r;
         await N.sleep(1500);
-        await page.screenshot({ path: path.join(N.dir, 'start-' + size + '-' + sideName + '-first.png') });
+        await page.screenshot({ path: path.join(N.dir, 'start-' + size + '-' + sideName + (QUERY === 'start=park' ? '' : '-all') + '-first.png') });
         if (opts.known) { await ctx.close(); continue; }
         /* drive it: a steer, then a slide (steer with DRIFT), then let go, by real input */
         if (S.touch) {
@@ -74,7 +74,7 @@ async function run(sideName, opts) {
         await N.until(page, () => window.__loop.app.state === 'title' && !!document.querySelector('#screens.on .screen.title'), 30000);
         await N.sleep(800);
         r.title = await page.evaluate(() => { const t = document.querySelector('#screens.on .screen.title'); const p = t && t.querySelector('.menu .primary'); const l = t && t.querySelector('p.loan'); return { state: window.__loop.app.state, primary: p ? p.dataset.action + ': ' + p.textContent.trim().replace(/\s+/g, ' ') : null, loanLine: l ? l.textContent.trim() : null, car: window.__loop.carShown(), loan: !!window.__loop.loan() }; });
-        await page.screenshot({ path: path.join(N.dir, 'start-' + size + '-' + sideName + '-title.png') });
+        await page.screenshot({ path: path.join(N.dir, 'start-' + size + '-' + sideName + (QUERY === 'start=park' ? '' : '-all') + '-title.png') });
         r.saveAfter = await N.saveOf(page);
         /* a returning player: the same profile, the page opened again */
         await page.evaluate(() => { window.__boot = null; });
@@ -110,6 +110,6 @@ if (!args.includes('--no-known')) {
   const m = main.phone.boot.first, d = main.desktop.boot.first;
   N.say(m.state === 'title' && d.state === 'title', 'known answer: main (' + N.mainCommit() + ') with ?' + QUERY + ' opens on the title (' + m.state + ', ' + d.state + '): ' + (m.state === 'title' && d.state === 'title' ? 'CAUGHT' : 'MISSED'));
 }
-N.writeJson(path.join(N.dir, 'start.json'), { query: QUERY, main: main ? N.mainCommit() : null, branch, mainSide: main });
+N.writeJson(path.join(N.dir, QUERY === 'start=park' ? 'start.json' : 'start-all.json'), { query: QUERY, main: main ? N.mainCommit() : null, branch, mainSide: main });
 console.log(N.failed() ? N.failed() + ' failed' : 'all passed');
 process.exit(N.failed() ? 1 : 0);

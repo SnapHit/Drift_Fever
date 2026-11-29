@@ -40,7 +40,8 @@ export function createMap(root) {
   root.appendChild(el);
   const base = el.querySelector('.base'), marks = el.querySelector('.marks');
   const bctx = base.getContext('2d'), mctx = marks.getContext('2d');
-  let ground = null, fit = null, size = 0, dpr = 1, drawnFor = null;
+  let ground = null, fit = null, size = 0, dpr = 1, drawnFor = null, sized = false;
+  window.addEventListener('resize', () => { sized = false; });   // the box CSS gives it is looked at again only when the screen changes, not every frame (reading it forces a layout)
   const S = { frames: 0, ms: 0 };   // for the probes: frames drawn and the time it took
 
   /* the square the ground is drawn in: metres to pixels, north up */
@@ -86,6 +87,8 @@ export function createMap(root) {
   }
   /* the canvases sized to the box CSS gave the map (it changes with the screen's shape) */
   function sizeTo() {
+    if (sized) return false;
+    sized = true;
     const px = Math.round(Math.min(el.clientWidth, el.clientHeight)), d = Math.min(MAP.DPR_MAX, window.devicePixelRatio || 1);
     if (px === size && d === dpr) return false;
     size = px; dpr = d;
@@ -111,7 +114,7 @@ export function createMap(root) {
   return {
     el, stats: S,
     /* a new ground: the outline is drawn the next frame it is shown */
-    setGround(g) { ground = g && g.centre && (g.centre.length || g.kind === 'park') ? g : null; drawnFor = null; el.hidden = !ground; },   // shown with the HUD it sits in
+    setGround(g) { ground = g && g.centre && (g.centre.length || g.kind === 'park') ? g : null; drawnFor = null; sized = false; el.hidden = !ground; },   // shown with the HUD it sits in
     /* every frame it shows: pose (the player's car, drawn), progress (a run's), ghost and rival poses or null */
     update(pose, progress, ghost, rival) {
       if (el.hidden || !ground) return;
