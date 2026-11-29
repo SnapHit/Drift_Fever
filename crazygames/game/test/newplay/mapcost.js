@@ -19,7 +19,7 @@ import * as F from '../first/lib.js';
 import * as N from './lib.js';
 
 const args = process.argv.slice(2), FRAMES = +(args.includes('--frames') ? args[args.indexOf('--frames') + 1] : 300);
-const BUSY = 'const M = window.__loop.map, up = M.update; M.update = function (...a) { const t = performance.now(); while (performance.now() - t < 0.5) {} return up.apply(M, a); };';   // the known answer: half a millisecond more work in the map's update
+const BUSY = "const c = document.querySelector('#map .marks').getContext('2d'), clear = c.clearRect.bind(c); c.clearRect = (...a) => { const t = performance.now(); while (performance.now() - t < 0.5) {} return clear(...a); };";   // the known answer: half a millisecond more work inside the map's update (in its marks canvas' clearRect)
 const BAR = 0.25;   // ms of the map's own work a frame at most: one and a half per cent of a 60 fps frame
 
 async function measure(backend, map, tweak) {

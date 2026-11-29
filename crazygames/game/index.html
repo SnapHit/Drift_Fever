@@ -115,6 +115,7 @@
   #map { position: absolute; right: calc(max(12px, env(safe-area-inset-right)) + 110px); top: calc(max(10px, env(safe-area-inset-top)) + 34px); width: 140px; height: 140px; box-sizing: border-box; border-radius: 14px; background: rgba(10,14,30,0.36); border: 1.5px solid rgba(255,255,255,0.16); pointer-events: none; overflow: hidden; }
   #map[hidden] { display: none; }
   #map canvas { position: absolute; left: 0; top: 0; }
+  #hud:has(#map:not([hidden])) #parktip { z-index: 2; }   /* the park's first tip reads over the map while it shows (it can reach it on a phone held upright) */
   @media (orientation: landscape) and (max-height: 500px) { #map { width: 96px; height: 96px; border-radius: 12px; } }
   @media (orientation: portrait) { #map { right: max(12px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 132px); width: 108px; height: 108px; } #hud.inpark #map { top: calc(max(10px, env(safe-area-inset-top)) + 186px); } }   /* under the prompts' SKIP, which in the park sits under the list button */
   #vs .vsl { font-size: 10px; letter-spacing: 0.2em; opacity: 0.7; }

@@ -1,0 +1,94 @@
+{
+ "webgl2": {
+  "off": {
+   "backend": "webgl2",
+   "tier": "low",
+   "state": "drive",
+   "workMedian": 2.1000000005587935,
+   "workP95": 7.2000000001862645,
+   "map": null,
+   "pinned": "pinned",
+   "seen": null
+  },
+  "on": {
+   "backend": "webgl2",
+   "tier": "low",
+   "state": "drive",
+   "workMedian": 1.7000000001862645,
+   "workP95": 4.400000000372529,
+   "map": {
+    "frames": 300,
+    "msPerFrame": 0.03600000003663202
+   },
+   "pinned": "pinned",
+   "seen": {
+    "off": 0.749136350610905,
+    "n": 32,
+    "road": 594
+   }
+  },
+  "busy": {
+   "backend": "webgl2",
+   "tier": "low",
+   "state": "drive",
+   "workMedian": 2.2000000001862645,
+   "workP95": 5.2999999998137355,
+   "map": {
+    "frames": 300,
+    "msPerFrame": 0.014333333314086
+   },
+   "pinned": "pinned",
+   "seen": {
+    "off": 0.749136350610905,
+    "n": 32,
+    "road": 594
+   }
+  }
+ },
+ "webgpu": {
+  "off": {
+   "backend": "webgpu",
+   "tier": "low",
+   "state": "drive",
+   "workMedian": 3,
+   "workP95": 5.8999999994412065,
+   "map": null,
+   "pinned": "pinned",
+   "seen": null
+  },
+  "on": {
+   "backend": "webgpu",
+   "tier": "low",
+   "state": "drive",
+   "workMedian": 3,
+   "workP95": 6.199999999254942,
+   "map": {
+    "frames": 300,
+    "msPerFrame": 0.11233333335878948
+   },
+   "pinned": "pinned",
+   "seen": {
+    "off": 0.749136350610905,
+    "n": 32,
+    "road": 533
+   }
+  },
+  "busy": {
+   "backend": "webgpu",
+   "tier": "low",
+   "state": "drive",
+   "workMedian": 3.599999999627471,
+   "workP95": 7.5,
+   "map": {
+    "frames": 300,
+    "msPerFrame": 0.07833333333954215
+   },
+   "pinned": "pinned",
+   "seen": {
+    "off": 0.749136350610905,
+    "n": 32,
+    "road": 533
+   }
+  }
+ }
+}
