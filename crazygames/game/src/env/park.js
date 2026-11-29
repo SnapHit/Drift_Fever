@@ -145,11 +145,12 @@ export function buildPark(THREE, ground, o) {
     }
   }
   if (G.trap) {
-    const T = G.trap, R2 = K.RUNWAY, rgb = rgbOf(K.PAINT.trap), h = T.lane / 2, x1 = T.x + R2.run_on;
-    for (const sz of [-1, 1]) for (let x = T.from; x < x1; x += R2.dash[0] + R2.dash[1]) stroke(x, T.z + sz * h, Math.min(x1, x + R2.dash[0]), T.z + sz * h, K.PAINT_W, rgb, 'trap');
-    for (let k = 0; k < R2.bars; k++) stroke(T.from + 2 + k * 1.6, T.z - h + 1, T.from + 2 + k * 1.6, T.z + h - 1, K.PAINT_W * 1.4, rgb, 'trap');
-    for (const d of R2.chevrons) for (const sz of [-1, 1]) stroke(T.x - d - 3, T.z + sz * 4.5, T.x - d + 1.5, T.z, K.PAINT_W * 1.2, rgb, 'trap');
-    stroke(T.x, T.z - T.gap / 2, T.x, T.z + T.gap / 2, K.PAINT_W * 2.2, rgb, 'trap');
+    /* the runway runs north (-z) from T.from to the trap at T.z and on past it */
+    const T = G.trap, R2 = K.RUNWAY, rgb = rgbOf(K.PAINT.trap), h = T.lane / 2, z1 = T.z - R2.run_on;
+    for (const sx of [-1, 1]) for (let z = T.from; z > z1; z -= R2.dash[0] + R2.dash[1]) stroke(T.x + sx * h, z, T.x + sx * h, Math.max(z1, z - R2.dash[0]), K.PAINT_W, rgb, 'trap');
+    for (let k = 0; k < R2.bars; k++) stroke(T.x - h + 1, T.from - 2 - k * 1.6, T.x + h - 1, T.from - 2 - k * 1.6, K.PAINT_W * 1.4, rgb, 'trap');
+    for (const d of R2.chevrons) for (const sx of [-1, 1]) stroke(T.x + sx * 4.5, T.z + d + 3, T.x, T.z + d - 1.5, K.PAINT_W * 1.2, rgb, 'trap');
+    stroke(T.x - T.gap / 2, T.z, T.x + T.gap / 2, T.z, K.PAINT_W * 2.2, rgb, 'trap');
   }
   const paintGeo = keep(new THREE.BufferGeometry());
   paintGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -241,7 +242,7 @@ export function buildPark(THREE, ground, o) {
     const face = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: true })), side = keep(new THREE.MeshLambertMaterial({ color: K.PILLAR_FOOT, transparent: true }));
     face.color.setScalar(K.BAND_GAIN[preset.name] || 0.95);
     const beam = new THREE.Mesh(keep(new THREE.BoxGeometry(len, K.BEAM[0], K.BEAM[1])), [side, side, side, side, face, face]);
-    beam.position.set(T.x, T.h - K.BEAM[0] / 2, T.z); beam.rotation.y = Math.PI / 2;
+    beam.position.set(T.x, T.h - K.BEAM[0] / 2, T.z);   // across the runway, east to west
     beam.castShadow = true; beam.name = 'park:beam'; beam.renderOrder = 2; group.add(beam);
     bands.push({ place, mat: face, gain: K.BAND_GAIN[preset.name] || 0.95 }); info.bands++;
     for (const s of solids) if (s.place === place) s.mats.push(face, side);
@@ -279,7 +280,7 @@ export function buildPark(THREE, ground, o) {
     for (const g of G.gates) pools.push({ x: g.x, z: g.z, r: K.POOL.lamp * 1.4 });
     for (let i = 0; i < S.n; i += 2) pools.push({ x: S.x[i], z: S.z, r: K.POOL.lamp * 1.3 });
     if (G.ring) pools.push({ x: G.ring.x, z: G.ring.z, r: G.ring.out + 4 });
-    if (G.trap) { const T = G.trap; pools.push({ x: T.x, z: T.z, r: K.POOL.lamp * 1.4 }); for (let x = T.from + 20; x < T.x - 20; x += 60) pools.push({ x, z: T.z, r: K.POOL.lamp * 1.2 }); }
+    if (G.trap) { const T = G.trap; pools.push({ x: T.x, z: T.z, r: K.POOL.lamp * 1.4 }); for (let z = T.from - 20; z > T.z + 20; z -= 55) pools.push({ x: T.x, z, r: K.POOL.lamp * 1.2 }); }
     const pp = [], uv = [];
     for (const p of pools) { const y = K.POOL.lift; for (const [u, w] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { pp.push(p.x + (u * 2 - 1) * p.r, y, p.z + (w * 2 - 1) * p.r); uv.push(u, w); } }
     const geo = keep(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));

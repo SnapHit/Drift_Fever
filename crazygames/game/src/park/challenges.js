@@ -245,7 +245,7 @@ export function createParkJudge(ground) {
     if (st.gateT > 0) { st.gateT -= STEP; if (st.gateT <= 0) st.value.gate = 0; }
     /* ---- the speed trap (the park twice the size): the speed through its line, any way ---- */
     if (G.trap) {
-      const T = G.trap, u = c.x - T.x, v = c.z - T.z, side = u > 0 ? 1 : -1, was = st.trapSide;
+      const T = G.trap, u = c.z - T.z, v = c.x - T.x, side = u > 0 ? 1 : -1, was = st.trapSide;   // the runway runs north and south: the line is across it, at T.z
       st.trapSide = side;
       if (was && side !== was && Math.abs(v) <= T.gap / 2) {
         if (alive) visit('trap');

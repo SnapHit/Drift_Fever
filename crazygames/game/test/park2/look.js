@@ -14,7 +14,7 @@ if (what === 'plan' || what === 'all') {
     const F = window.__feel, sc = F.scene, cam = sc.camera, R = window.__hands, T = sc.THREE;
     document.getElementById('ui').style.visibility = 'hidden';
     sc.scene.fog.near = 5000; sc.scene.fog.far = 9000;
-    cam.fov = 46; cam.aspect = 1200 / 860; cam.near = 1; cam.far = 2000; cam.position.set(62, 380, 0.01); cam.up.set(0, 0, -1); cam.lookAt(62, 0, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = 46; cam.aspect = 1200 / 860; cam.near = 1; cam.far = 2000; cam.position.set(62, 380, -45.01); cam.up.set(0, 0, -1); cam.lookAt(62, 0, -45); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     sc.render();
     const v = new T.Vector3(), px = p => { v.set(p.x, 0, p.z).project(cam); return [Math.round((v.x * 0.5 + 0.5) * 1200), Math.round((-v.y * 0.5 + 0.5) * 860)]; };
     const L = R.lines, sets = { donut: L.donut(2), eight: L.eight(3), slalom: L.slalom(5.5, 4), wall: L.wall(1.2), gate: L.gate(true, { off: -3, lead: 16, dir: -1 }).path, open: L.open(1.5), tour: L.tour(), ring: L.ring(1.2), trap: L.trap() };

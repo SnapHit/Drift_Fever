@@ -31,10 +31,10 @@ export function ring(rec, g, C, K) {
 export function trapPasses(rec, g) {
   const T = g.park.trap, out = [];
   for (let i = 1; i < rec.length; i++) {
-    const u0 = rec[i - 1][X] - T.x, u1 = rec[i][X] - T.x;
+    const u0 = rec[i - 1][Z] - T.z, u1 = rec[i][Z] - T.z;   // the runway runs north and south, the trap's line across it
     if ((u0 > 0) === (u1 > 0)) continue;
-    const t = u0 / (u0 - u1), z = rec[i - 1][Z] + (rec[i][Z] - rec[i - 1][Z]) * t;
-    if (Math.abs(z - T.z) > T.gap / 2) continue;
+    const t = u0 / (u0 - u1), x = rec[i - 1][X] + (rec[i][X] - rec[i - 1][X]) * t;
+    if (Math.abs(x - T.x) > T.gap / 2) continue;
     out.push({ i, kmh: Math.hypot(rec[i][X] - rec[i - 1][X], rec[i][Z] - rec[i - 1][Z]) / STEP * 3.6 });
   }
   return out;

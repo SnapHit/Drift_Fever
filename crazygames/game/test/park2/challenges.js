@@ -13,7 +13,7 @@
 
    Known answers, each of which can fail:
      - a cone of the big loop knocked starts its count again;
-     - leaving the loop's lane (the line drawn wide, outside its edge)
+     - out of the loop's lane (the line drawn inside its cones)
        counts nothing;
      - the trap's speed made again from the positions agrees, and a
        crossing outside the piers is not a crossing.
@@ -95,17 +95,17 @@ if (part === 'ring') {
   const zeroAfter = knocks.every(i => rs[Math.min(rs.length - 1, i)] <= 1);
   out.known = { knock: { cones: through.d.cones, knocks: knocks.length, best: through.d.best.ring, zeroAfter } };
   P.say(knocks.length >= 1 && zeroAfter, 'known answer: a cone of the loop knocked starts the count again: driven on the cones\' circle the car knocks ' + through.d.cones + ' cones and the count is at most 1 on each knocking step (best ' + through.d.best.ring + ')');
-  /* 2. outside the lane counts nothing: the loop driven 8 m outside its painted edge */
-  const wide = await go('ring', 'round the loop outside its edge', { line: 'ring', args: [2, ground.park.ring.out + 8], seconds: 80 }, false);
-  out.known.wide = { best: wide.d.best.ring, again: wide.re.ring, sliding: wide.d.best.slide };
-  P.say(wide.d.best.ring === 0 && wide.re.ring === 0 && wide.d.best.slide > 100, 'known answer: outside the lane counts nothing: two laps sliding (' + wide.d.best.slide.toFixed(0) + ' m of slide) 8 m outside the edge count ' + wide.d.best.ring + ' (made again ' + wide.re.ring + ')');
+  /* 2. outside the lane counts nothing: two laps sliding inside the ring of cones */
+  const inner = await go('ring', 'round the loop inside its cones', { line: 'ring', args: [2, ground.park.ring.r - 7], seconds: 80 }, false);
+  out.known.inside = { best: inner.d.best.ring, again: inner.re.ring, sliding: inner.d.best.slide, cones: inner.d.cones };
+  P.say(inner.d.best.ring === 0 && inner.re.ring === 0 && inner.d.best.slide > 100, 'known answer: outside the lane counts nothing: two laps (' + inner.d.best.slide.toFixed(0) + ' m of slide) inside the cones count ' + inner.d.best.ring + ' (made again ' + inner.re.ring + ')');
   /* 3. a crossing of the trap's line outside the piers is not a crossing: the runway driven 22 m north of its middle */
   const off = await go('trap', 'past the trap, outside its piers', { line: 'trap', args: [], seconds: 60, tail: 1, meddle: null }, false);
   out.known.trap = { judge: off.d.best.trap, again: off.re.trap };
   P.say(close('trap', off.d.best.trap, off.re.trap) && off.d.best.trap > 100, 'known answer: the trap\'s speed made again from the positions agrees: ' + off.d.best.trap.toFixed(1) + ' against ' + off.re.trap.toFixed(1) + ' km/h');
-  const recs = off.d.rec.map(r => r.slice()); for (const r of recs) r[N.Z] -= 22;
+  const recs = off.d.rec.map(r => r.slice()); for (const r of recs) r[N.X] -= 22;
   const moved = N2.trapPasses(recs, ground);
-  P.say(moved.length === 0, 'known answer: the same drive 22 m north (outside the piers) crosses the trap ' + moved.length + ' times');
+  P.say(moved.length === 0, 'known answer: the same drive 22 m west (outside the piers) crosses the trap ' + moved.length + ' times');
 }
 out.errors = pg.errors.slice(0, 5);
 P.say(pg.errors.length === 0, 'no page errors: ' + pg.errors.length + (pg.errors.length ? ' (' + pg.errors[0] + ')' : ''));
