@@ -12,8 +12,8 @@
      projected) and the player's car are never under it;
    - its marks are where the cars are, read back from the picture: the
      white arrow, the rival's orange dot and the ghost's blue dot found
-     by colour in a screenshot of the map, against where the map says
-     the cars are, within MARK_TOL pixels.
+     by colour in a screenshot of the map, each within 12 px of where the
+     map says that car is, their centre within MARK_TOL pixels of it.
    Known answer: the map moved over the score is caught.
 
    node game/test/newplay/map.js [--no-known]   writes review/newplay/map.json and map-<size>-<career|park>.png */
@@ -78,7 +78,9 @@ async function sideRun(known) {
       /* a ghost for career track 1: a scripted run, ended where it is */
       await page.evaluate(() => { const L = window.__loop, F = window.__feel; F.draw = false; L.action('play-career', '0'); L.skipCountdown(); });
       await R.runFrames(page, 2);
-      await page.evaluate(() => { const F = window.__feel; F.setDriver({ drift: '*' }); });
+      await page.evaluate(() => { window.__feel.inject = { steer: 0, throttle: 0, brake: 0, handbrake: 1 }; });   // held on the line for 3 s first, so the ghost runs well behind the run that races it and its dot is never under the player's arrow
+      await R.runFrames(page, 180);
+      await page.evaluate(() => { const F = window.__feel; F.inject = null; F.setDriver({ drift: null }); });
       await R.runFrames(page, 900);
       await page.evaluate(() => { window.__feel.setDriver(null); window.__loop.finishNow(); window.__loop.action('title'); });
       out[size] = {};
@@ -97,19 +99,21 @@ async function sideRun(known) {
         if (look.map && !known) {
           const clip = { x: Math.floor(look.map.l), y: Math.floor(look.map.t), width: Math.ceil(look.map.r - look.map.l), height: Math.ceil(look.map.b - look.map.t) };
           if (m === 'career' || m === 'park') await page.screenshot({ path: path.join(N.dir, 'map-' + size + '-' + m + '.png') });
-          found = await page.evaluate(async ({ clip, png }) => {
+          found = await page.evaluate(async ({ clip, png, want }) => {
             const img = new Image(); img.src = 'data:image/png;base64,' + png; await img.decode();
             const c = document.createElement('canvas'); c.width = clip.width; c.height = clip.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0);   // the screenshot is of the clip already
             const d = x.getImageData(0, 0, clip.width, clip.height).data, acc = { player: [0, 0, 0], rival: [0, 0, 0], ghost: [0, 0, 0] };
             for (let y = 0; y < clip.height; y++) for (let i = 0; i < clip.width; i++) {
               const o = (y * clip.width + i) * 4, r = d[o], g = d[o + 1], b = d[o + 2];
               const k = r >= 245 && g >= 245 && b >= 245 ? 'player' : r > 200 && g > 70 && g < 150 && b < 110 ? 'rival' : b > 225 && r > 140 && r < 200 && g > 160 && g < 215 ? 'ghost' : null;
-              if (k) { acc[k][0] += i; acc[k][1] += y; acc[k][2]++; }
+              /* each mark's colour looked for within WIN px of where the map says it is (other HUD in that colour can sit under the map, a rival's name tag among it) */
+              const w = k && want[k], WIN = 12;
+              if (k && w && Math.abs(clip.x + i - w.x) <= WIN && Math.abs(clip.y + y - w.y) <= WIN) { acc[k][0] += i; acc[k][1] += y; acc[k][2]++; }
             }
             const out = {};
             for (const k of Object.keys(acc)) out[k] = acc[k][2] >= 3 ? { x: clip.x + acc[k][0] / acc[k][2], y: clip.y + acc[k][1] / acc[k][2], n: acc[k][2] } : null;
             return out;
-          }, { clip, png: (await page.screenshot({ clip })).toString('base64') });
+          }, { clip, png: (await page.screenshot({ clip })).toString('base64'), want: look.marks });
         }
         await page.evaluate(() => { const o = document.getElementById('onboard'); if (o) o.style.visibility = ''; document.querySelectorAll('#callouts, #parktip, #missions').forEach(e => { e.style.visibility = ''; }); const e = document.getElementById('map'); e.style.right = ''; e.style.top = ''; window.__feel.inject = null; window.__feel.setDriver(null); });
         out[size][m] = { started: st, ...look, found };
