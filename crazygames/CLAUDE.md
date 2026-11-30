@@ -1420,3 +1420,29 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `start/check.js`. `SUBMISSION.md`'s mobile controls are the slider,
   GO and BRAKE. Running in its own session: `briefs/PARK-2.md`, the park
   twice the area and filled, and the loan about 30 per cent faster.
+- 30 November 2026, **the park twice the size and a faster loan,
+  merged behind `?park=2`** (`briefs/PARK-2.md`,
+  `review/park2/REPORT.md`, probes in `game/test/park2/`), by the
+  author's word. The park is 425 by 290 m (2.05 times), the eight places
+  and the start where they were, 90 m added north and 125 m east, with
+  two new challenges in `LOOP.PARK`: the big loop (`ring`, 16 cones
+  round a pillar dead ahead of the start beyond the cones, counted
+  passed outside one way in one chain: 4, 16, 40) and the speed trap
+  (`trap`, a runway up the east side: 150, 190, 225 km/h). The tour
+  counts 8 places; 30 levels pay 9,390. The loan is about 1.3 times
+  quicker in a straight line (`NEWPLAY.LOAN.FAST`, `park/loan.js`:
+  ACCEL x1.22, TOP_SPEED x1.33, DRAG x0.77): 0 to 100 km/h 1.50 s (was
+  1.96), top 282 km/h (was 216); a held steer is still capped by round
+  2's cruise, so corners are unchanged. Ten scripted newcomers on the
+  slider and pedals do no worse than in `main`'s loan (put backs 1, worst
+  3 against 4; levels 4 against 3). Save keys `ring` and `trap` are kept
+  whatever the switch. Without the switch the park and the loan are
+  `main`'s byte for byte. Rerun by the reviewer before the merge:
+  `park/same.js`, `controls/easy.js`, `look/switch.js`, `start/boot.js`,
+  `newplay/reverse.js`, `park2/speed.js`, `saves.js`, `layout.js`,
+  `map.js`. Open: the WebGPU first frame read later than `main`'s in 2
+  of 3 runs in the sandbox (WebGL 2 level); slalom gold not reached in
+  the loan; a level won readout at 390 px reaches under the list button
+  (`ui/hud.js`, as on `main`). `SUBMISSION.md` still says 24
+  challenges, right until the switch is the default. For his phone, in
+  a private tab: driftfever.com/?park=2.
