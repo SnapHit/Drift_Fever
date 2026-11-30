@@ -182,7 +182,7 @@ export const TUNE = {
     FOV_SPEED:          0.5,     // degrees per m/s (was 0.35; more sense of speed)
     BOOST_FOV:          10,      // degrees more while boosting, eased in and out
     BOOST_FOV_TIME:     0.25,    // s for the boost field of view to ease
-    SPEED_RUMBLE:       0.012,   // m of look target rumble per m/s above RUMBLE_FROM, for a sense of speed
+    SPEED_RUMBLE:       0,       // m of look target rumble per m/s above RUMBLE_FROM; 0 since 30 November 2026, by the author's word ("get rid of the shaking when the car gets fast"): at 0.012 the faster loan's 78 m/s swung the aim 3 to 4.5 degrees, up to 2.7 in one frame (game/test/camera/speed-shake.js). The field of view and the streaks still carry the speed; a hit still shakes (SHAKE)
     RUMBLE_FROM:        30,      // m/s
     PORTRAIT_DISTANCE:  1.05,    // multiplier on the distance in portrait
     PORTRAIT_HEIGHT:    1.25,    // and on the height
