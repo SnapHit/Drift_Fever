@@ -1,0 +1,11 @@
+PASS drew on webgpu
+INFO low dusk: the park's first frames ask for 61 new pipelines with the switch against main's 60 (1.6 and 2.1 ms in the calls)
+PASS drew on webgpu
+INFO low night: the park's first frames ask for 68 new pipelines with the switch against main's 67 (1.6 and 1.3 ms in the calls)
+PASS drew on webgpu
+INFO high dusk: the park's first frames ask for 63 new pipelines with the switch against main's 62 (5.1 and 1.7 ms in the calls)
+PASS drew on webgpu
+INFO high night: the park's first frames ask for 72 new pipelines with the switch against main's 71 (1.8 and 15.9 ms in the calls)
+PASS known answer: a wireframe material added to the park is counted: 62 against 61: CAUGHT
+all passed
+FIN

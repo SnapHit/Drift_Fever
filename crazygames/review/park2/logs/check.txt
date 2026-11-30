@@ -1,0 +1,28 @@
+PASS phone: an empty save boots on the title, no run started: state title, first daily rivals park garage lab
+PASS phone: the main button is start here, first in the list, and the only main one: CAREER start here · track 1 of 24
+PASS phone: every title button is inside the frame and at least 36 px high: all 10
+PASS phone: every row of the menu runs from edge to edge: 1 2 2 1
+PASS phone: one click on it is the countdown of career track 1 with the prompts: {"state":"countdown","mode":"career","index":0,"onboard":true}
+PASS phone-wide: an empty save boots on the title, no run started: state title, first daily rivals park garage lab
+PASS phone-wide: the main button is start here, first in the list, and the only main one: CAREER start here · track 1 of 24
+PASS phone-wide: every title button is inside the frame and at least 36 px high: all 10
+PASS phone-wide: every row of the menu runs from edge to edge: 3 3
+PASS phone-wide: one click on it is the countdown of career track 1 with the prompts: {"state":"countdown","mode":"career","index":0,"onboard":true}
+PASS desktop: an empty save boots on the title, no run started: state title, first daily rivals park garage lab
+PASS desktop: the main button is start here, first in the list, and the only main one: CAREER start here · track 1 of 24
+PASS desktop: every title button is inside the frame and at least 36 px high: all 10
+PASS desktop: every row of the menu runs from edge to edge: 2 2 2
+PASS desktop: one click on it is the countdown of career track 1 with the prompts: {"state":"countdown","mode":"career","index":0,"onboard":true}
+PASS the three prompts, once done, are remembered and do not come again: shown steer clean drift chain brake, saved true, prompts on the next run false
+PASS known answer: start here stays until a career run is finished: no career run finished yet, button true
+PASS a new player who picks the stunt park first gets the prompts there: {"state":"free","onboard":true}
+PASS in the park SKIP does not sit on the list button: {"skip":[144,188],"list":[90,134],"clear":true,"inside":true}
+PASS the park teaches all three and it is remembered: {"saved":true,"how":{"steer":"done","drift":"done","brake":"timeout"}}
+PASS a new player who picks the daily first gets the prompts there: {"state":"countdown","onboard":true}
+PASS known answer: after a career run there is no start here, the daily is the main button, and runs carry no prompts: daily, prompts false
+PASS frame: an empty save boots on the title, no run started: state title, first daily rivals park garage lab
+PASS frame: the main button is start here, first in the list, and the only main one: CAREER start here · track 1 of 24
+PASS frame: every title button is inside the frame and at least 36 px high: all 10
+PASS frame: every row of the menu runs from edge to edge: 3 3
+PASS frame: one click on it is the countdown of career track 1 with the prompts: {"state":"countdown","mode":"career","index":0,"onboard":true}
+all passed

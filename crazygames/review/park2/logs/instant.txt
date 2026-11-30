@@ -1,0 +1,11 @@
+PASS webgl2: every load drew on webgl2 (0 did not)
+PASS webgl2: the first 3D frame at 1697 ms with ?start=park&map=1&pads=2&park=2 against main's 1700 (medians of 9; main 1527 to 1949, this branch 1608 to 2051); main's title painted at null ms, this branch's first paint is its first 3D frame
+PASS webgl2: nothing fetched before the first tap that main does not fetch (none; main 88 addresses) but the game's own new code, in the initial download: /src/park/loan.js
+PASS known answer, webgl2: a page told to spend 2 s more before its first frame reads as later: 3636 ms against 1697 (CAUGHT)
+PASS known answer, webgl2: a request added before the first tap is caught (/assets/brand/snaphit-lockup.svg?extra=1)
+PASS webgpu: every load drew on webgpu (0 did not)
+FAIL webgpu: the first 3D frame at 4125 ms with ?start=park&map=1&pads=2&park=2 against main's 3148 (medians of 9; main 2404 to 5475, this branch 2056 to 4676); main's title painted at null ms, this branch's first paint is its first 3D frame
+PASS webgpu: nothing fetched before the first tap that main does not fetch (none; main 88 addresses) but the game's own new code, in the initial download: /src/park/loan.js
+PASS known answer, webgpu: a page told to spend 2 s more before its first frame reads as later: 7796 ms against 4125 (CAUGHT)
+PASS known answer, webgpu: a request added before the first tap is caught (/assets/brand/snaphit-lockup.svg?extra=1)
+1 failed
