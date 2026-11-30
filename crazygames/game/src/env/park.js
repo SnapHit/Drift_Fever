@@ -20,6 +20,7 @@
    No image files: the letters are drawn on canvases. Every number of
    taste is in PARK_LOOK. */
 import { buildProps } from './props.js';
+import { LOOP } from '../tune.js';
 
 export const PARK_LOOK = {
   SLAB:        0x565864,
@@ -40,7 +41,7 @@ export const PARK_LOOK = {
   WALL_TOP:    0x8a4a22,
   PAINT_W:     0.34,         // m, the width of a painted line
   PAINT_Y:     0.03,
-  PAINT:       { donut: 0x19d8ff, eight: 0xff2d8a, slalom: 0xffd34d, wall: 0xff8a3c, gate: 0x9be31c, start: 0xe8e4d8 },
+  PAINT:       { donut: 0x19d8ff, eight: 0xff2d8a, slalom: 0xffd34d, wall: 0xff8a3c, gate: 0x9be31c, start: 0xe8e4d8, ring: 0xb07cff, trap: 0xff5a5a },   // ring and trap: the park twice the size (briefs/PARK-2.md, ?park=2), in colours no other place uses
   PAINT_GAIN:  { dusk: 0.8, dawn: 0.8, night: 0.95, rain: 0.85 },   // unlit paint: how bright under each time of day
   BAND_GAIN:   { dusk: 0.95, dawn: 0.95, night: 1.0, rain: 0.95 },
   WON_DIM:     0.3,          // a place whose gold is won: its band and its paint at this share
@@ -50,11 +51,14 @@ export const PARK_LOOK = {
   LAMP_HEAD:   [0, 7.95, -1.2],
   POOL:        { lamp: 16, place: 34, gain: { night: 0.05, rain: 0.03 }, colour: [1.0, 0.78, 0.5], lift: 0.045 },
   FLARE:       { size: 0.75, colour: [1.5, 1.17, 0.75], alpha: { night: 0.9, rain: 0.6 }, range: 320 },
-  NAMES:       { donut: 'DONUTS', eight: 'EIGHT', 'gate-a': 'GATE', 'gate-b': 'NARROW', wall: 'WALL RIDE', slalom: 'SLALOM' },
+  NAMES:       { donut: 'DONUTS', eight: 'EIGHT', 'gate-a': 'GATE', 'gate-b': 'NARROW', wall: 'WALL RIDE', slalom: 'SLALOM', ring: 'BIG LOOP', trap: 'SPEED TRAP' },
+  /* the park twice the size's paint: the big loop's lane and the runway */
+  RUNWAY:      { dash: [6, 6], bars: 5, chevrons: [40, 70, 100], run_on: 30 },   // m of edge line and gap, the start's bars, chevrons at these m before the trap, and paint carried on past it
+  RING_ARROWS: 8,            // arrows round the loop's lane, pointing the way round (either way counts; the arrows only say it goes round)
 };
 
 /* which challenge a place's band belongs to, for the dimming */
-const CHALLENGE_OF = { donut: 'donut', eight: 'eight', 'gate-a': 'gate', 'gate-b': 'gate', wall: 'wall', slalom: 'slalom' };
+const CHALLENGE_OF = { donut: 'donut', eight: 'eight', 'gate-a': 'gate', 'gate-b': 'gate', wall: 'wall', slalom: 'slalom', ring: 'ring', trap: 'trap' };
 const paintOf = place => PARK_LOOK.PAINT[place.startsWith('gate') ? 'gate' : place];
 
 /* a band of letters: the name twice round, in the place's colour on dark */
@@ -89,7 +93,7 @@ export function buildPark(THREE, ground, o) {
   /* ---- paint: quads on the ground, one mesh, unlit so it reads under any light ---- */
   const pos = [], col = [], tag = [];   // tag: which place each vertex belongs to, for the dimming
   const c3 = new THREE.Color();
-  const places = ['bay', 'start', 'donut', 'eight', 'slalom', 'wall', 'gate'];
+  const places = ['bay', 'start', 'donut', 'eight', 'slalom', 'wall', 'gate', 'ring', 'trap'];
   function quad(p0, p1, p2, p3, rgb, place) { for (const p of [p0, p1, p2, p0, p2, p3]) { pos.push(p[0], K.PAINT_Y, p[1]); col.push(rgb[0], rgb[1], rgb[2]); tag.push(places.indexOf(place)); } }
   const rgbOf = hex => { c3.setHex(hex); return [c3.r, c3.g, c3.b]; };
   function stroke(x0, z0, x1, z1, w, rgb, place) {
@@ -130,6 +134,26 @@ export function buildPark(THREE, ground, o) {
       stroke(bx - ax * 1.7, bz - az * 1.7, tx, tz, K.PAINT_W, rgb, 'gate'); stroke(bx + ax * 1.7, bz + az * 1.7, tx, tz, K.PAINT_W, rgb, 'gate');
     }
   }
+  /* the park twice the size: the big loop's lane (a line just outside the cones, the lane's outer edge dashed, arrows round it) and the runway (its edges, bars at its start, chevrons into the trap and the trap's line) */
+  if (G.ring) {
+    const Rg = G.ring, rgb = rgbOf(K.PAINT.ring), mid = (Rg.r + LOOP.PARK.RING_IN + Rg.out) / 2;
+    ring(Rg.x, Rg.z, Rg.r + LOOP.PARK.RING_IN, K.PAINT_W, rgb, 'ring');
+    ring(Rg.x, Rg.z, Rg.out, K.PAINT_W * 1.3, rgb, 'ring', undefined, undefined, true);
+    for (let k = 0; k < K.RING_ARROWS; k++) {
+      const a = (k + 0.5) / K.RING_ARROWS * Math.PI * 2, tx = -Math.sin(a), tz = Math.cos(a), px = Rg.x + Math.cos(a) * mid, pz = Rg.z + Math.sin(a) * mid, rx = Math.cos(a), rz = Math.sin(a);
+      for (const s2 of [-1, 1]) stroke(px - tx * 2.2 + rx * s2 * 2.4, pz - tz * 2.2 + rz * s2 * 2.4, px + tx * 1.2, pz + tz * 1.2, K.PAINT_W * 1.2, rgb, 'ring');
+    }
+  }
+  if (G.trap) {
+    /* the runway runs north (-z) from T.from to the trap at T.z and on past it */
+    const T = G.trap, R2 = K.RUNWAY, rgb = rgbOf(K.PAINT.trap), h = T.lane / 2, z1 = T.z - R2.run_on;
+    for (const sx of [-1, 1]) for (let z = T.from; z > z1; z -= R2.dash[0] + R2.dash[1]) stroke(T.x + sx * h, z, T.x + sx * h, Math.max(z1, z - R2.dash[0]), K.PAINT_W, rgb, 'trap');
+    for (let k = 0; k < R2.bars; k++) stroke(T.x - h + 1, T.from - 2 - k * 1.6, T.x + h - 1, T.from - 2 - k * 1.6, K.PAINT_W * 1.4, rgb, 'trap');
+    for (const d of R2.chevrons) for (const sx of [-1, 1]) stroke(T.x + sx * 4.5, T.z + d + 3, T.x, T.z + d - 1.5, K.PAINT_W * 1.2, rgb, 'trap');
+    stroke(T.x - T.gap / 2, T.z, T.x + T.gap / 2, T.z, K.PAINT_W * 2.2, rgb, 'trap');
+  }
+  /* the park twice the size's solids stand on a dark foot painted round their base (main's pillars have a foot of their own) */
+  for (const q of G.solids) if (q.place === 'ring' || q.place === 'trap') { const rgb = rgbOf(K.PILLAR_FOOT); for (let k = 0; k < 4; k++) ring(q.x, q.z, q.r + 0.35 + k * 0.5, 0.55, rgb, 'bay'); }
   const paintGeo = keep(new THREE.BufferGeometry());
   paintGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   const base = new Float32Array(col), colours = new THREE.Float32BufferAttribute(col, 3);
@@ -191,6 +215,7 @@ export function buildPark(THREE, ground, o) {
     return mat;
   }
   for (const s of G.solids) {
+    if (s.place === 'ring' || s.place === 'trap') continue;   // the park twice the size's own: built below, one mesh a place
     const body = keep(new THREE.MeshLambertMaterial({ color: K.PILLAR, transparent: true })), foot = keep(new THREE.MeshLambertMaterial({ color: K.PILLAR_FOOT, transparent: true }));
     const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(s.r, s.r, s.h - K.FOOT_H, 20)), body);
     m.position.set(s.x, K.FOOT_H + (s.h - K.FOOT_H) / 2, s.z); m.castShadow = true; m.receiveShadow = true; m.name = 'park:pillar'; m.renderOrder = 2; group.add(m);
@@ -198,9 +223,37 @@ export function buildPark(THREE, ground, o) {
     f.position.set(s.x, K.FOOT_H / 2, s.z); f.castShadow = true; f.name = 'park:pillar'; f.renderOrder = 2; group.add(f);
     const mats = [body, foot];
     /* the donut pillar and the eight's two carry their name; a gate's name is on its beam */
-    if (!s.place.startsWith('gate')) mats.push(band(s.place, s.x, s.h - K.BAND_H / 2 - 0.25, s.z, s.r + K.BAND_OUT, K.BAND_H));
+    if (!s.place.startsWith('gate') && s.place !== 'trap') mats.push(band(s.place, s.x, s.h - K.BAND_H / 2 - 0.25, s.z, s.r + K.BAND_OUT, K.BAND_H));
     solids.push({ id: s.id, x: s.x, z: s.z, r: s.r, h: s.h, place: s.place, opacity: 1, mats });
   }
+  /* THE PARK TWICE THE SIZE'S SOLIDS (briefs/PARK-2.md): the big loop's
+     pillar and the speed trap's two piers, each place one mesh in the
+     pillars' own material (so the first frame compiles nothing main's
+     park does not: game/test/park2/pipelines.js), and their dark feet
+     painted on the ground in the paint's one mesh, so each place adds
+     one draw call where main's pieces take two a solid: on WebGPU the
+     submission grows with the draw calls (game/test/park2/cost.js). A
+     place's solids fade together. */
+  const merged = place => {
+    const list = G.solids.filter(q => q.place === place);
+    if (!list.length) return null;
+    const pos = [], nor = [], uvs = [];
+    for (const q of list) {
+      const g = new THREE.CylinderGeometry(q.r, q.r, q.h, 20).toNonIndexed(), P = g.attributes.position.array, Nn = g.attributes.normal.array, Uv = g.attributes.uv.array;
+      for (let i = 0; i < P.length; i += 3) { pos.push(P[i] + q.x, P[i + 1] + q.h / 2, P[i + 2] + q.z); nor.push(Nn[i], Nn[i + 1], Nn[i + 2]); }
+      for (let i = 0; i < Uv.length; i++) uvs.push(Uv[i]);
+      g.dispose();
+    }
+    const geo = keep(new THREE.BufferGeometry());
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    const mat = keep(new THREE.MeshLambertMaterial({ color: K.PILLAR, transparent: true }));
+    const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; m.name = 'park:pillar'; m.renderOrder = 2; group.add(m);
+    const mats = [mat];
+    for (const q of list) solids.push({ id: q.id, x: q.x, z: q.z, r: q.r, h: q.h, place: q.place, opacity: 1, mats, shared: place });
+    return mats;
+  };
+  if (G.ring) { const mats = merged('ring'), q = G.solids.find(o => o.place === 'ring'); mats.push(band('ring', q.x, q.h - K.BAND_H / 2 - 0.25, q.z, q.r + K.BAND_OUT, K.BAND_H)); }
+  if (G.trap) merged('trap');
   /* the gates' beams, lettered both sides, fading with their piers */
   for (const g of G.gates) {
     const place = 'gate-' + g.id, len = g.gap + 4 * g.piers.length, tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place)));
@@ -212,6 +265,18 @@ export function buildPark(THREE, ground, o) {
     beam.castShadow = true; beam.name = 'park:beam'; beam.renderOrder = 2; group.add(beam);
     bands.push({ place, mat: face, gain: K.BAND_GAIN[preset.name] || 0.95 }); info.bands++;
     for (const s of solids) if (s.place === place) s.mats.push(face, side);
+  }
+  /* the speed trap's beam (the park twice the size), lettered, one material all round (one draw call), fading with its piers */
+  if (G.trap) {
+    const T = G.trap, place = 'trap', len = T.gap + 4 * T.piers.length, tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place)));
+    tex.repeat.set(1 / 2, 1);
+    const face = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: true }));
+    face.color.setScalar(K.BAND_GAIN[preset.name] || 0.95);
+    const beam = new THREE.Mesh(keep(new THREE.BoxGeometry(len, K.BEAM[0], K.BEAM[1])), face);
+    beam.position.set(T.x, T.h - K.BEAM[0] / 2, T.z);   // across the runway, east to west
+    beam.castShadow = true; beam.name = 'park:beam'; beam.renderOrder = 2; group.add(beam);
+    bands.push({ place, mat: face, gain: K.BAND_GAIN[preset.name] || 0.95 }); info.bands++;
+    const sm = solids.find(q => q.place === place); if (sm) sm.mats.push(face);
   }
   /* a slim pole with a band where a place has no pillar: one on each tip of the long wall, one behind the middle of the cone line */
   function pole(place, x, z, y0) {
@@ -245,6 +310,8 @@ export function buildPark(THREE, ground, o) {
     pools.push({ x: G.donut.x, z: G.donut.z, r: K.POOL.place }, { x: E.a.x, z: E.a.z, r: K.POOL.place }, { x: E.b.x, z: E.b.z, r: K.POOL.place }, { x: G.wall.x, z: G.wall.z, r: K.POOL.place }, { x: ground.start.x, z: ground.start.z, r: K.POOL.lamp * 1.3 });
     for (const g of G.gates) pools.push({ x: g.x, z: g.z, r: K.POOL.lamp * 1.4 });
     for (let i = 0; i < S.n; i += 2) pools.push({ x: S.x[i], z: S.z, r: K.POOL.lamp * 1.3 });
+    if (G.ring) pools.push({ x: G.ring.x, z: G.ring.z, r: G.ring.out + 4 });
+    if (G.trap) { const T = G.trap; pools.push({ x: T.x, z: T.z, r: K.POOL.lamp * 1.4 }); for (let z = T.from - 20; z > T.z + 20; z -= 55) pools.push({ x: T.x, z, r: K.POOL.lamp * 1.2 }); }
     const pp = [], uv = [];
     for (const p of pools) { const y = K.POOL.lift; for (const [u, w] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { pp.push(p.x + (u * 2 - 1) * p.r, y, p.z + (w * 2 - 1) * p.r); uv.push(u, w); } }
     const geo = keep(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
@@ -259,6 +326,7 @@ export function buildPark(THREE, ground, o) {
 
   /* ---- per frame: a solid between the camera and the car fades ---- */
   let fadeOn = true;
+  const sharedPlaces = [...new Set(solids.filter(q => q.shared).map(q => q.shared))];
   function update(dt, camera, pose) {
     const F = K.FADE, cx = camera.position.x, cy = camera.position.y, cz = camera.position.z, px = pose.x, py = (pose.y || 0) + 0.7, pz = pose.z;
     const dx = px - cx, dz = pz - cz, l2 = dx * dx + dz * dz || 1;
@@ -274,9 +342,11 @@ export function buildPark(THREE, ground, o) {
       if (s.opacity !== want) {
         const k = dt > 0 ? Math.min(1, dt / F.time) : 1;
         s.opacity += (want - s.opacity) * k; if (Math.abs(s.opacity - want) < 0.01) s.opacity = want;
-        for (const m of s.mats) m.opacity = s.opacity;
+        if (!s.shared) for (const m of s.mats) m.opacity = s.opacity;
       }
     }
+    /* a place built as one mesh (the park twice the size's) fades with whichever of its solids is most in the way */
+    if (sharedPlaces.length) for (const place of sharedPlaces) { let o = 1, mats = null; for (const q of solids) if (q.shared === place) { o = Math.min(o, q.opacity); mats = q.mats; } if (mats) for (const m of mats) m.opacity = o; }
   }
   /* the flares on the lamps and the pillars' tops, through the show's glows */
   function flares(glows, camera) {

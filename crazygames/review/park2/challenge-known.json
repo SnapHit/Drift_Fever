@@ -1,0 +1,137 @@
+{
+ "part": "known",
+ "drives": [
+  {
+   "id": "ring",
+   "label": "round the loop on the cones' own circle",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "ring",
+   "args": [
+    1.5,
+    30
+   ],
+   "seconds": 22.7,
+   "judge": 2,
+   "again": 2,
+   "agree": true,
+   "level": 0,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 14,
+   "paid": 380,
+   "steps": 2719,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 0,
+    "wall": 0,
+    "gate": 0,
+    "slide": 181.5,
+    "chain": 4779,
+    "tour": 1,
+    "ring": 2,
+    "trap": 0
+   }
+  },
+  {
+   "id": "ring",
+   "label": "round the loop inside its cones",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "ring",
+   "args": [
+    2,
+    23
+   ],
+   "seconds": 24.4,
+   "judge": 1,
+   "again": 1,
+   "agree": true,
+   "level": 0,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 3,
+   "paid": 0,
+   "steps": 2927,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 0,
+    "wall": 0,
+    "gate": 0,
+    "slide": 172.1,
+    "chain": 5422,
+    "tour": 1,
+    "ring": 1,
+    "trap": 0
+   }
+  },
+  {
+   "id": "trap",
+   "label": "past the trap, outside its piers",
+   "car": "driftbuild",
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   },
+   "line": "trap",
+   "args": [],
+   "seconds": 17.7,
+   "judge": 174.3,
+   "again": 174.3,
+   "agree": true,
+   "level": 1,
+   "guard": 0,
+   "hits": 0,
+   "hardHits": 0,
+   "cones": 0,
+   "paid": 80,
+   "steps": 2121,
+   "all": {
+    "donut": 0,
+    "eight": 0,
+    "slalom": 0,
+    "wall": 0,
+    "gate": 0,
+    "slide": 106.5,
+    "chain": 540,
+    "tour": 0,
+    "ring": 0,
+    "trap": 174.3
+   }
+  }
+ ],
+ "reach": {},
+ "known": {
+  "knock": {
+   "cones": 14,
+   "knocks": 14,
+   "best": 2,
+   "zeroAfter": true
+  },
+  "inside": {
+   "best": 1,
+   "again": 1,
+   "sliding": 172.07641726977195,
+   "cones": 3,
+   "grewInside": false
+  },
+  "trap": {
+   "judge": 174.31377399922766,
+   "again": 174.31377399922548
+  }
+ },
+ "errors": []
+}

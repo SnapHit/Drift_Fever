@@ -1,0 +1,5 @@
+FAIL low tier, dusk, webgpu: draw calls 69 to 78 (x1.13), triangles 125793 to 147687 (x1.174), work 2.5 to 2.9 ms (x1.16; p90 4.9 and 5.4; physics 0.1 and 0.1; submitted in 2 and 2.4; by browser 2.6, 2.5 and 2.8, 3.1; slide at the end 50, 51, 50, 51 degrees): work within 10 per cent
+PASS low tier, night, webgpu: draw calls 70 to 79 (x1.129), triangles 126581 to 149051 (x1.178), work 3 to 3 ms (x1; p90 6.7 and 5.5; physics 0.1 and 0.1; submitted in 2.3 and 2.3; by browser 2.6, 3.6 and 3.3, 2.7; slide at the end 50, 51, 50, 51 degrees): work within 10 per cent
+INFO high tier, night, webgpu: draw calls 76 to 86 (x1.132), triangles 381916 to 448732 (x1.175), work 3.2 to 3.5 ms (x1.094; p90 6.2 and 6.8; physics 0.1 and 0.1; submitted in 2.5 and 2.7; by browser 3.4, 3.1 and 3.8, 3.3; slide at the end 50, 51, 50, 51 degrees)
+PASS known answer: the park twice the size with 500 extra meshes draws 579 calls against 70 and works 6.5 ms against 3: CAUGHT
+1 failed

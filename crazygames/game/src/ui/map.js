@@ -30,6 +30,8 @@ export const MAP = {
   CHECK_PX:     3,                           // px thick
   CHECK_LEN:    1.6,                         // times the road's drawn width each side of the centre line
   DPR_MAX:      2,                           // the canvases' pixel ratio at most
+  RUNWAY_PX:    2,                           // px, the park twice the size's runway at least (briefs/PARK-2.md)
+  RUNWAY_ALPHA: 0.55,                        // and how strongly it is drawn, under the places' amber
 };
 
 export function createMap(root) {
@@ -74,6 +76,9 @@ export function createMap(root) {
       const W = g.park.wall; bctx.lineWidth = Math.max(2, W.half * 2 * fit.k);
       bctx.beginPath(); for (let k = 0; k <= 24; k++) { const a = W.a0 + (W.a1 - W.a0) * k / 24, x = W.x + Math.cos(a) * W.r, z = W.z + Math.sin(a) * W.r; if (k) bctx.lineTo(fit.x(x), fit.z(z)); else bctx.moveTo(fit.x(x), fit.z(z)); } bctx.stroke();
       for (const c of g.cones || []) { bctx.beginPath(); bctx.arc(fit.x(c.x), fit.z(c.z), 1.3, 0, Math.PI * 2); bctx.fill(); }
+      /* the park twice the size (briefs/PARK-2.md, ?park=2): the runway up to the speed trap and a little past it (the big loop shows as its cones round its pillar) */
+      const T = g.park.trap;
+      if (T) { bctx.lineWidth = Math.max(MAP.RUNWAY_PX, T.lane * fit.k * 0.5); bctx.globalAlpha = MAP.RUNWAY_ALPHA; bctx.beginPath(); bctx.moveTo(fit.x(T.x), fit.z(T.from)); bctx.lineTo(fit.x(T.x), fit.z(T.z - 20)); bctx.stroke(); bctx.globalAlpha = 1; }
     } else {
       /* a track: the road along its centre line, closed for a circuit */
       const C = g.centre;

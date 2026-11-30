@@ -1,0 +1,10 @@
+PASS race low dawn: main (13246d4) and this branch with ?look=1, 640x360: 0 pixels differ (the frame is a picture, not blank: brightness 5th to 95th centile spans 0.82)
+PASS race low dusk: main (13246d4) and this branch with ?look=1, 640x360: 0 pixels differ (the frame is a picture, not blank: brightness 5th to 95th centile spans 0.76)
+PASS race low night: main (13246d4) and this branch with ?look=1, 640x360: 0 pixels differ (the frame is a picture, not blank: brightness 5th to 95th centile spans 0.59)
+PASS race high dawn: main (13246d4) and this branch with ?look=1, 640x360: 0 pixels differ (the frame is a picture, not blank: brightness 5th to 95th centile spans 0.72)
+PASS race high dusk: main (13246d4) and this branch with ?look=1, 640x360: 0 pixels differ (the frame is a picture, not blank: brightness 5th to 95th centile spans 0.69)
+PASS race high night: main (13246d4) and this branch with ?look=1, 640x360: 0 pixels differ (the frame is a picture, not blank: brightness 5th to 95th centile spans 0.56)
+PASS title high: main (13246d4) and this branch with ?look=1, 640x360: 0 pixels differ (the frame is a picture, not blank: brightness 5th to 95th centile spans 0.80)
+PASS garage high: main (13246d4) and this branch with ?look=1, 640x360: 0 pixels differ (the frame is a picture, not blank: brightness 5th to 95th centile spans 0.79)
+PASS known answer: one pixel of "race low dawn" changed by one level: 1 pixel caught
+all passed

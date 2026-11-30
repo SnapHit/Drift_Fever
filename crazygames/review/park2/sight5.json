@@ -1,0 +1,1375 @@
+{
+ "K": {
+  "LETTERS": 7,
+  "READ_FOG": 0.8,
+  "READ_S": 0.3,
+  "TOP": 0.12,
+  "BOTTOM": 0.8,
+  "SIDE": 0.04
+ },
+ "runs": 10,
+ "res": {
+  "two-dusk": {
+   "least": 4,
+   "counts": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "rows": [
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 144,
+     "at": [
+      7,
+      -54
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 124,
+     "at": [
+      6,
+      -37
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 99,
+     "at": [
+      12,
+      -47
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 126,
+     "at": [
+      6,
+      -39
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 105,
+     "at": [
+      10,
+      -41
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 97,
+     "at": [
+      12,
+      -48
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 128,
+     "at": [
+      -5,
+      -35
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 101,
+     "at": [
+      11,
+      -46
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 108,
+     "at": [
+      -10,
+      -50
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 99,
+     "at": [
+      -12,
+      -45
+     ],
+     "errors": []
+    }
+   ]
+  },
+  "two-night": {
+   "least": 4,
+   "counts": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "rows": [
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 144,
+     "at": [
+      7,
+      -54
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 124,
+     "at": [
+      6,
+      -37
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 99,
+     "at": [
+      12,
+      -47
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 126,
+     "at": [
+      6,
+      -39
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 105,
+     "at": [
+      10,
+      -41
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 97,
+     "at": [
+      12,
+      -48
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 128,
+     "at": [
+      -5,
+      -35
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 101,
+     "at": [
+      11,
+      -46
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 108,
+     "at": [
+      -10,
+      -50
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 99,
+     "at": [
+      -12,
+      -45
+     ],
+     "errors": []
+    }
+   ]
+  },
+  "two-dawn": {
+   "least": 4,
+   "counts": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "rows": [
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 144,
+     "at": [
+      7,
+      -54
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 124,
+     "at": [
+      6,
+      -37
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 99,
+     "at": [
+      12,
+      -47
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 126,
+     "at": [
+      6,
+      -39
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 105,
+     "at": [
+      10,
+      -41
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 97,
+     "at": [
+      12,
+      -48
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 128,
+     "at": [
+      -5,
+      -35
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 101,
+     "at": [
+      11,
+      -46
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 108,
+     "at": [
+      -10,
+      -50
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "ring",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "ring": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 99,
+     "at": [
+      -12,
+      -45
+     ],
+     "errors": []
+    }
+   ]
+  },
+  "main-dusk": {
+   "least": 3,
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "rows": [
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 118,
+     "at": [
+      -4,
+      -31
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 116,
+     "at": [
+      -3,
+      -18
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 88,
+     "at": [
+      -8,
+      -28
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 116,
+     "at": [
+      -3,
+      -20
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 95,
+     "at": [
+      7,
+      -23
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 86,
+     "at": [
+      9,
+      -29
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 143,
+     "at": [
+      0,
+      -19
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 90,
+     "at": [
+      -7,
+      -27
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 97,
+     "at": [
+      6,
+      -30
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 89,
+     "at": [
+      -8,
+      -27
+     ],
+     "errors": []
+    }
+   ]
+  },
+  "main-night": {
+   "least": 3,
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "rows": [
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 118,
+     "at": [
+      -4,
+      -31
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 116,
+     "at": [
+      -3,
+      -18
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 88,
+     "at": [
+      -8,
+      -28
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 116,
+     "at": [
+      -3,
+      -20
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 95,
+     "at": [
+      7,
+      -23
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 86,
+     "at": [
+      9,
+      -29
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 143,
+     "at": [
+      0,
+      -19
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 90,
+     "at": [
+      -7,
+      -27
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 97,
+     "at": [
+      6,
+      -30
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 89,
+     "at": [
+      -8,
+      -27
+     ],
+     "errors": []
+    }
+   ]
+  },
+  "main-dawn": {
+   "least": 3,
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "rows": [
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 118,
+     "at": [
+      -4,
+      -31
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 116,
+     "at": [
+      -3,
+      -18
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 88,
+     "at": [
+      -8,
+      -28
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 116,
+     "at": [
+      -3,
+      -20
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 95,
+     "at": [
+      7,
+      -23
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 86,
+     "at": [
+      9,
+      -29
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 143,
+     "at": [
+      0,
+      -19
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 90,
+     "at": [
+      -7,
+      -27
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 97,
+     "at": [
+      6,
+      -30
+     ],
+     "errors": []
+    },
+    {
+     "read": [
+      "gate",
+      "donut",
+      "slalom"
+     ],
+     "firstAt": {
+      "gate": 0.13,
+      "donut": 0.28,
+      "slalom": 0.28
+     },
+     "speed": 89,
+     "at": [
+      -8,
+      -27
+     ],
+     "errors": []
+    }
+   ]
+  },
+  "known-dusk": {
+   "least": 0,
+   "counts": [
+    0,
+    0,
+    0
+   ],
+   "rows": [
+    {
+     "read": [],
+     "firstAt": {},
+     "speed": 0,
+     "at": [
+      0,
+      80
+     ],
+     "errors": []
+    },
+    {
+     "read": [],
+     "firstAt": {},
+     "speed": 0,
+     "at": [
+      0,
+      80
+     ],
+     "errors": []
+    },
+    {
+     "read": [],
+     "firstAt": {},
+     "speed": 0,
+     "at": [
+      0,
+      80
+     ],
+     "errors": []
+    }
+   ]
+  },
+  "known-night": {
+   "least": 0,
+   "counts": [
+    0,
+    0,
+    0
+   ],
+   "rows": [
+    {
+     "read": [],
+     "firstAt": {},
+     "speed": 0,
+     "at": [
+      0,
+      80
+     ],
+     "errors": []
+    },
+    {
+     "read": [],
+     "firstAt": {},
+     "speed": 0,
+     "at": [
+      0,
+      80
+     ],
+     "errors": []
+    },
+    {
+     "read": [],
+     "firstAt": {},
+     "speed": 0,
+     "at": [
+      0,
+      80
+     ],
+     "errors": []
+    }
+   ]
+  },
+  "known-dawn": {
+   "least": 0,
+   "counts": [
+    0,
+    0,
+    0
+   ],
+   "rows": [
+    {
+     "read": [],
+     "firstAt": {},
+     "speed": 0,
+     "at": [
+      0,
+      80
+     ],
+     "errors": []
+    },
+    {
+     "read": [],
+     "firstAt": {},
+     "speed": 0,
+     "at": [
+      0,
+      80
+     ],
+     "errors": []
+    },
+    {
+     "read": [],
+     "firstAt": {},
+     "speed": 0,
+     "at": [
+      0,
+      80
+     ],
+     "errors": []
+    }
+   ]
+  }
+ }
+}

@@ -364,6 +364,10 @@ export const NEWPLAY = {
     up:    { power: 3, grip: 3, steer: 3 },               // every upgrade step
     look:  { wheels: 'blades', glow: 'violet', smoke: 'standard' },   // tri-blade wheels and the violet underglow, as on the cover
     first: true,                                          // it drives on round 2's handling (FIRST over the car), by the author's word on 29 November 2026: as briefed, without it, ten scripted newcomers won 2 park levels in 3 minutes against the starter's 4, earned 160 coins against 530 and were put back on the road 5 times against 2; with it 4 levels, 530 coins, 1 put back (game/test/newplay/loan.js, review/newplay/loan-with-round2-handling.json)
+    /* about 30 per cent faster in a straight line, with the park twice the size (briefs/PARK-2.md, ?park=2; park/loan.js layers it over the loan's handling, never TUNE or the roster). On main's loan 0 to 100 km/h takes 1.96 s and the top speed is 216 km/h, held back by the drag (DRAG times v squared against a drive that falls to nothing at TOP_SPEED). ACCEL alone moves the launch, TOP_SPEED and DRAG together the top: 1.51 s and 281 km/h (game/test/park2/speed.js). A held steer is still capped at FIRST's HOLD_CRUISE (19 m/s), so corners are as they were and the gain shows on straights: the runway and the open floor */
+    FAST: {
+      SCALE: { ACCEL: 1.22, TOP_SPEED: 1.33, DRAG: 0.77 },
+    },
   },
   /* the touch profile of the slider and the pedals (?pads=2): the
      player's car as a run driven by the slider handles it, layered on
@@ -527,7 +531,10 @@ export const LOOP = {
       gate:   [55, 85, 110],      // km/h through a gate, sideways
       slide:  [100, 400, 1200],   // m in one unbroken slide
       chain:  [400, 2500, 10000], // points of one banked chain
-      tour:   [2, 4, 6],          // places visited in one chain
+      tour:   [2, 4, 6],          // places visited in one chain (of 6, or of 8 in the park twice the size)
+      /* the park twice the size (briefs/PARK-2.md, ?park=2): a save keeps these whatever the switch, so a level won stays won */
+      ring:   [4, 16, 40],        // cones of the big loop passed outside, one way, in one chain (16 is once round)
+      trap:   [150, 190, 225],    // km/h through the speed trap: the faster loan flat out from a standstill does 213 at the runway's 167 m and 224 at 190 (game/test/park2/challenges.js), so gold asks for a long run at it; main's loan 178 and 186, the starter 153 and 159
     },
     COINS: {
       donut:  [100, 250, 500],
@@ -538,6 +545,8 @@ export const LOOP = {
       slide:  [80, 200, 450],
       chain:  [80, 220, 450],
       tour:   [150, 380, 850],
+      ring:   [120, 320, 650],
+      trap:   [80, 220, 500],
     },
     GRACE:          0.35,    // s a slide may drop under the scoring angle and still be the same slide, for the donut and the wall ride (a flicker, not a break)
     DONUT_SHOWN:    0.25,    // turns round the pillar before the readout says DONUTS
@@ -553,6 +562,9 @@ export const LOOP = {
     TOUR_SLALOM:    8,       // m from the cone line that visits the slalom
     TOUR_WALL:      6,       // m from the long wall that visits it
     RESTAND:        45,      // m the car must be from a knocked cone, and the cone at rest, before it stands up again
+    RING_IN:        1.6,     // m outside the big loop's cones the car's centre must be to be in its lane
+    RING_GRACE:     0.5,     // s out of the loop's lane before its count starts again (a wide moment, not a lap abandoned)
+    TRAP_SHOWN:     2.2,     // s the trap's speed stays in the readout
     PRESETS:        ['dusk', 'night', 'dawn'],   // the park's time of day, the next one each visit
     WON_SHOWN:      2.6,     // s a level just won stays in the readout
     TIP_SHOWN:      6,       // s the first visit's one line stays

@@ -27,7 +27,19 @@
      slide   metres in one unbroken slide, anywhere.
      chain   the points of one banked chain, anywhere.
      tour    places visited in one chain: the donut pad, the figure
-             eight, the slalom, the long wall and the two gates.
+             eight, the slalom, the long wall and the two gates (and in
+             the park twice the size the big loop and the speed trap).
+
+   In the park twice the size (?park=2, briefs/PARK-2.md) two more:
+
+     ring    cones of the big loop passed on their outside, one way
+             round, in one chain: a cone is passed when the car, in the
+             loop's lane (outside the cones, inside its painted edge),
+             crosses the line from the loop's pillar out through it.
+             Turned back round, out of the lane for RING_GRACE, a cone
+             of the loop knocked or the chain over, and the count
+             starts again.
+     trap    the speed through the speed trap, any way and any angle.
 
    A level is reached the moment its count is, not when the slide
    ends. state.value is what each is counting now, state.best the most
@@ -37,9 +49,9 @@
    Every number is in LOOP.PARK (tune.js). */
 import { LOOP } from '../tune.js';
 import { STEP, bodyPoints } from '../physics/vehicle.js';
-import { wallGap } from './layout.js';
+import { wallGap, PARK_TWO } from './layout.js';
 
-export const CHALLENGES = [
+const CHALLENGES_ONE = [
   { id: 'donut',  name: 'Donuts',       place: 'The donut pad',     what: 'Slide right round the pillar without breaking the slide.', unit: 'turns',  label: 'DONUTS' },
   { id: 'eight',  name: 'Figure eight', place: 'The twin pillars',  what: 'Loop one pillar, cross over, loop the other, in one chain.', unit: 'links', label: 'EIGHT' },
   { id: 'slalom', name: 'Slalom',       place: 'The cone line',     what: 'Weave the cones on alternate sides in one chain. Knock none.', unit: 'cones', label: 'SLALOM' },
@@ -49,8 +61,20 @@ export const CHALLENGES = [
   { id: 'chain',  name: 'Big chain',    place: 'Anywhere',          what: 'Bank one big chain.', unit: 'points', label: 'CHAIN' },
   { id: 'tour',   name: 'Grand tour',   place: 'Everywhere',        what: 'Visit the places in one chain: pad, pillars, cones, wall and both gates.', unit: 'places', label: 'TOUR' },
 ];
+/* the park twice the size (briefs/PARK-2.md, ?park=2): two more, and the tour's line names every place */
+const TWO = [
+  { id: 'ring',   name: 'Big loop',     place: 'The cone ring',     what: 'Slide round outside the ring of cones, one way, in one chain. Knock none.', unit: 'cones', label: 'LOOP' },
+  { id: 'trap',   name: 'Speed trap',   place: 'The runway',        what: 'Hold GO down the runway and through the trap, as fast as it goes.', unit: 'km/h', label: 'TRAP' },
+];
+const TOUR_TWO = 'Visit the places in one chain: pad, pillars, cones, wall, both gates, the loop and the trap.';
+/* the challenges of a park: main's eight, or ten in the park twice the size */
+export const challengesOf = two => (two ? CHALLENGES_ONE.map(c => (c.id === 'tour' ? Object.assign({}, c, { what: TOUR_TWO }) : c)).concat(TWO) : CHALLENGES_ONE);
+/* the places the tour counts */
+export const placesOf = two => (two ? 8 : 6);
+/* the ones the game shows: the switch's */
+export const CHALLENGES = challengesOf(PARK_TWO);
 export const LEVELS = ['bronze', 'silver', 'gold'];
-export const challengeById = id => CHALLENGES.find(c => c.id === id);
+export const challengeById = id => CHALLENGES.find(c => c.id === id) || challengesOf(true).find(c => c.id === id);
 /* the level a value reaches: how many of the three targets it meets */
 export function levelOf(id, value) { const t = LOOP.PARK.TARGETS[id]; let n = 0; while (n < 3 && value >= t[n]) n++; return n; }
 /* what a challenge's levels pay, and all of them together */
@@ -61,14 +85,14 @@ export function parkTally(won) { let n = 0; for (const c of CHALLENGES) n += Mat
 /* a value as the readout says it */
 export function sayValue(id, v) {
   const u = challengeById(id).unit, n = Math.floor(v);
-  return u === 'm' ? n + ' m' : u === 'km/h' ? n + ' km/h' : u === 'places' ? n + ' of 6' : String(n);
+  return u === 'm' ? n + ' m' : u === 'km/h' ? n + ' km/h' : u === 'places' ? n + ' of ' + placesOf(PARK_TWO) : String(n);
 }
 
 const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 
 export function createParkJudge(ground) {
   const G = ground.park, K = LOOP.PARK;
-  const ids = CHALLENGES.map(c => c.id);
+  const ids = challengesOf(!!G.two).map(c => c.id);
   const zero = () => { const o = {}; for (const id of ids) o[id] = 0; return o; };
   const st = {
     value: zero(), best: zero(), level: zero(),
@@ -84,6 +108,7 @@ export function createParkJudge(ground) {
     gateT: 0, gateSide: [0, 0],
     visited: {}, tourT: 0,
     drift: 0,
+    ringSector: null, ringDir: 0, ringOff: 0, ringKnocked: 0, trapSide: 0, trapT: 0,
   };
   const pts = new Float64Array(12);
   const E = G.eight, axisZ = E.a.z, west = E.a.x < E.b.x ? E.a : E.b, east = west === E.a ? E.b : E.a;
@@ -93,6 +118,7 @@ export function createParkJudge(ground) {
     st.events.length = 0; st.eventCount = 0; st.live.id = null; st.live.value = 0; st.live.level = 0;
     st.sliding = false; st.alive = false; st.off = 0; st.drift = 0; st.slalomAt = null; st.slalomKnocked = 0;
     endChain(); st.gateSide[0] = 0; st.gateSide[1] = 0; st.gateT = 0;
+    st.ringKnocked = 0; st.trapSide = 0; st.trapT = 0;
   }
   /* the chain is over (banked or lost), or never began: everything counted in one chain starts again */
   function endChain() {
@@ -100,6 +126,7 @@ export function createParkJudge(ground) {
     st.slalomLast = null; st.slalomDir = 0; st.slalomPending = null;
     st.visited = {}; st.tourT = 0;
     st.value.donut = 0; st.value.eight = 0; st.value.slalom = 0; st.value.wall = 0; st.value.slide = 0; st.value.tour = 0;
+    if (G.ring) { st.ringSector = null; st.ringDir = 0; st.ringOff = 0; st.value.ring = 0; }
   }
   function visit(place) { if (!st.visited[place]) { st.visited[place] = true; st.value.tour++; st.tourT = K.TOUR_SHOWN; } }
 
@@ -177,7 +204,32 @@ export function createParkJudge(ground) {
         }
         if (sliding && Math.abs(lat) <= K.TOUR_SLALOM && at >= Sl.x[0] - 5 && at <= Sl.x[Sl.n - 1] + 5) visit('slalom');
       }
+
+      /* ---- the big loop (the park twice the size) ---- */
+      if (G.ring) {
+        const Rg = G.ring, dx = c.x - Rg.x, dz = c.z - Rg.z, d = Math.hypot(dx, dz), seg = 2 * Math.PI / Rg.n;
+        let knocked = 0; for (let i = 0; i < Rg.n; i++) knocked += world.cones[Rg.first + i].knocked ? 1 : 0;
+        if (knocked > st.ringKnocked) { st.value.ring = 0; st.ringDir = 0; }   // a cone of the loop knocked: the count starts again
+        st.ringKnocked = knocked;
+        /* the sector the car is in: cone i stands at the angle i x seg, so a sector changed is a cone passed */
+        let a = Math.atan2(dz, dx); if (a < 0) a += 2 * Math.PI;
+        const k = Math.min(Rg.n - 1, Math.floor(a / seg)), inLane = d >= Rg.r + K.RING_IN && d <= Rg.out;
+        if (inLane) {
+          st.ringOff = 0;
+          if (st.ringSector !== null && k !== st.ringSector) {
+            const step = (k - st.ringSector + Rg.n) % Rg.n, dir = step === 1 ? 1 : step === Rg.n - 1 ? -1 : 0;
+            if (dir && dir === st.ringDir) st.value.ring++;
+            else if (dir) { st.value.ring = 1; st.ringDir = dir; }   // the first cone, or turned back round: a new count
+          }
+        } else {
+          st.ringOff += STEP;
+          if (st.ringOff > K.RING_GRACE) { st.value.ring = 0; st.ringDir = 0; }
+        }
+        st.ringSector = k;
+        if (sliding && inLane) visit('ring');
+      }
     }
+    if (G.ring && !alive) { let knocked = 0; for (let i = 0; i < G.ring.n; i++) knocked += world.cones[G.ring.first + i].knocked ? 1 : 0; st.ringKnocked = knocked; }
     st.slalomAt = c.x; st.slalomKnocked = world.conesKnocked;
 
     /* ---- the gates: the speed through, sideways and clean; and the tour's visit ---- */
@@ -191,6 +243,16 @@ export function createParkJudge(ground) {
       if (sliding && S.angle >= K.GATE_ANGLE && clean) { st.value.gate = c.speed * 3.6; st.gateT = K.GATE_SHOWN; }
     }
     if (st.gateT > 0) { st.gateT -= STEP; if (st.gateT <= 0) st.value.gate = 0; }
+    /* ---- the speed trap (the park twice the size): the speed through its line, any way ---- */
+    if (G.trap) {
+      const T = G.trap, u = c.z - T.z, v = c.x - T.x, side = u > 0 ? 1 : -1, was = st.trapSide;   // the runway runs north and south: the line is across it, at T.z
+      st.trapSide = side;
+      if (was && side !== was && Math.abs(v) <= T.gap / 2) {
+        if (alive) visit('trap');
+        st.value.trap = c.speed * 3.6; st.trapT = K.TRAP_SHOWN;
+      }
+      if (st.trapT > 0) { st.trapT -= STEP; if (st.trapT <= 0) st.value.trap = 0; }
+    }
     if (st.tourT > 0) st.tourT -= STEP;
 
     /* ---- the best this visit, and the levels it reaches ---- */
@@ -207,6 +269,8 @@ export function createParkJudge(ground) {
     const V = st.value;
     let id = null;
     if (V.gate > 0) id = 'gate';
+    else if (V.trap > 0) id = 'trap';
+    else if (V.ring > 0) id = 'ring';
     else if (V.donut > 0 || Math.abs(st.donutWind) >= K.DONUT_SHOWN * 2 * Math.PI) id = 'donut';
     else if (V.eight > 0) id = 'eight';
     else if (V.slalom > 0) id = 'slalom';

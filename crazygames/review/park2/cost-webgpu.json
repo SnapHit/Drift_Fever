@@ -1,0 +1,96 @@
+{
+ "backend": "webgpu",
+ "frames": 150,
+ "rounds": 2,
+ "size": "320x180",
+ "res": {
+  "low dusk": {
+   "main": {
+    "frames": 280,
+    "drawCalls": 69,
+    "triangles": 125793,
+    "workMs": 3,
+    "workP90": 5.8,
+    "physMs": 0.1,
+    "submitMs": 2.4,
+    "byBrowser": [
+     2.6,
+     3.5
+    ]
+   },
+   "two": {
+    "frames": 280,
+    "drawCalls": 70,
+    "triangles": 147805,
+    "workMs": 3.1,
+    "workP90": 5.5,
+    "physMs": 0.1,
+    "submitMs": 2.4,
+    "byBrowser": [
+     2.8,
+     3.3
+    ]
+   },
+   "ratio": {
+    "drawCalls": 1.014,
+    "triangles": 1.175,
+    "work": 1.033
+   },
+   "slidDeg": [
+    50,
+    51,
+    50,
+    51
+   ]
+  },
+  "low night": {
+   "main": {
+    "frames": 280,
+    "drawCalls": 70,
+    "triangles": 126579,
+    "workMs": 3.1,
+    "workP90": 5.7,
+    "physMs": 0.1,
+    "submitMs": 2.4,
+    "byBrowser": [
+     3.3,
+     3
+    ]
+   },
+   "two": {
+    "frames": 280,
+    "drawCalls": 71,
+    "triangles": 149225,
+    "workMs": 3.1,
+    "workP90": 5.2,
+    "physMs": 0.1,
+    "submitMs": 2.3,
+    "byBrowser": [
+     3.2,
+     2.8
+    ]
+   },
+   "ratio": {
+    "drawCalls": 1.014,
+    "triangles": 1.179,
+    "work": 1
+   },
+   "slidDeg": [
+    50,
+    51,
+    50,
+    51
+   ]
+  }
+ },
+ "known": {
+  "frames": 140,
+  "drawCalls": 571,
+  "triangles": 155221,
+  "workMs": 5.6,
+  "workP90": 9.3,
+  "physMs": 0.1,
+  "submitMs": 4.9
+ },
+ "cores": "pinned"
+}

@@ -1,0 +1,9 @@
+PASS drew on webgl2
+INFO webgl2 dusk: the park built in 12.8 ms against main's 9.7 (median of 6); meshes 32 to 36, triangles 3680 to 5872, name bands 8 to 10, lamps 0 to 0, pools 0 to 0
+PASS drew on webgl2
+INFO webgl2 night (lamps): the park built in 15.9 ms against main's 15.9 (median of 6); meshes 35 to 39, triangles 4702 to 7404, name bands 8 to 10, lamps 20 to 30, pools 31 to 46
+PASS drew on webgpu
+INFO webgpu dusk: the park built in 75 ms against main's 54.8 (median of 6); meshes 32 to 36, triangles 3680 to 5872, name bands 8 to 10, lamps 0 to 0, pools 0 to 0
+PASS drew on webgpu
+INFO webgpu night (lamps): the park built in 91.2 ms against main's 79 (median of 6); meshes 35 to 39, triangles 4702 to 7404, name bands 8 to 10, lamps 20 to 30, pools 31 to 46
+all passed

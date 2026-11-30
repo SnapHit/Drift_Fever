@@ -69,6 +69,7 @@ import { createLead } from './scoring/lead.js';
 import { createPlayer } from './rivals/players.js';
 import { runBench, BENCH } from './bench.js';
 import { createParkJudge, restandCones, challengeById, parkTally, sayValue, LEVELS } from './park/challenges.js';
+import { loanTune } from './park/loan.js';
 
 const query = new URLSearchParams(location.search);
 const MAX_STEPS = 8;              // steps per frame before time is dropped
@@ -150,7 +151,7 @@ function setGround(ground, carId, paintId, start, mine) {
   app.rival = null; app.lead = null; scene.setRival(null);
   app.park = null; hud.setPark(false);
   const own = mine || save.state.cars[carId];
-  app.world = createWorld(start ? Object.assign({}, ground, { start }) : ground, { tune: handlingFor(carId, own && own.up, app.profile, !!(mine && mine.first)) });   // the loan may drive on round 2's handling (NEWPLAY.LOAN.first)
+  app.world = createWorld(start ? Object.assign({}, ground, { start }) : ground, { tune: loanTune(handlingFor(carId, own && own.up, app.profile, !!(mine && mine.first)), mine) });   // the loan may drive on round 2's handling (NEWPLAY.LOAN.first), and faster with ?park=2 (NEWPLAY.LOAN.FAST, park/loan.js)
   box = carBox(carId);
   scene.setGround(ground);
   if (map) map.setGround(ground);
