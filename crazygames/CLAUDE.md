@@ -1446,3 +1446,15 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   (`ui/hud.js`, as on `main`). `SUBMISSION.md` still says 24
   challenges, right until the switch is the default. For his phone, in
   a private tab: driftfever.com/?park=2.
+- 30 November 2026, after the author played it ("It's good, make it
+  the default"): **the park twice the size and the faster loan are the
+  default**; `?park=1` is the park and loan before them, to the bit
+  (`?park=2` still means on). **The probes' harness asks for `park=1`**
+  unless a probe names `park` (`feel/lib.js`), as the park's lines,
+  hands and bars were made in the old park; `game/test/park2/` names it.
+  `park2/shipped.js` opens a stranger's address and lands in the new
+  park (10 challenges, 425 m) in the faster loan (known answer:
+  `?park=1` gives 8 and 300 m, caught). `SUBMISSION.md` says ten
+  challenges, 30 levels. Rerun by the reviewer: `park/same.js`,
+  `controls/easy.js`, `look/switch.js`, `start/boot.js`,
+  `newplay/reverse.js`, `park2/speed.js`, `saves.js`, `map.js`.

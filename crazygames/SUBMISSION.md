@@ -39,7 +39,7 @@ game-covers). Their portal is https://developer.crazygames.com/.
 > starter coupe to a wild drift build, power, grip and steering
 > upgrades, and wheels, underglow, paint and tyre smoke to make the car
 > your own. Then take it to the stunt park for donuts, slaloms, wall
-> rides and 24 challenges with no timer.
+> rides, a big loop of cones and a speed trap: ten challenges, 30 levels, no timer.
 >
 > A new daily track every day, a track lab that builds a circuit from
 > your settings and gives you a code to share, and a ghost of your best

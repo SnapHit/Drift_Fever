@@ -128,12 +128,12 @@ that small changes get the same answer.
   lands in the stunt park in the loaned drift build, the corner map is
   on, and touch drives on the slider, GO and BRAKE, which now reverses
   a stopped car.
-- **The park twice the size and a faster loan are in behind
-  `?park=2`** (`review/park2/REPORT.md`): 425 by 290 m with a big loop
-  of cones and a speed trap on a runway, 30 levels, and the loan about
-  1.3 times quicker in a straight line (0 to 100 in 1.5 s, 282 km/h).
-  Newcomers do no worse than in today's loan. For him to play, then
-  make it the default or not.
+- **The park twice the size and a faster loan are the default** since
+  30 November, by his word after playing them (`review/park2/REPORT.md`,
+  `?park=1` for the old ones): 425 by 290 m with a big loop of cones and
+  a speed trap on a runway, 30 levels, and the loan about 1.3 times
+  quicker in a straight line (0 to 100 in 1.5 s, 282 km/h). Newcomers
+  do no worse than in the old loan.
 - **The new player round is in behind three switches**
   (`briefs/NEW-PLAYER.md`, `review/newplay/REPORT.md`), after he shared
   the game around and had no positive feedback at all (nobody said
@@ -185,8 +185,6 @@ that small changes get the same answer.
 
 ## Decisions waiting on the author
 
-- Whether the bigger park and faster loan (`?park=2`) become the
-  default, after he plays them.
 
 - Whether every car gets round 2's handling (it changes how a bought
   car drives against the rivals, so it is a brief of its own).

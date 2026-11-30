@@ -1,5 +1,6 @@
-/* THE LOAN, FASTER (briefs/PARK-2.md priority 2, behind ?park=2 with
-   the park twice the size). The park's loan (NEWPLAY.LOAN in tune.js)
+/* THE LOAN, FASTER (briefs/PARK-2.md priority 2, with the park twice
+   the size: the default since 30 November 2026, ?park=1 for the loan
+   before it). The park's loan (NEWPLAY.LOAN in tune.js)
    drives as handlingFor builds it (physics/profile.js: the drift build
    with every upgrade, round 2's handling over it, and the pedals'
    profile on the slider), and then NEWPLAY.LOAN.FAST over that, the way

@@ -19,9 +19,10 @@
    start facing -z. Every number of the park's shape is in PARK, and of
    the park twice the size in PARK2.
 
-   THE PARK TWICE THE SIZE (briefs/PARK-2.md, 30 November 2026), behind
-   ?park=2 until the author has played it; without the switch the park
-   is main's, to the bit. It keeps the eight places where they stand
+   THE PARK TWICE THE SIZE (briefs/PARK-2.md, 30 November 2026), the
+   default since the same day by the author's word after playing it
+   ("It's good, make it the default"); ?park=1 is the park and the loan
+   before it, to the bit (?park=2 still means on). It keeps the eight places where they stand
    (so the start sees what it always saw: the gate ahead, the donut
    pillar to the left, the eight to the right) and adds 90 m to the
    north and 125 m to the east, 2.05 times the area, with two new things
@@ -33,7 +34,7 @@
    where there is no page to ask: a probe asks for it with
    stuntPark(true). */
 const query = (() => { try { return typeof location !== 'undefined' ? new URLSearchParams(location.search) : null; } catch (e) { return null; } })();
-export const PARK_TWO = !!query && query.get('park') === '2';
+export const PARK_TWO = !!query && query.get('park') !== '1';
 
 export const PARK = {
   W:            300,          // m across (the car park it replaces was 150)
