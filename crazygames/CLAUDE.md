@@ -1458,3 +1458,20 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   challenges, 30 levels. Rerun by the reviewer: `park/same.js`,
   `controls/easy.js`, `look/switch.js`, `start/boot.js`,
   `newplay/reverse.js`, `park2/speed.js`, `saves.js`, `map.js`.
+- 30 November 2026, by the author's word ("I want to get rid of the
+  shaking when the car gets fast"): **no camera shake at speed**
+  (`TUNE.CAMERA.SPEED_RUMBLE` 0, was 0.012 m per m/s over 30 m/s). In
+  the faster loan at 78 m/s it swung the aim 2.9 to 4.5 degrees peak to
+  peak, up to 2.7 in one frame, and 1.9 to 2.9 at the old loan's 60;
+  now 0 (`game/test/camera/speed-shake.js`, the chase camera alone in
+  Node; known answer: 0.012 put back, caught). Drawn only: the physics
+  and every replay are the same (`park/same.js`); `look/switch.js`'s
+  two dusk race frames differ, as the car there is over 30 m/s, and
+  match to the pixel on the commit before. The field of view and the
+  streaks still carry the speed; a hit still shakes. **Seen the same
+  day:** after this commit was pushed to a holding branch
+  (`crazygames-park-default`) and the one before it to `main`,
+  driftfever.com briefly served the holding branch's `tune.js`, then
+  `main`'s. So a push to a branch may deploy the live site for a while;
+  not confirmed, and the Worker's build settings for branches other
+  than `main` are the author's to check.
