@@ -78,6 +78,14 @@ export const TUNE = {
     HOLD_CRUISE:        0,       // m/s a held steer on grip bleeds the car down towards
     HOLD_SCRUB:         0,       // m/s^2 it bleeds at, at full steer (0: none)
     HOLD_AFTER:         0,       // s a full steer must be held before it bleeds
+    /* THE HELD TURN'S CLOCK (briefs/HELD-TURN.md, physics/vehicle.js): 0
+       here and in FIRST, so no car changes; only CARS2.CAR sets them, for
+       the paid cars on ?cars=2. With HELD_FULL set, HOLD_GRIP's cap is
+       not there at once but closes in on a driver who keeps asking for
+       more than it, as a clamp (more steer never asks for less angle) */
+    HELD_FROM:          0,       // s of asking for more than the held angle before the cap starts to close in
+    HELD_FULL:          0,       // s by which it is fully in (0: the cap at once, as round 2 has it)
+    HELD_EASE:          0,       // the clock runs back at this many times the time when the driver asks for less, or slides
     WALL_KIND:          0,       // share of the speed it met a wall with that the car keeps along the wall (0: the wall as always)
     WALL_NOSE:          0,       // degrees the nose must point into a wall before it is turned along it
     WALL_TURN:          0,       // rad/s of yaw per radian the nose is off the wall's line, while it touches
@@ -152,6 +160,7 @@ export const TUNE = {
     POWER_STEER:        0,       // degrees full countersteer takes off, and full steering into the slide adds at full throttle
     POWER_CURVE:        1,       // countersteer takes POWER_STEER times its share to this power off: under 1, the first of it does the most, so any countersteer catches a slide that none would spin
     POWER_SLIDE:        0,       // share of the rear's grip in a drift that full throttle takes away (0: none)
+    KICK_PRESSED:       0,       // 1: the kick only while DRIFT is held, not as it lets go (briefs/HELD-TURN.md; 0: as KICK_STEER always was)
     KICK_STEER:         0,       // the first minute's starter (briefs/FIRST-MINUTE.md): degrees of slide under which DRIFT with steering kicks the slide the way of the steering (0: the way the car is already slipping, as always)
   },
   /* THE ROAD'S SHAPE UNDER THE CAR (briefs/TRACKS-2.md): banked corners
