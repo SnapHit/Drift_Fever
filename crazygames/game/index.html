@@ -80,7 +80,8 @@
   .callout.lost { color: #ff5a5a; }
   /* THE CLEAN FIRST MINUTE (src/newplay.js CLEAN, 4 December 2026): one callout at a time, small, under the score and out of the road; under the points pill in a race; on a phone on its side at the bottom, between the slider and the pedals, under the car */
   body.clean #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 60px); }
-  body.clean .callout { font-size: clamp(14px, 2.2vw, 18px); letter-spacing: 0.08em; }
+  body.clean .callout { font-size: clamp(14px, 2.2vw, 18px); letter-spacing: 0.08em; animation: calm 1.5s ease-out forwards; }
+  @keyframes calm { 0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }   /* in place: rising, it met the score */
   @media (orientation: landscape) { body.clean #hud.battle #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 100px); } }
   @media (orientation: portrait) { body.clean #hud.battle #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 134px); } }
   @media (orientation: landscape) and (min-height: 501px) { body.clean #hud.inpark #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 112px); } }   /* under the park's readout */

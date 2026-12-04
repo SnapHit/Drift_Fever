@@ -9,8 +9,11 @@
    middle of the screen (the middle three fifths across, the middle
    seven tenths down) it covers. Screenshots every 3 s go to KEEP if set.
    Pass: no message ever covers the middle; only the score's own pops
-   (the live number over the car, its callouts, a banked chain flying to
-   the total) and a won level's line may, and are reported.
+   (the live number over the car, a banked chain flying to the total) and
+   the park's readout may, and are reported. The score's callouts are
+   judged on their own: one at a time, none over a piece of the HUD, and
+   none in the band where the car and the road ahead are (the middle
+   three fifths of the height).
    Known answer: the game before the clean pass (?clean=1), caught.
 
    node game/test/clean/firstminute.js   writes review/clean/firstminute.json
@@ -50,6 +53,7 @@ const PAGE = ({ seconds, shoot }) => (async () => {
       const key = id + ': ' + text.slice(0, 90);
       if (!seen[key]) seen[key] = { id, text: text.slice(0, 200), first: t, last: t, box, cover: c };
       seen[key].last = t; if (c > seen[key].cover) { seen[key].cover = c; seen[key].worstBox = box; }
+      if (/^callout /.test(id)) { const bs = seen[key].boxes = seen[key].boxes || []; if (!bs.some(q => q.x === box.x && q.y === box.y)) bs.push(box); }
       if (/^callout /.test(id)) for (const q of HUDQ) { const h = document.querySelector(q); if (!h || !visible(h)) continue; let hr = h.getBoundingClientRect(); if (q === '#total') { const rs = ['#totalN', '#totalL'].map(z => { const g = document.createRange(); g.selectNodeContents(document.querySelector(z)); return g.getBoundingClientRect(); }).filter(z => z.width); if (!rs.length) continue; const x0 = Math.min(...rs.map(z => z.left)), y0 = Math.min(...rs.map(z => z.top)); hr = { left: x0, top: y0, width: Math.max(...rs.map(z => z.right)) - x0, height: Math.max(...rs.map(z => z.bottom)) - y0 }; } if (inter(box, { x: hr.left, y: hr.top, w: hr.width, h: hr.height }) > 1) (seen[key].over = seen[key].over || {})[q] = [Math.round(hr.left), Math.round(hr.top), Math.round(hr.width), Math.round(hr.height), 'at', box.x, box.y, box.w, box.h]; }
       cover += c; now.push(id);
     }
@@ -92,7 +96,8 @@ function judge(out, label, list) {
   const res = {};
   for (const [k, r] of Object.entries(out)) {
     const msgs = r.seen.filter(m => !SCORE.test(m.id) && m.cover > 0), pops = r.seen.filter(m => SCORE.test(m.id));
-    const calls = r.seen.filter(m => /^callout /.test(m.id)), callBad = calls.filter(m => m.cover > 0 || m.over);
+    const band = b => b.y < r.vh * 0.8 && b.y + b.h > r.vh * 0.2;
+    const calls = r.seen.filter(m => /^callout /.test(m.id)), callBad = calls.filter(m => (m.boxes || [m.box]).some(band) || m.over);
     const stacked = Math.max(0, ...r.seen.filter(m => m.id === 'callouts').map(m => (m.text.match(/BIG ANGLE|LONG CHAIN|NEAR MISS|ORANGE WALL|CHAIN LOST|MISSION|\+\d+/g) || []).length));
     const worstPop = pops.reduce((a, b) => b.cover > a.cover ? b : a, { cover: 0 });
     res[k] = { msgs, worstPop, calls, callBad, stacked };
@@ -105,7 +110,7 @@ const now = await measure(Q + '&clean=2'), before = await measure(Q + '&clean=1'
 const a = judge(now, 'shipped', true), b = judge(before, 'before', false);
 for (const k of Object.keys(a)) {
   say(a[k].msgs.length === 0 && now[k].errors.length === 0, k + ', as shipped: no message over the middle in ' + SECONDS + ' s (' + (a[k].msgs.map(m => m.id + ' ' + Math.round(m.cover * 100) + '% "' + m.text.slice(0, 40) + '"').join('; ') || 'none') + '); the score\'s pops at most ' + Math.round(a[k].worstPop.cover * 100) + '%' + (a[k].worstPop.text ? ' ("' + a[k].worstPop.text.slice(0, 30) + '")' : ''));
-  say(a[k].calls.length > 0 && a[k].callBad.length === 0 && a[k].stacked <= 1, k + ', as shipped: ' + a[k].calls.length + ' callouts, one at a time (most at once ' + a[k].stacked + '), none over the middle or the HUD (' + (a[k].callBad.map(m => '"' + m.text + '" ' + Math.round(m.cover * 100) + '% ' + JSON.stringify(m.worstBox || null) + ' ' + JSON.stringify(m.over || {})).join('; ') || 'none') + ')');
+  say(a[k].calls.length > 0 && a[k].callBad.length === 0 && a[k].stacked <= 1, k + ', as shipped: ' + a[k].calls.length + ' callouts, one at a time (most at once ' + a[k].stacked + '), none over the HUD or the car and the road ahead (' + (a[k].callBad.map(m => '"' + m.text + '" ' + JSON.stringify((m.boxes || []).slice(0, 4)) + ' ' + JSON.stringify(m.over || {})).join('; ') || 'none') + ')');
   say(b[k].msgs.length > 0, 'known answer: ' + k + ' before the clean pass (?clean=1): ' + b[k].msgs.length + ' messages over the middle, up to ' + Math.round(Math.max(0, ...b[k].msgs.map(m => m.cover)) * 100) + '%: ' + (b[k].msgs.length ? 'CAUGHT' : 'MISSED'));
 }
 const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..', 'review', 'clean');
