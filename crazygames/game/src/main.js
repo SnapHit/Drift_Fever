@@ -40,7 +40,7 @@ import { createSdk } from './sdk/crazygames.js';
 import { createOnboarding, cornerAhead } from './ui/onboard.js';
 import { createTunePanel, loadSavedTune } from './ui/tune.js';
 import { createDebug } from './ui/debug.js';
-import { createSave, untouched } from './loop/save.js';
+import { createSave, untouched, parkOnly } from './loop/save.js';
 import { createProgress } from './loop/progress.js';
 import { createRace } from './scoring/race.js';
 import { fullscreenSupported, toggleFullscreen, onFullscreenChange, fullscreenIcon } from './ui/fullscreen.js';
@@ -55,7 +55,7 @@ import { createShowroom } from './garage/showroom.js';
 import { lookOf, owns, isItem, KINDS, ITEMS, priceOf } from './garage/cosmetics.js';
 import { FIRST_ON } from './first.js';
 import { CARS2_ON } from './cars2.js';
-import { START_PARK, MAP_ON, PADS_ON } from './newplay.js';
+import { START_PARK, MAP_ON, PADS_ON, CLEAN } from './newplay.js';
 import { createMap } from './ui/map.js';
 import { FX_ON } from './fx.js';
 import { createDirector } from './camera/director.js';
@@ -663,7 +663,7 @@ function startRun(spec, opts) {
   app.missions = missions ? createMissionJudge(missions, app.track, app.laps) : null;
   app.heardMissions = 0;
   /* the list over the countdown; not on the onboarding run, which teaches the core and nothing else (the missions are still judged and paid) */
-  const teach = !(opts && opts.bench) && (!!(opts && opts.onboard) || save.needsOnboarding());   // the prompts: the first run of anything, or HOW TO PLAY (never on the bench)
+  const teach = !(opts && opts.bench) && (!!(opts && opts.onboard) || ((!CLEAN || inputSource() !== 'touch') && save.needsOnboarding()));   // since 4 December 2026 (newplay.js CLEAN) never on touch, where GO, the slider and BRAKE say what they do; a keyboard or a pad still learns its keys   // the prompts: the first run of anything, or HOW TO PLAY (never on the bench)
   const listed = missions && !teach;
   const head = runHead(spec);
   hud.setMissions(listed ? missions.map((m, i) => ({ text: m.text, done: !!(save.state.missions[spec.key] || [])[i] })) : null, head);
@@ -844,10 +844,10 @@ function countCoins(delay) {
    park's time of day moves on with each visit. */
 function startFree(opts) {
   endLoan();
-  app.loan = opts && opts.loan ? NEWPLAY.LOAN : null;   // play first (briefs/NEW-PLAYER.md): the drift build, lent for this visit to the park
+  app.loan = (opts && opts.loan) || CLEAN ? NEWPLAY.LOAN : null;   // and from the menu too since 4 December 2026 (newplay.js CLEAN): never the starter in the park   // play first (briefs/NEW-PLAYER.md): the drift build, lent for this visit to the park
   chooseProfile();
   onboard.el.classList.add('park');   // SKIP sits under the park's list button
-  if (save.needsOnboarding()) onboard.start(inputSource(), app.profile.controls); else if (onboard.active) onboard.stop(false);   // a new player who picks the park first is shown the controls there
+  if ((!CLEAN || inputSource() !== 'touch') && save.needsOnboarding()) onboard.start(inputSource(), app.profile.controls); else if (onboard.active) onboard.stop(false);   // a new player who picks the park first was shown the controls there (until newplay.js CLEAN)
   app.spec = { mode: 'free', key: 'free', name: 'Stunt park' };
   app.track = freeGround(LOOP.PARK.PRESETS[app.parkVisits % LOOP.PARK.PRESETS.length]);
   app.parkVisits++;
@@ -863,7 +863,7 @@ function startFree(opts) {
   if (scene.park()) scene.park().setWon(save.state.park.won);
   resetRun();
   /* the first visit: one line on what the park is, once */
-  if (!save.state.park.seen) { hud.parkTip(app.loan ? 'The drift build, fully upgraded, on loan for the park. No timer: drive to a place and try it. Each level pays coins once.' : 'The stunt park. No timer: drive to a place and try it. Each level of each challenge pays coins once.', LOOP.PARK.TIP_SHOWN, app.loan ? 'loan' : ''); save.setParkSeen(); }
+  if (!save.state.park.seen) { if (!CLEAN) hud.parkTip(app.loan ? 'The drift build, fully upgraded, on loan for the park. No timer: drive to a place and try it. Each level pays coins once.' : 'The stunt park. No timer: drive to a place and try it. Each level of each challenge pays coins once.', LOOP.PARK.TIP_SHOWN, app.loan ? 'loan' : ''); save.setParkSeen(); }
 }
 /* the loan is for the park and ends as the player leaves it: the title then says so, once a visit, until the career's first run */
 function endLoan() { if (app.loan) { app.loan = null; app.loanDone = true; } }
@@ -883,7 +883,7 @@ function parkFrame(dt) {
       if (!paid.levels.length) continue;
       const top = paid.levels[paid.levels.length - 1], c = challengeById(ev.id);
       hud.parkWon({ id: ev.id, label: c.label, level: LEVELS[top - 1], coins: paid.coins, seconds: LOOP.PARK.WON_SHOWN });
-      hud.notice(c.name.toUpperCase() + ' ' + LEVELS[top - 1].toUpperCase() + '  +' + paid.coins, 'mission');
+      if (!CLEAN) hud.notice(c.name.toUpperCase() + ' ' + LEVELS[top - 1].toUpperCase() + '  +' + paid.coins, 'mission');   // the readout says it too (newplay.js CLEAN: once is enough)
       if (FX_ON) scene.fireworks(top);
       for (let i = 0; i < top; i++) sound.ui('star', i + 1, i * 0.22);
       sound.ui('coin', 0, top * 0.22);
@@ -1012,8 +1012,9 @@ let running = false;
    pendingAction. Only a visit bound for the title (not a track link, the
    bench or the probes' ground) draws it early. */
 let pendingAction = null;
+if (CLEAN) document.body.classList.add('clean');   // the clean first minute's placements (index.html body.clean)
 /* PLAY FIRST (briefs/NEW-PLAYER.md, ?start=park): a visitor with nothing in the save lands driving in the stunt park, no click, in the car lent for it; anyone else opens on the title */
-const playFirst = START_PARK && !devGround && query.get('bench') !== '1' && !query.has('track') && untouched(save.state);
+const playFirst = START_PARK && !devGround && query.get('bench') !== '1' && !query.has('track') && (untouched(save.state) || (CLEAN && parkOnly(save.state)));
 if (!devGround && query.get('bench') !== '1' && !query.has('track') && !playFirst) {
   try { screens.title(save.state, titleInfo()); } catch (e) { screens.hide(); }   // the title comes with the game if it cannot come sooner
 }

@@ -12,6 +12,7 @@
    lost chain breaks in two and falls. Plain DOM and CSS animations, a
    few elements a second at most. */
 import { FX_ON } from '../fx.js';
+import { CLEAN } from '../newplay.js';
 
 export const HUD_SHOW = {
   GROW:        0.12,     // the live number grows this share per multiplier step
@@ -200,6 +201,7 @@ export function createHud(root) {
     },
     /* a one line notice that rises and fades like the score's callouts */
     notice(text, kind) {
+      if (CLEAN) callouts.textContent = '';   // one at a time (newplay.js CLEAN)
       const d = document.createElement('div');
       d.className = 'callout ' + (kind || 'good');
       d.textContent = text;
@@ -250,11 +252,16 @@ export function createHud(root) {
       const fresh = Math.min(s.callouts.length, s.calloutCount - shown);
       for (let i = s.callouts.length - fresh; i < s.callouts.length; i++) {
         const c = s.callouts[i];
-        const d = document.createElement('div');
-        d.className = 'callout ' + c.kind;
-        d.textContent = c.text;
-        callouts.appendChild(d);
-        setTimeout(() => d.remove(), 1500);
+        /* THE CLEAN FIRST MINUTE (newplay.js CLEAN): a banked chain already flies to the total and a lost one already breaks and falls, so neither is said in words as well; one callout at a time, small, out of the road (index.html body.clean) */
+        const carried = CLEAN && FX_ON && ((c.kind === 'bank' && !/^(CLEAN|PACE)/.test(c.text)) || (c.kind === 'lost' && lastText));
+        if (!carried) {
+          if (CLEAN) callouts.textContent = '';
+          const d = document.createElement('div');
+          d.className = 'callout ' + c.kind;
+          d.textContent = c.text;
+          callouts.appendChild(d);
+          setTimeout(() => d.remove(), 1500);
+        }
         if (FX_ON && c.kind === 'bank' && !/^(CLEAN|PACE)/.test(c.text)) fly(c.text.split(' ')[0]);
         else if (FX_ON && c.kind === 'lost' && lastText) shatter(lastText);
       }

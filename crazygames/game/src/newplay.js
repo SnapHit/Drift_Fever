@@ -20,3 +20,22 @@ const query = (() => { try { return typeof location !== 'undefined' ? new URLSea
 export const START_PARK = !!query && query.get('start') !== 'title';
 export const MAP_ON = !!query && query.get('map') !== '0';
 export const PADS_ON = !!query && query.get('pads') !== '1';
+/* THE CLEAN FIRST MINUTE (4 December 2026), by the author's word after he
+   played the park on his phone on its side and found messages over most
+   of the middle of the screen inside 30 seconds: "the new player should
+   be dropped into a completely clean and intuitive driving experience".
+   The default; ?clean=1 is the game before it. Three things:
+   - on touch, no prompts on a new player's first run of anything (GO,
+     the slider and BRAKE explain themselves; braking finds its reverse
+     by itself); a keyboard or a gamepad still learns its keys, which
+     nothing on screen shows. No park tip for anyone. HOW TO PLAY on the
+     title still runs the prompts.
+   - one callout at a time, small, out of the road; a banked or lost chain
+     is not said in words as well as shown, nor a park level as well as
+     its readout says it (ui/hud.js, index.html body.clean).
+   - the stunt park always drives the loaned drift build (NEWPLAY.LOAN),
+     from the menu too: never the starter there.
+   - a save that has only ever driven the park (its levels and coins, no
+     run finished, nothing bought) still lands driving in the park, as a
+     first visit does (loop/save.js parkOnly). */
+export const CLEAN = !!query && query.get('clean') !== '1';
