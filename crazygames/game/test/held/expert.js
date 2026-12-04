@@ -76,6 +76,7 @@ if (isMain) {
       const line = [];
       for (const h of HANDLINGS) {
         const v = h === 'old' ? 'old' : VARIANT;
+        { const F0 = load(v); if (F0.results[id] && F0.results[id].cars[cfg.label] && F0.results[id].cars[cfg.label][h]) { line.push(h + ': kept'); continue; } }   // a run stopped part way goes on where it stopped
         const r = expert(def, cfg, h, rec, VARIANT, o), F = load(v);
         F.results[id] = F.results[id] || { rival: def.name, track: def.track, laps: rec.laps, his: { points: rec.points, seconds: +rec.seconds.toFixed(2), hash: rec.hash }, cars: {} };
         F.results[id].cars[cfg.label] = F.results[id].cars[cfg.label] || {};
