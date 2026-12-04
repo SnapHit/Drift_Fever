@@ -1,0 +1,20 @@
+PASS phone: the race HUD never shows while the game boots: 0 of 29 looks
+PASS phone: nor the touch buttons: 0 of 29 looks
+PASS phone: the title shows before the game is ready: 3 of 29 looks, first at 389 ms of the watch
+PASS phone: no page errors, on WebGPU: none, backend webgpu
+PASS phone: a press on start here before the game is ready starts career track 1 once it is: pressed with the game not ready, then state countdown
+PASS desktop: the race HUD never shows while the game boots: 0 of 25 looks
+PASS desktop: nor the touch buttons: 0 of 25 looks
+PASS desktop: the title shows before the game is ready: 2 of 25 looks, first at 393 ms of the watch
+PASS desktop: no page errors, on WebGPU: none, backend webgpu
+PASS desktop: still on the title once ready: state title
+PASS phone, as shipped from an empty profile: the wordmark shows while the game boots: 3 of 24 looks
+PASS phone: and never the title, the HUD, the touch buttons or the pedals: title 0, HUD 0, buttons 0, pedals 0 of 24
+PASS phone: then driving in the park, the wordmark gone, no page errors: state free, wordmark left false, errors none
+PASS desktop, as shipped from an empty profile: the wordmark shows while the game boots: 3 of 30 looks
+PASS desktop: and never the title, the HUD, the touch buttons or the pedals: title 0, HUD 0, buttons 0, pedals 0 of 30
+PASS desktop: then driving in the park, the wordmark gone, no page errors: state free, wordmark left false, errors none
+PASS known answer: main before play first was the default (f26a501) with ?start=park shows only the dark ground while it boots: wordmark in 0 and title in 0 of 23 looks: CAUGHT
+PASS known answer: main before the change (23cfd99) shows the HUD and the touch buttons while it boots, and no title: on the phone the HUD in 2, the touch buttons in 2 and the title in 0 of 20 looks; on the desktop the HUD in 2 of 18: CAUGHT
+all passed
+exit 0

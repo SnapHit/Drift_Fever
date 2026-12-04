@@ -1,0 +1,8 @@
+PASS no switch: every replay and live run the same to the bit as main (1892eb0): career 1, First slide 895, career 23, The vice 1678, the Kestrow race tape -; live 895, 2433 v 4497; every run Easy (easy)
+PASS controls=pro, the toggle on Easy: every replay and live run the same to the bit as main (1892eb0): career 1, First slide 895, career 23, The vice 1678, the Kestrow race tape -; live 895, 2433 v 4497; every run Easy (easy)
+PASS controls=pro, on touch: every replay and live run the same to the bit as main (1892eb0): career 1, First slide 895, career 23, The vice 1678, the Kestrow race tape -; live 895, 2433 v 4497; every run Easy (easy)
+PASS on Pro the Kestrow tape drives another player (world hash different) and the same Kestrow, to the bit (his hash same)
+PASS on Pro, the live race against Kestrow: his total 4497 and hash the same as main
+PASS known answer: this branch with the Easy assist's DRIFT_HOLD moved one per cent disagrees with main on 5 of 5 runs: CAUGHT
+all passed
+exit 0
