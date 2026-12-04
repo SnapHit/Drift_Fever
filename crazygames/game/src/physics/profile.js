@@ -12,9 +12,10 @@
    A profile is { controls: 'easy' } or { controls: 'pro', variant }, and
    a ghost records one of those, so it replays with the handling it was
    driven with (loop/ghost.js). */
-import { TUNE, PROFILES, FIRST, NEWPLAY } from '../tune.js';
+import { TUNE, PROFILES, FIRST, NEWPLAY, CARS2 } from '../tune.js';
 import { carTune } from '../garage/roster.js';
 import { FIRST_ON } from '../first.js';
+import { CARS2_ON } from '../cars2.js';
 
 export const EASY = Object.freeze({ controls: 'easy' });
 /* the slider and the pedals on touch (briefs/NEW-PLAYER.md, ?pads=2): Easy's slide, with NEWPLAY.PADS over the car */
@@ -41,6 +42,27 @@ function layer(base, X) {
    pick by play. Rivals never come here. */
 export const firstStarter = (carId, profile) => FIRST_ON && carId === 'starter' && !(profile && profile.controls === 'pro');
 
+/* Is this a paid car on round 2's handling (briefs/ALL-CARS.md,
+   ?cars=2): any car but the starter, the player's, with round 2 on, on
+   Easy or the slider and pedals. Pro keeps every car as it was, as it
+   keeps the starter. Rivals never come here. */
+export const cars2Car = (carId, profile) => CARS2_ON && FIRST_ON && carId !== 'starter' && !(profile && profile.controls === 'pro');
+/* Is the player's car on round 2's handling at all: the first minute's
+   starter, or a paid car with ?cars=2. Its ghosts are kept under first:
+   (main.js firstKey). */
+export const roundTwo = (carId, profile) => firstStarter(carId, profile) || cars2Car(carId, profile);
+
+/* Round 2's handling over a pair: FIRST, then the car's own numbers in
+   CARS2.CAR (none for the starter, whose FIRST is its own). Whatever
+   the switches say: handlingFor asks them, and the probes in Node,
+   where every switch is off, reach the handling here. */
+export function roundTwoLayer(base, carId) {
+  const t = layer(base, FIRST), X = carId !== 'starter' && CARS2.CAR[carId];
+  return X ? layer(t, X) : t;
+}
+/* the handling a car and its upgrades get on round 2's handling, on Easy: for the probes (game/test/cars2/) */
+export function roundTwoTune(carId, up) { return roundTwoLayer(carTune(carId, up), carId); }
+
 /* The variant named, or null when it is not one. */
 export function proVariant(v) { return PROFILES.PRO_VARIANTS.includes(v) ? PROFILES.PRO[v] : null; }
 
@@ -60,6 +82,10 @@ export function handlingFor(carId, up, profile, first) {
      any car asked for with first, as the park's loan is
      (briefs/NEW-PLAYER.md, NEWPLAY.LOAN.first) */
   if (firstStarter(carId, profile) || (first && FIRST_ON && !(profile && profile.controls === 'pro'))) base = layer(base, FIRST);
+  /* every paid car the player drives, with ?cars=2 (briefs/ALL-CARS.md):
+     FIRST and the car's own numbers; never the loan, which keeps FIRST
+     alone above */
+  else if (cars2Car(carId, profile)) base = roundTwoLayer(base, carId);
   /* the slider and the pedals (briefs/NEW-PLAYER.md), on any car */
   if (profile && profile.controls === 'pads') return layer(base, NEWPLAY.PADS);
   const P = profile && profile.controls === 'pro' ? proVariant(profile.variant) : null;

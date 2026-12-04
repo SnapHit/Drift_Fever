@@ -386,6 +386,27 @@ export const NEWPLAY = {
   },
 };
 
+/* EVERY CAR ON ROUND 2'S HANDLING (briefs/ALL-CARS.md, 4 December 2026,
+   behind ?cars=2, src/cars2.js): the four paid cars, as the player
+   drives them on Easy or on the slider and pedals, get FIRST's VEHICLE
+   and ASSIST over the car as the garage tunes it (its own numbers and
+   its upgrades), as the starter does, then CAR's numbers for that car
+   over that, the same way (VEHICLE sets a number, SCALE multiplies the
+   handling's own; physics/profile.js). Never TUNE, never the roster's
+   own numbers, never a rival (a rival builds his own tune and never
+   comes through handlingFor), never the park's loan (NEWPLAY.LOAN keeps
+   FIRST alone). Pro keeps every car as it was.
+   REV: each car's handling revision with the switch (garage/roster.js
+   carRev): 100 and up, so it never meets a roster revision; bump a
+   car's when its numbers here change, so its old ghosts are not raced.
+   CAR: a car's own numbers, only where a measure in game/test/cars2/
+   failed with FIRST's alone; each says what it does and what measured
+   it. */
+export const CARS2 = {
+  REV: { hatch: 101, tourer: 101, fastback: 101, driftbuild: 101 },
+  CAR: {},
+};
+
 /* What the ?tune=1 panel shows: path, label, min, max, step. */
 export const PANEL = [
   ['VEHICLE.ACCEL',          'accel m/s2',        3,   16,  0.5],
