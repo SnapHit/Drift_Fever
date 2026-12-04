@@ -83,7 +83,7 @@ export function paintById(id) { return PAINTS.find(p => p.id === id) || PAINTS[0
 export function carRev(id, profile) {
   const pro = !!(profile && profile.controls === 'pro');
   if (id === 'starter' && FIRST_ON && !pro) return FIRST.rev;   // the first minute's starter has its own on Easy (briefs/FIRST-MINUTE.md; physics/profile.js firstStarter): neither handling replays the other's ghosts
-  if (id !== 'starter' && CARS2_ON && FIRST_ON && !pro && CARS2.REV[id]) return CARS2.REV[id];   // and so does every paid car on round 2's handling (briefs/ALL-CARS.md, ?cars=2; physics/profile.js cars2Car)
+  if (id !== 'starter' && CARS2_ON && FIRST_ON && !pro && CARS2.SHIP.includes(id) && CARS2.REV[id]) return CARS2.REV[id];   // and so does every paid car on round 2's handling (briefs/ALL-CARS.md, ?cars=2; physics/profile.js cars2Car)
   return carById(id).rev || 1;
 }
 

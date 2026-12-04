@@ -119,6 +119,7 @@ async function sideRuns(cfg, side) {
   try {
     const pg = await S.R.openPage(env, F.PHONE, query, { touch: true });
     await pg.page.evaluate(RUNNER); await pg.page.evaluate(PARK);
+    if (side !== 'off') await pg.page.evaluate(async () => { await import('/src/tune.js').then(T => { for (const c of ['hatch', 'tourer', 'fastback', 'driftbuild']) if (!T.CARS2.SHIP.includes(c)) T.CARS2.SHIP.push(c); }); });   // the cars on the switch (CARS2.SHIP is empty as shipped)
     if (EXTRA) await pg.page.evaluate(async j => { const T = await import('/src/tune.js'); Object.assign(T.CARS2.CAR, j); }, JSON.parse(EXTRA));
     for (const ctx of CONTEXTS) {
       const runs = [];

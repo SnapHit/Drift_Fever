@@ -4,7 +4,8 @@
    for a bought drift build. A first visit's page as shipped (an empty
    save lands in the park in the loan), with and without ?cars=2: every
    number of the handling the loan's world reads, VEHICLE and ASSIST,
-   the same. Known answer: the loan's first taken away in the page, so
+   the same, with every paid car put in CARS2.SHIP in the page (it is
+   empty as shipped), the bought drift build included. Known answer: the loan's first taken away in the page, so
    it is handled as a bought drift build, differs with the switch
    wherever CARS2 has numbers for the drift build.
 
@@ -14,8 +15,9 @@ import { start, openPage, PORTRAIT } from '../feel/lib.js';
 import { TUNE } from '../../src/tune.js';
 
 const env = await start(), out = {};
-const READ = async ({ keys, known }) => {
+const READ = async ({ keys, known, ship }) => {
   const L = window.__loop, F = window.__feel;
+  if (ship) { await import('/src/tune.js').then(T => { for (const c of ['hatch', 'tourer', 'fastback', 'driftbuild']) if (!T.CARS2.SHIP.includes(c)) T.CARS2.SHIP.push(c); }); L.action('title'); L.startFree({ loan: true }); }   // the bought drift build on the switch, as the measures put it
   if (known) { const T = await import('/src/tune.js'); T.NEWPLAY.LOAN.first = false; L.action('title'); L.startFree({ loan: true }); }
   const t = F.world.tune, o = { state: L.app.state, loan: !!L.loan(), car: L.carShown().id, V: {}, A: {} };
   for (const k of keys.V) o.V[k] = t.VEHICLE[k];
@@ -26,7 +28,7 @@ const keys = { V: Object.keys(TUNE.VEHICLE), A: Object.keys(TUNE.ASSIST) };
 try {
   for (const [name, q, known] of [['without', '', false], ['with', 'cars=2', false], ['known', 'cars=2', true]]) {
     const pg = await openPage(env, PORTRAIT, 'first=2&pads=2&park=2&start=park' + (q ? '&' + q : ''), { touch: true });
-    out[name] = await pg.page.evaluate(READ, { keys, known });
+    out[name] = await pg.page.evaluate(READ, { keys, known, ship: !!q });
     out[name].errors = pg.errors.slice(0, 3);
     await pg.close();
   }
