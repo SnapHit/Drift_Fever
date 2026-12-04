@@ -407,22 +407,24 @@ export const NEWPLAY = {
    FIRST alone). Pro keeps every car as it was.
    SHIP: the cars the switch puts on round 2's handling. A car not in it
    is stopped: it keeps main's handling, switch or not (physics/profile.js
-   cars2Car, garage/roster.js carRev). ALL FOUR on 4 December 2026, by
-   the author's word that every build is merged and reviewed on the live
-   site: only ?cars=2 reaches them, so nobody drives them unasked. The
-   build session had left it empty, and its finding stands: with
-   the best numbers found (CAR below) every paid car failed the brief's
-   expert bar while passing the newcomers' on the career tracks, and the
-   brief says to stop such a car (review/cars2/REPORT.md). The strong
-   look-ahead driver beats Sarrow in the hatch, the full fastback and the
-   full drift build on main's handling and loses to him in all three on
-   round 2's, on Easy and on the slider, with 35 to 50 per cent fewer
-   points (the drift build loses Dovane on the slider too, and the full
-   tourer Varsk on Easy); what does it is the held turn and the kick:
-   with them taken out the full fastback and drift build beat Sarrow
-   again (expert-proposal-noheld-s7.json), but the held turn is what
-   keeps a newcomer off the walls. The probes put the cars in SHIP in
-   the page to measure the switch's working.
+   cars2Car, garage/roster.js carRev). EMPTY on this branch
+   (briefs/HELD-TURN.md, review/held/REPORT.md), as its measures
+   support: main has all four, by the author's word that every build is
+   merged and reviewed on the live site, and the reviewer decides at the
+   merge. The first attempt (crazygames-all-cars) stopped every car: the
+   strong look-ahead driver lost Sarrow in the hatch, the full fastback
+   and the full drift build to the held turn and the kick. With this
+   round's held turn (CAR below) he keeps 313 of main's 314 wins over
+   four runs of every rival in every car, on Easy and on the slider
+   (game/test/held/bar.js); what still fails: his best time slower than
+   main's own band in the plain drift build on Kestrow's track, the full
+   hatch on Tolvo's, both tourers on four tracks, and the one lost win
+   (the full hatch against Sarrow on Easy, one run of four); and the
+   newcomers' bar on Pro track 1, Legend track 5 and in the park, where
+   every car (the first attempt's too) shows more spins at a kind wall
+   than without the switch or more camera cuts than the starter. The
+   probes put the cars in SHIP in the page to measure the switch's
+   working.
    REV: each car's handling revision with the switch (garage/roster.js
    carRev): 100 and up, so it never meets a roster revision; bump a
    car's when its numbers here change, so its old ghosts are not raced.
@@ -430,7 +432,7 @@ export const NEWPLAY = {
    failed with FIRST's alone; each says what it does and what measured
    it. */
 export const CARS2 = {
-  SHIP: ['hatch', 'tourer', 'fastback', 'driftbuild'],
+  SHIP: [],
   /* 102 since 4 December 2026 (briefs/HELD-TURN.md): the held turn's clock and the pressed kick below change the handling, so ghosts recorded on the first attempt's 101 are not raced */
   REV: { hatch: 102, tourer: 102, fastback: 102, driftbuild: 102 },
   CAR: {
