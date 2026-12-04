@@ -20,8 +20,9 @@
       it: with the kept one's score made unbeatable it stays; with it
       made 0 the starter's run takes the slot (so the guard is what kept
       it).
-   CARS2.SHIP is empty as shipped (every car stopped), so the pages with
-   the switch put the four cars in it first.
+   "Without the switch" asks for ?cars=1 by name, since the switch has
+   been the default from 5 December 2026. The pages with the switch put
+   the four cars in CARS2.SHIP first, in case it is ever emptied.
    Known answer: the switch's revision put back to the roster's
    (CARS2.REV.hatch 2) races the old ghost with the switch: caught.
 
@@ -51,7 +52,7 @@ try {
     const page = await ctx.newPage(), errors = [];
     page.on('pageerror', e => errors.push(String(e).slice(0, 200)));
     await page.addInitScript('window.requestAnimationFrame = function () { return 0; }; window.cancelAnimationFrame = function () {};');
-    await page.goto(env.url + '?renderer=webgl2&controls=easy&first=2&start=title&map=0&park=2' + (q ? '&' + q : ''), { waitUntil: 'load', timeout: 120000 });
+    await page.goto(env.url + '?renderer=webgl2&controls=easy&first=2&start=title&map=0&park=2' + (q ? '&' + q : '') + (/(^|&)cars=/.test(q || '') ? '' : '&cars=1'), { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
     if (q && q.includes('cars=2')) await page.evaluate(async () => { await import('/src/tune.js').then(T => { for (const c of ['hatch', 'tourer', 'fastback', 'driftbuild']) if (!T.CARS2.SHIP.includes(c)) T.CARS2.SHIP.push(c); }); });   // every car on the switch (CARS2.SHIP is empty as shipped: the switch's working is measured with them in it)
     return { page, errors };
