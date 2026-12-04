@@ -41,7 +41,7 @@ for (const vp of SIZES) {
     /* the targets are set as a run starts, so the known answer restarts the first visit's run; the levels, not the rate, since the clean and pace pay scales with the rate */
     /* since 15 November 2026 a first visit opens on the title: its main button starts the run */
     await page.evaluate(() => window.__loop.action('first'));
-    if (known) await page.evaluate(() => { const Lp = window.__loop; Lp.LOOP.STAR_LEVELS = Lp.LOOP.STAR_LEVELS.map(k => k * 100); Lp.startRun(Lp.careerSpec(0), { onboard: true }); });
+    if (known) await page.evaluate(async () => { const Lp = window.__loop, T = await import('/src/tune.js'); Lp.LOOP.STAR_LEVELS = Lp.LOOP.STAR_LEVELS.map(k => k * 100); T.FIRST.STARS = T.FIRST.STARS.map(k => k * 100); Lp.startRun(Lp.careerSpec(0), { onboard: true }); });   // and round 2's own track 1 targets (FIRST.STARS, main.js firstTargets), which the levels never reached: the known answer missed from 23 November until 4 December 2026
     await R.runFrames(page, 90, 'return 0;');
     const head = await page.evaluate(() => { const m = document.getElementById('missions'); return { shown: !m.hidden, label: (m.querySelector('i') || {}).textContent || '', name: (m.querySelector('strong') || {}).textContent || '', state: window.__loop.app.state }; });
     const hb = await box('#missions'), tb = await box('#total'), pb = await box('#onboard .prompt'), lb = await box('#touch button[data-b="left"]'), rb = await box('#touch button[data-b="hb"]');
