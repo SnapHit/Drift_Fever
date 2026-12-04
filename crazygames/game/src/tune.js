@@ -398,7 +398,10 @@ export const NEWPLAY = {
    FIRST alone). Pro keeps every car as it was.
    SHIP: the cars the switch puts on round 2's handling. A car not in it
    is stopped: it keeps main's handling, switch or not (physics/profile.js
-   cars2Car, garage/roster.js carRev). EMPTY since 4 December 2026: with
+   cars2Car, garage/roster.js carRev). ALL FOUR on 4 December 2026, by
+   the author's word that every build is merged and reviewed on the live
+   site: only ?cars=2 reaches them, so nobody drives them unasked. The
+   build session had left it empty, and its finding stands: with
    the best numbers found (CAR below) every paid car failed the brief's
    expert bar while passing the newcomers' on the career tracks, and the
    brief says to stop such a car (review/cars2/REPORT.md). The strong
@@ -418,7 +421,7 @@ export const NEWPLAY = {
    failed with FIRST's alone; each says what it does and what measured
    it. */
 export const CARS2 = {
-  SHIP: [],
+  SHIP: ['hatch', 'tourer', 'fastback', 'driftbuild'],
   REV: { hatch: 101, tourer: 101, fastback: 101, driftbuild: 101 },
   CAR: {
     /* DRIFT_CARVE 0.9 on every paid car (measured, not shipped: SHIP above): the car's own carve (TUNE's), not

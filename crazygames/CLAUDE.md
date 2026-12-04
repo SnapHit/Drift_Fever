@@ -46,6 +46,15 @@ DESIGN.md gives, from briefs in `briefs/`.
 - Parallel sessions each work on their own branch and only in the folders
   their brief names. The reviewer merges to `main`. Never push to `main`
   from a brief's session.
+- **Every brief's branch is merged to `main`, whatever it found**, by the
+  author's word on 4 December 2026: he reviews each iteration on the
+  live site and nowhere else. The reviewer checks it first (its report,
+  its known answers, and `park/same.js`, `look/switch.js`,
+  `controls/easy.js` and `start/boot.js` without its switch), then merges
+  and pushes. Anything he has not made the default sits behind a switch
+  that only the address reaches, and the reply gives him that address,
+  so a player who does not ask never meets it. A default changes only on
+  his word.
 - `tools/build-site.js` copies everything under `game/` into `dist/`
   except `test/` folders, `*.test.js` and folders holding a `.noship`
   file; `game/later/` does not count towards the initial download.
@@ -1503,3 +1512,24 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   GO flat through the weave and passes 6 of 7; a thumb can ease off) and
   the park's WebGPU first frame (one pipeline more of 60 to 72, under
   16 ms all told; the load times' spread is the sandbox's).
+- 4 December 2026, **every car on round 2's handling, merged behind
+  `?cars=2`** (`briefs/ALL-CARS.md`, `review/cars2/REPORT.md`, probes in
+  `game/test/cars2/`), and the new rule above that every build is merged.
+  With the switch, the four paid cars on Easy and the slider get `FIRST`
+  over the car as the garage tunes it, with `DRIFT_CARVE` 0.9 each (the
+  car's own carve, `CARS2.CAR`), their own revisions (`CARS2.REV` 101,
+  `carRev`) and `first:` ghosts; a guard in `main.js` keeps a starter run
+  from overwriting a paid car's switch ghost unless it beats it. The
+  build session stopped every car (`CARS2.SHIP` empty): scripted
+  newcomers were far better in all four on the career tracks (put backs
+  to 0, camera cuts and contacts down; hard hits and spins up in the park,
+  from the kind wall's nose swing), but the strong look-ahead driver
+  turned wins into losses against Sarrow (hatch, full fastback, full
+  drift build), Dovane (full drift build, slider) and Varsk (full tourer,
+  Easy), from the held turn and the kick. **The reviewer put all four in
+  `SHIP` at the merge** under the new rule, so the author can feel it;
+  only `?cars=2` reaches them. Without the switch every car is `main`'s
+  (`park/same.js`, `controls/easy.js`, `look/switch.js` as shipped,
+  `start/boot.js`, `cars2/rivals.js`, `cars2/ghosts.js`, rerun against
+  ca04442). Running in its own session: `briefs/HELD-TURN.md`, a held
+  turn that keeps newcomers off walls and costs a good driver nothing.
