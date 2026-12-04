@@ -35,6 +35,12 @@ export const VARIANTS = {
   c15k:    merge(carve, none, clock(0.15, 0.45, 2), kickp),
   c30k:    merge(carve, none, clock(0.3, 0.6, 2), kickp),
   c05k:    merge(carve, none, clock(0.05, 0.3, 2), kickp),
+  c00k:    merge(carve, none, clock(0, 0.3, 2), kickp),
+  c05ke1:  merge(carve, none, clock(0.05, 0.3, 1), kickp),
+  c05kw2:  merge(carve, none, clock(0.05, 0.3, 2), kickp, { VEHICLE: { WALL_TURN: 2 } }),
+  c05kw15: merge(carve, none, clock(0.05, 0.3, 2), kickp, { VEHICLE: { WALL_TURN: 1.5 } }),
+  c05kk6:  merge(carve, none, clock(0.05, 0.3, 2), kickp, { VEHICLE: { WALL_KIND: 0.6 } }),
+  c05kn20: merge(carve, none, clock(0.05, 0.3, 2), kickp, { VEHICLE: { WALL_NOSE: 20 } }),
   c15ks:   merge(carve, none, clock(0.15, 0.45, 2), kickp, scrub),   // tried with HELD_SCRUB (a full steer's scrub waiting for the cap to close), since taken out of vehicle.js: worse against Sarrow
 };
 /* a variant's layer for one car: null is CARS2.CAR's own (tuneOf already layers it, through roundTwoTune) */
