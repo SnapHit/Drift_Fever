@@ -46,7 +46,7 @@ export const firstStarter = (carId, profile) => FIRST_ON && carId === 'starter' 
    ?cars=2): any car but the starter, the player's, with round 2 on, on
    Easy or the slider and pedals. Pro keeps every car as it was, as it
    keeps the starter. Rivals never come here. */
-export const cars2Car = (carId, profile) => CARS2_ON && FIRST_ON && carId !== 'starter' && !(profile && profile.controls === 'pro');
+export const cars2Car = (carId, profile) => CARS2_ON && FIRST_ON && carId !== 'starter' && !!CARS2.REV[carId] && !(profile && profile.controls === 'pro');   // a car with no revision in CARS2.REV is stopped: main's handling, switch or not
 /* Is the player's car on round 2's handling at all: the first minute's
    starter, or a paid car with ?cars=2. Its ghosts are kept under first:
    (main.js firstKey). */

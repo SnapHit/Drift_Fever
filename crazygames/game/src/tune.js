@@ -404,7 +404,24 @@ export const NEWPLAY = {
    it. */
 export const CARS2 = {
   REV: { hatch: 101, tourer: 101, fastback: 101, driftbuild: 101 },
-  CAR: {},
+  CAR: {
+    /* DRIFT_CARVE 0.9 on every paid car: the car's own carve (TUNE's), not
+       FIRST's 0.55. FIRST widened the starter's slides because a stranger's
+       slide at 17 to 19 m/s on track 1 carved inside every corner; a paid
+       car slides faster, and with FIRST's carve the strong look-ahead
+       driver, fully upgraded, lost 3 to 20 per cent of his time against
+       every rival and the full fastback, the full drift build and the full
+       tourer lost Dovane, Sarrow and Varsk (game/test/cars2/expert.js,
+       review/cars2/expert-bar-first*.json); with it his time is main's or
+       better against five of six (expert-bar-carve*.json), and the scripted
+       newcomers on the slider still meet fewer walls, are never put back
+       and see fewer camera cuts than without the switch on every career
+       track measured (newcomer.js, newcomer-carve.json) */
+    hatch:      { ASSIST: { DRIFT_CARVE: 0.9 } },
+    tourer:     { ASSIST: { DRIFT_CARVE: 0.9 } },
+    fastback:   { ASSIST: { DRIFT_CARVE: 0.9 } },
+    driftbuild: { ASSIST: { DRIFT_CARVE: 0.9 } },
+  },
 };
 
 /* What the ?tune=1 panel shows: path, label, min, max, step. */

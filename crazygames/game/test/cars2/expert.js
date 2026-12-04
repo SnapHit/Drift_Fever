@@ -37,7 +37,7 @@ const CONFIGS = arg('--configs', C.CONFIGS.map(c => c.label).join(',')).split(',
 const RIVAL_IDS = arg('--rivals', C.RIVALS.map(r => r.id).join(',')).split(',');
 const KNOWN = args.includes('--known');
 const HANDLINGS = arg('--handlings', KNOWN ? 'old,new' : 'old,new,pads').split(',');
-const SEARCH = +arg('--search', 16), RANDOM = +arg('--random', 16);
+const SEARCH = +arg('--search', 16), RANDOM = +arg('--random', 16), SEED = +arg('--seed', 0);   // --seed: other random draws, for the search's own spread
 const EXTRA = JSON.parse(arg('--extra', KNOWN ? '{"fastback":{"VEHICLE":{"HOLD_CRUISE":12}}}' : '{}'));   // per car numbers over the new handling: trials, and the known answer
 const OUT = arg('--out', KNOWN ? 'known' : null);
 
@@ -54,7 +54,7 @@ function expert(def, cfg, h, rec) {
   const tryDrive = (name, drive) => { const r = C.race(def, tune, drive, rec); const row = { name, drive, ...r }; rows.push(row); if (!best || mark(r) > mark(best)) best = row; return row; };
   for (const c of C.candidates(def.track, FITTED)) tryDrive(c.name, c.drive);
   /* random drivings, then near the best: the same random draws on every handling */
-  let rs = 1000 + def.track;
+  let rs = 1000 + def.track + SEED;
   const rnd = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647; };
   for (let k = 0; k < RANDOM; k++) { const drive = {}; for (const key of Object.keys(RANGES)) { const [a, b] = RANGES[key]; drive[key] = round(key, a + (b - a) * rnd()); } tryDrive('random ' + k, drive); }
   for (let k = 0; k < SEARCH; k++) {
@@ -68,7 +68,7 @@ function expert(def, cfg, h, rec) {
   return { best: slim(C.clean(best) ? best : null), most: slim(most), fastest: slim(fastest), clean: ok.length, tried: rows.length, bestDrive: best.drive, rows: rows.map(r => ({ name: r.name, total: r.total, seconds: r.seconds, won: r.won, margin: r.margin, ok: C.clean(r), wall: r.wallHits, respawns: r.respawns })) };
 }
 
-const out = { search: SEARCH, random: RANDOM, extra: EXTRA, handlings: HANDLINGS, results: {} };
+const out = { search: SEARCH, random: RANDOM, seed: SEED, extra: EXTRA, handlings: HANDLINGS, results: {} };
 const t0 = Date.now();
 for (const id of RIVAL_IDS) {
   const def = rivalById(id), rec = C.recordRival(def);
