@@ -146,7 +146,11 @@ that small changes get the same answer.
   He played it on 30 November and made all three the default (above).
 - Found on the way: **round 2's handling is on the starter only**, so
   every car a player buys still has the old held button and walls that
-  stop it dead. Not changed; a candidate for the next brief.
+  stop it dead. Built for all four paid cars on 4 December
+  (`briefs/ALL-CARS.md`) and merged behind `?cars=2`: far better for
+  scripted newcomers, but the strong driver loses races he used to win
+  (Sarrow, Dovane, Varsk), from the held turn and the kick. The fix is
+  `briefs/HELD-TURN.md`, running.
 - **Round 1 is in and is the default** on driftfever.com since the
   evening of 22 November, by the author's word after playing the look
   on his phone: the look (`?look=1` for the old one) and Pro controls on
@@ -186,8 +190,8 @@ that small changes get the same answer.
 ## Decisions waiting on the author
 
 
-- Whether every car gets round 2's handling (it changes how a bought
-  car drives against the rivals, so it is a brief of its own).
+- Whether every car gets round 2's handling: play `?cars=2`, now and
+  again after `briefs/HELD-TURN.md` merges.
 - Pro's rework is dropped from the plan (his word, 23 November). If
   round 5's strangers on a desktop or CrazyGames ask for throttle
   control, its starting point is in `controls/release.js`: a slide that
