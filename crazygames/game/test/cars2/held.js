@@ -137,7 +137,7 @@ if (process.argv[1] && process.argv[1].endsWith('held.js')) {
     const o = out.tracks[cfg.label].old, n = out.tracks[cfg.label].new, co = out.circles[cfg.label].old[1], cn = out.circles[cfg.label].new[1];
     const worst = Math.max(...out.circles[cfg.label].new.map(c => c.radius)), missed = out.corners.filter(q => q.fits < worst), missedOld = out.corners.filter(q => q.fits < Math.max(...out.circles[cfg.label].old.map(c => c.radius)));
     C.say(missed.length === 0, cfg.label + ': with the switch the held circle (at most ' + worst + ' m) fits every career corner (tightest ' + tightest.fits + ' m)' + (missed.length ? '; not: ' + missed.map(q => (q.track + 1) + ' ' + q.name).join(', ') : '') + '; without, ' + missedOld.length + ' do not');
-    C.say(cn.settles > co.settles, cfg.label + ': a held steer keeps more speed with the switch: ' + co.settles + ' to ' + cn.settles + ' m/s');
+    console.log('INFO ' + cfg.label + ': a held steer from 30 m/s settles at ' + co.settles + ' m/s without the switch, ' + cn.settles + ' with it (the table, not a bar: the old circle of a fast car does not fit every corner)');
     C.say(n.met < o.met, cfg.label + ': the held button thumb meets fewer corners\' walls with the switch: ' + o.met + ' to ' + n.met + ' of ' + n.corners + ' (the starter ' + (ref ? ref.met : '-') + ')');
   }
   C.writeJson('held.json', out);

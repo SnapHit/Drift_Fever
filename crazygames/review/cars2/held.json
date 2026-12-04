@@ -96,6 +96,318 @@
     }
    ]
   },
+  "hatch": {
+   "old": [
+    {
+     "from": 20,
+     "settles": 13,
+     "kmh": 47,
+     "radius": 11.4,
+     "quarter": {
+      "across": 18.5,
+      "along": 23.4,
+      "t": 1.83,
+      "v": 15.8
+     }
+    },
+    {
+     "from": 30,
+     "settles": 15.1,
+     "kmh": 54,
+     "radius": 14.5,
+     "quarter": {
+      "across": 36.3,
+      "along": 45.8,
+      "t": 2.42,
+      "v": 23.1
+     }
+    },
+    {
+     "from": 40,
+     "settles": 18,
+     "kmh": 65,
+     "radius": 13.7,
+     "quarter": {
+      "across": 12.6,
+      "along": 44.2,
+      "t": 1.27,
+      "v": 31.4
+     }
+    }
+   ],
+   "new": [
+    {
+     "from": 20,
+     "settles": 18.5,
+     "kmh": 67,
+     "radius": 22,
+     "quarter": {
+      "across": 22.1,
+      "along": 25.8,
+      "t": 2.01,
+      "v": 18.5
+     }
+    },
+    {
+     "from": 30,
+     "settles": 18.5,
+     "kmh": 67,
+     "radius": 22,
+     "quarter": {
+      "across": 23.9,
+      "along": 37.6,
+      "t": 2.27,
+      "v": 18.6
+     }
+    },
+    {
+     "from": 40,
+     "settles": 18.5,
+     "kmh": 67,
+     "radius": 22,
+     "quarter": {
+      "across": 28.3,
+      "along": 56.1,
+      "t": 2.63,
+      "v": 18.6
+     }
+    }
+   ]
+  },
+  "hatch full": {
+   "old": [
+    {
+     "from": 20,
+     "settles": 12.9,
+     "kmh": 46,
+     "radius": 10.8,
+     "quarter": {
+      "across": 16.4,
+      "along": 21.5,
+      "t": 1.69,
+      "v": 15.1
+     }
+    },
+    {
+     "from": 30,
+     "settles": 13.1,
+     "kmh": 47,
+     "radius": 10.9,
+     "quarter": {
+      "across": 33.1,
+      "along": 42.3,
+      "t": 2.23,
+      "v": 23
+     }
+    },
+    {
+     "from": 40,
+     "settles": 17.8,
+     "kmh": 64,
+     "radius": 13,
+     "quarter": {
+      "across": 13.5,
+      "along": 44.2,
+      "t": 1.27,
+      "v": 31.5
+     }
+    }
+   ],
+   "new": [
+    {
+     "from": 20,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 17.9,
+     "quarter": {
+      "across": 18,
+      "along": 21.7,
+      "t": 1.67,
+      "v": 18.4
+     }
+    },
+    {
+     "from": 30,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 17.9,
+     "quarter": {
+      "across": 20.2,
+      "along": 33.4,
+      "t": 1.93,
+      "v": 18.5
+     }
+    },
+    {
+     "from": 40,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 17.9,
+     "quarter": {
+      "across": 25.3,
+      "along": 51.7,
+      "t": 2.29,
+      "v": 18.6
+     }
+    }
+   ]
+  },
+  "tourer": {
+   "old": [
+    {
+     "from": 20,
+     "settles": 13,
+     "kmh": 47,
+     "radius": 10.8,
+     "quarter": {
+      "across": 19.2,
+      "along": 24.3,
+      "t": 1.88,
+      "v": 16.3
+     }
+    },
+    {
+     "from": 30,
+     "settles": 16.3,
+     "kmh": 59,
+     "radius": 16.5,
+     "quarter": {
+      "across": 36.6,
+      "along": 47,
+      "t": 2.47,
+      "v": 23.3
+     }
+    },
+    {
+     "from": 40,
+     "settles": 22,
+     "kmh": 79,
+     "radius": 17.9,
+     "quarter": {
+      "across": 20.8,
+      "along": 56.5,
+      "t": 1.69,
+      "v": 31.8
+     }
+    }
+   ],
+   "new": [
+    {
+     "from": 20,
+     "settles": 18.5,
+     "kmh": 67,
+     "radius": 22.7,
+     "quarter": {
+      "across": 23.3,
+      "along": 27,
+      "t": 2.12,
+      "v": 18.5
+     }
+    },
+    {
+     "from": 30,
+     "settles": 18.5,
+     "kmh": 67,
+     "radius": 22.7,
+     "quarter": {
+      "across": 25.1,
+      "along": 38.8,
+      "t": 2.38,
+      "v": 18.6
+     }
+    },
+    {
+     "from": 40,
+     "settles": 18.5,
+     "kmh": 67,
+     "radius": 22.7,
+     "quarter": {
+      "across": 29.2,
+      "along": 57.5,
+      "t": 2.74,
+      "v": 18.6
+     }
+    }
+   ]
+  },
+  "tourer full": {
+   "old": [
+    {
+     "from": 20,
+     "settles": 13,
+     "kmh": 47,
+     "radius": 10.2,
+     "quarter": {
+      "across": 17.3,
+      "along": 22.3,
+      "t": 1.74,
+      "v": 15.8
+     }
+    },
+    {
+     "from": 30,
+     "settles": 14.2,
+     "kmh": 51,
+     "radius": 11.9,
+     "quarter": {
+      "across": 33.7,
+      "along": 43.2,
+      "t": 2.27,
+      "v": 23.2
+     }
+    },
+    {
+     "from": 40,
+     "settles": 22,
+     "kmh": 79,
+     "radius": 17.2,
+     "quarter": {
+      "across": 22.6,
+      "along": 55.7,
+      "t": 1.71,
+      "v": 31.8
+     }
+    }
+   ],
+   "new": [
+    {
+     "from": 20,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 18,
+     "quarter": {
+      "across": 18.6,
+      "along": 22.3,
+      "t": 1.72,
+      "v": 18.4
+     }
+    },
+    {
+     "from": 30,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 18,
+     "quarter": {
+      "across": 20.9,
+      "along": 34.1,
+      "t": 2,
+      "v": 18.5
+     }
+    },
+    {
+     "from": 40,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 18,
+     "quarter": {
+      "across": 25.8,
+      "along": 52.7,
+      "t": 2.37,
+      "v": 18.5
+     }
+    }
+   ]
+  },
   "fastback": {
    "old": [
     {
@@ -248,6 +560,162 @@
       "along": 56.8,
       "t": 2.52,
       "v": 19
+     }
+    }
+   ]
+  },
+  "driftbuild": {
+   "old": [
+    {
+     "from": 20,
+     "settles": 13,
+     "kmh": 47,
+     "radius": 11.5,
+     "quarter": {
+      "across": 19.1,
+      "along": 23.9,
+      "t": 1.88,
+      "v": 15.9
+     }
+    },
+    {
+     "from": 30,
+     "settles": 16.1,
+     "kmh": 58,
+     "radius": 16.6,
+     "quarter": {
+      "across": 37.5,
+      "along": 46.9,
+      "t": 2.48,
+      "v": 23.5
+     }
+    },
+    {
+     "from": 40,
+     "settles": 15.9,
+     "kmh": 57,
+     "radius": 10.5,
+     "quarter": {
+      "across": 16.2,
+      "along": 50.3,
+      "t": 1.47,
+      "v": 31.5
+     }
+    }
+   ],
+   "new": [
+    {
+     "from": 20,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 21.1,
+     "quarter": {
+      "across": 21.4,
+      "along": 25.2,
+      "t": 1.96,
+      "v": 18.5
+     }
+    },
+    {
+     "from": 30,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 21.1,
+     "quarter": {
+      "across": 23.4,
+      "along": 37.1,
+      "t": 2.23,
+      "v": 18.5
+     }
+    },
+    {
+     "from": 40,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 21.1,
+     "quarter": {
+      "across": 27.7,
+      "along": 55.7,
+      "t": 2.59,
+      "v": 18.6
+     }
+    }
+   ]
+  },
+  "driftbuild full": {
+   "old": [
+    {
+     "from": 20,
+     "settles": 12.9,
+     "kmh": 47,
+     "radius": 11,
+     "quarter": {
+      "across": 17,
+      "along": 22,
+      "t": 1.74,
+      "v": 15.2
+     }
+    },
+    {
+     "from": 30,
+     "settles": 13.7,
+     "kmh": 49,
+     "radius": 11.6,
+     "quarter": {
+      "across": 34.4,
+      "along": 43.3,
+      "t": 2.28,
+      "v": 23.3
+     }
+    },
+    {
+     "from": 40,
+     "settles": 12.9,
+     "kmh": 46,
+     "radius": 7.6,
+     "quarter": {
+      "across": 18.3,
+      "along": 51,
+      "t": 1.52,
+      "v": 31.4
+     }
+    }
+   ],
+   "new": [
+    {
+     "from": 20,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 17.5,
+     "quarter": {
+      "across": 17.7,
+      "along": 21.4,
+      "t": 1.65,
+      "v": 18.4
+     }
+    },
+    {
+     "from": 30,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 17.5,
+     "quarter": {
+      "across": 19.9,
+      "along": 33,
+      "t": 1.91,
+      "v": 18.4
+     }
+    },
+    {
+     "from": 40,
+     "settles": 18.4,
+     "kmh": 66,
+     "radius": 17.5,
+     "quarter": {
+      "across": 25.2,
+      "along": 51.4,
+      "t": 2.27,
+      "v": 18.5
      }
     }
    ]
@@ -904,6 +1372,2895 @@
     ]
    }
   },
+  "hatch": {
+   "old": {
+    "met": 75,
+    "corners": 406,
+    "meanV": 27.4,
+    "seconds": 1502,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 52,
+      "meanV": 30.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 25,
+      "meanV": 28.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 6,
+      "metNames": [
+       "tight 2 r31",
+       "tightening 2 r30"
+      ],
+      "finished": true,
+      "seconds": 94.3,
+      "meanV": 27,
+      "wallHits": 11,
+      "hard": 6,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 2,
+      "metNames": [
+       "flow 4 r45",
+       "hairpin 1 r24"
+      ],
+      "finished": true,
+      "seconds": 32.3,
+      "meanV": 27.5,
+      "wallHits": 2,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 2,
+      "metNames": [
+       "double 1 r22",
+       "double 2 r23"
+      ],
+      "finished": true,
+      "seconds": 78,
+      "meanV": 26.7,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 32.3,
+      "meanV": 30,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 5,
+      "metNames": [
+       "tight 1 r26",
+       "esses 1 r30"
+      ],
+      "finished": true,
+      "seconds": 72.6,
+      "meanV": 28.9,
+      "wallHits": 8,
+      "hard": 5,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r19",
+       "flow 8 r36"
+      ],
+      "finished": true,
+      "seconds": 39.3,
+      "meanV": 26,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 6,
+      "metNames": [
+       "tight 1 r29",
+       "tight 2 r29",
+       "multi 6 r45"
+      ],
+      "finished": true,
+      "seconds": 88.7,
+      "meanV": 28.5,
+      "wallHits": 10,
+      "hard": 6,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 1,
+      "metNames": [
+       "tight 1 r27"
+      ],
+      "finished": true,
+      "seconds": 39.1,
+      "meanV": 27.3,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 5,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 84.1,
+      "meanV": 26.9,
+      "wallHits": 13,
+      "hard": 5,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r20",
+       "hairpin 2 r24"
+      ],
+      "finished": true,
+      "seconds": 47,
+      "meanV": 26.2,
+      "wallHits": 4,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 3,
+      "metNames": [
+       "tight 2 r34"
+      ],
+      "finished": true,
+      "seconds": 85,
+      "meanV": 30,
+      "wallHits": 4,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 1,
+      "metNames": [
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 46.5,
+      "meanV": 23.9,
+      "wallHits": 2,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 5,
+      "metNames": [
+       "tight 1 r34",
+       "double 1 r23"
+      ],
+      "finished": true,
+      "seconds": 81.3,
+      "meanV": 26.4,
+      "wallHits": 9,
+      "hard": 4,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 3,
+      "metNames": [
+       "tight 1 r31",
+       "tight 2 r27",
+       "chicane 7 r26"
+      ],
+      "finished": true,
+      "seconds": 49.3,
+      "meanV": 25.1,
+      "wallHits": 3,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 4,
+      "metNames": [
+       "tightening 4 r29",
+       "tightening 5 r24"
+      ],
+      "finished": true,
+      "seconds": 92.2,
+      "meanV": 27.7,
+      "wallHits": 10,
+      "hard": 4,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "hairpin 1 r21"
+      ],
+      "finished": true,
+      "seconds": 43.1,
+      "meanV": 27.3,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 6,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 86.4,
+      "meanV": 28.9,
+      "wallHits": 10,
+      "hard": 8,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 2,
+      "metNames": [
+       "esses 1 r33",
+       "tightening 1 r24"
+      ],
+      "finished": true,
+      "seconds": 45.6,
+      "meanV": 27.1,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 6,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 86.9,
+      "meanV": 30.1,
+      "wallHits": 7,
+      "hard": 5,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 3,
+      "metNames": [
+       "hairpin 1 r17",
+       "double 3 r21",
+       "hairpin 2 r20"
+      ],
+      "finished": true,
+      "seconds": 54.4,
+      "meanV": 24.2,
+      "wallHits": 6,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 9,
+      "metNames": [
+       "tight 1 r28",
+       "tight 2 r28",
+       "tightening 4 r30",
+       "tightening 2 r30"
+      ],
+      "finished": true,
+      "seconds": 94.7,
+      "meanV": 27.2,
+      "wallHits": 17,
+      "hard": 8,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 1,
+      "metNames": [
+       "double 1 r21"
+      ],
+      "finished": true,
+      "seconds": 51.9,
+      "meanV": 26.4,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     }
+    ]
+   },
+   "new": {
+    "met": 3,
+    "corners": 406,
+    "meanV": 24.8,
+    "seconds": 1627,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 58.9,
+      "meanV": 26.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 27.4,
+      "meanV": 25.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 99.7,
+      "meanV": 24.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 34,
+      "meanV": 24.9,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 82.7,
+      "meanV": 24.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 37.2,
+      "meanV": 25.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 80.5,
+      "meanV": 26,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 42.7,
+      "meanV": 23.6,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 97.2,
+      "meanV": 25.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 42.8,
+      "meanV": 24.6,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 93.6,
+      "meanV": 23.9,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 49.6,
+      "meanV": 24.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 96.6,
+      "meanV": 26.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 46.2,
+      "meanV": 23,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 82.6,
+      "meanV": 24.9,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 52.4,
+      "meanV": 23.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 96.6,
+      "meanV": 25.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 47.5,
+      "meanV": 24.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 2,
+      "metNames": [
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 97.8,
+      "meanV": 25.4,
+      "wallHits": 4,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 49.8,
+      "meanV": 24.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 99.9,
+      "meanV": 25.7,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "double 3 r21"
+      ],
+      "finished": true,
+      "seconds": 56.4,
+      "meanV": 22.6,
+      "wallHits": 2,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 98.8,
+      "meanV": 25.6,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 55.8,
+      "meanV": 23.9,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     }
+    ]
+   }
+  },
+  "hatch full": {
+   "old": {
+    "met": 85,
+    "corners": 406,
+    "meanV": 29.3,
+    "seconds": 1408,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 2,
+      "metNames": [
+       "opening 1 r34",
+       "tight 1 r39"
+      ],
+      "finished": true,
+      "seconds": 48.3,
+      "meanV": 33.4,
+      "wallHits": 2,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 23.1,
+      "meanV": 30.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 6,
+      "metNames": [
+       "tight 1 r31",
+       "tightening 2 r30",
+       "tight 2 r31"
+      ],
+      "finished": true,
+      "seconds": 86.1,
+      "meanV": 29.7,
+      "wallHits": 8,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 29.2,
+      "meanV": 30.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 5,
+      "metNames": [
+       "double 1 r22",
+       "double 2 r23"
+      ],
+      "finished": true,
+      "seconds": 74.4,
+      "meanV": 28.1,
+      "wallHits": 7,
+      "hard": 4,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 30.2,
+      "meanV": 32.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 8,
+      "metNames": [
+       "esses 1 r30",
+       "tight 1 r26",
+       "opening 1 r26"
+      ],
+      "finished": true,
+      "seconds": 67.6,
+      "meanV": 31,
+      "wallHits": 13,
+      "hard": 5,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r19",
+       "flow 8 r36"
+      ],
+      "finished": true,
+      "seconds": 36.4,
+      "meanV": 28,
+      "wallHits": 3,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 6,
+      "metNames": [
+       "tight 1 r29",
+       "tight 2 r29"
+      ],
+      "finished": true,
+      "seconds": 81.1,
+      "meanV": 31.2,
+      "wallHits": 11,
+      "hard": 6,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 1,
+      "metNames": [
+       "tight 1 r27"
+      ],
+      "finished": true,
+      "seconds": 36.5,
+      "meanV": 29.3,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 5,
+      "metNames": [
+       "hairpin 2 r21",
+       "hairpin 1 r21"
+      ],
+      "finished": true,
+      "seconds": 78.1,
+      "meanV": 28.9,
+      "wallHits": 5,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 3,
+      "metNames": [
+       "hairpin 1 r20",
+       "hairpin 2 r24",
+       "tight 2 r32"
+      ],
+      "finished": true,
+      "seconds": 45.2,
+      "meanV": 27.3,
+      "wallHits": 5,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 5,
+      "metNames": [
+       "tight 2 r34",
+       "tight 1 r34"
+      ],
+      "finished": true,
+      "seconds": 82.3,
+      "meanV": 31.1,
+      "wallHits": 11,
+      "hard": 7,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 1,
+      "metNames": [
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 43.8,
+      "meanV": 25.4,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 4,
+      "metNames": [
+       "tight 1 r34",
+       "double 1 r23"
+      ],
+      "finished": true,
+      "seconds": 76.4,
+      "meanV": 28.1,
+      "wallHits": 7,
+      "hard": 4,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 3,
+      "metNames": [
+       "tight 1 r31",
+       "tight 2 r27",
+       "chicane 7 r26"
+      ],
+      "finished": true,
+      "seconds": 46.6,
+      "meanV": 26.4,
+      "wallHits": 5,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 5,
+      "metNames": [
+       "tightening 4 r29",
+       "tightening 5 r24",
+       "tightening 2 r24"
+      ],
+      "finished": true,
+      "seconds": 87.3,
+      "meanV": 29.3,
+      "wallHits": 12,
+      "hard": 4,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "hairpin 1 r21"
+      ],
+      "finished": true,
+      "seconds": 40.1,
+      "meanV": 29.3,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 6,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 80.5,
+      "meanV": 31.1,
+      "wallHits": 8,
+      "hard": 6,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 2,
+      "metNames": [
+       "tightening 1 r24",
+       "tight 2 r25"
+      ],
+      "finished": true,
+      "seconds": 41.8,
+      "meanV": 29.6,
+      "wallHits": 3,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 6,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 81.1,
+      "meanV": 32.3,
+      "wallHits": 8,
+      "hard": 6,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 4,
+      "metNames": [
+       "hairpin 1 r17",
+       "tightening 1 r27",
+       "double 3 r21",
+       "hairpin 2 r20"
+      ],
+      "finished": true,
+      "seconds": 52.9,
+      "meanV": 24.9,
+      "wallHits": 6,
+      "hard": 4,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 10,
+      "metNames": [
+       "tightening 1 r21",
+       "tight 1 r28",
+       "tight 2 r28",
+       "tightening 4 r30"
+      ],
+      "finished": true,
+      "seconds": 90.7,
+      "meanV": 28.5,
+      "wallHits": 16,
+      "hard": 8,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 48.5,
+      "meanV": 28.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     }
+    ]
+   },
+   "new": {
+    "met": 8,
+    "corners": 406,
+    "meanV": 27.1,
+    "seconds": 1485,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 53.5,
+      "meanV": 28.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 25.1,
+      "meanV": 27.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 92.8,
+      "meanV": 26.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 30.8,
+      "meanV": 27.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 76.1,
+      "meanV": 26.9,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 34.2,
+      "meanV": 28.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 1,
+      "metNames": [
+       "opening 1 r26"
+      ],
+      "finished": true,
+      "seconds": 73.6,
+      "meanV": 28.4,
+      "wallHits": 1,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 37.9,
+      "meanV": 26.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 89.5,
+      "meanV": 28,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 39.3,
+      "meanV": 26.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 84.7,
+      "meanV": 26.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 45.5,
+      "meanV": 26.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 2,
+      "metNames": [
+       "tight 2 r34"
+      ],
+      "finished": true,
+      "seconds": 89.2,
+      "meanV": 29,
+      "wallHits": 3,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 42.1,
+      "meanV": 25,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 75.3,
+      "meanV": 27.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 48,
+      "meanV": 25.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 88.7,
+      "meanV": 27.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 42.7,
+      "meanV": 27,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 3,
+      "metNames": [
+       "hairpin 2 r21",
+       "hairpin 1 r21"
+      ],
+      "finished": true,
+      "seconds": 88.3,
+      "meanV": 28.2,
+      "wallHits": 4,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 45.3,
+      "meanV": 26.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 1,
+      "metNames": [
+       "multi 1 r46"
+      ],
+      "finished": true,
+      "seconds": 90.3,
+      "meanV": 28.6,
+      "wallHits": 1,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "double 3 r21"
+      ],
+      "finished": true,
+      "seconds": 50.9,
+      "meanV": 24.9,
+      "wallHits": 1,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 90.7,
+      "meanV": 28,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 50.9,
+      "meanV": 26.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     }
+    ]
+   }
+  },
+  "tourer": {
+   "old": {
+    "met": 98,
+    "corners": 406,
+    "meanV": 26.5,
+    "seconds": 1561,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 1,
+      "metNames": [
+       "opening 1 r34"
+      ],
+      "finished": true,
+      "seconds": 53.1,
+      "meanV": 30.3,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 25,
+      "meanV": 28,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 7,
+      "metNames": [
+       "tight 1 r31",
+       "tightening 1 r30",
+       "tightening 2 r30"
+      ],
+      "finished": true,
+      "seconds": 99.4,
+      "meanV": 25.7,
+      "wallHits": 11,
+      "hard": 7,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 1,
+      "metNames": [
+       "hairpin 1 r24"
+      ],
+      "finished": true,
+      "seconds": 32.7,
+      "meanV": 26.9,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 4,
+      "metNames": [
+       "double 1 r22",
+       "double 2 r23"
+      ],
+      "finished": true,
+      "seconds": 79.3,
+      "meanV": 26.2,
+      "wallHits": 10,
+      "hard": 8,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 32.5,
+      "meanV": 29.8,
+      "wallHits": 1,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 9,
+      "metNames": [
+       "esses 1 r30",
+       "tight 1 r26",
+       "opening 1 r26",
+       "esses 2 r40"
+      ],
+      "finished": true,
+      "seconds": 78.9,
+      "meanV": 26.6,
+      "wallHits": 14,
+      "hard": 11,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r19",
+       "flow 8 r36"
+      ],
+      "finished": true,
+      "seconds": 40.3,
+      "meanV": 25.4,
+      "wallHits": 5,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 9,
+      "metNames": [
+       "tight 1 r29",
+       "tight 2 r29",
+       "multi 6 r45"
+      ],
+      "finished": true,
+      "seconds": 93.7,
+      "meanV": 27.2,
+      "wallHits": 18,
+      "hard": 8,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 1,
+      "metNames": [
+       "tight 3 r31"
+      ],
+      "finished": true,
+      "seconds": 39.1,
+      "meanV": 27.3,
+      "wallHits": 2,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 6,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 89.1,
+      "meanV": 25.1,
+      "wallHits": 8,
+      "hard": 6,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r20",
+       "esses 1 r39"
+      ],
+      "finished": true,
+      "seconds": 47.3,
+      "meanV": 25.8,
+      "wallHits": 6,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 5,
+      "metNames": [
+       "tight 1 r34",
+       "tight 2 r34"
+      ],
+      "finished": true,
+      "seconds": 86.3,
+      "meanV": 29.5,
+      "wallHits": 11,
+      "hard": 5,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 1,
+      "metNames": [
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 47,
+      "meanV": 23.6,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 6,
+      "metNames": [
+       "double 1 r23",
+       "tight 1 r34"
+      ],
+      "finished": true,
+      "seconds": 82.5,
+      "meanV": 25.9,
+      "wallHits": 11,
+      "hard": 6,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 1,
+      "metNames": [
+       "tight 2 r27"
+      ],
+      "finished": true,
+      "seconds": 48.4,
+      "meanV": 25.4,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 11,
+      "metNames": [
+       "tightening 1 r29",
+       "tightening 4 r29",
+       "tightening 5 r24",
+       "tightening 2 r24"
+      ],
+      "finished": true,
+      "seconds": 102.4,
+      "meanV": 25,
+      "wallHits": 21,
+      "hard": 11,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "hairpin 1 r21"
+      ],
+      "finished": true,
+      "seconds": 44,
+      "meanV": 26.7,
+      "wallHits": 2,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 8,
+      "metNames": [
+       "hairpin 1 r21",
+       "multi 3 r47",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 90.4,
+      "meanV": 27.5,
+      "wallHits": 22,
+      "hard": 17,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 1,
+      "metNames": [
+       "tightening 1 r24"
+      ],
+      "finished": true,
+      "seconds": 45.6,
+      "meanV": 27,
+      "wallHits": 2,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 9,
+      "metNames": [
+       "multi 1 r46",
+       "hairpin 1 r21",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 94,
+      "meanV": 27.6,
+      "wallHits": 17,
+      "hard": 14,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 4,
+      "metNames": [
+       "hairpin 1 r17",
+       "tightening 1 r27",
+       "double 3 r21",
+       "double 6 r22"
+      ],
+      "finished": true,
+      "seconds": 58.7,
+      "meanV": 22.4,
+      "wallHits": 6,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 7,
+      "metNames": [
+       "tight 1 r28",
+       "tight 2 r28",
+       "tightening 4 r30"
+      ],
+      "finished": true,
+      "seconds": 98,
+      "meanV": 25.9,
+      "wallHits": 15,
+      "hard": 12,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 2,
+      "metNames": [
+       "tightening 3 r30",
+       "double 1 r21"
+      ],
+      "finished": true,
+      "seconds": 53.5,
+      "meanV": 25.7,
+      "wallHits": 3,
+      "hard": 2,
+      "respawns": 0
+     }
+    ]
+   },
+   "new": {
+    "met": 3,
+    "corners": 406,
+    "meanV": 24,
+    "seconds": 1681,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 59.9,
+      "meanV": 25.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 28.6,
+      "meanV": 24.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 103.4,
+      "meanV": 24,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 35.1,
+      "meanV": 24.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 86,
+      "meanV": 23.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 38.9,
+      "meanV": 24.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 2,
+      "metNames": [
+       "opening 1 r26"
+      ],
+      "finished": true,
+      "seconds": 80.7,
+      "meanV": 25.7,
+      "wallHits": 2,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 43.8,
+      "meanV": 23,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 102.8,
+      "meanV": 24.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 44.3,
+      "meanV": 23.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 97,
+      "meanV": 23.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 51.6,
+      "meanV": 23.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 99.4,
+      "meanV": 25.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 47.5,
+      "meanV": 22.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 85.9,
+      "meanV": 24,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 53.9,
+      "meanV": 22.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 98.6,
+      "meanV": 24.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 49.4,
+      "meanV": 23.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 101.2,
+      "meanV": 24.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 51.5,
+      "meanV": 23.6,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 102.5,
+      "meanV": 24.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "double 3 r21"
+      ],
+      "finished": true,
+      "seconds": 58.3,
+      "meanV": 22,
+      "wallHits": 2,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 102.9,
+      "meanV": 24.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 57.9,
+      "meanV": 23.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     }
+    ]
+   }
+  },
+  "tourer full": {
+   "old": {
+    "met": 106,
+    "corners": 406,
+    "meanV": 27.7,
+    "seconds": 1493,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 3,
+      "metNames": [
+       "opening 1 r34",
+       "tight 1 r39"
+      ],
+      "finished": true,
+      "seconds": 51,
+      "meanV": 31.5,
+      "wallHits": 3,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 23.1,
+      "meanV": 30.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 9,
+      "metNames": [
+       "tight 1 r31",
+       "tightening 1 r30",
+       "tight 2 r31"
+      ],
+      "finished": true,
+      "seconds": 93,
+      "meanV": 27.4,
+      "wallHits": 9,
+      "hard": 9,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 1,
+      "metNames": [
+       "hairpin 1 r24"
+      ],
+      "finished": true,
+      "seconds": 30,
+      "meanV": 28.8,
+      "wallHits": 2,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 4,
+      "metNames": [
+       "double 1 r22",
+       "double 2 r23"
+      ],
+      "finished": true,
+      "seconds": 75.9,
+      "meanV": 27.3,
+      "wallHits": 10,
+      "hard": 10,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 1,
+      "metNames": [
+       "esses 2 r39"
+      ],
+      "finished": true,
+      "seconds": 31.2,
+      "meanV": 31.1,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 9,
+      "metNames": [
+       "esses 1 r30",
+       "tight 1 r26",
+       "opening 1 r26",
+       "esses 2 r40"
+      ],
+      "finished": true,
+      "seconds": 76.3,
+      "meanV": 27.5,
+      "wallHits": 16,
+      "hard": 12,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r19",
+       "flow 8 r36"
+      ],
+      "finished": true,
+      "seconds": 37.9,
+      "meanV": 26.9,
+      "wallHits": 3,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 9,
+      "metNames": [
+       "tight 1 r29",
+       "tight 2 r29",
+       "multi 6 r45"
+      ],
+      "finished": true,
+      "seconds": 91.4,
+      "meanV": 27.8,
+      "wallHits": 18,
+      "hard": 14,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 2,
+      "metNames": [
+       "flow 1 r37",
+       "tight 3 r31"
+      ],
+      "finished": true,
+      "seconds": 38,
+      "meanV": 28.1,
+      "wallHits": 3,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 6,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 85.6,
+      "meanV": 26.1,
+      "wallHits": 11,
+      "hard": 9,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r20",
+       "hairpin 2 r24"
+      ],
+      "finished": true,
+      "seconds": 46.3,
+      "meanV": 26.6,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 6,
+      "metNames": [
+       "tight 1 r34",
+       "tight 2 r34"
+      ],
+      "finished": true,
+      "seconds": 81.9,
+      "meanV": 31,
+      "wallHits": 10,
+      "hard": 5,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 1,
+      "metNames": [
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 44.9,
+      "meanV": 24.6,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 6,
+      "metNames": [
+       "double 1 r23",
+       "tight 1 r34"
+      ],
+      "finished": true,
+      "seconds": 79.5,
+      "meanV": 26.8,
+      "wallHits": 8,
+      "hard": 5,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 2,
+      "metNames": [
+       "tight 2 r27",
+       "chicane 7 r26"
+      ],
+      "finished": true,
+      "seconds": 46.8,
+      "meanV": 26.2,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 10,
+      "metNames": [
+       "tightening 1 r29",
+       "tightening 2 r24",
+       "tightening 4 r29",
+       "tightening 5 r24"
+      ],
+      "finished": true,
+      "seconds": 96,
+      "meanV": 26.6,
+      "wallHits": 17,
+      "hard": 9,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "hairpin 1 r21"
+      ],
+      "finished": true,
+      "seconds": 41,
+      "meanV": 28.5,
+      "wallHits": 5,
+      "hard": 5,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 8,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21",
+       "multi 3 r47"
+      ],
+      "finished": true,
+      "seconds": 89.4,
+      "meanV": 27.9,
+      "wallHits": 18,
+      "hard": 15,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 3,
+      "metNames": [
+       "esses 1 r33",
+       "tightening 1 r24",
+       "tight 2 r25"
+      ],
+      "finished": true,
+      "seconds": 45.5,
+      "meanV": 27.3,
+      "wallHits": 3,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 8,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21",
+       "multi 1 r46"
+      ],
+      "finished": true,
+      "seconds": 87.8,
+      "meanV": 29.7,
+      "wallHits": 24,
+      "hard": 22,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 3,
+      "metNames": [
+       "hairpin 1 r17",
+       "tightening 1 r27",
+       "double 3 r21"
+      ],
+      "finished": true,
+      "seconds": 54.9,
+      "meanV": 23.5,
+      "wallHits": 5,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 8,
+      "metNames": [
+       "tightening 1 r21",
+       "tight 1 r28",
+       "tight 2 r28",
+       "tightening 4 r30"
+      ],
+      "finished": true,
+      "seconds": 94.7,
+      "meanV": 26.9,
+      "wallHits": 13,
+      "hard": 9,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 2,
+      "metNames": [
+       "tightening 3 r30",
+       "double 1 r21"
+      ],
+      "finished": true,
+      "seconds": 51.1,
+      "meanV": 26.8,
+      "wallHits": 4,
+      "hard": 3,
+      "respawns": 0
+     }
+    ]
+   },
+   "new": {
+    "met": 7,
+    "corners": 406,
+    "meanV": 26.3,
+    "seconds": 1530,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 54.9,
+      "meanV": 28.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 25.9,
+      "meanV": 26.7,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 95.5,
+      "meanV": 26.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 32.1,
+      "meanV": 26.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 77.8,
+      "meanV": 26,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 35.1,
+      "meanV": 27.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 2,
+      "metNames": [
+       "opening 1 r26"
+      ],
+      "finished": true,
+      "seconds": 74.9,
+      "meanV": 27.8,
+      "wallHits": 2,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 39.3,
+      "meanV": 25.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 1,
+      "metNames": [
+       "tight 1 r29"
+      ],
+      "finished": true,
+      "seconds": 94.4,
+      "meanV": 26.6,
+      "wallHits": 1,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 40.3,
+      "meanV": 26.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 88,
+      "meanV": 25.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 46.3,
+      "meanV": 25.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 2,
+      "metNames": [
+       "tight 2 r34"
+      ],
+      "finished": true,
+      "seconds": 92.3,
+      "meanV": 28.3,
+      "wallHits": 2,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 42.9,
+      "meanV": 24.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 78,
+      "meanV": 26.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 50.1,
+      "meanV": 24.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 90.1,
+      "meanV": 27.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 44.7,
+      "meanV": 25.6,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 88.9,
+      "meanV": 27.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 46.4,
+      "meanV": 26.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 1,
+      "metNames": [
+       "multi 1 r46"
+      ],
+      "finished": true,
+      "seconds": 92.1,
+      "meanV": 27.9,
+      "wallHits": 1,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "double 3 r21"
+      ],
+      "finished": true,
+      "seconds": 52.3,
+      "meanV": 24.3,
+      "wallHits": 2,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 94.1,
+      "meanV": 27.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 53.2,
+      "meanV": 25,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     }
+    ]
+   }
+  },
   "fastback": {
    "old": {
     "met": 172,
@@ -1347,10 +4704,10 @@
     ]
    },
    "new": {
-    "met": 62,
+    "met": 57,
     "corners": 406,
     "meanV": 24.8,
-    "seconds": 1659,
+    "seconds": 1661,
     "respawns": 0,
     "unfinished": 0,
     "rows": [
@@ -1384,16 +4741,16 @@
       "index": 2,
       "laps": 3,
       "corners": 18,
-      "met": 6,
+      "met": 5,
       "metNames": [
        "tight 1 r31",
        "tight 2 r31"
       ],
       "finished": true,
-      "seconds": 101.3,
-      "meanV": 25.1,
-      "wallHits": 8,
-      "hard": 3,
+      "seconds": 101.9,
+      "meanV": 24.8,
+      "wallHits": 7,
+      "hard": 1,
       "respawns": 0
      },
      {
@@ -1441,17 +4798,16 @@
       "index": 6,
       "laps": 3,
       "corners": 21,
-      "met": 5,
+      "met": 4,
       "metNames": [
        "opening 1 r26",
-       "tight 1 r26",
-       "esses 1 r30"
+       "tight 1 r26"
       ],
       "finished": true,
-      "seconds": 80.5,
-      "meanV": 26.3,
-      "wallHits": 8,
-      "hard": 4,
+      "seconds": 80.1,
+      "meanV": 26.4,
+      "wallHits": 7,
+      "hard": 3,
       "respawns": 0
      },
      {
@@ -1479,9 +4835,9 @@
        "tight 2 r29"
       ],
       "finished": true,
-      "seconds": 99.5,
-      "meanV": 25.4,
-      "wallHits": 12,
+      "seconds": 100,
+      "meanV": 25.2,
+      "wallHits": 9,
       "hard": 6,
       "respawns": 0
      },
@@ -1508,8 +4864,8 @@
        "hairpin 2 r21"
       ],
       "finished": true,
-      "seconds": 95.4,
-      "meanV": 23.9,
+      "seconds": 94.8,
+      "meanV": 24,
       "wallHits": 8,
       "hard": 6,
       "respawns": 0
@@ -1537,9 +4893,9 @@
        "tight 2 r34"
       ],
       "finished": true,
-      "seconds": 99.4,
-      "meanV": 26.8,
-      "wallHits": 8,
+      "seconds": 100.3,
+      "meanV": 26.7,
+      "wallHits": 9,
       "hard": 6,
       "respawns": 0
      },
@@ -1586,17 +4942,17 @@
       "index": 16,
       "laps": 3,
       "corners": 18,
-      "met": 6,
+      "met": 4,
       "metNames": [
        "tightening 2 r24",
        "tightening 5 r24",
        "tightening 4 r29"
       ],
       "finished": true,
-      "seconds": 100.3,
-      "meanV": 25.8,
-      "wallHits": 9,
-      "hard": 2,
+      "seconds": 99.6,
+      "meanV": 25.9,
+      "wallHits": 4,
+      "hard": 1,
       "respawns": 0
      },
      {
@@ -1608,8 +4964,8 @@
        "hairpin 1 r21"
       ],
       "finished": true,
-      "seconds": 47.2,
-      "meanV": 24.7,
+      "seconds": 47.3,
+      "meanV": 24.6,
       "wallHits": 2,
       "hard": 1,
       "respawns": 0
@@ -1618,18 +4974,18 @@
       "index": 18,
       "laps": 3,
       "corners": 18,
-      "met": 9,
+      "met": 8,
       "metNames": [
        "hairpin 1 r21",
        "hairpin 2 r21",
-       "multi 1 r47",
-       "multi 3 r47"
+       "multi 3 r47",
+       "multi 1 r47"
       ],
       "finished": true,
-      "seconds": 95.7,
-      "meanV": 26.4,
-      "wallHits": 12,
-      "hard": 7,
+      "seconds": 97.3,
+      "meanV": 25.9,
+      "wallHits": 11,
+      "hard": 6,
       "respawns": 0
      },
      {
@@ -1657,7 +5013,7 @@
       "finished": true,
       "seconds": 101.1,
       "meanV": 26,
-      "wallHits": 10,
+      "wallHits": 9,
       "hard": 2,
       "respawns": 0
      },
@@ -1671,7 +5027,7 @@
        "double 3 r21"
       ],
       "finished": true,
-      "seconds": 57.9,
+      "seconds": 58,
       "meanV": 22.7,
       "wallHits": 2,
       "hard": 1,
@@ -2156,7 +5512,7 @@
     ]
    },
    "new": {
-    "met": 75,
+    "met": 76,
     "corners": 406,
     "meanV": 27.3,
     "seconds": 1502,
@@ -2199,8 +5555,8 @@
        "tight 2 r31"
       ],
       "finished": true,
-      "seconds": 91.7,
-      "meanV": 28.1,
+      "seconds": 92,
+      "meanV": 27.9,
       "wallHits": 10,
       "hard": 6,
       "respawns": 0
@@ -2250,16 +5606,17 @@
       "index": 6,
       "laps": 3,
       "corners": 21,
-      "met": 4,
+      "met": 6,
       "metNames": [
        "opening 1 r26",
+       "esses 1 r30",
        "tight 1 r26"
       ],
       "finished": true,
-      "seconds": 74.2,
+      "seconds": 74.3,
       "meanV": 28.5,
-      "wallHits": 8,
-      "hard": 4,
+      "wallHits": 12,
+      "hard": 6,
       "respawns": 0
      },
      {
@@ -2285,9 +5642,9 @@
        "tight 2 r29"
       ],
       "finished": true,
-      "seconds": 89.7,
+      "seconds": 89.5,
       "meanV": 28.1,
-      "wallHits": 10,
+      "wallHits": 12,
       "hard": 6,
       "respawns": 0
      },
@@ -2308,7 +5665,7 @@
       "index": 10,
       "laps": 3,
       "corners": 24,
-      "met": 9,
+      "met": 10,
       "metNames": [
        "hairpin 1 r21",
        "hairpin 2 r21",
@@ -2316,10 +5673,10 @@
        "tight 2 r33"
       ],
       "finished": true,
-      "seconds": 87.2,
-      "meanV": 26.1,
-      "wallHits": 16,
-      "hard": 9,
+      "seconds": 86.4,
+      "meanV": 26.4,
+      "wallHits": 18,
+      "hard": 8,
       "respawns": 0
      },
      {
@@ -2339,15 +5696,16 @@
       "index": 12,
       "laps": 3,
       "corners": 18,
-      "met": 6,
+      "met": 7,
       "metNames": [
        "tight 1 r34",
-       "tight 2 r34"
+       "tight 2 r34",
+       "opening 2 r26"
       ],
       "finished": true,
-      "seconds": 89.4,
-      "meanV": 29.3,
-      "wallHits": 8,
+      "seconds": 90.1,
+      "meanV": 29.5,
+      "wallHits": 13,
       "hard": 6,
       "respawns": 0
      },
@@ -2394,16 +5752,16 @@
       "index": 16,
       "laps": 3,
       "corners": 18,
-      "met": 6,
+      "met": 2,
       "metNames": [
        "tightening 4 r29",
        "tightening 5 r24"
       ],
       "finished": true,
-      "seconds": 90.1,
-      "meanV": 28.4,
-      "wallHits": 8,
-      "hard": 5,
+      "seconds": 90.8,
+      "meanV": 28.1,
+      "wallHits": 3,
+      "hard": 2,
       "respawns": 0
      },
      {
@@ -2415,7 +5773,7 @@
        "hairpin 1 r21"
       ],
       "finished": true,
-      "seconds": 43,
+      "seconds": 42.6,
       "meanV": 27.2,
       "wallHits": 1,
       "hard": 1,
@@ -2433,9 +5791,9 @@
        "hairpin 2 r21"
       ],
       "finished": true,
-      "seconds": 87.5,
-      "meanV": 28.9,
-      "wallHits": 16,
+      "seconds": 85.9,
+      "meanV": 29.4,
+      "wallHits": 21,
       "hard": 12,
       "respawns": 0
      },
@@ -2456,7 +5814,7 @@
       "index": 20,
       "laps": 3,
       "corners": 24,
-      "met": 11,
+      "met": 10,
       "metNames": [
        "multi 1 r46",
        "hairpin 1 r21",
@@ -2464,10 +5822,10 @@
        "multi 4 r46"
       ],
       "finished": true,
-      "seconds": 88.5,
-      "meanV": 29.5,
-      "wallHits": 16,
-      "hard": 11,
+      "seconds": 89.4,
+      "meanV": 29.3,
+      "wallHits": 15,
+      "hard": 10,
       "respawns": 0
      },
      {
@@ -2479,7 +5837,7 @@
        "double 3 r21"
       ],
       "finished": true,
-      "seconds": 51.6,
+      "seconds": 51.7,
       "meanV": 25,
       "wallHits": 2,
       "hard": 1,
@@ -2489,17 +5847,19 @@
       "index": 22,
       "laps": 3,
       "corners": 18,
-      "met": 11,
+      "met": 13,
       "metNames": [
        "tightening 1 r21",
        "tight 1 r28",
        "tightening 3 r21",
-       "tight 2 r28"
+       "tight 2 r28",
+       "tightening 4 r30",
+       "tightening 2 r30"
       ],
       "finished": true,
-      "seconds": 94.1,
-      "meanV": 28.2,
-      "wallHits": 15,
+      "seconds": 93.6,
+      "meanV": 28.5,
+      "wallHits": 21,
       "hard": 10,
       "respawns": 0
      },
@@ -2512,6 +5872,1478 @@
       "finished": true,
       "seconds": 52.3,
       "meanV": 25.7,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     }
+    ]
+   }
+  },
+  "driftbuild": {
+   "old": {
+    "met": 109,
+    "corners": 406,
+    "meanV": 27.3,
+    "seconds": 1513,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 2,
+      "metNames": [
+       "opening 1 r34",
+       "tight 1 r39"
+      ],
+      "finished": true,
+      "seconds": 52.8,
+      "meanV": 30.4,
+      "wallHits": 3,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 24.8,
+      "meanV": 28.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 12,
+      "metNames": [
+       "tight 1 r31",
+       "tightening 1 r30",
+       "tight 2 r31",
+       "tightening 2 r30"
+      ],
+      "finished": true,
+      "seconds": 97,
+      "meanV": 26.5,
+      "wallHits": 22,
+      "hard": 12,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 3,
+      "metNames": [
+       "flow 4 r45",
+       "hairpin 1 r24",
+       "hairpin 2 r26"
+      ],
+      "finished": true,
+      "seconds": 32,
+      "meanV": 27.8,
+      "wallHits": 5,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 5,
+      "metNames": [
+       "double 1 r22",
+       "double 2 r23"
+      ],
+      "finished": true,
+      "seconds": 78.7,
+      "meanV": 26.6,
+      "wallHits": 7,
+      "hard": 6,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 32.2,
+      "meanV": 30.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 8,
+      "metNames": [
+       "esses 1 r30",
+       "tight 1 r26",
+       "opening 1 r26"
+      ],
+      "finished": true,
+      "seconds": 74.2,
+      "meanV": 28.4,
+      "wallHits": 11,
+      "hard": 8,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 1,
+      "metNames": [
+       "hairpin 1 r19"
+      ],
+      "finished": true,
+      "seconds": 38.5,
+      "meanV": 26.4,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 6,
+      "metNames": [
+       "tight 1 r29",
+       "tight 2 r29"
+      ],
+      "finished": true,
+      "seconds": 88,
+      "meanV": 28.8,
+      "wallHits": 14,
+      "hard": 7,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 2,
+      "metNames": [
+       "tight 1 r27",
+       "tight 3 r31"
+      ],
+      "finished": true,
+      "seconds": 40,
+      "meanV": 26.7,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 7,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21",
+       "tight 2 r33"
+      ],
+      "finished": true,
+      "seconds": 86.5,
+      "meanV": 26,
+      "wallHits": 26,
+      "hard": 23,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r20",
+       "hairpin 2 r24"
+      ],
+      "finished": true,
+      "seconds": 46.6,
+      "meanV": 26.5,
+      "wallHits": 3,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 4,
+      "metNames": [
+       "tight 1 r34",
+       "tight 2 r34"
+      ],
+      "finished": true,
+      "seconds": 83,
+      "meanV": 30.8,
+      "wallHits": 8,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 4,
+      "metNames": [
+       "hairpin 1 r20",
+       "double 1 r21",
+       "hairpin 2 r21",
+       "tightening 2 r29"
+      ],
+      "finished": true,
+      "seconds": 47.2,
+      "meanV": 23.8,
+      "wallHits": 6,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 6,
+      "metNames": [
+       "double 1 r23",
+       "tight 1 r34"
+      ],
+      "finished": true,
+      "seconds": 80.5,
+      "meanV": 26.6,
+      "wallHits": 10,
+      "hard": 6,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 2,
+      "metNames": [
+       "tight 1 r31",
+       "chicane 7 r26"
+      ],
+      "finished": true,
+      "seconds": 48.7,
+      "meanV": 25.5,
+      "wallHits": 5,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 11,
+      "metNames": [
+       "tightening 1 r29",
+       "tightening 2 r24",
+       "tightening 4 r29",
+       "tightening 5 r24"
+      ],
+      "finished": true,
+      "seconds": 93.4,
+      "meanV": 27.5,
+      "wallHits": 27,
+      "hard": 13,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "hairpin 1 r21"
+      ],
+      "finished": true,
+      "seconds": 43,
+      "meanV": 27.5,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 6,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 87.1,
+      "meanV": 28.7,
+      "wallHits": 13,
+      "hard": 10,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 3,
+      "metNames": [
+       "esses 1 r33",
+       "tightening 1 r24",
+       "tight 2 r25"
+      ],
+      "finished": true,
+      "seconds": 46.4,
+      "meanV": 26.8,
+      "wallHits": 4,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 6,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 90.6,
+      "meanV": 28.7,
+      "wallHits": 17,
+      "hard": 16,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 5,
+      "metNames": [
+       "hairpin 1 r17",
+       "tightening 1 r27",
+       "double 3 r21",
+       "hairpin 2 r20",
+       "double 6 r22"
+      ],
+      "finished": true,
+      "seconds": 55.9,
+      "meanV": 23.6,
+      "wallHits": 9,
+      "hard": 4,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 11,
+      "metNames": [
+       "tight 1 r28",
+       "tightening 2 r30",
+       "tight 2 r28",
+       "tightening 4 r30"
+      ],
+      "finished": true,
+      "seconds": 94.4,
+      "meanV": 27.4,
+      "wallHits": 27,
+      "hard": 11,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 2,
+      "metNames": [
+       "tightening 3 r30",
+       "double 1 r21"
+      ],
+      "finished": true,
+      "seconds": 51.7,
+      "meanV": 26.5,
+      "wallHits": 6,
+      "hard": 2,
+      "respawns": 0
+     }
+    ]
+   },
+   "new": {
+    "met": 3,
+    "corners": 406,
+    "meanV": 24.9,
+    "seconds": 1620,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 58.2,
+      "meanV": 26.6,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 27.4,
+      "meanV": 25.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 100,
+      "meanV": 24.9,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 33.5,
+      "meanV": 25.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 82.5,
+      "meanV": 24.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 37.3,
+      "meanV": 25.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 78.9,
+      "meanV": 26.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 42.2,
+      "meanV": 23.9,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 98.4,
+      "meanV": 25.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 42.9,
+      "meanV": 24.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 93.5,
+      "meanV": 23.9,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 49.8,
+      "meanV": 24.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 95.7,
+      "meanV": 26.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 46.1,
+      "meanV": 23.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 81.8,
+      "meanV": 25.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 52.3,
+      "meanV": 23.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 95.8,
+      "meanV": 25.7,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 47.5,
+      "meanV": 24.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 1,
+      "metNames": [
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 97,
+      "meanV": 25.7,
+      "wallHits": 2,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 49.5,
+      "meanV": 24.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 98.6,
+      "meanV": 25.9,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "double 3 r21"
+      ],
+      "finished": true,
+      "seconds": 55.7,
+      "meanV": 22.8,
+      "wallHits": 2,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 1,
+      "metNames": [
+       "tight 2 r28"
+      ],
+      "finished": true,
+      "seconds": 100.2,
+      "meanV": 25.6,
+      "wallHits": 1,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 55.3,
+      "meanV": 24.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     }
+    ]
+   }
+  },
+  "driftbuild full": {
+   "old": {
+    "met": 111,
+    "corners": 406,
+    "meanV": 29,
+    "seconds": 1425,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 3,
+      "metNames": [
+       "tight 1 r39",
+       "opening 1 r34"
+      ],
+      "finished": true,
+      "seconds": 49.1,
+      "meanV": 33,
+      "wallHits": 5,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 23.3,
+      "meanV": 30.2,
+      "wallHits": 1,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 8,
+      "metNames": [
+       "tight 1 r31",
+       "tightening 1 r30",
+       "tight 2 r31"
+      ],
+      "finished": true,
+      "seconds": 87.7,
+      "meanV": 29.2,
+      "wallHits": 14,
+      "hard": 7,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 3,
+      "metNames": [
+       "flow 4 r45",
+       "hairpin 1 r24",
+       "hairpin 2 r26"
+      ],
+      "finished": true,
+      "seconds": 29.7,
+      "meanV": 29.8,
+      "wallHits": 4,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 5,
+      "metNames": [
+       "double 1 r22",
+       "double 2 r23"
+      ],
+      "finished": true,
+      "seconds": 75.4,
+      "meanV": 27.7,
+      "wallHits": 11,
+      "hard": 10,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 1,
+      "metNames": [
+       "esses 2 r39"
+      ],
+      "finished": true,
+      "seconds": 31.5,
+      "meanV": 30.9,
+      "wallHits": 3,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 8,
+      "metNames": [
+       "esses 1 r30",
+       "tight 1 r26",
+       "opening 1 r26"
+      ],
+      "finished": true,
+      "seconds": 69.9,
+      "meanV": 30.1,
+      "wallHits": 12,
+      "hard": 12,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r19",
+       "flow 8 r36"
+      ],
+      "finished": true,
+      "seconds": 36.9,
+      "meanV": 27.6,
+      "wallHits": 4,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 8,
+      "metNames": [
+       "tight 1 r29",
+       "tight 2 r29",
+       "multi 6 r45"
+      ],
+      "finished": true,
+      "seconds": 84.1,
+      "meanV": 30.2,
+      "wallHits": 12,
+      "hard": 8,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 1,
+      "metNames": [
+       "tight 1 r27"
+      ],
+      "finished": true,
+      "seconds": 36.7,
+      "meanV": 29.1,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 8,
+      "metNames": [
+       "hairpin 1 r21",
+       "hairpin 2 r21",
+       "tight 1 r33",
+       "tight 2 r33"
+      ],
+      "finished": true,
+      "seconds": 83.6,
+      "meanV": 26.9,
+      "wallHits": 28,
+      "hard": 22,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r20",
+       "hairpin 2 r24"
+      ],
+      "finished": true,
+      "seconds": 43.7,
+      "meanV": 28.2,
+      "wallHits": 3,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 6,
+      "metNames": [
+       "tight 1 r34",
+       "tight 2 r34"
+      ],
+      "finished": true,
+      "seconds": 80.9,
+      "meanV": 31.7,
+      "wallHits": 11,
+      "hard": 7,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 3,
+      "metNames": [
+       "hairpin 1 r20",
+       "hairpin 2 r21",
+       "tightening 2 r29"
+      ],
+      "finished": true,
+      "seconds": 44.4,
+      "meanV": 25.1,
+      "wallHits": 4,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 6,
+      "metNames": [
+       "double 1 r23",
+       "tight 1 r34"
+      ],
+      "finished": true,
+      "seconds": 76.2,
+      "meanV": 28.3,
+      "wallHits": 10,
+      "hard": 6,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 3,
+      "metNames": [
+       "tight 1 r31",
+       "tight 2 r27",
+       "chicane 7 r26"
+      ],
+      "finished": true,
+      "seconds": 46.3,
+      "meanV": 26.5,
+      "wallHits": 4,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 12,
+      "metNames": [
+       "tightening 1 r29",
+       "tightening 2 r24",
+       "tightening 4 r29",
+       "tightening 5 r24"
+      ],
+      "finished": true,
+      "seconds": 87.4,
+      "meanV": 29.4,
+      "wallHits": 26,
+      "hard": 12,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "hairpin 1 r21"
+      ],
+      "finished": true,
+      "seconds": 40.4,
+      "meanV": 29,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 7,
+      "metNames": [
+       "hairpin 1 r21",
+       "multi 3 r47",
+       "hairpin 2 r21"
+      ],
+      "finished": true,
+      "seconds": 80.7,
+      "meanV": 31,
+      "wallHits": 12,
+      "hard": 10,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 2,
+      "metNames": [
+       "tightening 1 r24",
+       "tight 2 r25"
+      ],
+      "finished": true,
+      "seconds": 42.4,
+      "meanV": 29.3,
+      "wallHits": 4,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 9,
+      "metNames": [
+       "multi 1 r46",
+       "hairpin 1 r21",
+       "hairpin 2 r21",
+       "multi 5 r35"
+      ],
+      "finished": true,
+      "seconds": 84.6,
+      "meanV": 30.8,
+      "wallHits": 19,
+      "hard": 18,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 3,
+      "metNames": [
+       "hairpin 1 r17",
+       "double 3 r21",
+       "hairpin 2 r20"
+      ],
+      "finished": true,
+      "seconds": 52.6,
+      "meanV": 25,
+      "wallHits": 8,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 8,
+      "metNames": [
+       "tight 1 r28",
+       "tight 2 r28",
+       "tightening 1 r21",
+       "tightening 2 r30"
+      ],
+      "finished": true,
+      "seconds": 87.9,
+      "meanV": 29.4,
+      "wallHits": 16,
+      "hard": 7,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 2,
+      "metNames": [
+       "tightening 3 r30",
+       "double 1 r21"
+      ],
+      "finished": true,
+      "seconds": 49.4,
+      "meanV": 27.7,
+      "wallHits": 4,
+      "hard": 3,
+      "respawns": 0
+     }
+    ]
+   },
+   "new": {
+    "met": 11,
+    "corners": 406,
+    "meanV": 27.3,
+    "seconds": 1476,
+    "respawns": 0,
+    "unfinished": 0,
+    "rows": [
+     {
+      "index": 0,
+      "laps": 3,
+      "corners": 9,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 52.7,
+      "meanV": 29.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 1,
+      "laps": 1,
+      "corners": 7,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 24.9,
+      "meanV": 27.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 2,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 92.5,
+      "meanV": 27,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 3,
+      "laps": 1,
+      "corners": 8,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 30.7,
+      "meanV": 27.4,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 4,
+      "laps": 3,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 74.9,
+      "meanV": 27.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 5,
+      "laps": 1,
+      "corners": 12,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 33.6,
+      "meanV": 28.6,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 6,
+      "laps": 3,
+      "corners": 21,
+      "met": 2,
+      "metNames": [
+       "opening 1 r26"
+      ],
+      "finished": true,
+      "seconds": 73,
+      "meanV": 28.6,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 7,
+      "laps": 1,
+      "corners": 16,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 37.6,
+      "meanV": 26.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 8,
+      "laps": 3,
+      "corners": 30,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 90.5,
+      "meanV": 27.8,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 9,
+      "laps": 1,
+      "corners": 15,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 38.5,
+      "meanV": 27.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 10,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 84.8,
+      "meanV": 26.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 11,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 44.7,
+      "meanV": 26.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 12,
+      "laps": 3,
+      "corners": 18,
+      "met": 1,
+      "metNames": [
+       "tight 2 r34"
+      ],
+      "finished": true,
+      "seconds": 89.3,
+      "meanV": 29.2,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 13,
+      "laps": 1,
+      "corners": 10,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 41.6,
+      "meanV": 25.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 14,
+      "laps": 3,
+      "corners": 24,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 74.4,
+      "meanV": 27.5,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 15,
+      "laps": 1,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 47.7,
+      "meanV": 25.3,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 16,
+      "laps": 3,
+      "corners": 18,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 87.6,
+      "meanV": 28.2,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 17,
+      "laps": 1,
+      "corners": 13,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 42.6,
+      "meanV": 27,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 18,
+      "laps": 3,
+      "corners": 18,
+      "met": 2,
+      "metNames": [
+       "hairpin 1 r21",
+       "multi 3 r47"
+      ],
+      "finished": true,
+      "seconds": 87,
+      "meanV": 28.7,
+      "wallHits": 3,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 19,
+      "laps": 1,
+      "corners": 21,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 44.9,
+      "meanV": 27.1,
+      "wallHits": 0,
+      "hard": 0,
+      "respawns": 0
+     },
+     {
+      "index": 20,
+      "laps": 3,
+      "corners": 24,
+      "met": 3,
+      "metNames": [
+       "multi 1 r46"
+      ],
+      "finished": true,
+      "seconds": 89.3,
+      "meanV": 28.8,
+      "wallHits": 3,
+      "hard": 3,
+      "respawns": 0
+     },
+     {
+      "index": 21,
+      "laps": 1,
+      "corners": 13,
+      "met": 1,
+      "metNames": [
+       "double 3 r21"
+      ],
+      "finished": true,
+      "seconds": 50.7,
+      "meanV": 25,
+      "wallHits": 1,
+      "hard": 1,
+      "respawns": 0
+     },
+     {
+      "index": 22,
+      "laps": 3,
+      "corners": 18,
+      "met": 2,
+      "metNames": [
+       "tight 1 r28"
+      ],
+      "finished": true,
+      "seconds": 92,
+      "meanV": 27.9,
+      "wallHits": 2,
+      "hard": 2,
+      "respawns": 0
+     },
+     {
+      "index": 23,
+      "laps": 1,
+      "corners": 17,
+      "met": 0,
+      "metNames": [],
+      "finished": true,
+      "seconds": 50.7,
+      "meanV": 26.2,
       "wallHits": 0,
       "hard": 0,
       "respawns": 0
