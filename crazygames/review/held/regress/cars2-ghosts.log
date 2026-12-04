@@ -1,0 +1,10 @@
+PASS 1. without the switch the hatch records an old ghost under career:0 (revision 2)
+PASS 2. with ?cars=2 a run races no ghost (null), and the old ghost is still in the save, unchanged
+PASS 3. that run records its ghost under first:career:0 with the switch's revision (102, CARS2.REV.hatch 102; 492 points, the old 492)
+PASS 4. with the switch a run now races it, and it replays as its run did: hash the same, 9232 steps against 9232, its tape scores 492 against 492
+PASS 5. without the switch again a run races the old ghost (revision 2), never the new, and the save keeps every key (career:0, first:career:0)
+PASS 6. without the switch a starter run (488 points) leaves the hatch's switch ghost in first:career:0 when it does not beat it (kept: hatch 102); with that ghost's score made 0 the starter takes the slot (starter 2)
+PASS known answer: the switch's revision put back to the roster's races the old ghost with the switch ({"rev":2,"hash":"-0.12278042854097661,-19.015676568328253,-0.008327109328082796,0.2573627710199619,-31.38835894743368,0.0029252776867830267,0.0006283185307179587,-8.434501501407418,0,0,0,0.022279597085517105,8.434830113403926|9234,0,0","car":"hatch"}): caught
+PASS no page errors ()
+all passed
+exit 0

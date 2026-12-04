@@ -1,0 +1,48 @@
+{
+ "main": "5f58d34",
+ "step": 300,
+ "size": "640x360",
+ "query": "&look=1",
+ "cases": {
+  "race low dawn": {
+   "pixels": 230400,
+   "differ": 0,
+   "spread": 0.824
+  },
+  "race low dusk": {
+   "pixels": 230400,
+   "differ": 0,
+   "spread": 0.759
+  },
+  "race low night": {
+   "pixels": 230400,
+   "differ": 0,
+   "spread": 0.591
+  },
+  "race high dawn": {
+   "pixels": 230400,
+   "differ": 0,
+   "spread": 0.724
+  },
+  "race high dusk": {
+   "pixels": 230400,
+   "differ": 0,
+   "spread": 0.687
+  },
+  "race high night": {
+   "pixels": 230400,
+   "differ": 0,
+   "spread": 0.558
+  },
+  "title high": {
+   "pixels": 230400,
+   "differ": 0,
+   "spread": 0.733
+  },
+  "garage high": {
+   "pixels": 230400,
+   "differ": 0,
+   "spread": 0.793
+  }
+ }
+}
