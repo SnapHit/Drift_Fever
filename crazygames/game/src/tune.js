@@ -84,6 +84,7 @@ export const TUNE = {
        not there at once but closes in on a driver who keeps asking for
        more than it, as a clamp (more steer never asks for less angle) */
     HELD_FROM:          0,       // s of asking for more than the held angle before the cap starts to close in
+    BRAKE_DRIVES:       0,       // the throttle BRAKE held with steering gives in a drift, on the pedals' profile (5 December 2026: see NEWPLAY.PADS); 0: BRAKE never drives
     HELD_FULL:          0,       // s by which it is fully in (0: the cap at once, as round 2 has it)
     HELD_EASE:          0,       // the clock runs back at this many times the time when the driver asks for less, or slides
     WALL_KIND:          0,       // share of the speed it met a wall with that the car keeps along the wall (0: the wall as always)
@@ -330,7 +331,7 @@ export const PROFILES = {
    the other's ghosts; the switch's ghosts are kept under their own key
    as well (first:career:0), so nothing in a save is replaced. */
 export const FIRST = {
-  rev: 2,
+  rev: 3,      // 3 since 5 December 2026: the kick only while BRAKE is held (KICK_PRESSED), so a starter ghost of 2 drove another car
   VEHICLE: {
     HOLD_GRIP:      0.9,     // a held button at speed asks for nine tenths of the front's grip: held, the car settles at 18.4 m/s on a 22 m circle (main: 12.9 m/s on 11 m), tighter than every corner of track 1 (34 m and up), so holding it always makes the corner and the thumb only has to let go (game/test/first/newcomer.js)
     HOLD_SLIP:      2,       // degrees for the tyres' own slip, so the circle is about the one asked for
@@ -345,6 +346,17 @@ export const FIRST = {
     WALL_TURN:      3,       // rad/s per radian: the nose comes round in about a third of a second (6 swung it at 200 degrees a second; 2 left more scrapes)
   },
   ASSIST: {
+    /* the kick only while BRAKE is held (5 December 2026), as on the paid
+       cars since the held turn: with it live while BRAKE eased off, the
+       catch every driver makes after a kick, the slider the other way,
+       swung the slide round the other way and it ended in 0.25 s (0.6 to
+       0.8 s without; game/test/slide/hold.js). Countersteer still closes
+       a slide: holding it instead, as a drift game's would, put the
+       scripted strangers on the slider into track 1's walls 3.7 to 5
+       times a lap against 2, their late thumbs overshooting into a held
+       slide (newplay/pads.js); BRAKE held is what holds a slide
+       (NEWPLAY.PADS BRAKE_DRIVES). */
+    KICK_PRESSED:   1,
     KICK_STEER:     12,      // DRIFT with steering kicks the slide the way the thumb steers, unless a slide of 12 degrees or more is already going (a weave's leftover slip sent half the strangers' slides the wrong way, into the outside wall)
     DRIFT_CARVE:    0.55,    // was 0.9: a full slide at a stranger's 17 to 19 m/s carved a 24 to 26 m circle, inside every corner of track 1 (34 to 75 m), into the inside wall; now about 40 m. With a thumb's hands on track 1 the scripted slide player scores 5,111 (main 3,220), the mixed 1,816 (1,952) and the grip 536 (564); the scripted drifter, whose steering is a stick's, 517 with 1 from slides (895 with 383): open (game/test/first/stars.js)
   },
@@ -384,10 +396,25 @@ export const NEWPLAY = {
      handling, as FIRST is (physics/profile.js). rev is kept with its
      ghosts (pads: keys), so a change here leaves the old ones unraced */
   PADS: {
-    rev: 2,                // 2 since 30 November 2026: BRAKE reverses a stopped car, so a run of rev 1 that held BRAKE at a standstill would not replay
+    rev: 3,                // 3 since 5 December 2026: BRAKE drives in a slide (BRAKE_DRIVES); 2 since 30 November 2026: BRAKE reverses a stopped car, so a run of rev 1 that held BRAKE at a standstill would not replay
     VEHICLE: {
       PART_FROM:   0.3,    // a slider held past three tenths of the way bleeds speed as a held button does (first measured: with none, strangers on the slider averaged 24 m/s against 18 on the buttons and met 2.67 walls a lap)
       PART_CRUISE: 27,     // m/s at three tenths, falling to HOLD_CRUISE (19) at the end of the slider
+      /* 5 December 2026, after the author: "it's impossible to hold a slide
+         for longer than about a second". One thumb works GO and BRAKE, so a
+         slide held on BRAKE, as the buttons' DRIFT always held one, had no
+         throttle: the slide ended with the speed, 1.2 to 1.9 s after the
+         kick in every car (game/test/slide/hold.js). Now BRAKE held with
+         the slider over drives as GO does while the car slides, so BRAKE
+         holds the slide (2.9 to 5.1 s with the slider all the way over,
+         4.1 to 6 half over, slowing as it goes) and the slider aims it;
+         BRAKE alone still brakes, and still reverses a stopped car. Tried
+         and dropped: BRAKE also giving the full drive and the rear its
+         drift grip (a slide held 6 s at 12 to 21 m/s), which put the
+         strangers on track 1 into the walls 3.67 times a lap against 2.
+         With this, they meet the bars as before (newplay/pads.js: a star
+         in 10 of 10, 2 wall contacts a lap, worst 6.67, no put backs). */
+      BRAKE_DRIVES: 1,
       BRAKE_REVERSE: 0.25, // s of BRAKE held, GO let go and the car stopped before it reverses (the author, 30 November 2026: a car stuck facing a wall); short enough to feel at once, long enough that a stop does not lurch backwards
     },
     ASSIST: {},

@@ -123,6 +123,12 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **Holding a slide, the park's cues and its way out** since 5
+  December, after he played on his phone: BRAKE held with the slider
+  now holds a slide (it had no throttle on the pedals and died in about
+  a second), every place's sign says what to do there, the start's
+  ground says how to slide, and an arch marked CAREER is the way out to
+  the career.
 - **The clean first minute is the default** since 4 December, by his
   word after playing on his phone on its side: no prompts or tips on
   touch, one small callout at a time out of the road, the stunt park
@@ -199,6 +205,8 @@ that small changes get the same answer.
 ## Decisions waiting on the author
 
 
+- Next round, by his word (5 December): replace the career's starter
+  cars, "too slow and crap". Held until he says go.
 - Pro's rework is dropped from the plan (his word, 23 November). If
   round 5's strangers on a desktop or CrazyGames ask for throttle
   control, its starting point is in `controls/release.js`: a slide that

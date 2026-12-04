@@ -253,6 +253,7 @@ const STOP = { steer: 0, throttle: 0, brake: 0, handbrake: 1 };   // DRIFT with 
 let physMs = 0, lastSteps = 0, frameMs = 0, framesRun = 0, prebuilding = FIRST_ON;
 function frame(t) {
   const t0 = performance.now();
+  if (app.exitAsked) { app.exitAsked = false; if (app.state === 'free') onAction('park-exit'); }   // the park's way out was driven through last frame (parkFrame): the career starts here, between frames
   if (prebuilding && ++framesRun >= 2) prebuilding = scene.prebuild();   // the first minute (briefs/FIRST-MINUTE.md): the effects built ahead, one a frame, once the first frame is up (render/scene.js)
   if (last < 0) last = t;
   const gap = t - last;
@@ -850,6 +851,8 @@ function startFree(opts) {
   if ((!CLEAN || inputSource() !== 'touch') && save.needsOnboarding()) onboard.start(inputSource(), app.profile.controls); else if (onboard.active) onboard.stop(false);   // a new player who picks the park first was shown the controls there (until newplay.js CLEAN)
   app.spec = { mode: 'free', key: 'free', name: 'Stunt park' };
   app.track = freeGround(LOOP.PARK.PRESETS[app.parkVisits % LOOP.PARK.PRESETS.length]);
+  if (app.track.park) app.track.park.brakeWord = touchFirst() ? 'BRAKE' : 'SPACE';   // the practice lines painted at the start name the button the player has (env/park.js PRACTISE)
+  app.exitSide = 0; app.exitAsked = false;
   app.parkVisits++;
   if (app.loan) setGround(app.track, app.loan.car, app.loan.paint, null, app.loan);
   else setGround(app.track, save.state.car, save.state.cars[save.state.car].paint);
@@ -865,6 +868,8 @@ function startFree(opts) {
   /* the first visit: one line on what the park is, once */
   if (!save.state.park.seen) { if (!CLEAN) hud.parkTip(app.loan ? 'The drift build, fully upgraded, on loan for the park. No timer: drive to a place and try it. Each level pays coins once.' : 'The stunt park. No timer: drive to a place and try it. Each level of each challenge pays coins once.', LOOP.PARK.TIP_SHOWN, app.loan ? 'loan' : ''); save.setParkSeen(); }
 }
+/* a touch screen, for the words the park paints: its BRAKE pedal, else the keyboard's SPACE */
+function touchFirst() { try { return (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints || 0) > 0; } catch (e) { return false; } }
 /* the loan is for the park and ends as the player leaves it: the title then says so, once a visit, until the career's first run */
 function endLoan() { if (app.loan) { app.loan = null; app.loanDone = true; } }
 function parkTallyText() { const t = parkTally(save.state.park.won); return t.won + '/' + t.of; }
@@ -893,6 +898,16 @@ function parkFrame(dt) {
     app.parkPaid = J.eventCount;
   }
   restandCones(app.world);
+  /* THE WAY OUT (park/layout.js EXIT, 5 December 2026, by the author's
+     word): the arch driven through, either way, between its piers, starts
+     the career at its next track (the first, for a new player); the
+     crossing is judged here and acted on at the next frame's start */
+  const X = app.track.park && app.track.park.exit;
+  if (X) {
+    const c0 = app.world.car, u = X.along === 'x' ? c0.x - X.x : c0.z - X.z, v = X.along === 'x' ? c0.z - X.z : c0.x - X.x, side = u > 0 ? 1 : -1;
+    if (app.exitSide && side !== app.exitSide && Math.abs(v) < X.gap / 2) app.exitAsked = true;
+    app.exitSide = side;
+  }
   const L = J.live, c = L.id ? challengeById(L.id) : null;
   hud.park(L, c ? c.label : '', c ? sayValue(L.id, L.value) : '', L.id ? (save.state.park.won[L.id] || 0) : 0, dt);
   /* the list by gamepad: Y (the top face button) opens it */
@@ -928,6 +943,7 @@ function onAction(action, arg) {
     case 'free': startFree(); break;
     case 'park': app.inPark = false; showMenu('park'); break;   // the list from the title: DRIVE starts the park
     case 'park-back': closeParkList(); break;
+    case 'park-exit': { const n = careerNext(); if (n) startRun(careerSpec(n.index)); else { menuGround(); showMenu('career'); } break; }   // the park's way out: the career's next track, or the career's list once every track is done
     case 'park-info': break;   // a card: nothing to do, it is a button so a gamepad can walk the list
     case 'daily': startRun(dailySpec()); break;
     case 'onboard': startRun(careerSpec(0), { onboard: true }); break;

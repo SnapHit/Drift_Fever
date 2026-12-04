@@ -1592,3 +1592,51 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   worth keeping records a new one. The probes' harness already asked
   for `cars=1`. Not changed by it: the starter, the park's loan, Pro,
   every rival.
+- 5 December 2026, after the author played the defaults on his phone:
+  "I can no longer hold a slide with the new sliding left and right
+  controls ... impossible to hold a slide for longer than about a
+  second"; the park gave no clue what to do; no way out of it to the
+  career. Three changes, all the default.
+  (1) **Holding a slide** (`game/test/slide/hold.js`, in Node). On the
+  slider and pedals one thumb works GO and BRAKE, so a slide held on
+  BRAKE (as the buttons' DRIFT, the car driving itself, always held one)
+  had no throttle and ended with the speed 1.2 to 1.9 s after the kick in
+  every car; and the catch every driver makes, the slider the other way,
+  ended it in 0.25 s in the loan and the starter, because round 2's kick
+  stayed live while BRAKE eased off and swung the slide round the other
+  way. Now **BRAKE held with steering drives in a slide**
+  (`NEWPLAY.PADS.BRAKE_DRIVES` 1, `vehicle.js`; 0 in `TUNE`): a slide
+  lasts 2.9 to 5.1 s with the slider all the way over and 4.1 to 6 half
+  over, slowing as it goes; BRAKE alone still brakes and still reverses
+  a stopped car. And **the kick only while BRAKE is held** on round 2's
+  handling too (`FIRST.ASSIST.KICK_PRESSED` 1, as the paid cars have had
+  since the held turn; `FIRST.rev` 3, `NEWPLAY.PADS.rev` 3). Measured
+  and dropped: countersteer holding a slide, as a drift game's would
+  (strangers on the slider met track 1's walls 3.67 to 6 times a lap
+  against 2), and BRAKE also giving full drive and the drift's rear grip
+  (6 s slides at 12 to 21 m/s; 3.67 a lap). The strangers on the slider
+  meet their bars as before (`newplay/pads.js`: a star in 10 of 10, 2
+  wall contacts a lap, worst 6.67, no put backs); on the buttons track 1
+  is 1.67 a lap (was 2); the park's three minutes as before
+  (`newplay/loan.js`). Known answer: `BRAKE_DRIVES` 0 holds under 2.5 s.
+  (2) **The park's cues are in the world** (`env/park.js` `HOW`,
+  `PRACTISE`): every place's band and beam carries a second line, what
+  to do there, in white under its name ("SLIDE ROUND IT", "WEAVE THE
+  CONES", "THROUGH SIDEWAYS"...), and the ground ahead of the start reads
+  "STEER + BRAKE = SLIDE" and "HOLD BRAKE TO KEEP SLIDING" (SPACE on a
+  device without touch; `main.js` sets `ground.park.brakeWord`). No
+  pop-ups. A beam's lines are fitted to the span its piers leave showing.
+  (3) **The way out**: an arch of two piers and a beam, CAREER / DRIVE
+  THROUGH TO RACE, on the open floor west of the start by the south wall
+  (`PARK2.EXIT`), off every line between the start and a place;
+  chevrons run along the floor to it from the start, CAREER is painted
+  before it, and the map shows it in white. Driven through either way
+  between its piers it starts the career's next track
+  (`careerNext`: track 1 for a new player), or the career's list once
+  every track is done (`park-exit` in `main.js`, judged in `parkFrame`
+  and acted on at the next frame's start). Its piers are solid.
+  `game/test/park2/exit.js` (known answer: `?park=1` has no arch) and
+  `park2/cues.js` (pictures in `review/park2/cues/`). Only in the park
+  twice the size, so `?park=1` is unchanged.
+  Held for a later round, by his word: the starter cars in the career
+  ("too slow and crap").

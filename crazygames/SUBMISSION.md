@@ -87,9 +87,12 @@ purchases, no accounts.
   custom one and provide theirs).
 - A new player lands driving in the stunt park, no click (their
   gameplay page asks for gameplay at once or one click at most). On
-  touch the controls are labelled on screen (the slider, GO, BRAKE)
-  and nothing else is said; on a keyboard or a gamepad the keys are
-  prompted during the first run and can be skipped.
+  touch the controls are labelled on screen (the slider, GO, BRAKE),
+  and the park itself shows the rest: how to slide painted on the
+  ground at the start, what to do at each place on its sign, and an
+  arch marked CAREER to drive through when ready. On a keyboard or a
+  gamepad the keys are also prompted during the first run and can be
+  skipped.
 
 ## Checked against their requirements
 

@@ -1,0 +1,134 @@
+{
+ "through": {
+  "state": "countdown",
+  "mode": "career",
+  "index": 0,
+  "car": {
+   "id": "starter",
+   "paint": "cyan",
+   "look": {
+    "wheels": "standard",
+    "glow": "off",
+    "smoke": "standard"
+   },
+   "up": {
+    "power": 0,
+    "grip": 0,
+    "steer": 0
+   }
+  },
+  "carNow": "starter",
+  "t": 1.05,
+  "exit": true,
+  "x": 0,
+  "z": -2,
+  "speed": 0,
+  "minGap": 5,
+  "errors": []
+ },
+ "beside": {
+  "state": "free",
+  "mode": "free",
+  "car": {
+   "id": "driftbuild",
+   "paint": "amber",
+   "look": {
+    "wheels": "blades",
+    "glow": "violet",
+    "smoke": "standard"
+   },
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   }
+  },
+  "carNow": "starter",
+  "t": 4.02,
+  "exit": true,
+  "x": -148.5,
+  "z": 45.3,
+  "speed": 29.3,
+  "minGap": 7,
+  "errors": []
+ },
+ "back": {
+  "state": "countdown",
+  "mode": "career",
+  "index": 1,
+  "car": {
+   "id": "starter",
+   "paint": "cyan",
+   "look": {
+    "wheels": "standard",
+    "glow": "off",
+    "smoke": "standard"
+   },
+   "up": {
+    "power": 0,
+    "grip": 0,
+    "steer": 0
+   }
+  },
+  "carNow": "starter",
+  "t": 1.05,
+  "exit": true,
+  "x": 0,
+  "z": -2,
+  "speed": 0,
+  "minGap": 5,
+  "errors": []
+ },
+ "pier": {
+  "state": "free",
+  "mode": "free",
+  "car": {
+   "id": "driftbuild",
+   "paint": "amber",
+   "look": {
+    "wheels": "blades",
+    "glow": "violet",
+    "smoke": "standard"
+   },
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   }
+  },
+  "carNow": "starter",
+  "t": 4.02,
+  "exit": true,
+  "x": -138.3,
+  "z": 98.7,
+  "speed": 27.2,
+  "minGap": 2.33,
+  "errors": []
+ },
+ "known": {
+  "state": "free",
+  "mode": "free",
+  "car": {
+   "id": "driftbuild",
+   "paint": "amber",
+   "look": {
+    "wheels": "blades",
+    "glow": "violet",
+    "smoke": "standard"
+   },
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   }
+  },
+  "carNow": "starter",
+  "t": 4.02,
+  "exit": false,
+  "x": -147.7,
+  "z": 72,
+  "speed": 20.3,
+  "minGap": null,
+  "errors": []
+ }
+}

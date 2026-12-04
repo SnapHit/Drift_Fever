@@ -64,6 +64,17 @@ export const PARK2 = {
   RING:         { x: 0, z: -136, r: 30, out: 44, n: 16, h: 14 },   // the centre (a pillar, with the name on it, taller than the others so it shows over the cones from the start), the cones' radius, the lane's outer edge (painted), the cones round it, the pillar's height
   /* the speed trap: a runway up the east side, south to north, and the trap across it between two piers, with 115 m of open floor beyond it to slow down in or turn */
   TRAP:         { x: 225, z: -75, gap: 26, h: 7, from: 92, lane: 16 },   // the runway's middle (x), the trap's line across it (z: 167 m up the runway, about 240 m on a diagonal from the south west, 115 m short of the north wall), the gap between the piers, their height, where the runway's paint starts (z, its south end) and its width
+  /* THE WAY OUT TO THE CAREER (5 December 2026, by the author's word:
+     "there's no way to intuitively exit the stunt park ... add an exit as
+     a physical thing they can drive through to begin their career"): an
+     arch of two piers and a lettered beam on the open floor west of the
+     start, by the south wall, driven through either way (east to west or
+     back). Off every line between the start and a place, and between the
+     places (the nearest, the start to the narrow gate, passes 25 m north
+     of its north pier), so nobody drives through it on the way to
+     anything; the paint at the start points to it, and the map shows it.
+     main.js parkExit judges the crossing and starts the career. */
+  EXIT:         { x: -70, z: 86, gap: 10, h: 7 },
 };
 /* a round solid as a closed wall, its faces looking outwards */
 function round(x, z, r, sides, kind, place) {
@@ -135,6 +146,10 @@ export function stuntPark(two) {
     const off = T.gap / 2 + r, piers = [{ x: T.x - off, z: T.z }, { x: T.x + off, z: T.z }];
     piers.forEach((p, k) => pillar(p.x, p.z, T.h, 'trap', 'trap-' + k));
     park.trap = { x: T.x, z: T.z, along: 'z', gap: T.gap, h: T.h, piers, from: T.from, lane: T.lane };
+    /* the way out: two piers either side, the line between them driven through east or west */
+    const X = PARK2.EXIT, xo = X.gap / 2 + r, xp = [{ x: X.x, z: X.z - xo }, { x: X.x, z: X.z + xo }];
+    xp.forEach((p, k) => pillar(p.x, p.z, X.h, 'exit', 'exit-' + k));
+    park.exit = { x: X.x, z: X.z, along: 'x', gap: X.gap, h: X.h, piers: xp };
     park.places.push('ring', 'trap');
     park.two = true;
   }

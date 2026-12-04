@@ -79,6 +79,9 @@ export function createMap(root) {
       /* the park twice the size (briefs/PARK-2.md, ?park=2): the runway up to the speed trap and a little past it (the big loop shows as its cones round its pillar) */
       const T = g.park.trap;
       if (T) { bctx.lineWidth = Math.max(MAP.RUNWAY_PX, T.lane * fit.k * 0.5); bctx.globalAlpha = MAP.RUNWAY_ALPHA; bctx.beginPath(); bctx.moveTo(fit.x(T.x), fit.z(T.from)); bctx.lineTo(fit.x(T.x), fit.z(T.z - 20)); bctx.stroke(); bctx.globalAlpha = 1; }
+      /* the way out to the career (park/layout.js EXIT, 5 December 2026): its piers in white and a bar across them, so it can be found from anywhere in the park */
+      const X = g.park.exit;
+      if (X) { bctx.fillStyle = bctx.strokeStyle = '#ffffff'; for (const p of X.piers) { bctx.beginPath(); bctx.arc(fit.x(p.x), fit.z(p.z), Math.max(2.2, 2 * fit.k), 0, Math.PI * 2); bctx.fill(); } bctx.lineWidth = 2; bctx.beginPath(); bctx.moveTo(fit.x(X.piers[0].x), fit.z(X.piers[0].z)); bctx.lineTo(fit.x(X.piers[1].x), fit.z(X.piers[1].z)); bctx.stroke(); }
     } else {
       /* a track: the road along its centre line, closed for a circuit */
       const C = g.centre;

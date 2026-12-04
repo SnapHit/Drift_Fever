@@ -41,7 +41,7 @@ export const PARK_LOOK = {
   WALL_TOP:    0x8a4a22,
   PAINT_W:     0.34,         // m, the width of a painted line
   PAINT_Y:     0.03,
-  PAINT:       { donut: 0x19d8ff, eight: 0xff2d8a, slalom: 0xffd34d, wall: 0xff8a3c, gate: 0x9be31c, start: 0xe8e4d8, ring: 0xb07cff, trap: 0xff5a5a },   // ring and trap: the park twice the size (briefs/PARK-2.md, ?park=2), in colours no other place uses
+  PAINT:       { donut: 0x19d8ff, eight: 0xff2d8a, slalom: 0xffd34d, wall: 0xff8a3c, gate: 0x9be31c, start: 0xe8e4d8, ring: 0xb07cff, trap: 0xff5a5a, exit: 0xffffff },   // ring and trap: the park twice the size (briefs/PARK-2.md, ?park=2), in colours no other place uses
   PAINT_GAIN:  { dusk: 0.8, dawn: 0.8, night: 0.95, rain: 0.85 },   // unlit paint: how bright under each time of day
   BAND_GAIN:   { dusk: 0.95, dawn: 0.95, night: 1.0, rain: 0.95 },
   WON_DIM:     0.3,          // a place whose gold is won: its band and its paint at this share
@@ -51,7 +51,22 @@ export const PARK_LOOK = {
   LAMP_HEAD:   [0, 7.95, -1.2],
   POOL:        { lamp: 16, place: 34, gain: { night: 0.05, rain: 0.03 }, colour: [1.0, 0.78, 0.5], lift: 0.045 },
   FLARE:       { size: 0.75, colour: [1.5, 1.17, 0.75], alpha: { night: 0.9, rain: 0.6 }, range: 320 },
-  NAMES:       { donut: 'DONUTS', eight: 'EIGHT', 'gate-a': 'GATE', 'gate-b': 'NARROW', wall: 'WALL RIDE', slalom: 'SLALOM', ring: 'BIG LOOP', trap: 'SPEED TRAP' },
+  NAMES:       { donut: 'DONUTS', eight: 'EIGHT', 'gate-a': 'GATE', 'gate-b': 'NARROW', wall: 'WALL RIDE', slalom: 'SLALOM', ring: 'BIG LOOP', trap: 'SPEED TRAP', exit: 'CAREER' },
+  /* WHAT TO DO THERE (5 December 2026, by the author's word: the park
+     gave a player no clue what to do, and the cues should be in the
+     world, as the names on the pillars are, not pop-ups): a second line
+     under each name, the challenge's own words cut to a sign's
+     (park/challenges.js) */
+  HOW:         { donut: 'SLIDE ROUND IT', eight: 'SLIDE ROUND BOTH', 'gate-a': 'THROUGH SIDEWAYS', 'gate-b': 'THROUGH SIDEWAYS', wall: 'SLIDE ALONG IT', slalom: 'WEAVE THE CONES', ring: 'SLIDE ROUND OUTSIDE', trap: 'FLAT OUT THROUGH', exit: 'DRIVE THROUGH TO RACE' },
+  BAND2_H:     3.6,          // m, a band with a second line
+  BEAM2:       [2.3, 1.3],   // m tall and deep, a beam with a second line
+  /* the practice lines painted at the start, read from the car there:
+     each line a plate on the ground, its letters drawn long so they read
+     from the low chase camera as a road's markings do. {brake} is the
+     input's own word (main.js sets ground.park.brakeWord) */
+  PRACTISE:    { lines: ['STEER + {brake} = SLIDE', 'HOLD {brake} TO KEEP SLIDING'], x: 0, z0: 74, w: 11, l: 7.5, gap: 1.5, colour: 0xe8e4d8 },   // two lines (a third, 25 m out, did not read from the start), 11 m across so the first fits a phone held upright
+  /* the way to the exit: chevrons from the start's west side to the arch, and its name on the floor in front of it */
+  EXIT_GUIDE:  { every: 7, from: 8, to: 12, size: 1.6 },
   /* the park twice the size's paint: the big loop's lane and the runway */
   RUNWAY:      { dash: [6, 6], bars: 5, chevrons: [40, 70, 100], run_on: 30 },   // m of edge line and gap, the start's bars, chevrons at these m before the trap, and paint carried on past it
   RING_ARROWS: 8,            // arrows round the loop's lane, pointing the way round (either way counts; the arrows only say it goes round)
@@ -62,15 +77,32 @@ const CHALLENGE_OF = { donut: 'donut', eight: 'eight', 'gate-a': 'gate', 'gate-b
 const paintOf = place => PARK_LOOK.PAINT[place.startsWith('gate') ? 'gate' : place];
 
 /* a band of letters: the name twice round, in the place's colour on dark */
-function bandTexture(THREE, text, hex) {
-  const c = document.createElement('canvas'); c.width = 1536; c.height = 256;
+function bandTexture(THREE, text, hex, how, fit) {
+  const room = c2 => Math.min(c2 - 70, c2 * (fit || 1) * 0.92);   // a beam's ends stand inside its piers: fit is the share of it that shows
+  const c = document.createElement('canvas'); c.width = 1536; c.height = how ? 354 : 256;
   const g = c.getContext('2d'), col = '#' + hex.toString(16).padStart(6, '0');
   g.fillStyle = '#10121c'; g.fillRect(0, 0, c.width, c.height);
   g.fillStyle = col; g.fillRect(0, 0, c.width, 26); g.fillRect(0, c.height - 26, c.width, 26);
   g.font = '900 150px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let k = 0; k < 2; k++) { g.fillStyle = col; g.fillText(text, c.width / 2 * (k + 0.5), c.height / 2 + 8, c.width / 2 - 70); }
+  for (let k = 0; k < 2; k++) { g.fillStyle = col; g.fillText(text, c.width / 2 * (k + 0.5), how ? 118 : c.height / 2 + 8, room(c.width / 2)); }
+  /* the second line: what to do there, in white so it reads as an instruction under the place's own colour */
+  if (how) { g.font = '800 86px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; for (let k = 0; k < 2; k++) { g.fillStyle = '#f4f4f4'; g.fillText(how, c.width / 2 * (k + 0.5), 252, room(c.width / 2)); } }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
+  return t;
+}
+
+/* letters on the ground: one line on a canvas, drawn on a plate w by l
+   metres lying flat, its top towards -z turned by yaw, so it reads from
+   a car facing the plate's top */
+function plateTexture(THREE, text, hex) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
+  const g = c.getContext('2d'), col = '#' + hex.toString(16).padStart(6, '0');
+  g.clearRect(0, 0, c.width, c.height);
+  g.font = '900 200px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = col; g.fillText(text, c.width / 2, c.height / 2 + 10, c.width - 40);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 }
 
@@ -93,7 +125,7 @@ export function buildPark(THREE, ground, o) {
   /* ---- paint: quads on the ground, one mesh, unlit so it reads under any light ---- */
   const pos = [], col = [], tag = [];   // tag: which place each vertex belongs to, for the dimming
   const c3 = new THREE.Color();
-  const places = ['bay', 'start', 'donut', 'eight', 'slalom', 'wall', 'gate', 'ring', 'trap'];
+  const places = ['bay', 'start', 'donut', 'eight', 'slalom', 'wall', 'gate', 'ring', 'trap', 'exit'];
   function quad(p0, p1, p2, p3, rgb, place) { for (const p of [p0, p1, p2, p0, p2, p3]) { pos.push(p[0], K.PAINT_Y, p[1]); col.push(rgb[0], rgb[1], rgb[2]); tag.push(places.indexOf(place)); } }
   const rgbOf = hex => { c3.setHex(hex); return [c3.r, c3.g, c3.b]; };
   function stroke(x0, z0, x1, z1, w, rgb, place) {
@@ -132,6 +164,20 @@ export function buildPark(THREE, ground, o) {
     for (const s of [-1, 1]) for (const k of [1, 2, 3]) {
       const d = s * (4 + k * 3.2), tx = g.x + az * d, tz = g.z + ax * d, bx = g.x + az * (d + s * 1.6), bz = g.z + ax * (d + s * 1.6);
       stroke(bx - ax * 1.7, bz - az * 1.7, tx, tz, K.PAINT_W, rgb, 'gate'); stroke(bx + ax * 1.7, bz + az * 1.7, tx, tz, K.PAINT_W, rgb, 'gate');
+    }
+  }
+  /* the way out (park/layout.js EXIT): a threshold across it and chevrons pointing in from both sides, as a gate's, and chevrons along the floor from the start to it */
+  if (G.exit) {
+    const g = G.exit, rgb = rgbOf(K.PAINT.exit), ax = g.along === 'z' ? 1 : 0, az = 1 - ax, h = g.gap / 2;
+    stroke(g.x - ax * h, g.z - az * h, g.x + ax * h, g.z + az * h, K.PAINT_W * 1.5, rgb, 'exit');
+    for (const sx of [-1, 1]) for (const k of [1, 2, 3]) {
+      const d = sx * (4 + k * 3.2), tx = g.x + az * d, tz = g.z + ax * d, bx = g.x + az * (d + sx * 1.6), bz = g.z + ax * (d + sx * 1.6);
+      stroke(bx - ax * 1.7, bz - az * 1.7, tx, tz, K.PAINT_W, rgb, 'exit'); stroke(bx + ax * 1.7, bz + az * 1.7, tx, tz, K.PAINT_W, rgb, 'exit');
+    }
+    const s0 = ground.start, Gd = K.EXIT_GUIDE, dx = g.x - s0.x, dz = g.z - s0.z, len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len, nx = -uz, nz = ux;
+    for (let d = Gd.from; d < len - Gd.to; d += Gd.every) {
+      const tx = s0.x + ux * (d + Gd.size), tz = s0.z + uz * (d + Gd.size), bx = s0.x + ux * d, bz = s0.z + uz * d;
+      stroke(bx + nx * Gd.size, bz + nz * Gd.size, tx, tz, K.PAINT_W * 0.9, rgb, 'exit'); stroke(bx - nx * Gd.size, bz - nz * Gd.size, tx, tz, K.PAINT_W * 0.9, rgb, 'exit');
     }
   }
   /* the park twice the size: the big loop's lane (a line just outside the cones, the lane's outer edge dashed, arrows round it) and the runway (its edges, bars at its start, chevrons into the trap and the trap's line) */
@@ -206,7 +252,7 @@ export function buildPark(THREE, ground, o) {
   const bands = [];     // { place, mat }: for the dimming
   const solids = [];    // { id, x, z, r, h, opacity, mats }
   function band(place, x, y, z, r, h) {
-    const tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place)));
+    const tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place), K.HOW[place]));
     const mat = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: true, side: THREE.DoubleSide }));
     mat.color.setScalar(K.BAND_GAIN[preset.name] || 0.95);
     const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(r, r, h, 28, 1, true)), mat);
@@ -223,7 +269,7 @@ export function buildPark(THREE, ground, o) {
     f.position.set(s.x, K.FOOT_H / 2, s.z); f.castShadow = true; f.name = 'park:pillar'; f.renderOrder = 2; group.add(f);
     const mats = [body, foot];
     /* the donut pillar and the eight's two carry their name; a gate's name is on its beam */
-    if (!s.place.startsWith('gate') && s.place !== 'trap') mats.push(band(s.place, s.x, s.h - K.BAND_H / 2 - 0.25, s.z, s.r + K.BAND_OUT, K.BAND_H));
+    if (!s.place.startsWith('gate') && s.place !== 'trap' && s.place !== 'exit') mats.push(band(s.place, s.x, s.h - K.BAND2_H / 2 - 0.25, s.z, s.r + K.BAND_OUT, K.BAND2_H));
     solids.push({ id: s.id, x: s.x, z: s.z, r: s.r, h: s.h, place: s.place, opacity: 1, mats });
   }
   /* THE PARK TWICE THE SIZE'S SOLIDS (briefs/PARK-2.md): the big loop's
@@ -252,28 +298,28 @@ export function buildPark(THREE, ground, o) {
     for (const q of list) solids.push({ id: q.id, x: q.x, z: q.z, r: q.r, h: q.h, place: q.place, opacity: 1, mats, shared: place });
     return mats;
   };
-  if (G.ring) { const mats = merged('ring'), q = G.solids.find(o => o.place === 'ring'); mats.push(band('ring', q.x, q.h - K.BAND_H / 2 - 0.25, q.z, q.r + K.BAND_OUT, K.BAND_H)); }
+  if (G.ring) { const mats = merged('ring'), q = G.solids.find(o => o.place === 'ring'); mats.push(band('ring', q.x, q.h - K.BAND2_H / 2 - 0.25, q.z, q.r + K.BAND_OUT, K.BAND2_H)); }
   if (G.trap) merged('trap');
   /* the gates' beams, lettered both sides, fading with their piers */
-  for (const g of G.gates) {
-    const place = 'gate-' + g.id, len = g.gap + 4 * g.piers.length, tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place)));
+  for (const [place, g] of G.gates.map(q => ['gate-' + q.id, q]).concat(G.exit ? [['exit', G.exit]] : [])) {
+    const len = g.gap + 4 * g.piers.length, tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place), K.HOW[place], g.gap / len));
     tex.repeat.set(1 / 2, 1);
     const face = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: true })), side = keep(new THREE.MeshLambertMaterial({ color: K.PILLAR_FOOT, transparent: true }));
     face.color.setScalar(K.BAND_GAIN[preset.name] || 0.95);
-    const beam = new THREE.Mesh(keep(new THREE.BoxGeometry(len, K.BEAM[0], K.BEAM[1])), [side, side, side, side, face, face]);
-    beam.position.set(g.x, g.h - K.BEAM[0] / 2, g.z); if (g.along === 'x') beam.rotation.y = Math.PI / 2;
+    const beam = new THREE.Mesh(keep(new THREE.BoxGeometry(len, K.BEAM2[0], K.BEAM2[1])), [side, side, side, side, face, face]);
+    beam.position.set(g.x, g.h - K.BEAM2[0] / 2, g.z); if (g.along === 'x') beam.rotation.y = Math.PI / 2;
     beam.castShadow = true; beam.name = 'park:beam'; beam.renderOrder = 2; group.add(beam);
     bands.push({ place, mat: face, gain: K.BAND_GAIN[preset.name] || 0.95 }); info.bands++;
     for (const s of solids) if (s.place === place) s.mats.push(face, side);
   }
   /* the speed trap's beam (the park twice the size), lettered, one material all round (one draw call), fading with its piers */
   if (G.trap) {
-    const T = G.trap, place = 'trap', len = T.gap + 4 * T.piers.length, tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place)));
+    const T = G.trap, place = 'trap', len = T.gap + 4 * T.piers.length, tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place), K.HOW[place], T.gap / len));
     tex.repeat.set(1 / 2, 1);
     const face = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: true }));
     face.color.setScalar(K.BAND_GAIN[preset.name] || 0.95);
-    const beam = new THREE.Mesh(keep(new THREE.BoxGeometry(len, K.BEAM[0], K.BEAM[1])), face);
-    beam.position.set(T.x, T.h - K.BEAM[0] / 2, T.z);   // across the runway, east to west
+    const beam = new THREE.Mesh(keep(new THREE.BoxGeometry(len, K.BEAM2[0], K.BEAM2[1])), face);
+    beam.position.set(T.x, T.h - K.BEAM2[0] / 2, T.z);   // across the runway, east to west
     beam.castShadow = true; beam.name = 'park:beam'; beam.renderOrder = 2; group.add(beam);
     bands.push({ place, mat: face, gain: K.BAND_GAIN[preset.name] || 0.95 }); info.bands++;
     const sm = solids.find(q => q.place === place); if (sm) sm.mats.push(face);
@@ -282,10 +328,27 @@ export function buildPark(THREE, ground, o) {
   function pole(place, x, z, y0) {
     const P = K.POLE, m = new THREE.Mesh(keep(new THREE.CylinderGeometry(P.r, P.r, P.h - y0, 8)), keep(new THREE.MeshLambertMaterial({ color: K.PILLAR })));
     m.position.set(x, y0 + (P.h - y0) / 2, z); m.name = 'park:pole'; group.add(m);
-    band(place, x, P.h - K.BAND_H / 2, z, P.band, K.BAND_H);
+    band(place, x, P.h - K.BAND2_H / 2, z, P.band, K.BAND2_H);
   }
   for (const t of G.wall.tips) pole('wall', t.x, t.z, G.wall.h);
   { const S = G.slalom; pole('slalom', (S.x[0] + S.x[S.n - 1]) / 2, S.z - 16, 0); }
+
+  /* ---- letters on the ground: the practice lines at the start, and CAREER before the way out ---- */
+  function plate(text, hex, x, z, w, l, yaw) {
+    const mat = keep(new THREE.MeshBasicMaterial({ map: keep(plateTexture(THREE, text, hex)), transparent: true, depthWrite: false, fog: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+    mat.color.setScalar(K.PAINT_GAIN[preset.name] || 0.8);
+    const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, l)), mat);
+    m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, yaw || 0, 0); m.position.set(x, K.PAINT_Y + 0.005, z); m.renderOrder = 1; m.name = 'park:plate'; group.add(m);
+    info.plates = (info.plates || 0) + 1;
+    return m;
+  }
+  if (G.exit) {
+    const Pr = K.PRACTISE, word = G.brakeWord || 'BRAKE';
+    Pr.lines.forEach((t, i) => plate(t.replace('{brake}', word), Pr.colour, ground.start.x + Pr.x, Pr.z0 - i * (Pr.l + Pr.gap) - Pr.l / 2, Pr.w, Pr.l, 0));
+    /* CAREER on the floor before the arch, on the start's side, read by a car driving to it */
+    const g = G.exit, s0 = ground.start, yaw = Math.atan2(-(g.x - s0.x), -(g.z - s0.z));
+    plate('CAREER', K.PAINT.exit, g.x + 14, g.z, 12, 6, yaw);
+  }
 
   /* ---- the lamps round the outside, and the pools of light ---- */
   const lights = [];

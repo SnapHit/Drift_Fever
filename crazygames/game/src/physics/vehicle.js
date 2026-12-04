@@ -148,6 +148,15 @@ export function stepVehicle(s, input, dt) {
   s.slip = beta;
   let steerIn = input.steer;
   let throttleIn = input.throttle;
+  /* BRAKE_DRIVES (the pedals' profile, 5 December 2026): on the slider
+     and pedals one thumb works GO and BRAKE, so a slide held on BRAKE had
+     no throttle and died with the speed in 1.2 to 1.7 s, where the
+     buttons' DRIFT, the car driving itself, held it
+     (game/test/slide/hold.js). In a drift, BRAKE held with steering
+     drives as GO does; BRAKE alone still brakes, and at a standstill
+     still reverses (physics/world.js reads the input before this). 0 in
+     TUNE: this never runs for a car without it. */
+  if (V.BRAKE_DRIVES > 0 && s.drifting && input.handbrake > 0 && input.steer !== 0) throttleIn = Math.max(throttleIn, V.BRAKE_DRIVES);
   let assist = 0;
   if (vx > V.LOW_SPEED && A.LEVEL > 0) {
     /* The spin control. A spin is a yaw rate running away, not an angle:
