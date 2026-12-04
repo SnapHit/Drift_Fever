@@ -16,7 +16,8 @@ import { CARS2 } from '../../src/tune.js';
 
 const carve = { ASSIST: { DRIFT_CARVE: 0.9 } };
 /* this round's numbers at 0: the first attempt's handling, whatever CARS2.CAR now says */
-const none = { VEHICLE: { HELD_FROM: 0, HELD_FULL: 0, HELD_EASE: 0 }, ASSIST: { KICK_PRESSED: 0 } };
+const none = { VEHICLE: { HELD_FROM: 0, HELD_FULL: 0, HELD_EASE: 0, HELD_SCRUB: 0 }, ASSIST: { KICK_PRESSED: 0 } };
+const scrub = { VEHICLE: { HELD_SCRUB: 1 } };
 const clock = (from, full, ease) => ({ VEHICLE: { HELD_FROM: from, HELD_FULL: full, HELD_EASE: ease } });
 const kickp = { ASSIST: { KICK_PRESSED: 1 } };
 const merge = (...xs) => { const o = { VEHICLE: {}, ASSIST: {}, SCALE: {} }; for (const x of xs) for (const k of ['VEHICLE', 'ASSIST', 'SCALE']) Object.assign(o[k], (x && x[k]) || {}); return o; };
@@ -34,6 +35,8 @@ export const VARIANTS = {
   c15k:    merge(carve, none, clock(0.15, 0.45, 2), kickp),
   c30k:    merge(carve, none, clock(0.3, 0.6, 2), kickp),
   c05k:    merge(carve, none, clock(0.05, 0.3, 2), kickp),
+  c15ks:   merge(carve, none, clock(0.15, 0.45, 2), kickp, scrub),
+  c05ks:   merge(carve, none, clock(0.05, 0.3, 2), kickp, scrub),
 };
 /* a variant's layer for one car: null is CARS2.CAR's own (tuneOf already layers it, through roundTwoTune) */
 export function variantFor(name, car) {

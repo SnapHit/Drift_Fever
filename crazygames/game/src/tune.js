@@ -86,6 +86,7 @@ export const TUNE = {
     HELD_FROM:          0,       // s of asking for more than the held angle before the cap starts to close in
     HELD_FULL:          0,       // s by which it is fully in (0: the cap at once, as round 2 has it)
     HELD_EASE:          0,       // the clock runs back at this many times the time when the driver asks for less, or slides
+    HELD_SCRUB:         0,       // 1: a full steer's scrub (HOLD_SCRUB) waits for the cap to be fully in, then HOLD_AFTER more (0: HOLD_AFTER from the press, as round 2 has it)
     WALL_KIND:          0,       // share of the speed it met a wall with that the car keeps along the wall (0: the wall as always)
     WALL_NOSE:          0,       // degrees the nose must point into a wall before it is turned along it
     WALL_TURN:          0,       // rad/s of yaw per radian the nose is off the wall's line, while it touches
