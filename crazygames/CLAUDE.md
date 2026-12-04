@@ -1475,3 +1475,31 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `main`'s. So a push to a branch may deploy the live site for a while;
   not confirmed, and the Worker's build settings for branches other
   than `main` are the author's to check.
+- 4 December 2026, by the author's word (the small fixes, with
+  `briefs/ALL-CARS.md` running in its own session): **the HUD fits with
+  the map**, measured at five sizes by `game/test/park2/hudfit.js` (the
+  park) and `game/test/newplay/runfit.js` (a career run, a race and the
+  daily, at the countdown, 1 s and 4 s after GO). On a phone held
+  upright the park's readout sits left, under the buttons, and takes a
+  second row rather than reach under the list button, even at the won
+  pop's 1.14; the park's first tip sits under it, beside the map; a
+  run's first line ("Slide close to him...") sits left of the map; the
+  map waits while the countdown's missions are still up (2.5 s after
+  GO); the total sits between the sound button and the speed (centred,
+  five figures reached under the sound button at 390 px), 24 px from
+  five figures and 20 px from six on screens 375 px or narrower
+  (`data-len` on `#totalN`, `ui/hud.js`). On a phone on its side the
+  park's list button moves up beside the restart (so SKIP keeps its
+  place, clear of the GO prompt), the map moves left of it, the tip sits
+  under the readout on the left, a run's first line under the map, and
+  the countdown's missions under the lap and the points pill. On a
+  desktop the readout, the tip and the points pill clear the score's
+  POINTS line. Known answer for both probes: f2124c8, caught. Also
+  rerun: `newplay/map.js`, `ready/sizes.js`, `play13/check.js`,
+  `start/boot.js`, `retention/heading.js`, whose known answer had missed
+  since round 2 (track 1's targets come from `FIRST.STARS`, which its
+  hundredfold levels never reached; fixed in the probe, the game was
+  right). Looked at and left: slalom gold in the loan (the script holds
+  GO flat through the weave and passes 6 of 7; a thumb can ease off) and
+  the park's WebGPU first frame (one pipeline more of 60 to 72, under
+  16 ms all told; the load times' spread is the sandbox's).

@@ -217,7 +217,7 @@ export function createHud(root) {
       streaks(pose, view, dt || 1 / 60);
       const boosting = pose.boost > 0;
       if (boosting !== lastBoost) { lastBoost = boosting; boostEl.classList.toggle('on', boosting); }
-      if (shownTotal !== lastTotal) { lastTotal = shownTotal; total.textContent = String(shownTotal); }
+      if (shownTotal !== lastTotal) { lastTotal = shownTotal; const t = String(shownTotal); total.textContent = t; if (total.dataset.len !== String(t.length)) total.dataset.len = t.length; }   // its length, so a phone held upright can set a long total smaller (index.html, 4 December 2026)
       const kmh = Math.round(pose.speed * 3.6), deg = Math.round(s.angle);
       if (kmh !== lastSpeed) { lastSpeed = kmh; speed.textContent = String(kmh); }
       if (deg !== lastAngle) { lastAngle = deg; angle.textContent = String(deg); }
