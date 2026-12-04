@@ -11,8 +11,10 @@
              holds in every run main won (the first attempt's reading).
      time    the expert's best time in each run, and main's spread on
              that track (its slowest and quickest best of the four). The
-             bar: none of the variant's four best times slower than
-             main's slowest.
+             bar: the variant's quickest of its four best times no slower
+             than main's slowest (the time he can find on it is inside
+             the band main's own runs make); also reported, the runs whose
+             best time alone is slower than that (the stricter reading).
    Known answer: the first attempt's handling ('first') reads losses to
    Sarrow.
 
@@ -51,7 +53,8 @@ export function verdicts(variant) {
       const spread = mt.length ? [Math.min(...mt), Math.max(...mt)] : null;
       const slow = spread ? nt.filter(t => t > spread[1]) : [];
       const v = { rival: id, car: label, handling: h, runs: rows.length, mainWins, wins: rows.filter(r => r.won).length, flips, flipEvery: mainWins > 0 && flips.length === mainWins, spread, times: nt, slower: slow, rows };
-      v.pass = !flips.length && !slow.length && nt.length === rows.length;
+      v.slowerBest = nt.length && spread ? Math.min(...nt) > spread[1] : false;
+      v.pass = !flips.length && !v.slowerBest && nt.length === rows.length;
       out.push(v);
     }
   }
@@ -62,7 +65,7 @@ const isMain = import.meta.url === 'file://' + process.argv[1];
 if (isMain) {
   const show = (variant, vs) => {
     console.log('\n== ' + variant + ': runs ' + RUNS.map(r => r.key).join(', ') + '; main wins / variant wins, flips, best times against main\'s spread');
-    for (const v of vs) console.log((v.pass ? 'pass ' : 'FAIL ') + (v.rival + ' ' + v.car + ' ' + (v.handling === 'new' ? 'Easy' : 'slider')).padEnd(28) + ('main won ' + v.mainWins + '/' + v.runs + ', won ' + v.wins + '/' + v.runs).padEnd(24) + (v.flips.length ? 'flips in ' + v.flips.join(', ') + (v.flipEvery ? ' (every run main won)' : '') : 'no flip').padEnd(50) + 'times ' + v.times.join(', ') + ' against ' + (v.spread ? v.spread.join(' to ') : '-') + (v.slower.length ? ' SLOWER' : ''));
+    for (const v of vs) console.log((v.pass ? 'pass ' : 'FAIL ') + (v.rival + ' ' + v.car + ' ' + (v.handling === 'new' ? 'Easy' : 'slider')).padEnd(28) + ('main won ' + v.mainWins + '/' + v.runs + ', won ' + v.wins + '/' + v.runs).padEnd(24) + (v.flips.length ? 'flips in ' + v.flips.join(', ') + (v.flipEvery ? ' (every run main won)' : '') : 'no flip').padEnd(50) + 'times ' + v.times.join(', ') + ' against ' + (v.spread ? v.spread.join(' to ') : '-') + (v.slowerBest ? ' SLOWER' : v.slower.length ? ' (' + v.slower.length + ' run' + (v.slower.length > 1 ? 's' : '') + ' slower)' : ''));
   };
   const vs = verdicts(VARIANT);
   show(VARIANT, vs);

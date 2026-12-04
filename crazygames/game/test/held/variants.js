@@ -35,6 +35,8 @@ export const VARIANTS = {
   c15k:    merge(carve, none, clock(0.15, 0.45, 2), kickp),
   c30k:    merge(carve, none, clock(0.3, 0.6, 2), kickp),
   c05k:    merge(carve, none, clock(0.05, 0.3, 2), kickp),
+  c05kg12: merge(carve, none, clock(0.05, 0.3, 2), kickp, { VEHICLE: { HOLD_GRIP: 1.2 } }),
+  c05knc:  merge(carve, none, clock(0.05, 0.3, 2), kickp, { VEHICLE: { HOLD_GRIP: 0 } }),
   c05kg10: merge(carve, none, clock(0.05, 0.3, 2), kickp, { VEHICLE: { HOLD_GRIP: 1.0 } }),
   c05kg11: merge(carve, none, clock(0.05, 0.3, 2), kickp, { VEHICLE: { HOLD_GRIP: 1.1 } }),
   c00k:    merge(carve, none, clock(0, 0.3, 2), kickp),

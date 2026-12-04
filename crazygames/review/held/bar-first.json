@@ -1,0 +1,284 @@
+{
+ "variant": "first",
+ "runs": [
+  {
+   "m": "generic",
+   "s": 0,
+   "key": "generic s0"
+  },
+  {
+   "m": "generic",
+   "s": 7,
+   "key": "generic s7"
+  }
+ ],
+ "verdicts": [
+  {
+   "rival": "r6",
+   "car": "hatch",
+   "handling": "new",
+   "runs": 2,
+   "mainWins": 0,
+   "wins": 0,
+   "flips": [],
+   "flipEvery": false,
+   "spread": [
+    91.66,
+    91.66
+   ],
+   "times": [
+    89.88,
+    89.44
+   ],
+   "slower": [],
+   "rows": [
+    {
+     "run": "generic s0",
+     "mainWon": false,
+     "won": false,
+     "main": 4697,
+     "his": 6636,
+     "pts": 5188,
+     "mainTime": 91.66,
+     "time": 89.88
+    },
+    {
+     "run": "generic s7",
+     "mainWon": false,
+     "won": false,
+     "main": 5334,
+     "his": 6636,
+     "pts": 4904,
+     "mainTime": 91.66,
+     "time": 89.44
+    }
+   ],
+   "pass": true
+  },
+  {
+   "rival": "r6",
+   "car": "hatch",
+   "handling": "pads",
+   "runs": 2,
+   "mainWins": 0,
+   "wins": 0,
+   "flips": [],
+   "flipEvery": false,
+   "spread": [
+    91.66,
+    91.66
+   ],
+   "times": [
+    90.12,
+    91.23
+   ],
+   "slower": [],
+   "rows": [
+    {
+     "run": "generic s0",
+     "mainWon": false,
+     "won": false,
+     "main": 4697,
+     "his": 6636,
+     "pts": 4889,
+     "mainTime": 91.66,
+     "time": 90.12
+    },
+    {
+     "run": "generic s7",
+     "mainWon": false,
+     "won": false,
+     "main": 5334,
+     "his": 6636,
+     "pts": 4876,
+     "mainTime": 91.66,
+     "time": 91.23
+    }
+   ],
+   "pass": true
+  },
+  {
+   "rival": "r6",
+   "car": "fastback full",
+   "handling": "new",
+   "runs": 2,
+   "mainWins": 2,
+   "wins": 0,
+   "flips": [
+    "generic s0",
+    "generic s7"
+   ],
+   "flipEvery": true,
+   "spread": [
+    80.85,
+    80.85
+   ],
+   "times": [
+    82.73,
+    82.34
+   ],
+   "slower": [
+    82.73,
+    82.34
+   ],
+   "rows": [
+    {
+     "run": "generic s0",
+     "mainWon": true,
+     "won": false,
+     "main": 7248,
+     "his": 6636,
+     "pts": 4738,
+     "mainTime": 80.85,
+     "time": 82.73
+    },
+    {
+     "run": "generic s7",
+     "mainWon": true,
+     "won": false,
+     "main": 7847,
+     "his": 6636,
+     "pts": 4897,
+     "mainTime": 80.85,
+     "time": 82.34
+    }
+   ],
+   "pass": false
+  },
+  {
+   "rival": "r6",
+   "car": "fastback full",
+   "handling": "pads",
+   "runs": 2,
+   "mainWins": 2,
+   "wins": 0,
+   "flips": [
+    "generic s0",
+    "generic s7"
+   ],
+   "flipEvery": true,
+   "spread": [
+    80.85,
+    80.85
+   ],
+   "times": [
+    81.03,
+    80.27
+   ],
+   "slower": [
+    81.03
+   ],
+   "rows": [
+    {
+     "run": "generic s0",
+     "mainWon": true,
+     "won": false,
+     "main": 7248,
+     "his": 6636,
+     "pts": 4372,
+     "mainTime": 80.85,
+     "time": 81.03
+    },
+    {
+     "run": "generic s7",
+     "mainWon": true,
+     "won": false,
+     "main": 7847,
+     "his": 6636,
+     "pts": 4698,
+     "mainTime": 80.85,
+     "time": 80.27
+    }
+   ],
+   "pass": false
+  },
+  {
+   "rival": "r6",
+   "car": "driftbuild full",
+   "handling": "new",
+   "runs": 2,
+   "mainWins": 1,
+   "wins": 0,
+   "flips": [
+    "generic s7"
+   ],
+   "flipEvery": true,
+   "spread": [
+    83.71,
+    84.55
+   ],
+   "times": [
+    81.91,
+    81.55
+   ],
+   "slower": [],
+   "rows": [
+    {
+     "run": "generic s0",
+     "mainWon": false,
+     "won": false,
+     "main": 4853,
+     "his": 6526,
+     "pts": 4487,
+     "mainTime": 83.71,
+     "time": 81.91
+    },
+    {
+     "run": "generic s7",
+     "mainWon": true,
+     "won": false,
+     "main": 9658,
+     "his": 6526,
+     "pts": 4765,
+     "mainTime": 84.55,
+     "time": 81.55
+    }
+   ],
+   "pass": false
+  },
+  {
+   "rival": "r6",
+   "car": "driftbuild full",
+   "handling": "pads",
+   "runs": 2,
+   "mainWins": 1,
+   "wins": 0,
+   "flips": [
+    "generic s7"
+   ],
+   "flipEvery": true,
+   "spread": [
+    83.71,
+    84.55
+   ],
+   "times": [
+    81.56,
+    81.56
+   ],
+   "slower": [],
+   "rows": [
+    {
+     "run": "generic s0",
+     "mainWon": false,
+     "won": false,
+     "main": 4853,
+     "his": 6526,
+     "pts": 4685,
+     "mainTime": 83.71,
+     "time": 81.56
+    },
+    {
+     "run": "generic s7",
+     "mainWon": true,
+     "won": false,
+     "main": 9658,
+     "his": 6526,
+     "pts": 4929,
+     "mainTime": 84.55,
+     "time": 81.56
+    }
+   ],
+   "pass": false
+  }
+ ]
+}
