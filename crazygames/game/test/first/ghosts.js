@@ -42,7 +42,7 @@ try {
     const page = await ctx.newPage(), errors = [];
     page.on('pageerror', e => errors.push(String(e).slice(0, 200)));
     await page.addInitScript('window.requestAnimationFrame = function () { return 0; }; window.cancelAnimationFrame = function () {};');
-    await page.goto(env.url + '?renderer=webgl2&controls=easy' + (q ? '&' + q : ''), { waitUntil: 'load', timeout: 120000 });
+    await page.goto(env.url + '?renderer=webgl2&controls=easy' + (q ? '&' + q : '') + (/(^|&)first=/.test(q || '') ? '' : '&first=1') + (/(^|&)start=/.test(q || '') ? '' : '&start=title'), { waitUntil: 'load', timeout: 120000 });   // "without the switch" asks for first=1 by name: round 2 has been the default since 23 November 2026 (and the title, not the park, since 30 November)
     await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
     return { page, errors };
   };
