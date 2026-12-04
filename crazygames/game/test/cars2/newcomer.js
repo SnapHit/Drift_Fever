@@ -60,7 +60,8 @@ const PARK = `(function () {
       world.stepWorld = function (inp) { orig(inp); if (world.hit && world.hit.hard) hard++; if (world.respawned && world.recovered) put++; };
       const held = { go: 0, hb: 0 }, I = F.input.touch;
       if (!I.pads) return { error: 'not on the slider and pedals' };
-      const m = { contacts: 0, spins: 0, levels: 0, speedSum: 0, frames: 0 };
+      const m = { contacts: 0, spins: 0, spinsWall: 0, spinsSlide: 0, levels: 0, speedSum: 0, frames: 0 };
+      let sinceTouch = 1e9, sinceHb = 1e9;
       const c0 = S.state.coins, won0 = JSON.stringify(S.state.park.won);
       let lastTouch = false, lastSpin = false, onSlider = null;
       const N = Math.round(o.seconds * 60);
@@ -73,7 +74,8 @@ const PARK = `(function () {
         F.frame(window.__clock);
         const c = world.car, ang = Math.abs(c.slip) * 180 / Math.PI;
         if (world.touching && !lastTouch) m.contacts++; lastTouch = !!world.touching;
-        if (ang > 80 && !lastSpin && c.speed > 2) m.spins++; lastSpin = ang > 80;
+        sinceTouch = world.touching ? 0 : sinceTouch + 1; sinceHb = b.hb ? 0 : sinceHb + 1;
+        if (ang > 80 && !lastSpin && c.speed > 2) { m.spins++; if (sinceTouch <= 30) m.spinsWall++; else if (sinceHb <= 60) m.spinsSlide++; } lastSpin = ang > 80;
         m.speedSum += c.speed; m.frames++;
         if (A.state !== 'free') return { error: 'left the park: ' + A.state };
       }
@@ -81,7 +83,7 @@ const PARK = `(function () {
       world.stepWorld = orig;
       const won = S.state.park.won, was = JSON.parse(won0);
       for (const id of Object.keys(won)) m.levels += won[id] - (was[id] || 0);
-      return { seed, car: L.carShown(), hard, putBack: put, contacts: m.contacts, spins: m.spins, levels: m.levels, coins: S.state.coins - c0, meanV: +(m.speedSum / m.frames).toFixed(2), tune: { hold: world.tune ? world.tune.VEHICLE.HOLD_CRUISE : 0 } };
+      return { seed, car: L.carShown(), hard, putBack: put, contacts: m.contacts, spins: m.spins, spinsWall: m.spinsWall, spinsSlide: m.spinsSlide, levels: m.levels, coins: S.state.coins - c0, meanV: +(m.speedSum / m.frames).toFixed(2), tune: { hold: world.tune ? world.tune.VEHICLE.HOLD_CRUISE : 0 } };
     },
   };
 })();`;
@@ -105,7 +107,7 @@ const KNOWN_SRC = async ({ car, up }) => {
 const parkSummary = runs => {
   const med = a => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor((s.length - 1) / 2)]; };
   const o = { runs: runs.length };
-  for (const k of ['contacts', 'hard', 'spins', 'putBack', 'levels', 'coins', 'meanV']) { const v = runs.map(r => r[k]); o[k] = { median: med(v), worst: ['levels', 'coins', 'meanV'].includes(k) ? Math.min(...v) : Math.max(...v) }; }
+  for (const k of ['contacts', 'hard', 'spins', 'spinsWall', 'spinsSlide', 'putBack', 'levels', 'coins', 'meanV']) { const v = runs.map(r => r[k]); o[k] = { median: med(v), worst: ['levels', 'coins', 'meanV'].includes(k) ? Math.min(...v) : Math.max(...v) }; }
   return o;
 };
 
