@@ -1560,3 +1560,21 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   last private tab closes). `game/test/clean/return.js` measures both
   (known answer: `?clean=1` lands on the title and drives the starter).
   **The probes' harness asks for `clean=1`** unless a probe names it.
+- 5 December 2026, **the held turn merged behind `?cars=2`**
+  (`briefs/HELD-TURN.md`, `review/held/REPORT.md`, probes in
+  `game/test/held/`). Two terms in `physics/vehicle.js`, each 0 in `TUNE`
+  and `FIRST`: a clock that lets the held turn's cap close in only after
+  the thumb has asked for more than the held angle for 0.05 to 0.3 s (a
+  clamp, never a scale, so more steer never asks for less angle:
+  `held/monotonic.js`), and the kick only while BRAKE is held. On all
+  four paid cars (`CARS2.CAR`), `CARS2.REV` 102. The strong driver keeps
+  313 of main's 314 wins over four runs, Sarrow included (the first
+  attempt lost him in three cars); still short: his best time in seven
+  car and track pairs (the tourers most) and one win in one run (the full
+  hatch against Sarrow on Easy). Scripted newcomers pass on career track
+  1 in every car and fail on Pro, Legend and in the park, from spins at
+  the kind wall and camera cuts; the session found the brief's newcomer
+  bar unpassable by any car on round 2's layer and stopped there, with
+  `SHIP` empty. **The reviewer kept all four in `SHIP`** at the merge,
+  under the rule above; only `?cars=2` reaches them. The kind wall's
+  spins and the camera are outside that brief and not yet briefed.

@@ -57,6 +57,8 @@ export function createVehicle(x, z, yaw, tune) {
     driftTarget: 0,       // the angle the drift controller is holding, easing towards the asked one, degrees
     hbGrip: 0,            // how far the handbrake has taken the rear's grip, 0 to 1, easing in
     holdT: 0,             // s a full steer has been held on grip, for the held turn's scrub (HOLD_SCRUB; 0 and never read without it)
+    heldT: 0,             // s the driver has asked for more than the held turn's angle, for its clock (HELD_FULL; 0 and never read without it)
+    asked: 0,             // the front angle the driver's steering asks for this step, before the slew and the assist, rad (read by game/test/held/monotonic.js, never by the physics)
     speed: 0, vx: 0, vy: 0,
     slip: 0,              // body slip angle, rad, positive when the car points right of its travel
     alphaF: 0, alphaR: 0, // axle slip angles
@@ -116,7 +118,32 @@ export function stepVehicle(s, input, dt) {
      corner at every speed. In a drift the steering is as it always was.
      0 in TUNE: this never runs for a car without it. */
   const holding = V.HOLD_GRIP > 0 && speed > 1 && !s.drifting;
-  if (holding) lockDrive = Math.min(lockDrive, Math.atan(L * V.HOLD_GRIP * V.MU_FRONT * g * (V.LOCK / TUNE.VEHICLE.LOCK) / (speed * speed)) + V.HOLD_SLIP * DEG);
+  /* THE HELD TURN'S CLOCK (briefs/HELD-TURN.md, the paid cars on
+     ?cars=2): a newcomer holds a full steer through a whole corner, a
+     good driver asks for more than the held turn's angle only for a
+     moment (a turn in, a catch). With HELD_FULL set, the cap is not
+     there at once: s.heldT counts the time the driver asks for more than
+     the held angle on grip (back down at HELD_EASE times the time when
+     he does not, or slides), and the cap closes in from HELD_FROM to
+     HELD_FULL seconds of it. Until then the steering is the car's own.
+     The cap is a clamp, never a scale: the angle asked is the car's own
+     share of its lock, no more than the cap where it is, so more steer
+     never asks for less angle, at any moment and over any hold (a steer
+     under the held angle never runs the clock and asks for no more than
+     it; one over it asks for at least it). heldShare is how far in the
+     cap is, 0 to 1; 1 is round 2's held turn exactly. 0 in TUNE and in
+     FIRST: this never runs for a car without it. */
+  let heldShare = 1, heldLock = 0;
+  if (holding) {
+    const cap = Math.atan(L * V.HOLD_GRIP * V.MU_FRONT * g * (V.LOCK / TUNE.VEHICLE.LOCK) / (speed * speed)) + V.HOLD_SLIP * DEG;
+    if (V.HELD_FULL > 0) {
+      if (Math.abs(input.steer) * lockDrive > cap) s.heldT = Math.min(V.HELD_FULL, s.heldT + dt);
+      else s.heldT = Math.max(0, s.heldT - V.HELD_EASE * dt);
+      heldShare = V.HELD_FULL > V.HELD_FROM ? smooth01((s.heldT - V.HELD_FROM) / (V.HELD_FULL - V.HELD_FROM)) : (s.heldT >= V.HELD_FULL ? 1 : 0);
+      heldLock = lockDrive + (Math.min(lockDrive, cap) - lockDrive) * heldShare;
+    } else lockDrive = Math.min(lockDrive, cap);
+  } else if (V.HELD_FULL > 0) s.heldT = Math.max(0, s.heldT - V.HELD_EASE * dt);
+  const clocked = holding && V.HELD_FULL > 0;
   const beta = speed > 0.01 ? Math.atan2(vy, absVx) : 0;
   s.slip = beta;
   let steerIn = input.steer;
@@ -149,9 +176,13 @@ export function stepVehicle(s, input, dt) {
     if (beta > guard) assist += A.SPIN_GAIN * (beta - guard) * A.LEVEL;
     else if (beta < -guard) assist += A.SPIN_GAIN * (beta + guard) * A.LEVEL;
   }
-  const target = -steerIn * lockDrive;
+  const target = clocked ? (steerIn < 0 ? 1 : -1) * Math.min(Math.abs(steerIn) * lockDrive, heldLock) : -steerIn * lockDrive;
+  s.asked = target;
   const turningIn = Math.abs(target) > Math.abs(s.steerDriver) && target * s.steerDriver >= 0;
-  s.steerDriver = moveToward(s.steerDriver, target, holding ? (turningIn ? V.HOLD_RATE : V.HOLD_RETURN) * lockDrive * dt : (turningIn ? V.STEER_RATE : V.STEER_RETURN) * lockFull * dt);
+  /* with the clock, the steering turns in and lets go at the car's own
+     rate until the cap closes in, then at the held turn's (heldShare) */
+  const rateOwn = (turningIn ? V.STEER_RATE : V.STEER_RETURN) * lockFull;
+  s.steerDriver = moveToward(s.steerDriver, target, clocked ? (rateOwn + ((turningIn ? V.HOLD_RATE : V.HOLD_RETURN) * Math.min(lockDrive, heldLock) - rateOwn) * heldShare) * dt : holding ? (turningIn ? V.HOLD_RATE : V.HOLD_RETURN) * lockDrive * dt : rateOwn * dt);
   const lockAssist = A.COUNTERSTEER_LOCK * DEG;
   let delta = s.steerDriver + assist;
   if (delta > lockAssist) delta = lockAssist; else if (delta < -lockAssist) delta = -lockAssist;
@@ -305,7 +336,13 @@ export function stepVehicle(s, input, dt) {
          A thumb's weave leaves a few degrees of slip the other way, and
          the slide went that way, held by DRIFT, into the outside wall.
          0 in TUNE: as it always was. */
-      const kick = A.KICK_STEER > 0 && s.hb > 0 && input.steer !== 0 && absB < A.KICK_STEER * DEG;
+      /* KICK_PRESSED (briefs/HELD-TURN.md, the paid cars on ?cars=2):
+         the kick only while DRIFT is held, not as it lets go (s.hb
+         easing back over HANDBRAKE_RELEASE). A newcomer's slide begins
+         with DRIFT held; a good driver taps it, and in the quarter
+         second after, his steering (a catch, the line) kicked his slide
+         round the other way. 0 in TUNE and in FIRST: as it always was. */
+      const kick = A.KICK_STEER > 0 && s.hb > 0 && input.steer !== 0 && absB < A.KICK_STEER * DEG && (!A.KICK_PRESSED || input.handbrake > 0);
       const dirUse = kick ? (input.steer > 0 ? 1 : -1) : absB < 2 * DEG ? (input.steer !== 0 ? (input.steer > 0 ? 1 : -1) : (s.r < 0 ? 1 : -1)) : dir;
       const into = input.steer * dirUse;
       let target = into > 0 ? (A.DRIFT_ANGLE + A.DRIFT_RANGE * into) * Math.min(1, into * 2) : 0;

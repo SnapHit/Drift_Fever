@@ -154,8 +154,11 @@ that small changes get the same answer.
   stop it dead. Built for all four paid cars on 4 December
   (`briefs/ALL-CARS.md`) and merged behind `?cars=2`: far better for
   scripted newcomers, but the strong driver loses races he used to win
-  (Sarrow, Dovane, Varsk), from the held turn and the kick. The fix is
-  `briefs/HELD-TURN.md`, running.
+  (Sarrow, Dovane, Varsk), from the held turn and the kick. The fix,
+  `briefs/HELD-TURN.md`, merged behind `?cars=2` on 5 December: the
+  strong driver wins again (313 of 314), a little slower on seven car
+  and track pairs; newcomers still spin at the kind wall on Pro, Legend
+  and in the park.
 - **Round 1 is in and is the default** on driftfever.com since the
   evening of 22 November, by the author's word after playing the look
   on his phone: the look (`?look=1` for the old one) and Pro controls on
@@ -195,8 +198,8 @@ that small changes get the same answer.
 ## Decisions waiting on the author
 
 
-- Whether every car gets round 2's handling: play `?cars=2`, now and
-  again after `briefs/HELD-TURN.md` merges.
+- Whether every car gets round 2's handling: play `?cars=2` (the held
+  turn is in it since 5 December).
 - Pro's rework is dropped from the plan (his word, 23 November). If
   round 5's strangers on a desktop or CrazyGames ask for throttle
   control, its starting point is in `controls/release.js`: a slide that

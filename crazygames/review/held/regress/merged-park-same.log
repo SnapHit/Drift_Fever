@@ -1,0 +1,10 @@
+PASS career 1, First slide: replayed on main (1892eb0) and on this branch in the same browser, the same to the bit: score 895 and 895, world hash same
+PASS career 23, The vice: replayed on main (1892eb0) and on this branch in the same browser, the same to the bit: score 1678 and 1678, world hash same
+PASS the Kestrow race tape: replayed on main (1892eb0) and on this branch in the same browser, the same to the bit: score no finish and no finish, world hash same, his hash same
+PASS known answer: career 1, First slide with one steering entry turned the other way gives another world hash (CAUGHT), and main and this branch still agree on it
+PASS known answer: career 23, The vice with one steering entry turned the other way gives another world hash (CAUGHT), and main and this branch still agree on it
+PASS career 1, the scripted drifter, driven live on both: 895 in 8396 steps (69.967 s) on main, 895 in 8396 steps on this branch; hashes same
+PASS the race against Kestrow, the mixed scripted player, driven live on both: 2433 against 4497 in 9290 steps (77.417 s) on main, 2433 against 4497 in 9290 steps on this branch; hashes same
+PASS known answer: this branch with the starter's ACCEL moved one per cent disagrees with main on 7 of 7 of these: CAUGHT
+all passed
+exit 0

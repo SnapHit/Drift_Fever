@@ -1,0 +1,655 @@
+{
+ "variant": "old",
+ "method": "abl",
+ "seed": 7,
+ "search": 8,
+ "random": 8,
+ "results": {
+  "r6": {
+   "rival": "Sarrow",
+   "track": 20,
+   "laps": 3,
+   "his": {
+    "points": 4874,
+    "seconds": 77.87,
+    "hash": "-46.72897574943908,13.851383865638146,0.6021772511740281,-4.419235534960785,-23.746819785892175,-0.9265333177063739,-0.2967962545073603,7.423413405074001,0,0,4.216666666666666,-11.592742455967047,-0.4589577017517243|9344,0,0|5914,9344"
+   },
+   "cars": {
+    "hatch": {
+     "old": {
+      "best": {
+       "name": "near near near random 5 0 1 5",
+       "total": 5573,
+       "rival": 6636,
+       "seconds": 98.08,
+       "rivalSeconds": 77.87,
+       "won": false,
+       "margin": -1063,
+       "wallHits": 9,
+       "hard": 4,
+       "respawns": 0,
+       "parts": {
+        "drift": 4702,
+        "clean": 180,
+        "pace": 309,
+        "leads": 0,
+        "line": 0,
+        "close": 382,
+        "clear": 0
+       }
+      },
+      "most": {
+       "name": "near near near random 5 0 1 5",
+       "total": 5573,
+       "rival": 6636,
+       "seconds": 98.08,
+       "rivalSeconds": 77.87,
+       "won": false,
+       "margin": -1063,
+       "wallHits": 9,
+       "hard": 4,
+       "respawns": 0,
+       "parts": {
+        "drift": 4702,
+        "clean": 180,
+        "pace": 309,
+        "leads": 0,
+        "line": 0,
+        "close": 382,
+        "clear": 0
+       }
+      },
+      "fastest": {
+       "name": "default",
+       "total": 4029,
+       "rival": 6636,
+       "seconds": 91.66,
+       "rivalSeconds": 77.87,
+       "won": false,
+       "margin": -2607,
+       "wallHits": 6,
+       "hard": 4,
+       "respawns": 0,
+       "parts": {
+        "drift": 3428,
+        "clean": 270,
+        "pace": 331,
+        "leads": 0,
+        "line": 0,
+        "close": 0,
+        "clear": 0
+       }
+      },
+      "clean": 20,
+      "tried": 20,
+      "bestDrive": {
+       "SLIDE_GAIN": 1.336,
+       "PROGRESS": 62,
+       "KEEP": 210,
+       "ANGLE_CAP": 42.665,
+       "EDGE_SAFE": 2.359,
+       "EDGE_COST": 2272,
+       "ENTRY": 23.165,
+       "VMAX": 34,
+       "CHAIN_KEEP": 570,
+       "CHAIN_MARGIN": 0.584,
+       "AY_MAX": 5.714,
+       "OUTSIDE": 0.035,
+       "SETUP": 76.503,
+       "WINDOW_PRE": 28.092,
+       "WINDOW_POST": 16.56,
+       "LINK": 17.758,
+       "HB_TIME": 0.299,
+       "HB_OVER": 4.513,
+       "HB_STEER": 0.376
+      }
+     }
+    },
+    "fastback full": {
+     "old": {
+      "best": {
+       "name": "near near slide 1 2",
+       "total": 7690,
+       "rival": 6636,
+       "seconds": 103.54,
+       "rivalSeconds": 77.87,
+       "won": true,
+       "margin": 1054,
+       "wallHits": 10,
+       "hard": 3,
+       "respawns": 0,
+       "parts": {
+        "drift": 7187,
+        "clean": 210,
+        "pace": 293,
+        "leads": 0,
+        "line": 0,
+        "close": 0,
+        "clear": 0
+       }
+      },
+      "most": {
+       "name": "near near slide 1 2",
+       "total": 7690,
+       "rival": 6636,
+       "seconds": 103.54,
+       "rivalSeconds": 77.87,
+       "won": true,
+       "margin": 1054,
+       "wallHits": 10,
+       "hard": 3,
+       "respawns": 0,
+       "parts": {
+        "drift": 7187,
+        "clean": 210,
+        "pace": 293,
+        "leads": 0,
+        "line": 0,
+        "close": 0,
+        "clear": 0
+       }
+      },
+      "fastest": {
+       "name": "grip",
+       "total": 4233,
+       "rival": 6416,
+       "seconds": 80.85,
+       "rivalSeconds": 77.87,
+       "won": false,
+       "margin": -2183,
+       "wallHits": 3,
+       "hard": 3,
+       "respawns": 0,
+       "parts": {
+        "drift": 3302,
+        "clean": 270,
+        "pace": 354,
+        "leads": 220,
+        "line": 0,
+        "close": 87,
+        "clear": 0
+       }
+      },
+      "clean": 20,
+      "tried": 20,
+      "bestDrive": {
+       "SLIDE_GAIN": 0.487,
+       "PROGRESS": 62,
+       "KEEP": 497,
+       "ANGLE_CAP": 42.247,
+       "EDGE_SAFE": 2.43,
+       "EDGE_COST": 1946,
+       "ENTRY": 23.3,
+       "VMAX": 22,
+       "CHAIN_KEEP": 0,
+       "CHAIN_MARGIN": 0.6,
+       "AY_MAX": 5.75,
+       "OUTSIDE": 0.284,
+       "SETUP": 54.92,
+       "WINDOW_PRE": 21.305,
+       "WINDOW_POST": -3.8,
+       "LINK": 40.133,
+       "HB_TIME": 0.464,
+       "HB_OVER": 2.87,
+       "HB_STEER": 0.442
+      }
+     }
+    },
+    "driftbuild full": {
+     "old": {
+      "best": {
+       "name": "near near slide 1 2",
+       "total": 9434,
+       "rival": 6526,
+       "seconds": 102.17,
+       "rivalSeconds": 77.87,
+       "won": true,
+       "margin": 2908,
+       "wallHits": 3,
+       "hard": 0,
+       "respawns": 0,
+       "parts": {
+        "drift": 8758,
+        "clean": 240,
+        "pace": 297,
+        "leads": 110,
+        "line": 0,
+        "close": 29,
+        "clear": 0
+       }
+      },
+      "most": {
+       "name": "near near slide 1 2",
+       "total": 9434,
+       "rival": 6526,
+       "seconds": 102.17,
+       "rivalSeconds": 77.87,
+       "won": true,
+       "margin": 2908,
+       "wallHits": 3,
+       "hard": 0,
+       "respawns": 0,
+       "parts": {
+        "drift": 8758,
+        "clean": 240,
+        "pace": 297,
+        "leads": 110,
+        "line": 0,
+        "close": 29,
+        "clear": 0
+       }
+      },
+      "fastest": {
+       "name": "grip",
+       "total": 3758,
+       "rival": 6636,
+       "seconds": 84.55,
+       "rivalSeconds": 77.87,
+       "won": false,
+       "margin": -2878,
+       "wallHits": 7,
+       "hard": 5,
+       "respawns": 0,
+       "parts": {
+        "drift": 3145,
+        "clean": 210,
+        "pace": 354,
+        "leads": 0,
+        "line": 0,
+        "close": 49,
+        "clear": 0
+       }
+      },
+      "clean": 20,
+      "tried": 20,
+      "bestDrive": {
+       "SLIDE_GAIN": 0.487,
+       "PROGRESS": 62,
+       "KEEP": 497,
+       "ANGLE_CAP": 42.247,
+       "EDGE_SAFE": 2.43,
+       "EDGE_COST": 1946,
+       "ENTRY": 23.3,
+       "VMAX": 22,
+       "CHAIN_KEEP": 0,
+       "CHAIN_MARGIN": 0.6,
+       "AY_MAX": 5.75,
+       "OUTSIDE": 0.284,
+       "SETUP": 54.92,
+       "WINDOW_PRE": 21.305,
+       "WINDOW_POST": -3.8,
+       "LINK": 40.133,
+       "HB_TIME": 0.464,
+       "HB_OVER": 2.87,
+       "HB_STEER": 0.442
+      }
+     }
+    }
+   }
+  },
+  "r4": {
+   "rival": "Dovane",
+   "track": 12,
+   "laps": 3,
+   "his": {
+    "points": 5043,
+    "seconds": 83.32,
+    "hash": "116.99795085991495,18.342368189632364,2.3785325681893705,-23.019402001633985,22.16611185210022,0.06980863443808016,-0.00942477796076938,7.2558171511889595,0,0,0,-1.2698558517107863,8.786090230547918|9998,0,0|6464,9998"
+   },
+   "cars": {
+    "driftbuild full": {
+     "old": {
+      "best": {
+       "name": "near random 2 4",
+       "total": 5564,
+       "rival": 6965,
+       "seconds": 95.44,
+       "rivalSeconds": 83.32,
+       "won": false,
+       "margin": -1401,
+       "wallHits": 10,
+       "hard": 2,
+       "respawns": 0,
+       "parts": {
+        "drift": 4992,
+        "clean": 198,
+        "pace": 355,
+        "leads": 0,
+        "line": 0,
+        "close": 19,
+        "clear": 0
+       }
+      },
+      "most": {
+       "name": "near random 2 4",
+       "total": 5564,
+       "rival": 6965,
+       "seconds": 95.44,
+       "rivalSeconds": 83.32,
+       "won": false,
+       "margin": -1401,
+       "wallHits": 10,
+       "hard": 2,
+       "respawns": 0,
+       "parts": {
+        "drift": 4992,
+        "clean": 198,
+        "pace": 355,
+        "leads": 0,
+        "line": 0,
+        "close": 19,
+        "clear": 0
+       }
+      },
+      "fastest": {
+       "name": "default",
+       "total": 3624,
+       "rival": 6605,
+       "seconds": 83.83,
+       "rivalSeconds": 83.32,
+       "won": false,
+       "margin": -2981,
+       "wallHits": 12,
+       "hard": 6,
+       "respawns": 0,
+       "parts": {
+        "drift": 2680,
+        "clean": 132,
+        "pace": 385,
+        "leads": 360,
+        "line": 0,
+        "close": 67,
+        "clear": 0
+       }
+      },
+      "clean": 20,
+      "tried": 20,
+      "bestDrive": {
+       "SLIDE_GAIN": 1.321,
+       "PROGRESS": 50,
+       "KEEP": 1028,
+       "ANGLE_CAP": 31.562,
+       "EDGE_SAFE": 1.66,
+       "EDGE_COST": 2075,
+       "ENTRY": 27.735,
+       "VMAX": 24.669,
+       "CHAIN_KEEP": 2543,
+       "CHAIN_MARGIN": 0.31,
+       "AY_MAX": 8.566,
+       "OUTSIDE": 0.513,
+       "SETUP": 18.782,
+       "WINDOW_PRE": 22.984,
+       "WINDOW_POST": -1.236,
+       "LINK": 7.804,
+       "HB_TIME": 0.136,
+       "HB_OVER": 4.19,
+       "HB_STEER": 0.393
+      }
+     }
+    },
+    "fastback full": {
+     "old": {
+      "best": {
+       "name": "random 6",
+       "total": 5241,
+       "rival": 6485,
+       "seconds": 84.98,
+       "rivalSeconds": 83.32,
+       "won": false,
+       "margin": -1244,
+       "wallHits": 9,
+       "hard": 3,
+       "respawns": 0,
+       "parts": {
+        "drift": 4164,
+        "clean": 99,
+        "pace": 385,
+        "leads": 480,
+        "line": 0,
+        "close": 113,
+        "clear": 0
+       }
+      },
+      "most": {
+       "name": "slide",
+       "total": 5571,
+       "rival": 6845,
+       "seconds": 100.75,
+       "rivalSeconds": 83.32,
+       "won": false,
+       "margin": -1274,
+       "wallHits": 8,
+       "hard": 2,
+       "respawns": 0,
+       "parts": {
+        "drift": 4844,
+        "clean": 264,
+        "pace": 337,
+        "leads": 120,
+        "line": 0,
+        "close": 6,
+        "clear": 0
+       }
+      },
+      "fastest": {
+       "name": "default",
+       "total": 2663,
+       "rival": 6605,
+       "seconds": 84.41,
+       "rivalSeconds": 83.32,
+       "won": false,
+       "margin": -3942,
+       "wallHits": 10,
+       "hard": 8,
+       "respawns": 0,
+       "parts": {
+        "drift": 1637,
+        "clean": 132,
+        "pace": 385,
+        "leads": 360,
+        "line": 0,
+        "close": 149,
+        "clear": 0
+       }
+      },
+      "clean": 16,
+      "tried": 20,
+      "bestDrive": {
+       "SLIDE_GAIN": 1.124,
+       "PROGRESS": 20,
+       "KEEP": 1205,
+       "ANGLE_CAP": 48.814,
+       "EDGE_SAFE": 1.437,
+       "EDGE_COST": 2735,
+       "ENTRY": 25.349,
+       "VMAX": 32.053,
+       "CHAIN_KEEP": 226,
+       "CHAIN_MARGIN": 0.099,
+       "AY_MAX": 6.548,
+       "OUTSIDE": 0.245,
+       "SETUP": 61.628,
+       "WINDOW_PRE": 14.073,
+       "WINDOW_POST": -0.012,
+       "LINK": 34.367,
+       "HB_TIME": 0.437,
+       "HB_OVER": 2.963,
+       "HB_STEER": 0.136
+      }
+     }
+    }
+   }
+  },
+  "r3": {
+   "rival": "Varsk",
+   "track": 8,
+   "laps": 3,
+   "his": {
+    "points": 6001,
+    "seconds": 93.73,
+    "hash": "76.34375060977395,0.46215256141234196,-3.0637688611694105,0.44234430369634764,25.39827946472119,-0.2500520228995478,0.007123148709541048,8.958703542239137,0,0,0,14.738255536441434,8.16555678712832|11247,0,0|6581,11247"
+   },
+   "cars": {
+    "tourer full": {
+     "old": {
+      "best": {
+       "name": "default",
+       "total": 7933,
+       "rival": 6001,
+       "seconds": 83.82,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 1932,
+       "wallHits": 10,
+       "hard": 7,
+       "respawns": 0,
+       "parts": {
+        "drift": 3672,
+        "clean": 238,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 6,
+        "clear": 1577
+       }
+      },
+      "most": {
+       "name": "default",
+       "total": 7933,
+       "rival": 6001,
+       "seconds": 83.82,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 1932,
+       "wallHits": 10,
+       "hard": 7,
+       "respawns": 0,
+       "parts": {
+        "drift": 3672,
+        "clean": 238,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 6,
+        "clear": 1577
+       }
+      },
+      "fastest": {
+       "name": "near default 3",
+       "total": 6816,
+       "rival": 6001,
+       "seconds": 83.68,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 815,
+       "wallHits": 15,
+       "hard": 6,
+       "respawns": 0,
+       "parts": {
+        "drift": 2571,
+        "clean": 204,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 2,
+        "clear": 1599
+       }
+      },
+      "clean": 20,
+      "tried": 20,
+      "bestDrive": {}
+     }
+    },
+    "tourer": {
+     "old": {
+      "best": {
+       "name": "random 1",
+       "total": 4269,
+       "rival": 7145,
+       "seconds": 96.69,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -2876,
+       "wallHits": 10,
+       "hard": 4,
+       "respawns": 0,
+       "parts": {
+        "drift": 2599,
+        "clean": 102,
+        "pace": 365,
+        "leads": 889,
+        "line": 0,
+        "close": 314,
+        "clear": 0
+       }
+      },
+      "most": {
+       "name": "random 1",
+       "total": 4269,
+       "rival": 7145,
+       "seconds": 96.69,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -2876,
+       "wallHits": 10,
+       "hard": 4,
+       "respawns": 0,
+       "parts": {
+        "drift": 2599,
+        "clean": 102,
+        "pace": 365,
+        "leads": 889,
+        "line": 0,
+        "close": 314,
+        "clear": 0
+       }
+      },
+      "fastest": {
+       "name": "random 4",
+       "total": 1593,
+       "rival": 8034,
+       "seconds": 94.95,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -6441,
+       "wallHits": 11,
+       "hard": 3,
+       "respawns": 0,
+       "parts": {
+        "drift": 951,
+        "clean": 204,
+        "pace": 372,
+        "leads": 0,
+        "line": 0,
+        "close": 66,
+        "clear": 0
+       }
+      },
+      "clean": 15,
+      "tried": 20,
+      "bestDrive": {
+       "SLIDE_GAIN": 1.291,
+       "PROGRESS": 109,
+       "KEEP": 111,
+       "ANGLE_CAP": 49.339,
+       "EDGE_SAFE": 1.665,
+       "EDGE_COST": 2606,
+       "ENTRY": 26.825,
+       "VMAX": 27.444,
+       "CHAIN_KEEP": 2911,
+       "CHAIN_MARGIN": 0.144,
+       "AY_MAX": 7.834,
+       "OUTSIDE": 0.781,
+       "SETUP": 56.016,
+       "WINDOW_PRE": 11.694,
+       "WINDOW_POST": -4.706,
+       "LINK": 7.387,
+       "HB_TIME": 0.163,
+       "HB_OVER": 1.205,
+       "HB_STEER": 0.39
+      }
+     }
+    }
+   }
+  }
+ }
+}

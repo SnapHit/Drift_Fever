@@ -1,0 +1,9 @@
+PASS the pedals drive the park on their own profile (pads)
+PASS driven into the south wall, then BRAKE: the car reverses (to -4.73 m/s) from 1.15 s, once it has stopped rolling along the wall the kind wall turned it to, is off the wall at the end, with 0 recoveries
+PASS stopped square on the wall, nose touching: BRAKE backs it straight off, 6.74 m in 2 s, moving back from 0.45 s, with 0 recoveries
+PASS at 26.01 m/s in the open, BRAKE alone stops the car at 2.67 s and only then reverses, at 3.13 s
+PASS GO and BRAKE held together at a standstill never reverse (least forward speed 0 m/s)
+PASS no page errors ()
+PASS known answer: on the three buttons (?pads=1) the same wall never reverses the car (driven in: touched at 111, least forward speed 0 m/s; square on: backed 0 m, recoveries 0): CAUGHT
+all passed
+exit 0

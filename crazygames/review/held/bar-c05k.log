@@ -1,0 +1,204 @@
+
+== c05k: runs generic s0, generic s7, fitted s0, fitted s7; main wins / variant wins, flips, best times against main's spread
+pass r1 hatch Easy               main won 4/4, won 4/4   no flip                                           times 80.72, 78.89, 77.98, 77.98 against 76.48 to 83.79
+pass r1 hatch slider             main won 4/4, won 4/4   no flip                                           times 82, 79.58, 78.61, 78.61 against 76.48 to 83.79
+pass r1 hatch full Easy          main won 4/4, won 4/4   no flip                                           times 71.03, 68.1, 71.03, 69.86 against 70.3 to 71.93
+pass r1 hatch full slider        main won 4/4, won 4/4   no flip                                           times 71.18, 70.73, 71.18, 70.73 against 70.3 to 71.93
+pass r1 tourer Easy              main won 4/4, won 4/4   no flip                                           times 71.92, 71.08, 71.92, 71.08 against 68.97 to 72.53
+pass r1 tourer slider            main won 4/4, won 4/4   no flip                                           times 71.57, 70.45, 71.09, 70.45 against 68.97 to 72.53
+pass r1 tourer full Easy         main won 4/4, won 4/4   no flip                                           times 61.07, 64.66, 61.34, 64.66 against 64.93 to 65.7
+pass r1 tourer full slider       main won 4/4, won 4/4   no flip                                           times 64.26, 64.26, 64.26, 64.26 against 64.93 to 65.7
+pass r1 fastback Easy            main won 4/4, won 4/4   no flip                                           times 70.18, 70.55, 70.18, 70.55 against 68.11 to 72.78
+pass r1 fastback slider          main won 4/4, won 4/4   no flip                                           times 70.71, 68.98, 70.71, 68.98 against 68.11 to 72.78
+pass r1 fastback full Easy       main won 4/4, won 4/4   no flip                                           times 64.32, 62.22, 62.52, 61.94 against 63.57 to 69.71
+pass r1 fastback full slider     main won 4/4, won 4/4   no flip                                           times 65.46, 65.72, 64.71, 63.5 against 63.57 to 69.71
+FAIL r1 driftbuild Easy          main won 4/4, won 4/4   no flip                                           times 73.33, 73.33, 73.33, 73.33 against 69.48 to 72.65 SLOWER
+FAIL r1 driftbuild slider        main won 4/4, won 4/4   no flip                                           times 75.49, 75.49, 73.63, 73.58 against 69.48 to 72.65 SLOWER
+pass r1 driftbuild full Easy     main won 4/4, won 4/4   no flip                                           times 66.72, 66.02, 63.73, 64.23 against 66.05 to 66.2 (1 run slower)
+pass r1 driftbuild full slider   main won 4/4, won 4/4   no flip                                           times 64.22, 66.4, 62.59, 63.56 against 66.05 to 66.2 (1 run slower)
+pass r2 hatch Easy               main won 4/4, won 4/4   no flip                                           times 84.31, 82.75, 84.31, 82.75 against 84.98 to 89.58
+pass r2 hatch slider             main won 4/4, won 4/4   no flip                                           times 82.29, 82.29, 82.29, 82.29 against 84.98 to 89.58
+FAIL r2 hatch full Easy          main won 4/4, won 4/4   no flip                                           times 78.56, 78.47, 78.31, 78.31 against 77.22 to 78.08 SLOWER
+pass r2 hatch full slider        main won 4/4, won 4/4   no flip                                           times 77.59, 77.66, 77.18, 77.18 against 77.22 to 78.08
+pass r2 tourer Easy              main won 3/4, won 4/4   no flip                                           times 80.58, 79.09, 80.58, 80.58 against 76.31 to 84.85
+pass r2 tourer slider            main won 3/4, won 4/4   no flip                                           times 83.03, 83.03, 82.49, 82.49 against 76.31 to 84.85
+FAIL r2 tourer full Easy         main won 4/4, won 4/4   no flip                                           times 76.26, 76.26, 76.26, 76.26 against 73.55 to 75.49 SLOWER
+pass r2 tourer full slider       main won 4/4, won 4/4   no flip                                           times 73.66, 73.71, 73.71, 73.71 against 73.55 to 75.49
+pass r2 fastback Easy            main won 4/4, won 4/4   no flip                                           times 79.44, 79.58, 73.19, 72.91 against 72.88 to 80.05
+pass r2 fastback slider          main won 4/4, won 4/4   no flip                                           times 76.47, 76.47, 76.47, 76.47 against 72.88 to 80.05
+pass r2 fastback full Easy       main won 4/4, won 4/4   no flip                                           times 70.23, 73.17, 69.37, 69.37 against 70.3 to 76.53
+pass r2 fastback full slider     main won 4/4, won 4/4   no flip                                           times 74.54, 72.38, 71.03, 71.03 against 70.3 to 76.53
+pass r2 driftbuild Easy          main won 4/4, won 4/4   no flip                                           times 83.83, 80.23, 72.83, 72.83 against 79.33 to 82.25 (1 run slower)
+pass r2 driftbuild slider        main won 4/4, won 4/4   no flip                                           times 79.26, 78.35, 74.72, 75.41 against 79.33 to 82.25
+pass r2 driftbuild full Easy     main won 4/4, won 4/4   no flip                                           times 71.04, 71.04, 70.81, 70.81 against 68.48 to 73.72
+pass r2 driftbuild full slider   main won 4/4, won 4/4   no flip                                           times 73.14, 72.87, 69.48, 69.48 against 68.48 to 73.72
+pass r3 hatch Easy               main won 4/4, won 4/4   no flip                                           times 100.37, 95.22, 97.04, 95.22 against 95.82 to 97.93 (1 run slower)
+pass r3 hatch slider             main won 4/4, won 4/4   no flip                                           times 100.85, 99.01, 96.17, 96.17 against 95.82 to 97.93 (2 runs slower)
+pass r3 hatch full Easy          main won 4/4, won 4/4   no flip                                           times 77.83, 85.49, 77.83, 88.43 against 80.76 to 86.5 (1 run slower)
+pass r3 hatch full slider        main won 4/4, won 4/4   no flip                                           times 78.43, 86.17, 78.43, 86.76 against 80.76 to 86.5 (1 run slower)
+pass r3 tourer Easy              main won 0/4, won 4/4   no flip                                           times 89.61, 92.46, 89.61, 92.46 against 92.72 to 94.37
+pass r3 tourer slider            main won 0/4, won 4/4   no flip                                           times 92.44, 94.03, 92.44, 94.03 against 92.72 to 94.37
+FAIL r3 tourer full Easy         main won 4/4, won 4/4   no flip                                           times 85.45, 84.93, 82.11, 82.11 against 79.75 to 80.66 SLOWER
+FAIL r3 tourer full slider       main won 4/4, won 4/4   no flip                                           times 80.68, 80.68, 80.68, 80.68 against 79.75 to 80.66 SLOWER
+pass r3 fastback Easy            main won 4/4, won 4/4   no flip                                           times 86.01, 87.21, 86.01, 87.21 against 84.36 to 90.57
+pass r3 fastback slider          main won 4/4, won 4/4   no flip                                           times 87.62, 88.73, 87.62, 88.73 against 84.36 to 90.57
+pass r3 fastback full Easy       main won 4/4, won 4/4   no flip                                           times 83.16, 80.73, 81.84, 80.73 against 77.48 to 85.44
+pass r3 fastback full slider     main won 4/4, won 4/4   no flip                                           times 79.82, 82.63, 79.82, 83.6 against 77.48 to 85.44
+pass r3 driftbuild Easy          main won 4/4, won 4/4   no flip                                           times 92.24, 88.68, 90.06, 89.57 against 85.97 to 92.29
+pass r3 driftbuild slider        main won 4/4, won 4/4   no flip                                           times 88.38, 90.87, 88.43, 90.63 against 85.97 to 92.29
+pass r3 driftbuild full Easy     main won 4/4, won 4/4   no flip                                           times 84.78, 81.26, 84.78, 81.26 against 82.69 to 84.75 (2 runs slower)
+pass r3 driftbuild full slider   main won 4/4, won 4/4   no flip                                           times 82.08, 82.47, 82.08, 82.47 against 82.69 to 84.75
+pass r4 hatch Easy               main won 4/4, won 4/4   no flip                                           times 92.53, 92.64, 88.77, 88.77 against 85.72 to 98.97
+pass r4 hatch slider             main won 4/4, won 4/4   no flip                                           times 94.43, 89.48, 85.92, 85.92 against 85.72 to 98.97
+pass r4 hatch full Easy          main won 2/4, won 4/4   no flip                                           times 84.25, 81.51, 81.57, 81.51 against 82.93 to 86.52
+pass r4 hatch full slider        main won 2/4, won 4/4   no flip                                           times 84.68, 85.65, 77.91, 78.36 against 82.93 to 86.52
+pass r4 tourer Easy              main won 0/4, won 0/4   no flip                                           times 86.59, 86.59, 86.59, 86.59 against 85.87 to 87.61
+pass r4 tourer slider            main won 0/4, won 2/4   no flip                                           times 86.3, 86.3, 86.3, 86.3 against 85.87 to 87.61
+pass r4 tourer full Easy         main won 1/4, won 2/4   no flip                                           times 79.18, 84, 79.18, 84 against 78.57 to 84.03
+pass r4 tourer full slider       main won 1/4, won 4/4   no flip                                           times 78.26, 78.26, 78.26, 78.26 against 78.57 to 84.03
+pass r4 fastback Easy            main won 2/4, won 4/4   no flip                                           times 86.76, 82.43, 83.75, 82.43 against 79.23 to 85.91 (1 run slower)
+pass r4 fastback slider          main won 2/4, won 4/4   no flip                                           times 84.53, 84.28, 83.92, 83.92 against 79.23 to 85.91
+pass r4 fastback full Easy       main won 3/4, won 4/4   no flip                                           times 78.53, 77.1, 75.49, 77.1 against 76.53 to 84.41
+pass r4 fastback full slider     main won 3/4, won 4/4   no flip                                           times 82.12, 75.94, 76.74, 75.94 against 76.53 to 84.41
+pass r4 driftbuild Easy          main won 0/4, won 4/4   no flip                                           times 84.99, 84.99, 83.72, 83.72 against 84.22 to 89.43
+pass r4 driftbuild slider        main won 0/4, won 4/4   no flip                                           times 86.55, 85.34, 84.12, 84.12 against 84.22 to 89.43
+pass r4 driftbuild full Easy     main won 3/4, won 4/4   no flip                                           times 79.48, 76.81, 77.28, 76.81 against 76.12 to 83.83
+pass r4 driftbuild full slider   main won 3/4, won 4/4   no flip                                           times 80.7, 78.92, 76.67, 78.09 against 76.12 to 83.83
+pass r5 hatch Easy               main won 4/4, won 4/4   no flip                                           times 57.3, 57.9, 57.3, 57.9 against 56.01 to 60.07
+pass r5 hatch slider             main won 4/4, won 4/4   no flip                                           times 57.42, 57.27, 57.42, 59.93 against 56.01 to 60.07
+pass r5 hatch full Easy          main won 4/4, won 4/4   no flip                                           times 54.89, 54.89, 50.64, 50.64 against 50 to 57.15
+pass r5 hatch full slider        main won 4/4, won 4/4   no flip                                           times 54.95, 55.18, 50.64, 50.64 against 50 to 57.15
+FAIL r5 tourer Easy              main won 4/4, won 4/4   no flip                                           times 60.07, 59.62, 60.07, 59.62 against 57.32 to 58.29 SLOWER
+FAIL r5 tourer slider            main won 4/4, won 4/4   no flip                                           times 59.86, 60.58, 59.86, 60.54 against 57.32 to 58.29 SLOWER
+pass r5 tourer full Easy         main won 4/4, won 4/4   no flip                                           times 57.04, 54.36, 57.04, 54.36 against 59.02 to 59.22
+pass r5 tourer full slider       main won 4/4, won 4/4   no flip                                           times 57.14, 52.43, 57.14, 53.99 against 59.02 to 59.22
+pass r5 fastback Easy            main won 4/4, won 4/4   no flip                                           times 57.93, 56.9, 57.93, 56.9 against 54.92 to 59.81
+pass r5 fastback slider          main won 4/4, won 4/4   no flip                                           times 57.01, 56.92, 57.01, 56.92 against 54.92 to 59.81
+pass r5 fastback full Easy       main won 4/4, won 4/4   no flip                                           times 52.73, 49.43, 51.65, 49.43 against 51.23 to 52.91
+pass r5 fastback full slider     main won 4/4, won 4/4   no flip                                           times 52.29, 49.43, 52.29, 49.43 against 51.23 to 52.91
+pass r5 driftbuild Easy          main won 4/4, won 4/4   no flip                                           times 55.82, 54.72, 55.82, 54.72 against 52.1 to 56.48
+pass r5 driftbuild slider        main won 4/4, won 4/4   no flip                                           times 54.76, 55.43, 54.76, 54.9 against 52.1 to 56.48
+pass r5 driftbuild full Easy     main won 4/4, won 4/4   no flip                                           times 52.85, 53.07, 50.09, 49.75 against 50.27 to 53.47
+pass r5 driftbuild full slider   main won 4/4, won 4/4   no flip                                           times 52.34, 53.76, 50.18, 50.59 against 50.27 to 53.47 (1 run slower)
+pass r6 hatch Easy               main won 2/4, won 4/4   no flip                                           times 90.43, 90.43, 86.52, 86.52 against 85.43 to 91.66
+pass r6 hatch slider             main won 2/4, won 4/4   no flip                                           times 86.75, 86.75, 86.75, 86.75 against 85.43 to 91.66
+FAIL r6 hatch full Easy          main won 4/4, won 3/4   flips in generic s7                               times 88.28, 88.28, 77.85, 77.55 against 80.49 to 83.36 (2 runs slower)
+pass r6 hatch full slider        main won 4/4, won 4/4   no flip                                           times 88.92, 90.41, 81.98, 81.98 against 80.49 to 83.36 (2 runs slower)
+FAIL r6 tourer Easy              main won 0/4, won 0/4   no flip                                           times 90.68, 90.68, 90.68, 90.68 against 89.51 to 89.51 SLOWER
+FAIL r6 tourer slider            main won 0/4, won 0/4   no flip                                           times 93.18, 93.2, 93.18, 93.2 against 89.51 to 89.51 SLOWER
+FAIL r6 tourer full Easy         main won 0/4, won 0/4   no flip                                           times 83.34, 83.34, 83.34, 83.34 against 82.14 to 83.06 SLOWER
+FAIL r6 tourer full slider       main won 0/4, won 0/4   no flip                                           times 84.78, 84.78, 84.78, 84.78 against 82.14 to 83.06 SLOWER
+pass r6 fastback Easy            main won 2/4, won 4/4   no flip                                           times 85.82, 83.89, 81.05, 81.05 against 79.53 to 86.43
+pass r6 fastback slider          main won 2/4, won 4/4   no flip                                           times 89.45, 89.45, 80.82, 80.82 against 79.53 to 86.43 (2 runs slower)
+pass r6 fastback full Easy       main won 4/4, won 4/4   no flip                                           times 82.19, 82.19, 75.7, 75.65 against 74.7 to 80.85 (2 runs slower)
+pass r6 fastback full slider     main won 4/4, won 4/4   no flip                                           times 79.33, 79.33, 75.89, 75.89 against 74.7 to 80.85
+pass r6 driftbuild Easy          main won 4/4, won 4/4   no flip                                           times 84.18, 84.18, 82.64, 82.64 against 81.03 to 87.14
+pass r6 driftbuild slider        main won 4/4, won 4/4   no flip                                           times 83.76, 84.05, 80.15, 80.15 against 81.03 to 87.14
+pass r6 driftbuild full Easy     main won 3/4, won 4/4   no flip                                           times 84.71, 84.71, 76.38, 75.94 against 81.65 to 84.55 (2 runs slower)
+pass r6 driftbuild full slider   main won 3/4, won 4/4   no flip                                           times 83.97, 83.21, 75.37, 76.46 against 81.65 to 84.55
+PASS expert r1 hatch new
+PASS expert r1 hatch pads
+PASS expert r1 hatch full new
+PASS expert r1 hatch full pads
+PASS expert r1 tourer new
+PASS expert r1 tourer pads
+PASS expert r1 tourer full new
+PASS expert r1 tourer full pads
+PASS expert r1 fastback new
+PASS expert r1 fastback pads
+PASS expert r1 fastback full new
+PASS expert r1 fastback full pads
+FAIL expert r1 driftbuild new
+FAIL expert r1 driftbuild pads
+PASS expert r1 driftbuild full new
+PASS expert r1 driftbuild full pads
+PASS expert r2 hatch new
+PASS expert r2 hatch pads
+FAIL expert r2 hatch full new
+PASS expert r2 hatch full pads
+PASS expert r2 tourer new
+PASS expert r2 tourer pads
+FAIL expert r2 tourer full new
+PASS expert r2 tourer full pads
+PASS expert r2 fastback new
+PASS expert r2 fastback pads
+PASS expert r2 fastback full new
+PASS expert r2 fastback full pads
+PASS expert r2 driftbuild new
+PASS expert r2 driftbuild pads
+PASS expert r2 driftbuild full new
+PASS expert r2 driftbuild full pads
+PASS expert r3 hatch new
+PASS expert r3 hatch pads
+PASS expert r3 hatch full new
+PASS expert r3 hatch full pads
+PASS expert r3 tourer new
+PASS expert r3 tourer pads
+FAIL expert r3 tourer full new
+FAIL expert r3 tourer full pads
+PASS expert r3 fastback new
+PASS expert r3 fastback pads
+PASS expert r3 fastback full new
+PASS expert r3 fastback full pads
+PASS expert r3 driftbuild new
+PASS expert r3 driftbuild pads
+PASS expert r3 driftbuild full new
+PASS expert r3 driftbuild full pads
+PASS expert r4 hatch new
+PASS expert r4 hatch pads
+PASS expert r4 hatch full new
+PASS expert r4 hatch full pads
+PASS expert r4 tourer new
+PASS expert r4 tourer pads
+PASS expert r4 tourer full new
+PASS expert r4 tourer full pads
+PASS expert r4 fastback new
+PASS expert r4 fastback pads
+PASS expert r4 fastback full new
+PASS expert r4 fastback full pads
+PASS expert r4 driftbuild new
+PASS expert r4 driftbuild pads
+PASS expert r4 driftbuild full new
+PASS expert r4 driftbuild full pads
+PASS expert r5 hatch new
+PASS expert r5 hatch pads
+PASS expert r5 hatch full new
+PASS expert r5 hatch full pads
+FAIL expert r5 tourer new
+FAIL expert r5 tourer pads
+PASS expert r5 tourer full new
+PASS expert r5 tourer full pads
+PASS expert r5 fastback new
+PASS expert r5 fastback pads
+PASS expert r5 fastback full new
+PASS expert r5 fastback full pads
+PASS expert r5 driftbuild new
+PASS expert r5 driftbuild pads
+PASS expert r5 driftbuild full new
+PASS expert r5 driftbuild full pads
+PASS expert r6 hatch new
+PASS expert r6 hatch pads
+FAIL expert r6 hatch full new
+PASS expert r6 hatch full pads
+FAIL expert r6 tourer new
+FAIL expert r6 tourer pads
+FAIL expert r6 tourer full new
+FAIL expert r6 tourer full pads
+PASS expert r6 fastback new
+PASS expert r6 fastback pads
+PASS expert r6 fastback full new
+PASS expert r6 fastback full pads
+PASS expert r6 driftbuild new
+PASS expert r6 driftbuild pads
+PASS expert r6 driftbuild full new
+PASS expert r6 driftbuild full pads
+
+== first (known answer): runs generic s0, generic s7, fitted s0, fitted s7; main wins / variant wins, flips, best times against main's spread
+FAIL r6 hatch Easy               main won 2/4, won 0/4   flips in fitted s0, fitted s7 (every run main won)times 89.88, 89.44, 86.71, 83.85 against 85.43 to 91.66
+FAIL r6 hatch slider             main won 2/4, won 0/4   flips in fitted s0, fitted s7 (every run main won)times 90.12, 91.23, 88.94, 91.23 against 85.43 to 91.66
+FAIL r6 fastback full Easy       main won 4/4, won 1/4   flips in generic s0, generic s7, fitted s0        times 82.73, 82.34, 82.56, 75.49 against 74.7 to 80.85 (3 runs slower)
+FAIL r6 fastback full slider     main won 4/4, won 0/4   flips in generic s0, generic s7, fitted s0, fitted s7 (every run main won)times 81.03, 80.27, 81.03, 80.27 against 74.7 to 80.85 (2 runs slower)
+FAIL r6 driftbuild full Easy     main won 3/4, won 0/4   flips in generic s7, fitted s0, fitted s7 (every run main won)times 81.91, 81.55, 79.49, 79.49 against 81.65 to 84.55
+FAIL r6 driftbuild full slider   main won 3/4, won 0/4   flips in generic s7, fitted s0, fitted s7 (every run main won)times 81.56, 81.56, 81.48, 78.87 against 81.65 to 84.55
+PASS known answer: first reads losses to Sarrow: hatch new (2 runs), hatch pads (2 runs), fastback full new (3 runs), fastback full pads (4 runs), driftbuild full new (3 runs), driftbuild full pads (3 runs)
+13 failed

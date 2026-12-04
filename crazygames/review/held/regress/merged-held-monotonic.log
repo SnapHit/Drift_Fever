@@ -1,0 +1,28 @@
+PASS monotonic starter Easy            at a moment: never falls; over a hold: never falls
+PASS monotonic starter slider          at a moment: never falls; over a hold: never falls
+PASS monotonic hatch Easy              at a moment: never falls; over a hold: never falls
+PASS monotonic hatch slider            at a moment: never falls; over a hold: never falls
+PASS monotonic hatch full Easy         at a moment: never falls; over a hold: never falls
+PASS monotonic hatch full slider       at a moment: never falls; over a hold: never falls
+PASS monotonic tourer Easy             at a moment: never falls; over a hold: never falls
+PASS monotonic tourer slider           at a moment: never falls; over a hold: never falls
+PASS monotonic tourer full Easy        at a moment: never falls; over a hold: never falls
+PASS monotonic tourer full slider      at a moment: never falls; over a hold: never falls
+PASS monotonic fastback Easy           at a moment: never falls; over a hold: never falls
+PASS monotonic fastback slider         at a moment: never falls; over a hold: never falls
+PASS monotonic fastback full Easy      at a moment: never falls; over a hold: never falls
+PASS monotonic fastback full slider    at a moment: never falls; over a hold: never falls
+PASS monotonic driftbuild Easy         at a moment: never falls; over a hold: never falls
+PASS monotonic driftbuild slider       at a moment: never falls; over a hold: never falls
+PASS monotonic driftbuild full Easy    at a moment: never falls; over a hold: never falls
+PASS monotonic driftbuild full slider  at a moment: never falls; over a hold: never falls
+PASS known answer, the cap on a whole press only, hatch           caught: falls 11.10 deg at 15 m/s on grip hold 0 s, input 1 (-23.27 to -12.16 deg)
+PASS known answer, the cap on a whole press only, hatch full      caught: falls 12.50 deg at 15 m/s on grip hold 0 s, input 1 (-28.15 to -15.65 deg)
+PASS known answer, the cap on a whole press only, tourer          caught: falls 8.67 deg at 45 m/s on grip hold 0 s, input 1 (-11.88 to -3.21 deg)
+PASS known answer, the cap on a whole press only, tourer full     caught: falls 10.74 deg at 45 m/s on grip hold 0 s, input 1 (-14.37 to -3.63 deg)
+PASS known answer, the cap on a whole press only, fastback        caught: falls 8.75 deg at 15 m/s on grip hold 0 s, input 1 (-21.78 to -13.03 deg)
+PASS known answer, the cap on a whole press only, fastback full   caught: falls 10.69 deg at 45 m/s on grip hold 0 s, input 1 (-14.37 to -3.68 deg)
+PASS known answer, the cap on a whole press only, driftbuild      caught: falls 10.00 deg at 15 m/s on grip hold 0 s, input 1 (-23.76 to -13.76 deg)
+PASS known answer, the cap on a whole press only, driftbuild full caught: falls 10.99 deg at 15 m/s on grip hold 0 s, input 1 (-28.75 to -17.76 deg)
+all passed
+exit 0

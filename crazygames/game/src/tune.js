@@ -78,6 +78,14 @@ export const TUNE = {
     HOLD_CRUISE:        0,       // m/s a held steer on grip bleeds the car down towards
     HOLD_SCRUB:         0,       // m/s^2 it bleeds at, at full steer (0: none)
     HOLD_AFTER:         0,       // s a full steer must be held before it bleeds
+    /* THE HELD TURN'S CLOCK (briefs/HELD-TURN.md, physics/vehicle.js): 0
+       here and in FIRST, so no car changes; only CARS2.CAR sets them, for
+       the paid cars on ?cars=2. With HELD_FULL set, HOLD_GRIP's cap is
+       not there at once but closes in on a driver who keeps asking for
+       more than it, as a clamp (more steer never asks for less angle) */
+    HELD_FROM:          0,       // s of asking for more than the held angle before the cap starts to close in
+    HELD_FULL:          0,       // s by which it is fully in (0: the cap at once, as round 2 has it)
+    HELD_EASE:          0,       // the clock runs back at this many times the time when the driver asks for less, or slides
     WALL_KIND:          0,       // share of the speed it met a wall with that the car keeps along the wall (0: the wall as always)
     WALL_NOSE:          0,       // degrees the nose must point into a wall before it is turned along it
     WALL_TURN:          0,       // rad/s of yaw per radian the nose is off the wall's line, while it touches
@@ -152,6 +160,7 @@ export const TUNE = {
     POWER_STEER:        0,       // degrees full countersteer takes off, and full steering into the slide adds at full throttle
     POWER_CURVE:        1,       // countersteer takes POWER_STEER times its share to this power off: under 1, the first of it does the most, so any countersteer catches a slide that none would spin
     POWER_SLIDE:        0,       // share of the rear's grip in a drift that full throttle takes away (0: none)
+    KICK_PRESSED:       0,       // 1: the kick only while DRIFT is held, not as it lets go (briefs/HELD-TURN.md; 0: as KICK_STEER always was)
     KICK_STEER:         0,       // the first minute's starter (briefs/FIRST-MINUTE.md): degrees of slide under which DRIFT with steering kicks the slide the way of the steering (0: the way the car is already slipping, as always)
   },
   /* THE ROAD'S SHAPE UNDER THE CAR (briefs/TRACKS-2.md): banked corners
@@ -398,22 +407,24 @@ export const NEWPLAY = {
    FIRST alone). Pro keeps every car as it was.
    SHIP: the cars the switch puts on round 2's handling. A car not in it
    is stopped: it keeps main's handling, switch or not (physics/profile.js
-   cars2Car, garage/roster.js carRev). ALL FOUR on 4 December 2026, by
-   the author's word that every build is merged and reviewed on the live
+   cars2Car, garage/roster.js carRev). ALL FOUR, by the author's word
+   (4 December 2026) that every build is merged and reviewed on the live
    site: only ?cars=2 reaches them, so nobody drives them unasked. The
-   build session had left it empty, and its finding stands: with
-   the best numbers found (CAR below) every paid car failed the brief's
-   expert bar while passing the newcomers' on the career tracks, and the
-   brief says to stop such a car (review/cars2/REPORT.md). The strong
-   look-ahead driver beats Sarrow in the hatch, the full fastback and the
-   full drift build on main's handling and loses to him in all three on
-   round 2's, on Easy and on the slider, with 35 to 50 per cent fewer
-   points (the drift build loses Dovane on the slider too, and the full
-   tourer Varsk on Easy); what does it is the held turn and the kick:
-   with them taken out the full fastback and drift build beat Sarrow
-   again (expert-proposal-noheld-s7.json), but the held turn is what
-   keeps a newcomer off the walls. The probes put the cars in SHIP in
-   the page to measure the switch's working.
+   held turn's session left it empty, as its measures support
+   (briefs/HELD-TURN.md, review/held/REPORT.md). The first attempt (crazygames-all-cars) stopped every car: the
+   strong look-ahead driver lost Sarrow in the hatch, the full fastback
+   and the full drift build to the held turn and the kick. With this
+   round's held turn (CAR below) he keeps 313 of main's 314 wins over
+   four runs of every rival in every car, on Easy and on the slider
+   (game/test/held/bar.js); what still fails: his best time slower than
+   main's own band in the plain drift build on Kestrow's track, the full
+   hatch on Tolvo's, both tourers on four tracks, and the one lost win
+   (the full hatch against Sarrow on Easy, one run of four); and the
+   newcomers' bar on Pro track 1, Legend track 5 and in the park, where
+   every car (the first attempt's too) shows more spins at a kind wall
+   than without the switch or more camera cuts than the starter. The
+   probes put the cars in SHIP in the page to measure the switch's
+   working.
    REV: each car's handling revision with the switch (garage/roster.js
    carRev): 100 and up, so it never meets a roster revision; bump a
    car's when its numbers here change, so its old ghosts are not raced.
@@ -422,7 +433,8 @@ export const NEWPLAY = {
    it. */
 export const CARS2 = {
   SHIP: ['hatch', 'tourer', 'fastback', 'driftbuild'],
-  REV: { hatch: 101, tourer: 101, fastback: 101, driftbuild: 101 },
+  /* 102 since 4 December 2026 (briefs/HELD-TURN.md): the held turn's clock and the pressed kick below change the handling, so ghosts recorded on the first attempt's 101 are not raced */
+  REV: { hatch: 102, tourer: 102, fastback: 102, driftbuild: 102 },
   CAR: {
     /* DRIFT_CARVE 0.9 on every paid car (measured, not shipped: SHIP above): the car's own carve (TUNE's), not
        FIRST's 0.55. FIRST widened the starter's slides because a stranger's
@@ -436,10 +448,27 @@ export const CARS2 = {
        newcomers on the slider still meet fewer walls, are never put back
        and see fewer camera cuts than without the switch on every career
        track measured (newcomer.js, newcomer-carve.json) */
-    hatch:      { ASSIST: { DRIFT_CARVE: 0.9 } },
-    tourer:     { ASSIST: { DRIFT_CARVE: 0.9 } },
-    fastback:   { ASSIST: { DRIFT_CARVE: 0.9 } },
-    driftbuild: { ASSIST: { DRIFT_CARVE: 0.9 } },
+    /* THE HELD TURN (briefs/HELD-TURN.md, 4 December 2026), the same on
+       every paid car (game/test/held/, review/held/REPORT.md). On the
+       first attempt the strong look-ahead driver lost Sarrow in the
+       hatch, the full fastback and the full drift build; neither the cap
+       alone nor the kick alone taken out won him back, both did.
+       HELD: the held turn's cap closes in over a steer held past its
+       angle, from 0.05 s to 0.3 s of it, and lets go again at twice that
+       rate: strangers hold one past the held angle for 0.7 s at the
+       median, the strong driver for 0.06 to 0.13 s, so he keeps the
+       car's own steering and they get round 2's held turn; 200 ms taps at
+       20 to 30 m/s turn 5.9 to 8.7 degrees (the first attempt 4.2 to
+       8.2, main 6.8 to 11.1; game/test/held/taps.js).
+       KICK_PRESSED: the kick only while DRIFT is held. On the first
+       attempt's handling the kick turned the strong driver's slide the
+       other way on Sarrow's track in 2,486 steps, 91 in 100 of them
+       after he had let go of DRIFT; it turned the strangers' in 2,300,
+       90 in 100 while they held it. */
+    hatch:      { VEHICLE: { HELD_FROM: 0.05, HELD_FULL: 0.3, HELD_EASE: 2 }, ASSIST: { DRIFT_CARVE: 0.9, KICK_PRESSED: 1 } },
+    tourer:     { VEHICLE: { HELD_FROM: 0.05, HELD_FULL: 0.3, HELD_EASE: 2 }, ASSIST: { DRIFT_CARVE: 0.9, KICK_PRESSED: 1 } },
+    fastback:   { VEHICLE: { HELD_FROM: 0.05, HELD_FULL: 0.3, HELD_EASE: 2 }, ASSIST: { DRIFT_CARVE: 0.9, KICK_PRESSED: 1 } },
+    driftbuild: { VEHICLE: { HELD_FROM: 0.05, HELD_FULL: 0.3, HELD_EASE: 2 }, ASSIST: { DRIFT_CARVE: 0.9, KICK_PRESSED: 1 } },
   },
 };
 

@@ -1,0 +1,5894 @@
+{
+ "runs": 10,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "contexts": [
+  "park"
+ ],
+ "tracks": {
+  "t0": 0,
+  "t8": 8,
+  "t20": 20
+ },
+ "extra": {
+  "hatch": {
+   "VEHICLE": {
+    "HELD_FROM": 0.05,
+    "HELD_FULL": 0.3,
+    "HELD_EASE": 2
+   },
+   "ASSIST": {
+    "DRIFT_CARVE": 0.9,
+    "KICK_PRESSED": 1
+   },
+   "SCALE": {}
+  },
+  "tourer": {
+   "VEHICLE": {
+    "HELD_FROM": 0.05,
+    "HELD_FULL": 0.3,
+    "HELD_EASE": 2
+   },
+   "ASSIST": {
+    "DRIFT_CARVE": 0.9,
+    "KICK_PRESSED": 1
+   },
+   "SCALE": {}
+  },
+  "fastback": {
+   "VEHICLE": {
+    "HELD_FROM": 0.05,
+    "HELD_FULL": 0.3,
+    "HELD_EASE": 2
+   },
+   "ASSIST": {
+    "DRIFT_CARVE": 0.9,
+    "KICK_PRESSED": 1
+   },
+   "SCALE": {}
+  },
+  "driftbuild": {
+   "VEHICLE": {
+    "HELD_FROM": 0.05,
+    "HELD_FULL": 0.3,
+    "HELD_EASE": 2
+   },
+   "ASSIST": {
+    "DRIFT_CARVE": 0.9,
+    "KICK_PRESSED": 1
+   },
+   "SCALE": {}
+  }
+ },
+ "results": {
+  "starter": {
+   "on": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "starter",
+        "paint": "cyan",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 1,
+       "contacts": 7,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 20.32,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "starter",
+        "paint": "cyan",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 17,
+       "putBack": 1,
+       "contacts": 15,
+       "spins": 2,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 17.65,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "starter",
+        "paint": "cyan",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 13,
+       "putBack": 2,
+       "contacts": 13,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 17.94,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "starter",
+        "paint": "cyan",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 8,
+       "putBack": 0,
+       "contacts": 7,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 510,
+       "meanV": 15.43,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "starter",
+        "paint": "cyan",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 22,
+       "putBack": 1,
+       "contacts": 18,
+       "spins": 9,
+       "spinsWall": 8,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 19.11,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "starter",
+        "paint": "cyan",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 11,
+       "putBack": 6,
+       "contacts": 21,
+       "spins": 8,
+       "spinsWall": 7,
+       "spinsSlide": 1,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 15.77,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "starter",
+        "paint": "cyan",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 12,
+       "putBack": 2,
+       "contacts": 18,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 480,
+       "meanV": 20.93,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "starter",
+        "paint": "cyan",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 18,
+       "putBack": 0,
+       "contacts": 12,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 650,
+       "meanV": 17.51,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "starter",
+        "paint": "cyan",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 10,
+       "putBack": 3,
+       "contacts": 14,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 480,
+       "meanV": 18.77,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "starter",
+        "paint": "cyan",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 8,
+       "putBack": 2,
+       "contacts": 14,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 6,
+       "coins": 830,
+       "meanV": 16.02,
+       "tune": {
+        "hold": 19
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 14,
+       "worst": 21
+      },
+      "hard": {
+       "median": 11,
+       "worst": 22
+      },
+      "spins": {
+       "median": 2,
+       "worst": 9
+      },
+      "spinsWall": {
+       "median": 2,
+       "worst": 8
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 1
+      },
+      "putBack": {
+       "median": 1,
+       "worst": 6
+      },
+      "levels": {
+       "median": 4,
+       "worst": 2
+      },
+      "coins": {
+       "median": 510,
+       "worst": 160
+      },
+      "meanV": {
+       "median": 17.65,
+       "worst": 15.43
+      }
+     }
+    },
+    "errors": []
+   }
+  },
+  "hatch": {
+   "off": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 11,
+       "putBack": 5,
+       "contacts": 11,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 1,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 17.45,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 10,
+       "putBack": 4,
+       "contacts": 12,
+       "spins": 2,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 16.28,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 4,
+       "putBack": 0,
+       "contacts": 4,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 230,
+       "meanV": 16.41,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 6,
+       "contacts": 10,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 500,
+       "meanV": 14.25,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 6,
+       "putBack": 4,
+       "contacts": 9,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 260,
+       "meanV": 15.12,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 10,
+       "putBack": 3,
+       "contacts": 12,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 1,
+       "levels": 5,
+       "coins": 730,
+       "meanV": 18.1,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 6,
+       "putBack": 3,
+       "contacts": 7,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 19.08,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 6,
+       "putBack": 5,
+       "contacts": 10,
+       "spins": 2,
+       "spinsWall": 1,
+       "spinsSlide": 1,
+       "levels": 4,
+       "coins": 430,
+       "meanV": 15.95,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 11,
+       "putBack": 5,
+       "contacts": 18,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 19.48,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 2,
+       "contacts": 7,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 18.36,
+       "tune": {
+        "hold": 0
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 10,
+       "worst": 18
+      },
+      "hard": {
+       "median": 9,
+       "worst": 11
+      },
+      "spins": {
+       "median": 0,
+       "worst": 2
+      },
+      "spinsWall": {
+       "median": 0,
+       "worst": 1
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 1
+      },
+      "putBack": {
+       "median": 4,
+       "worst": 6
+      },
+      "levels": {
+       "median": 3,
+       "worst": 2
+      },
+      "coins": {
+       "median": 380,
+       "worst": 230
+      },
+      "meanV": {
+       "median": 16.41,
+       "worst": 14.25
+      }
+     }
+    },
+    "errors": []
+   },
+   "on": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 10,
+       "putBack": 2,
+       "contacts": 11,
+       "spins": 2,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 17.96,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 7,
+       "putBack": 1,
+       "contacts": 9,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 16.48,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 6,
+       "putBack": 2,
+       "contacts": 11,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 16.1,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 8,
+       "putBack": 1,
+       "contacts": 9,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 1,
+       "coins": 80,
+       "meanV": 12.44,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 7,
+       "putBack": 1,
+       "contacts": 6,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 14.89,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 13,
+       "putBack": 0,
+       "contacts": 9,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 410,
+       "meanV": 14.07,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 8,
+       "putBack": 1,
+       "contacts": 6,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 19.67,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 6,
+       "putBack": 0,
+       "contacts": 9,
+       "spins": 3,
+       "spinsWall": 2,
+       "spinsSlide": 1,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 18.56,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 20,
+       "putBack": 1,
+       "contacts": 13,
+       "spins": 2,
+       "spinsWall": 1,
+       "spinsSlide": 1,
+       "levels": 3,
+       "coins": 260,
+       "meanV": 18.22,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 10,
+       "putBack": 0,
+       "contacts": 7,
+       "spins": 3,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 260,
+       "meanV": 18.59,
+       "tune": {
+        "hold": 19
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 9,
+       "worst": 13
+      },
+      "hard": {
+       "median": 8,
+       "worst": 20
+      },
+      "spins": {
+       "median": 2,
+       "worst": 3
+      },
+      "spinsWall": {
+       "median": 1,
+       "worst": 3
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 1
+      },
+      "putBack": {
+       "median": 1,
+       "worst": 2
+      },
+      "levels": {
+       "median": 3,
+       "worst": 1
+      },
+      "coins": {
+       "median": 310,
+       "worst": 80
+      },
+      "meanV": {
+       "median": 16.48,
+       "worst": 12.44
+      }
+     }
+    },
+    "errors": []
+   }
+  },
+  "hatch full": {
+   "off": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 9,
+       "putBack": 3,
+       "contacts": 10,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 610,
+       "meanV": 19.42,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 7,
+       "putBack": 1,
+       "contacts": 10,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 16.07,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 7,
+       "putBack": 5,
+       "contacts": 8,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 16.42,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 11,
+       "putBack": 6,
+       "contacts": 10,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 14.58,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 8,
+       "putBack": 3,
+       "contacts": 9,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 15.58,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 8,
+       "putBack": 4,
+       "contacts": 10,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 14.17,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 12,
+       "putBack": 6,
+       "contacts": 19,
+       "spins": 3,
+       "spinsWall": 1,
+       "spinsSlide": 1,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 20.47,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 9,
+       "putBack": 3,
+       "contacts": 12,
+       "spins": 2,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 510,
+       "meanV": 19.62,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 8,
+       "putBack": 4,
+       "contacts": 9,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 19.18,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 5,
+       "putBack": 4,
+       "contacts": 17,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 410,
+       "meanV": 16.34,
+       "tune": {
+        "hold": 0
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 10,
+       "worst": 19
+      },
+      "hard": {
+       "median": 8,
+       "worst": 12
+      },
+      "spins": {
+       "median": 0,
+       "worst": 3
+      },
+      "spinsWall": {
+       "median": 0,
+       "worst": 1
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 1
+      },
+      "putBack": {
+       "median": 4,
+       "worst": 6
+      },
+      "levels": {
+       "median": 3,
+       "worst": 2
+      },
+      "coins": {
+       "median": 310,
+       "worst": 160
+      },
+      "meanV": {
+       "median": 16.34,
+       "worst": 14.17
+      }
+     }
+    },
+    "errors": []
+   },
+   "on": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 9,
+       "putBack": 3,
+       "contacts": 19,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 17.38,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 5,
+       "putBack": 0,
+       "contacts": 5,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 600,
+       "meanV": 16.91,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 13,
+       "putBack": 2,
+       "contacts": 17,
+       "spins": 5,
+       "spinsWall": 3,
+       "spinsSlide": 2,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 15.87,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 8,
+       "putBack": 0,
+       "contacts": 8,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 15.34,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 10,
+       "putBack": 2,
+       "contacts": 10,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 14.1,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 14,
+       "putBack": 3,
+       "contacts": 13,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 16.21,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 19,
+       "putBack": 3,
+       "contacts": 20,
+       "spins": 4,
+       "spinsWall": 3,
+       "spinsSlide": 1,
+       "levels": 3,
+       "coins": 330,
+       "meanV": 19.97,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 18,
+       "putBack": 1,
+       "contacts": 22,
+       "spins": 5,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 19.97,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 10,
+       "putBack": 0,
+       "contacts": 4,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 19.59,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "hatch",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 10,
+       "putBack": 1,
+       "contacts": 9,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 410,
+       "meanV": 16.66,
+       "tune": {
+        "hold": 19
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 10,
+       "worst": 22
+      },
+      "hard": {
+       "median": 10,
+       "worst": 19
+      },
+      "spins": {
+       "median": 3,
+       "worst": 5
+      },
+      "spinsWall": {
+       "median": 3,
+       "worst": 3
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 2
+      },
+      "putBack": {
+       "median": 1,
+       "worst": 3
+      },
+      "levels": {
+       "median": 3,
+       "worst": 2
+      },
+      "coins": {
+       "median": 380,
+       "worst": 160
+      },
+      "meanV": {
+       "median": 16.66,
+       "worst": 14.1
+      }
+     }
+    },
+    "errors": []
+   }
+  },
+  "tourer": {
+   "off": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 8,
+       "putBack": 6,
+       "contacts": 17,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 17.9,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 6,
+       "putBack": 4,
+       "contacts": 8,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 12.09,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 7,
+       "putBack": 5,
+       "contacts": 9,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 410,
+       "meanV": 15.35,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 10,
+       "putBack": 5,
+       "contacts": 19,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 15.32,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 11,
+       "putBack": 5,
+       "contacts": 9,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 13.99,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 10,
+       "putBack": 6,
+       "contacts": 15,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 7,
+       "coins": 950,
+       "meanV": 14.57,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 4,
+       "contacts": 10,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 1,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 21.07,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 18,
+       "putBack": 5,
+       "contacts": 20,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 510,
+       "meanV": 19.79,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 8,
+       "putBack": 4,
+       "contacts": 9,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 17.42,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 7,
+       "putBack": 5,
+       "contacts": 10,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 21.06,
+       "tune": {
+        "hold": 0
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 10,
+       "worst": 20
+      },
+      "hard": {
+       "median": 8,
+       "worst": 18
+      },
+      "spins": {
+       "median": 0,
+       "worst": 2
+      },
+      "spinsWall": {
+       "median": 0,
+       "worst": 2
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 1
+      },
+      "putBack": {
+       "median": 5,
+       "worst": 6
+      },
+      "levels": {
+       "median": 4,
+       "worst": 2
+      },
+      "coins": {
+       "median": 510,
+       "worst": 160
+      },
+      "meanV": {
+       "median": 15.35,
+       "worst": 12.09
+      }
+     }
+    },
+    "errors": []
+   },
+   "on": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 11,
+       "putBack": 1,
+       "contacts": 6,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 15.25,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 13,
+       "putBack": 1,
+       "contacts": 34,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 14.69,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 8,
+       "putBack": 0,
+       "contacts": 5,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 330,
+       "meanV": 17.08,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 6,
+       "putBack": 2,
+       "contacts": 8,
+       "spins": 2,
+       "spinsWall": 1,
+       "spinsSlide": 1,
+       "levels": 4,
+       "coins": 410,
+       "meanV": 14.52,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 3,
+       "putBack": 0,
+       "contacts": 3,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 14.52,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 12,
+       "putBack": 2,
+       "contacts": 25,
+       "spins": 7,
+       "spinsWall": 5,
+       "spinsSlide": 2,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 12.03,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 13,
+       "putBack": 1,
+       "contacts": 11,
+       "spins": 2,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 19.82,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 12,
+       "putBack": 1,
+       "contacts": 10,
+       "spins": 8,
+       "spinsWall": 5,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 260,
+       "meanV": 18.57,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 0,
+       "contacts": 10,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 6,
+       "coins": 750,
+       "meanV": 19.93,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 17,
+       "putBack": 1,
+       "contacts": 27,
+       "spins": 6,
+       "spinsWall": 6,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 410,
+       "meanV": 16.76,
+       "tune": {
+        "hold": 19
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 10,
+       "worst": 34
+      },
+      "hard": {
+       "median": 11,
+       "worst": 17
+      },
+      "spins": {
+       "median": 2,
+       "worst": 8
+      },
+      "spinsWall": {
+       "median": 1,
+       "worst": 6
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 2
+      },
+      "putBack": {
+       "median": 1,
+       "worst": 2
+      },
+      "levels": {
+       "median": 3,
+       "worst": 3
+      },
+      "coins": {
+       "median": 380,
+       "worst": 260
+      },
+      "meanV": {
+       "median": 15.25,
+       "worst": 12.03
+      }
+     }
+    },
+    "errors": []
+   }
+  },
+  "tourer full": {
+   "off": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 13,
+       "putBack": 5,
+       "contacts": 19,
+       "spins": 4,
+       "spinsWall": 4,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 610,
+       "meanV": 21.88,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 16,
+       "putBack": 7,
+       "contacts": 15,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 17.69,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 7,
+       "putBack": 2,
+       "contacts": 14,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 260,
+       "meanV": 17.47,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 5,
+       "putBack": 3,
+       "contacts": 9,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 16.53,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 3,
+       "putBack": 3,
+       "contacts": 5,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 13.21,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 31,
+       "putBack": 29,
+       "contacts": 41,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 1,
+       "coins": 150,
+       "meanV": 13.27,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 7,
+       "putBack": 4,
+       "contacts": 22,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 18.77,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 9,
+       "putBack": 3,
+       "contacts": 9,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 19.58,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 6,
+       "putBack": 3,
+       "contacts": 5,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 19.18,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 9,
+       "putBack": 7,
+       "contacts": 16,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 460,
+       "meanV": 17.27,
+       "tune": {
+        "hold": 0
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 14,
+       "worst": 41
+      },
+      "hard": {
+       "median": 7,
+       "worst": 31
+      },
+      "spins": {
+       "median": 1,
+       "worst": 4
+      },
+      "spinsWall": {
+       "median": 0,
+       "worst": 4
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 0
+      },
+      "putBack": {
+       "median": 3,
+       "worst": 29
+      },
+      "levels": {
+       "median": 4,
+       "worst": 1
+      },
+      "coins": {
+       "median": 460,
+       "worst": 150
+      },
+      "meanV": {
+       "median": 17.47,
+       "worst": 13.21
+      }
+     }
+    },
+    "errors": []
+   },
+   "on": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 25,
+       "putBack": 1,
+       "contacts": 18,
+       "spins": 4,
+       "spinsWall": 4,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 20.85,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 19,
+       "putBack": 3,
+       "contacts": 26,
+       "spins": 9,
+       "spinsWall": 9,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 260,
+       "meanV": 19.07,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 11,
+       "putBack": 1,
+       "contacts": 10,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 17.81,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 12,
+       "putBack": 0,
+       "contacts": 22,
+       "spins": 8,
+       "spinsWall": 6,
+       "spinsSlide": 1,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 17.32,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 12,
+       "putBack": 2,
+       "contacts": 14,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 13.5,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 15,
+       "putBack": 5,
+       "contacts": 36,
+       "spins": 6,
+       "spinsWall": 5,
+       "spinsSlide": 1,
+       "levels": 3,
+       "coins": 260,
+       "meanV": 14.74,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 12,
+       "putBack": 0,
+       "contacts": 13,
+       "spins": 6,
+       "spinsWall": 4,
+       "spinsSlide": 1,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 21.37,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 11,
+       "putBack": 1,
+       "contacts": 12,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 20.28,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 14,
+       "putBack": 2,
+       "contacts": 15,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 19.02,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "tourer",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 19,
+       "putBack": 1,
+       "contacts": 13,
+       "spins": 4,
+       "spinsWall": 3,
+       "spinsSlide": 1,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 18.66,
+       "tune": {
+        "hold": 19
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 14,
+       "worst": 36
+      },
+      "hard": {
+       "median": 12,
+       "worst": 25
+      },
+      "spins": {
+       "median": 4,
+       "worst": 9
+      },
+      "spinsWall": {
+       "median": 3,
+       "worst": 9
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 1
+      },
+      "putBack": {
+       "median": 1,
+       "worst": 5
+      },
+      "levels": {
+       "median": 3,
+       "worst": 2
+      },
+      "coins": {
+       "median": 260,
+       "worst": 160
+      },
+      "meanV": {
+       "median": 18.66,
+       "worst": 13.5
+      }
+     }
+    },
+    "errors": []
+   }
+  },
+  "fastback": {
+   "off": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 23,
+       "putBack": 19,
+       "contacts": 43,
+       "spins": 3,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 480,
+       "meanV": 16.32,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 7,
+       "putBack": 4,
+       "contacts": 5,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 610,
+       "meanV": 18.02,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 5,
+       "contacts": 9,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 21.25,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 3,
+       "contacts": 18,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 15.07,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 2,
+       "putBack": 2,
+       "contacts": 4,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 19.6,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 18,
+       "putBack": 10,
+       "contacts": 17,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 14.49,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 15,
+       "putBack": 8,
+       "contacts": 25,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 490,
+       "meanV": 22.34,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 10,
+       "putBack": 3,
+       "contacts": 19,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 650,
+       "meanV": 21.44,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 5,
+       "putBack": 3,
+       "contacts": 8,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 20.13,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 16,
+       "putBack": 5,
+       "contacts": 19,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 7,
+       "coins": 830,
+       "meanV": 18.19,
+       "tune": {
+        "hold": 0
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 17,
+       "worst": 43
+      },
+      "hard": {
+       "median": 9,
+       "worst": 23
+      },
+      "spins": {
+       "median": 1,
+       "worst": 3
+      },
+      "spinsWall": {
+       "median": 0,
+       "worst": 2
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 0
+      },
+      "putBack": {
+       "median": 4,
+       "worst": 19
+      },
+      "levels": {
+       "median": 4,
+       "worst": 2
+      },
+      "coins": {
+       "median": 490,
+       "worst": 160
+      },
+      "meanV": {
+       "median": 18.19,
+       "worst": 14.49
+      }
+     }
+    },
+    "errors": []
+   },
+   "on": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 0,
+       "contacts": 18,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 21.01,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 21,
+       "putBack": 0,
+       "contacts": 15,
+       "spins": 6,
+       "spinsWall": 4,
+       "spinsSlide": 2,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 16.97,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 15,
+       "putBack": 0,
+       "contacts": 13,
+       "spins": 5,
+       "spinsWall": 5,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 19.84,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 20,
+       "putBack": 2,
+       "contacts": 23,
+       "spins": 6,
+       "spinsWall": 4,
+       "spinsSlide": 1,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 14.32,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 16,
+       "putBack": 3,
+       "contacts": 17,
+       "spins": 5,
+       "spinsWall": 3,
+       "spinsSlide": 1,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 14.88,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 21,
+       "putBack": 7,
+       "contacts": 41,
+       "spins": 10,
+       "spinsWall": 8,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 15.17,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 30,
+       "putBack": 3,
+       "contacts": 38,
+       "spins": 10,
+       "spinsWall": 9,
+       "spinsSlide": 1,
+       "levels": 6,
+       "coins": 710,
+       "meanV": 20.35,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 15,
+       "putBack": 1,
+       "contacts": 17,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 20.41,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 16,
+       "putBack": 2,
+       "contacts": 10,
+       "spins": 6,
+       "spinsWall": 4,
+       "spinsSlide": 2,
+       "levels": 4,
+       "coins": 430,
+       "meanV": 15.73,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 22,
+       "putBack": 1,
+       "contacts": 22,
+       "spins": 3,
+       "spinsWall": 2,
+       "spinsSlide": 1,
+       "levels": 4,
+       "coins": 460,
+       "meanV": 17.28,
+       "tune": {
+        "hold": 19
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 17,
+       "worst": 41
+      },
+      "hard": {
+       "median": 16,
+       "worst": 30
+      },
+      "spins": {
+       "median": 5,
+       "worst": 10
+      },
+      "spinsWall": {
+       "median": 4,
+       "worst": 9
+      },
+      "spinsSlide": {
+       "median": 1,
+       "worst": 2
+      },
+      "putBack": {
+       "median": 1,
+       "worst": 7
+      },
+      "levels": {
+       "median": 4,
+       "worst": 2
+      },
+      "coins": {
+       "median": 460,
+       "worst": 160
+      },
+      "meanV": {
+       "median": 16.97,
+       "worst": 14.32
+      }
+     }
+    },
+    "errors": []
+   }
+  },
+  "fastback full": {
+   "off": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 10,
+       "putBack": 2,
+       "contacts": 9,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 22.38,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 21,
+       "putBack": 9,
+       "contacts": 42,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 1,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 15.53,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 26,
+       "putBack": 12,
+       "contacts": 36,
+       "spins": 3,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 15.91,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 13,
+       "putBack": 7,
+       "contacts": 20,
+       "spins": 3,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 390,
+       "meanV": 15.18,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 7,
+       "putBack": 3,
+       "contacts": 7,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 18.92,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 9,
+       "putBack": 0,
+       "contacts": 22,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 6,
+       "coins": 710,
+       "meanV": 25.84,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 11,
+       "putBack": 3,
+       "contacts": 21,
+       "spins": 2,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 22.33,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 10,
+       "putBack": 2,
+       "contacts": 10,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 430,
+       "meanV": 25.71,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 20,
+       "putBack": 8,
+       "contacts": 35,
+       "spins": 3,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 260,
+       "meanV": 19.11,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 8,
+       "putBack": 4,
+       "contacts": 11,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 610,
+       "meanV": 18.65,
+       "tune": {
+        "hold": 0
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 20,
+       "worst": 42
+      },
+      "hard": {
+       "median": 10,
+       "worst": 26
+      },
+      "spins": {
+       "median": 1,
+       "worst": 3
+      },
+      "spinsWall": {
+       "median": 1,
+       "worst": 2
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 1
+      },
+      "putBack": {
+       "median": 3,
+       "worst": 12
+      },
+      "levels": {
+       "median": 4,
+       "worst": 3
+      },
+      "coins": {
+       "median": 530,
+       "worst": 260
+      },
+      "meanV": {
+       "median": 18.92,
+       "worst": 15.18
+      }
+     }
+    },
+    "errors": []
+   },
+   "on": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 14,
+       "putBack": 4,
+       "contacts": 39,
+       "spins": 5,
+       "spinsWall": 4,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 500,
+       "meanV": 18.5,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 13,
+       "putBack": 3,
+       "contacts": 31,
+       "spins": 5,
+       "spinsWall": 5,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 16.43,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 17,
+       "putBack": 1,
+       "contacts": 27,
+       "spins": 6,
+       "spinsWall": 5,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 18.46,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 10,
+       "putBack": 0,
+       "contacts": 15,
+       "spins": 4,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 15.43,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 9,
+       "putBack": 1,
+       "contacts": 10,
+       "spins": 4,
+       "spinsWall": 4,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 14.44,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 27,
+       "putBack": 4,
+       "contacts": 20,
+       "spins": 6,
+       "spinsWall": 6,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 480,
+       "meanV": 19.22,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 10,
+       "putBack": 0,
+       "contacts": 10,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 19.49,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 15,
+       "putBack": 1,
+       "contacts": 13,
+       "spins": 6,
+       "spinsWall": 5,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 390,
+       "meanV": 19.52,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 17,
+       "putBack": 4,
+       "contacts": 35,
+       "spins": 7,
+       "spinsWall": 7,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 260,
+       "meanV": 18.29,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "fastback",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 12,
+       "putBack": 1,
+       "contacts": 13,
+       "spins": 3,
+       "spinsWall": 1,
+       "spinsSlide": 2,
+       "levels": 4,
+       "coins": 480,
+       "meanV": 17.49,
+       "tune": {
+        "hold": 19
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 15,
+       "worst": 39
+      },
+      "hard": {
+       "median": 13,
+       "worst": 27
+      },
+      "spins": {
+       "median": 5,
+       "worst": 7
+      },
+      "spinsWall": {
+       "median": 4,
+       "worst": 7
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 2
+      },
+      "putBack": {
+       "median": 1,
+       "worst": 4
+      },
+      "levels": {
+       "median": 4,
+       "worst": 3
+      },
+      "coins": {
+       "median": 480,
+       "worst": 260
+      },
+      "meanV": {
+       "median": 18.29,
+       "worst": 14.44
+      }
+     }
+    },
+    "errors": []
+   }
+  },
+  "driftbuild": {
+   "off": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 16,
+       "putBack": 5,
+       "contacts": 21,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 21.13,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 6,
+       "putBack": 2,
+       "contacts": 6,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 15.54,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 16,
+       "putBack": 9,
+       "contacts": 33,
+       "spins": 2,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 330,
+       "meanV": 17,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 8,
+       "putBack": 5,
+       "contacts": 10,
+       "spins": 3,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 17.66,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 10,
+       "putBack": 6,
+       "contacts": 16,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 16.25,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 13,
+       "putBack": 2,
+       "contacts": 15,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 17.9,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 25,
+       "putBack": 12,
+       "contacts": 26,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 480,
+       "meanV": 18.03,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 2,
+       "contacts": 7,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 18.75,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 15,
+       "putBack": 4,
+       "contacts": 35,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 15.79,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 10,
+       "putBack": 2,
+       "contacts": 12,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 13.67,
+       "tune": {
+        "hold": 0
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 15,
+       "worst": 35
+      },
+      "hard": {
+       "median": 10,
+       "worst": 25
+      },
+      "spins": {
+       "median": 1,
+       "worst": 3
+      },
+      "spinsWall": {
+       "median": 1,
+       "worst": 2
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 0
+      },
+      "putBack": {
+       "median": 4,
+       "worst": 12
+      },
+      "levels": {
+       "median": 3,
+       "worst": 2
+      },
+      "coins": {
+       "median": 330,
+       "worst": 160
+      },
+      "meanV": {
+       "median": 17,
+       "worst": 13.67
+      }
+     }
+    },
+    "errors": []
+   },
+   "on": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 0,
+       "contacts": 15,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 1,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 20.7,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 19,
+       "putBack": 2,
+       "contacts": 30,
+       "spins": 8,
+       "spinsWall": 5,
+       "spinsSlide": 2,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 15.5,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 11,
+       "putBack": 0,
+       "contacts": 12,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 19.65,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 15,
+       "putBack": 0,
+       "contacts": 20,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 2,
+       "coins": 160,
+       "meanV": 14.77,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 14,
+       "putBack": 1,
+       "contacts": 11,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 14.04,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 12,
+       "putBack": 0,
+       "contacts": 12,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 18.07,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 9,
+       "putBack": 0,
+       "contacts": 8,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 19.66,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 11,
+       "putBack": 1,
+       "contacts": 10,
+       "spins": 4,
+       "spinsWall": 4,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 240,
+       "meanV": 17.27,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 20,
+       "putBack": 0,
+       "contacts": 12,
+       "spins": 3,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 15.49,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 0,
+         "grip": 0,
+         "steer": 0
+        }
+       },
+       "hard": 17,
+       "putBack": 3,
+       "contacts": 24,
+       "spins": 7,
+       "spinsWall": 6,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 460,
+       "meanV": 17.84,
+       "tune": {
+        "hold": 19
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 12,
+       "worst": 30
+      },
+      "hard": {
+       "median": 12,
+       "worst": 20
+      },
+      "spins": {
+       "median": 2,
+       "worst": 8
+      },
+      "spinsWall": {
+       "median": 2,
+       "worst": 6
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 2
+      },
+      "putBack": {
+       "median": 0,
+       "worst": 3
+      },
+      "levels": {
+       "median": 3,
+       "worst": 2
+      },
+      "coins": {
+       "median": 310,
+       "worst": 160
+      },
+      "meanV": {
+       "median": 17.27,
+       "worst": 14.04
+      }
+     }
+    },
+    "errors": []
+   }
+  },
+  "driftbuild full": {
+   "off": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 7,
+       "putBack": 4,
+       "contacts": 14,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 18.36,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 20,
+       "putBack": 7,
+       "contacts": 33,
+       "spins": 2,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 240,
+       "meanV": 18.58,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 12,
+       "putBack": 4,
+       "contacts": 16,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 350,
+       "meanV": 18.08,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 9,
+       "putBack": 6,
+       "contacts": 10,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 16.3,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 8,
+       "putBack": 5,
+       "contacts": 8,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 380,
+       "meanV": 16.17,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 5,
+       "putBack": 3,
+       "contacts": 7,
+       "spins": 0,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 240,
+       "meanV": 16.42,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 13,
+       "putBack": 3,
+       "contacts": 15,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 610,
+       "meanV": 21.4,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 20,
+       "putBack": 10,
+       "contacts": 23,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 1,
+       "levels": 5,
+       "coins": 610,
+       "meanV": 19.33,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 10,
+       "putBack": 6,
+       "contacts": 40,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 16.15,
+       "tune": {
+        "hold": 0
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 9,
+       "putBack": 9,
+       "contacts": 12,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 13.88,
+       "tune": {
+        "hold": 0
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 14,
+       "worst": 40
+      },
+      "hard": {
+       "median": 9,
+       "worst": 20
+      },
+      "spins": {
+       "median": 1,
+       "worst": 2
+      },
+      "spinsWall": {
+       "median": 0,
+       "worst": 2
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 1
+      },
+      "putBack": {
+       "median": 5,
+       "worst": 10
+      },
+      "levels": {
+       "median": 3,
+       "worst": 3
+      },
+      "coins": {
+       "median": 380,
+       "worst": 240
+      },
+      "meanV": {
+       "median": 16.42,
+       "worst": 13.88
+      }
+     }
+    },
+    "errors": []
+   },
+   "on": {
+    "park": {
+     "runs": [
+      {
+       "seed": 1,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 6,
+       "putBack": 0,
+       "contacts": 6,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 410,
+       "meanV": 17.23,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 2,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 10,
+       "putBack": 3,
+       "contacts": 23,
+       "spins": 7,
+       "spinsWall": 6,
+       "spinsSlide": 1,
+       "levels": 4,
+       "coins": 480,
+       "meanV": 17.15,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 3,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 8,
+       "putBack": 0,
+       "contacts": 8,
+       "spins": 3,
+       "spinsWall": 3,
+       "spinsSlide": 0,
+       "levels": 1,
+       "coins": 80,
+       "meanV": 16.86,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 4,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 5,
+       "putBack": 0,
+       "contacts": 6,
+       "spins": 1,
+       "spinsWall": 0,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 310,
+       "meanV": 17.88,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 5,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 12,
+       "putBack": 1,
+       "contacts": 6,
+       "spins": 3,
+       "spinsWall": 2,
+       "spinsSlide": 1,
+       "levels": 4,
+       "coins": 530,
+       "meanV": 13.82,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 6,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 7,
+       "putBack": 0,
+       "contacts": 4,
+       "spins": 1,
+       "spinsWall": 1,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 15.7,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 7,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 12,
+       "putBack": 0,
+       "contacts": 12,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 4,
+       "coins": 390,
+       "meanV": 22,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 8,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 17,
+       "putBack": 3,
+       "contacts": 23,
+       "spins": 2,
+       "spinsWall": 2,
+       "spinsSlide": 0,
+       "levels": 5,
+       "coins": 610,
+       "meanV": 19.69,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 9,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 11,
+       "putBack": 2,
+       "contacts": 27,
+       "spins": 6,
+       "spinsWall": 4,
+       "spinsSlide": 2,
+       "levels": 5,
+       "coins": 630,
+       "meanV": 17.91,
+       "tune": {
+        "hold": 19
+       }
+      },
+      {
+       "seed": 10,
+       "car": {
+        "id": "driftbuild",
+        "paint": "amber",
+        "look": {
+         "wheels": "standard",
+         "glow": "off",
+         "smoke": "standard"
+        },
+        "up": {
+         "power": 3,
+         "grip": 3,
+         "steer": 3
+        }
+       },
+       "hard": 20,
+       "putBack": 4,
+       "contacts": 22,
+       "spins": 5,
+       "spinsWall": 5,
+       "spinsSlide": 0,
+       "levels": 3,
+       "coins": 260,
+       "meanV": 14.85,
+       "tune": {
+        "hold": 19
+       }
+      }
+     ],
+     "summary": {
+      "runs": 10,
+      "contacts": {
+       "median": 8,
+       "worst": 27
+      },
+      "hard": {
+       "median": 10,
+       "worst": 20
+      },
+      "spins": {
+       "median": 2,
+       "worst": 7
+      },
+      "spinsWall": {
+       "median": 2,
+       "worst": 6
+      },
+      "spinsSlide": {
+       "median": 0,
+       "worst": 2
+      },
+      "putBack": {
+       "median": 0,
+       "worst": 4
+      },
+      "levels": {
+       "median": 4,
+       "worst": 1
+      },
+      "coins": {
+       "median": 410,
+       "worst": 80
+      },
+      "meanV": {
+       "median": 17.15,
+       "worst": 13.82
+      }
+     }
+    },
+    "errors": []
+   }
+  }
+ },
+ "verdicts": [
+  {
+   "car": "hatch",
+   "ctx": "park",
+   "worseThanOff": [
+    "spins",
+    "coins"
+   ],
+   "overStarter": [],
+   "pass": false
+  },
+  {
+   "car": "hatch full",
+   "ctx": "park",
+   "worseThanOff": [
+    "hard",
+    "spins"
+   ],
+   "overStarter": [],
+   "pass": false
+  },
+  {
+   "car": "tourer",
+   "ctx": "park",
+   "worseThanOff": [
+    "hard",
+    "spins",
+    "levels",
+    "coins"
+   ],
+   "overStarter": [],
+   "pass": false
+  },
+  {
+   "car": "tourer full",
+   "ctx": "park",
+   "worseThanOff": [
+    "hard",
+    "spins",
+    "levels",
+    "coins"
+   ],
+   "overStarter": [],
+   "pass": false
+  },
+  {
+   "car": "fastback",
+   "ctx": "park",
+   "worseThanOff": [
+    "hard",
+    "spins",
+    "coins"
+   ],
+   "overStarter": [],
+   "pass": false
+  },
+  {
+   "car": "fastback full",
+   "ctx": "park",
+   "worseThanOff": [
+    "hard",
+    "spins",
+    "coins"
+   ],
+   "overStarter": [],
+   "pass": false
+  },
+  {
+   "car": "driftbuild",
+   "ctx": "park",
+   "worseThanOff": [
+    "hard",
+    "spins",
+    "coins"
+   ],
+   "overStarter": [],
+   "pass": false
+  },
+  {
+   "car": "driftbuild full",
+   "ctx": "park",
+   "worseThanOff": [
+    "hard",
+    "spins"
+   ],
+   "overStarter": [],
+   "pass": false
+  }
+ ]
+}

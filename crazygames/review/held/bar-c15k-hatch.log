@@ -1,0 +1,51 @@
+
+== c15k: runs generic s0, generic s7, fitted s0, fitted s7; main wins / variant wins, flips, best times against main's spread
+pass r1 hatch Easy               main won 4/4, won 4/4   no flip                                           times 78.06, 77.88, 78.06, 77.88 against 76.48 to 83.79
+pass r1 hatch slider             main won 4/4, won 4/4   no flip                                           times 80.93, 78.61, 77.28, 77.28 against 76.48 to 83.79
+pass r1 hatch full Easy          main won 4/4, won 4/4   no flip                                           times 68.33, 71.35, 68.33, 71.35 against 70.3 to 71.93
+pass r1 hatch full slider        main won 4/4, won 4/4   no flip                                           times 70.82, 70.85, 70.82, 70.09 against 70.3 to 71.93
+pass r2 hatch Easy               main won 4/4, won 4/4   no flip                                           times 85.47, 85.47, 83.04, 82.43 against 84.98 to 89.58
+pass r2 hatch slider             main won 4/4, won 4/4   no flip                                           times 82.73, 82.73, 82.19, 82.19 against 84.98 to 89.58
+pass r2 hatch full Easy          main won 4/4, won 4/4   no flip                                           times 78.43, 78.43, 72.72, 75.54 against 77.22 to 78.08 (2 runs slower)
+pass r2 hatch full slider        main won 4/4, won 4/4   no flip                                           times 73.12, 78.53, 76.52, 72.38 against 77.22 to 78.08 (1 run slower)
+pass r3 hatch Easy               main won 4/4, won 4/4   no flip                                           times 100.54, 98.83, 96.12, 96.12 against 95.82 to 97.93 (2 runs slower)
+FAIL r3 hatch slider             main won 4/4, won 4/4   no flip                                           times 100.45, 98.91, 98.84, 98.84 against 95.82 to 97.93 SLOWER
+pass r3 hatch full Easy          main won 4/4, won 4/4   no flip                                           times 81.07, 90.13, 81.07, 87.81 against 80.76 to 86.5 (2 runs slower)
+pass r3 hatch full slider        main won 4/4, won 4/4   no flip                                           times 86.17, 84.32, 86.17, 84.32 against 80.76 to 86.5
+pass r4 hatch Easy               main won 4/4, won 4/4   no flip                                           times 92.77, 87.44, 85.26, 85.26 against 85.72 to 98.97
+pass r4 hatch slider             main won 4/4, won 4/4   no flip                                           times 92.49, 92.49, 85.88, 85.88 against 85.72 to 98.97
+pass r4 hatch full Easy          main won 2/4, won 4/4   no flip                                           times 81.58, 81.5, 81.02, 81.02 against 82.93 to 86.52
+pass r4 hatch full slider        main won 2/4, won 4/4   no flip                                           times 82.27, 82.53, 78.47, 80.93 against 82.93 to 86.52
+pass r5 hatch Easy               main won 4/4, won 4/4   no flip                                           times 56.72, 59.96, 56.72, 59.96 against 56.01 to 60.07
+pass r5 hatch slider             main won 4/4, won 4/4   no flip                                           times 56.72, 60.24, 56.72, 60.24 against 56.01 to 60.07 (2 runs slower)
+pass r5 hatch full Easy          main won 4/4, won 4/4   no flip                                           times 55.92, 55.52, 50.41, 50.51 against 50 to 57.15
+pass r5 hatch full slider        main won 4/4, won 4/4   no flip                                           times 55.01, 54.79, 50.51, 50.51 against 50 to 57.15
+pass r6 hatch Easy               main won 2/4, won 4/4   no flip                                           times 89.31, 89.31, 87.09, 87.09 against 85.43 to 91.66
+pass r6 hatch slider             main won 2/4, won 2/4   no flip                                           times 88.2, 88.2, 86.2, 86.2 against 85.43 to 91.66
+pass r6 hatch full Easy          main won 4/4, won 4/4   no flip                                           times 84.34, 84.34, 77.2, 77.2 against 80.49 to 83.36 (2 runs slower)
+pass r6 hatch full slider        main won 4/4, won 4/4   no flip                                           times 84.97, 84.97, 80.98, 80.98 against 80.49 to 83.36 (2 runs slower)
+PASS expert r1 hatch new
+PASS expert r1 hatch pads
+PASS expert r1 hatch full new
+PASS expert r1 hatch full pads
+PASS expert r2 hatch new
+PASS expert r2 hatch pads
+PASS expert r2 hatch full new
+PASS expert r2 hatch full pads
+PASS expert r3 hatch new
+FAIL expert r3 hatch pads
+PASS expert r3 hatch full new
+PASS expert r3 hatch full pads
+PASS expert r4 hatch new
+PASS expert r4 hatch pads
+PASS expert r4 hatch full new
+PASS expert r4 hatch full pads
+PASS expert r5 hatch new
+PASS expert r5 hatch pads
+PASS expert r5 hatch full new
+PASS expert r5 hatch full pads
+PASS expert r6 hatch new
+PASS expert r6 hatch pads
+PASS expert r6 hatch full new
+PASS expert r6 hatch full pads
+1 failed

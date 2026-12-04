@@ -1,0 +1,31 @@
+starter         old  15 deg: kept 0.73, nose 1.5 hard | 35 deg: kept 0.52, nose 5.2 hard | 70 deg: kept 0.57, nose -38.5 hard
+starter         new  15 deg: kept 0.73, nose 1.5 hard | 35 deg: kept 0.52, nose 5.2 hard | 70 deg: kept 0.57, nose -38.5 hard
+hatch           old  15 deg: kept 0.77, nose 0.7 hard | 35 deg: kept 0.55, nose 2.8 hard | 70 deg: kept 0, nose 81.8 hard
+hatch           new  15 deg: kept 0.74, nose 1.3 hard | 35 deg: kept 0.48, nose 5.5 hard | 70 deg: kept 0.59, nose -35.9 hard
+hatch full      old  15 deg: kept 0.8, nose 0.6 hard | 35 deg: kept 0.58, nose 2.5 hard | 70 deg: kept 0, nose 79.7 hard
+hatch full      new  15 deg: kept 0.76, nose 1.4 hard | 35 deg: kept 0.48, nose 6.4 hard | 70 deg: kept 0.61, nose -35.9 hard
+tourer          old  15 deg: kept 0.76, nose 0.8 hard | 35 deg: kept 0.6, nose 1.1 hard | 70 deg: kept 0, nose 74.6 hard
+tourer          new  15 deg: kept 0.73, nose 1.5 hard | 35 deg: kept 0.63, nose -18.4 hard | 70 deg: kept 0.58, nose -38.9 hard
+tourer full     old  15 deg: kept 0.79, nose 0.8 hard | 35 deg: kept 0.59, nose 3.3 hard | 70 deg: kept 0, nose 74.3 hard
+tourer full     new  15 deg: kept 0.75, nose 1.5 hard | 35 deg: kept 0.7, nose -0.3 hard | 70 deg: kept 0.59, nose -41.4 hard
+fastback        old  15 deg: kept 0.79, nose 0.7 hard | 35 deg: kept 0.58, nose 3.5 hard | 70 deg: kept 0, nose 77 hard
+fastback        new  15 deg: kept 0.76, nose 1.4 hard | 35 deg: kept 0.54, nose 5 hard | 70 deg: kept 0.58, nose -37.8 hard
+fastback full   old  15 deg: kept 0.82, nose 0.7 hard | 35 deg: kept 0.62, nose 3.3 hard | 70 deg: kept 0, nose 76.3 hard
+fastback full   new  15 deg: kept 0.78, nose 1.4 hard | 35 deg: kept 0.77, nose -4 hard | 70 deg: kept 0.59, nose -38.2 hard
+driftbuild      old  15 deg: kept 0.78, nose 0.7 hard | 35 deg: kept 0.56, nose 3.6 hard | 70 deg: kept 0, nose 79.8 hard
+driftbuild      new  15 deg: kept 0.74, nose 1.4 hard | 35 deg: kept 0.5, nose 6 hard | 70 deg: kept 0.58, nose -37.3 hard
+driftbuild full old  15 deg: kept 0.81, nose 0.7 hard | 35 deg: kept 0.59, nose 3.2 hard | 70 deg: kept 0, nose 78.4 hard
+driftbuild full new  15 deg: kept 0.77, nose 1.3 hard | 35 deg: kept 0.51, nose 6.1 hard | 70 deg: kept 0.6, nose -37.5 hard
+main's starter before round 2: 15 deg: kept 0.76, nose 0.7 | 35 deg: kept 0.54, nose 3.7 | 70 deg: kept 0, nose 76.8
+PASS every run met the wall
+PASS hatch: with the switch, never put back; nose first (70 degrees) the speed kept 0 to 0.59, the nose 81.8 to -35.9 degrees (all angles kept 0.77/0.55/0 to 0.74/0.48/0.59)
+PASS hatch full: with the switch, never put back; nose first (70 degrees) the speed kept 0 to 0.61, the nose 79.7 to -35.9 degrees (all angles kept 0.8/0.58/0 to 0.76/0.48/0.61)
+PASS tourer: with the switch, never put back; nose first (70 degrees) the speed kept 0 to 0.58, the nose 74.6 to -38.9 degrees (all angles kept 0.76/0.6/0 to 0.73/0.63/0.58)
+PASS tourer full: with the switch, never put back; nose first (70 degrees) the speed kept 0 to 0.59, the nose 74.3 to -41.4 degrees (all angles kept 0.79/0.59/0 to 0.75/0.7/0.59)
+PASS fastback: with the switch, never put back; nose first (70 degrees) the speed kept 0 to 0.58, the nose 77 to -37.8 degrees (all angles kept 0.79/0.58/0 to 0.76/0.54/0.58)
+PASS fastback full: with the switch, never put back; nose first (70 degrees) the speed kept 0 to 0.59, the nose 76.3 to -38.2 degrees (all angles kept 0.82/0.62/0 to 0.78/0.77/0.59)
+PASS driftbuild: with the switch, never put back; nose first (70 degrees) the speed kept 0 to 0.58, the nose 79.8 to -37.3 degrees (all angles kept 0.78/0.56/0 to 0.74/0.5/0.58)
+PASS driftbuild full: with the switch, never put back; nose first (70 degrees) the speed kept 0 to 0.6, the nose 78.4 to -37.5 degrees (all angles kept 0.81/0.59/0 to 0.77/0.51/0.6)
+PASS known answer: main's starter before round 2 keeps 0 nose first, and every car without the layer 0/0/0/0/0/0/0/0 (all under 0.3): caught
+all passed
+C2-DONE
