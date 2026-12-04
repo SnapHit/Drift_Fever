@@ -6,9 +6,15 @@
    tuneOf): 'old' (main's, without the switch), 'new' (round 2's on
    Easy, with ?cars=2) and 'pads' (that on the slider and pedals, as a
    phone drives it). He is an expert, so on each handling he drives his
-   best: every driving in lib.js candidates(), then --search drivings
-   near the best (the same random steps on every handling, from a seed),
-   each a race; the best is the one with the widest margin over the
+   best: every driving in lib.js candidates(), then --random drivings
+   drawn from the look-ahead driver's ranges and --search near the best
+   (the same random draws on every handling, from a seed), each a race.
+   The search matters: the candidates' drivings searched for a track
+   (PLAYERS.AT, each rival's own) were searched on main's handling, and
+   on Sarrow's track the two that scored most there score a quarter of
+   it on round 2's handling while every other driving does as well or
+   better, so without a search of its own the new handling is judged by
+   drivings fitted to the old one; the best is the one with the widest margin over the
    rival among clean runs (finished, no put back, a player's hands).
    Also kept: his most points and his best time among clean runs.
 
@@ -26,11 +32,12 @@ import * as C from './lib.js';
 import { rivalById } from '../../src/rivals/roster.js';
 
 const args = process.argv.slice(2), arg = (k, d) => args.includes(k) ? args[args.indexOf(k) + 1] : d;
+const FITTED = args.includes('--fitted');   // also the drivings searched on main's handling for one track (PLAYERS.AT, the rivals' own): biased towards main's, kept to show it
 const CONFIGS = arg('--configs', C.CONFIGS.map(c => c.label).join(',')).split(',').map(l => C.configByLabel(l.trim())).filter(Boolean);
 const RIVAL_IDS = arg('--rivals', C.RIVALS.map(r => r.id).join(',')).split(',');
 const KNOWN = args.includes('--known');
 const HANDLINGS = arg('--handlings', KNOWN ? 'old,new' : 'old,new,pads').split(',');
-const SEARCH = +arg('--search', 8);
+const SEARCH = +arg('--search', 16), RANDOM = +arg('--random', 16);
 const EXTRA = JSON.parse(arg('--extra', KNOWN ? '{"fastback":{"VEHICLE":{"HOLD_CRUISE":12}}}' : '{}'));   // per car numbers over the new handling: trials, and the known answer
 const OUT = arg('--out', KNOWN ? 'known' : null);
 
@@ -45,10 +52,11 @@ function expert(def, cfg, h, rec) {
   const rows = [];
   let best = null;
   const tryDrive = (name, drive) => { const r = C.race(def, tune, drive, rec); const row = { name, drive, ...r }; rows.push(row); if (!best || mark(r) > mark(best)) best = row; return row; };
-  for (const c of C.candidates(def.track)) tryDrive(c.name, c.drive);
-  /* near the best: the same random steps on every handling */
+  for (const c of C.candidates(def.track, FITTED)) tryDrive(c.name, c.drive);
+  /* random drivings, then near the best: the same random draws on every handling */
   let rs = 1000 + def.track;
   const rnd = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647; };
+  for (let k = 0; k < RANDOM; k++) { const drive = {}; for (const key of Object.keys(RANGES)) { const [a, b] = RANGES[key]; drive[key] = round(key, a + (b - a) * rnd()); } tryDrive('random ' + k, drive); }
   for (let k = 0; k < SEARCH; k++) {
     const drive = Object.assign({}, best.drive);
     for (const key of Object.keys(RANGES)) { const [a, b] = RANGES[key]; if (rnd() < LOCAL) { const cur = drive[key] !== undefined ? drive[key] : C.RIVAL_DRIVE[key]; drive[key] = round(key, Math.max(a, Math.min(b, cur + (rnd() - 0.5) * (b - a) * STEP_SHARE))); } }
@@ -60,7 +68,7 @@ function expert(def, cfg, h, rec) {
   return { best: slim(C.clean(best) ? best : null), most: slim(most), fastest: slim(fastest), clean: ok.length, tried: rows.length, bestDrive: best.drive, rows: rows.map(r => ({ name: r.name, total: r.total, seconds: r.seconds, won: r.won, margin: r.margin, ok: C.clean(r), wall: r.wallHits, respawns: r.respawns })) };
 }
 
-const out = { search: SEARCH, extra: EXTRA, handlings: HANDLINGS, results: {} };
+const out = { search: SEARCH, random: RANDOM, extra: EXTRA, handlings: HANDLINGS, results: {} };
 const t0 = Date.now();
 for (const id of RIVAL_IDS) {
   const def = rivalById(id), rec = C.recordRival(def);

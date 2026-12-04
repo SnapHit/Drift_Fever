@@ -25,7 +25,10 @@
                          player's tune handed in
    solo(index, tune, drive)      the same driver alone on a career track
                          over the career's laps, its solo score
-   candidates(index)     the drivings the strong driver tries on a track
+   candidates(index, fitted)  the drivings the strong driver tries on a
+                         track: the driver's own and the three scripted
+                         players' own; with fitted, also those searched for
+                         this track (PLAYERS.AT) and every rival's
    writeJson, say, failed, dir (review/cars2/) */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -168,9 +171,10 @@ export function solo(index, tune, drive, opts) {
 }
 
 /* ---- the drivings the strong driver tries on a track: the driver's own, the three scripted players' own and those searched for this track (PLAYERS.AT), and every rival's (the strongest drivings the game has, each searched on its own track) ---- */
-export function candidates(index) {
+export function candidates(index, fitted) {
   const out = [{ name: 'default', drive: {} }];
   for (const kind of ['slide', 'mixed', 'grip']) out.push({ name: kind, drive: PLAYERS[kind].drive });
+  if (!fitted) return out;   // the generic four: the fitted ones below were each searched for one track on main's handling, so they favour it (expert.js)
   for (const key of Object.keys(PLAYERS.AT)) if (key.split(':')[0] === String(index)) for (const kind of ['slide', 'mixed', 'grip']) if (PLAYERS.AT[key][kind]) out.push({ name: kind + '@' + key, drive: Object.assign({}, PLAYERS[kind].drive, PLAYERS.AT[key][kind]) });
   for (const r of RIVALS) out.push({ name: 'rival ' + r.name, drive: r.drive || {} });
   return out;

@@ -1,0 +1,1874 @@
+{
+ "search": 8,
+ "extra": {
+  "fastback": {
+   "ASSIST": {
+    "DRIFT_CARVE": 0.9
+   }
+  },
+  "driftbuild": {
+   "ASSIST": {
+    "DRIFT_CARVE": 0.9
+   }
+  },
+  "tourer": {
+   "ASSIST": {
+    "DRIFT_CARVE": 0.9
+   }
+  },
+  "hatch": {
+   "ASSIST": {
+    "DRIFT_CARVE": 0.9
+   }
+  }
+ },
+ "handlings": [
+  "old",
+  "new",
+  "pads"
+ ],
+ "results": {
+  "r3": {
+   "rival": "Varsk",
+   "track": 8,
+   "laps": 3,
+   "his": {
+    "points": 6001,
+    "seconds": 93.73,
+    "hash": "76.34375060977395,0.46215256141234196,-3.0637688611694105,0.44234430369634764,25.39827946472119,-0.2500520228995478,0.007123148709541048,8.958703542239137,0,0,0,14.738255536441434,8.16555678712832|11247,0,0|6581,11247"
+   },
+   "cars": {
+    "tourer": {
+     "old": {
+      "best": {
+       "name": "near rival Tolvo 6",
+       "total": 4002,
+       "rival": 8034,
+       "seconds": 94.78,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -4032,
+       "wallHits": 3,
+       "hard": 0,
+       "respawns": 0,
+       "parts": {
+        "drift": 3306,
+        "clean": 306,
+        "pace": 372,
+        "leads": 0,
+        "line": 0,
+        "close": 18,
+        "clear": 0
+       }
+      },
+      "most": {
+       "name": "near rival Tolvo 6",
+       "total": 4002,
+       "rival": 8034,
+       "seconds": 94.78,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -4032,
+       "wallHits": 3,
+       "hard": 0,
+       "respawns": 0,
+       "parts": {
+        "drift": 3306,
+        "clean": 306,
+        "pace": 372,
+        "leads": 0,
+        "line": 0,
+        "close": 18,
+        "clear": 0
+       }
+      },
+      "fastest": {
+       "name": "mixed@8:starter:111",
+       "total": 1202,
+       "rival": 8034,
+       "seconds": 93.93,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -6832,
+       "wallHits": 4,
+       "hard": 2,
+       "respawns": 0,
+       "parts": {
+        "drift": 520,
+        "clean": 306,
+        "pace": 376,
+        "leads": 0,
+        "line": 0,
+        "close": 0,
+        "clear": 0
+       }
+      },
+      "clean": 20,
+      "tried": 21,
+      "bestDrive": {
+       "SLIDE_GAIN": 0.35,
+       "PROGRESS": 31,
+       "KEEP": 325,
+       "ANGLE_CAP": 21.56,
+       "EDGE_SAFE": 2.327,
+       "EDGE_COST": 2875,
+       "ENTRY": 26.2,
+       "VMAX": 32.778,
+       "CHAIN_KEEP": 0,
+       "CHAIN_MARGIN": 0.34,
+       "AY_MAX": 7.28,
+       "OUTSIDE": 0.157,
+       "SETUP": 39.95,
+       "WINDOW_PRE": 3.98,
+       "WINDOW_POST": -5.28,
+       "LINK": 3.74,
+       "HB_TIME": 0.1,
+       "HB_OVER": 0.75,
+       "HB_STEER": 0.35
+      },
+      "rows": [
+       {
+        "name": "default",
+        "total": 1698,
+        "seconds": 96.65,
+        "won": false,
+        "margin": -6336,
+        "ok": true,
+        "wall": 21,
+        "respawns": 0
+       },
+       {
+        "name": "slide",
+        "total": 1310,
+        "seconds": 108.07,
+        "won": false,
+        "margin": -6724,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "mixed",
+        "total": 2412,
+        "seconds": 98.36,
+        "won": false,
+        "margin": -5622,
+        "ok": true,
+        "wall": 16,
+        "respawns": 0
+       },
+       {
+        "name": "grip",
+        "total": 1896,
+        "seconds": 95.48,
+        "won": false,
+        "margin": -6011,
+        "ok": true,
+        "wall": 20,
+        "respawns": 0
+       },
+       {
+        "name": "slide@8:starter:111",
+        "total": 2981,
+        "seconds": 96.83,
+        "won": false,
+        "margin": -5053,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "mixed@8:starter:111",
+        "total": 1202,
+        "seconds": 93.93,
+        "won": false,
+        "margin": -6832,
+        "ok": true,
+        "wall": 4,
+        "respawns": 0
+       },
+       {
+        "name": "grip@8:starter:111",
+        "total": 3562,
+        "seconds": 100.78,
+        "won": false,
+        "margin": -4472,
+        "ok": true,
+        "wall": 17,
+        "respawns": 0
+       },
+       {
+        "name": "rival Kestrow",
+        "total": 2470,
+        "seconds": 99.33,
+        "won": false,
+        "margin": -5564,
+        "ok": false,
+        "wall": 10,
+        "respawns": 1
+       },
+       {
+        "name": "rival Tolvo",
+        "total": 3774,
+        "seconds": 95.63,
+        "won": false,
+        "margin": -4260,
+        "ok": true,
+        "wall": 3,
+        "respawns": 0
+       },
+       {
+        "name": "rival Varsk",
+        "total": 1493,
+        "seconds": 98.93,
+        "won": false,
+        "margin": -6541,
+        "ok": true,
+        "wall": 11,
+        "respawns": 0
+       },
+       {
+        "name": "rival Dovane",
+        "total": 1385,
+        "seconds": 99.88,
+        "won": false,
+        "margin": -6649,
+        "ok": true,
+        "wall": 16,
+        "respawns": 0
+       },
+       {
+        "name": "rival Halvik",
+        "total": 2267,
+        "seconds": 107.73,
+        "won": false,
+        "margin": -5767,
+        "ok": true,
+        "wall": 27,
+        "respawns": 0
+       },
+       {
+        "name": "rival Sarrow",
+        "total": 1378,
+        "seconds": 111.61,
+        "won": false,
+        "margin": -6656,
+        "ok": true,
+        "wall": 26,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Tolvo 0",
+        "total": 3523,
+        "seconds": 96.13,
+        "won": false,
+        "margin": -4511,
+        "ok": true,
+        "wall": 2,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Tolvo 1",
+        "total": 2587,
+        "seconds": 94.72,
+        "won": false,
+        "margin": -5447,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Tolvo 2",
+        "total": 3666,
+        "seconds": 95.3,
+        "won": false,
+        "margin": -4368,
+        "ok": true,
+        "wall": 1,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Tolvo 3",
+        "total": 1416,
+        "seconds": 94.42,
+        "won": false,
+        "margin": -6491,
+        "ok": true,
+        "wall": 7,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Tolvo 4",
+        "total": 3071,
+        "seconds": 95.33,
+        "won": false,
+        "margin": -4709,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Tolvo 5",
+        "total": 2597,
+        "seconds": 97.94,
+        "won": false,
+        "margin": -5437,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Tolvo 6",
+        "total": 4002,
+        "seconds": 94.78,
+        "won": false,
+        "margin": -4032,
+        "ok": true,
+        "wall": 3,
+        "respawns": 0
+       },
+       {
+        "name": "near near rival Tolvo 6 7",
+        "total": 3349,
+        "seconds": 97.92,
+        "won": false,
+        "margin": -4685,
+        "ok": true,
+        "wall": 5,
+        "respawns": 0
+       }
+      ]
+     },
+     "new": {
+      "best": {
+       "name": "near rival Sarrow 1",
+       "total": 4878,
+       "rival": 6636,
+       "seconds": 92.97,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -1758,
+       "wallHits": 6,
+       "hard": 3,
+       "respawns": 0,
+       "parts": {
+        "drift": 2607,
+        "clean": 272,
+        "pace": 380,
+        "leads": 762,
+        "line": 636,
+        "close": 100,
+        "clear": 121
+       }
+      },
+      "most": {
+       "name": "near near rival Sarrow 1 4",
+       "total": 5130,
+       "rival": 7017,
+       "seconds": 91.82,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -1887,
+       "wallHits": 6,
+       "hard": 2,
+       "respawns": 0,
+       "parts": {
+        "drift": 3039,
+        "clean": 306,
+        "pace": 384,
+        "leads": 381,
+        "line": 636,
+        "close": 80,
+        "clear": 304
+       }
+      },
+      "fastest": {
+       "name": "near near rival Sarrow 1 4",
+       "total": 5130,
+       "rival": 7017,
+       "seconds": 91.82,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -1887,
+       "wallHits": 6,
+       "hard": 2,
+       "respawns": 0,
+       "parts": {
+        "drift": 3039,
+        "clean": 306,
+        "pace": 384,
+        "leads": 381,
+        "line": 636,
+        "close": 80,
+        "clear": 304
+       }
+      },
+      "clean": 21,
+      "tried": 21,
+      "bestDrive": {
+       "SLIDE_GAIN": 0.676,
+       "PROGRESS": 131,
+       "KEEP": 762,
+       "ANGLE_CAP": 50.96,
+       "EDGE_SAFE": 0.8,
+       "EDGE_COST": 750,
+       "ENTRY": 27.79,
+       "VMAX": 30.16,
+       "CHAIN_KEEP": 3030,
+       "CHAIN_MARGIN": 0.56,
+       "AY_MAX": 5.39,
+       "OUTSIDE": 0.148,
+       "SETUP": 70.572,
+       "WINDOW_PRE": 14.24,
+       "WINDOW_POST": 6.96,
+       "LINK": 12.27,
+       "HB_TIME": 0.336,
+       "HB_OVER": 5.298,
+       "HB_STEER": 0.07
+      },
+      "rows": [
+       {
+        "name": "default",
+        "total": 1548,
+        "seconds": 101.57,
+        "won": false,
+        "margin": -6486,
+        "ok": true,
+        "wall": 26,
+        "respawns": 0
+       },
+       {
+        "name": "slide",
+        "total": 1393,
+        "seconds": 104.43,
+        "won": false,
+        "margin": -6641,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "mixed",
+        "total": 1602,
+        "seconds": 105.77,
+        "won": false,
+        "margin": -6432,
+        "ok": true,
+        "wall": 20,
+        "respawns": 0
+       },
+       {
+        "name": "grip",
+        "total": 1271,
+        "seconds": 105.54,
+        "won": false,
+        "margin": -6763,
+        "ok": true,
+        "wall": 27,
+        "respawns": 0
+       },
+       {
+        "name": "slide@8:starter:111",
+        "total": 2445,
+        "seconds": 95.39,
+        "won": false,
+        "margin": -5589,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "mixed@8:starter:111",
+        "total": 985,
+        "seconds": 107.12,
+        "won": false,
+        "margin": -7049,
+        "ok": true,
+        "wall": 11,
+        "respawns": 0
+       },
+       {
+        "name": "grip@8:starter:111",
+        "total": 1070,
+        "seconds": 103.89,
+        "won": false,
+        "margin": -6964,
+        "ok": true,
+        "wall": 25,
+        "respawns": 0
+       },
+       {
+        "name": "rival Kestrow",
+        "total": 2154,
+        "seconds": 99.66,
+        "won": false,
+        "margin": -5880,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "rival Tolvo",
+        "total": 2707,
+        "seconds": 100.56,
+        "won": false,
+        "margin": -5327,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "rival Varsk",
+        "total": 1698,
+        "seconds": 104.76,
+        "won": false,
+        "margin": -6336,
+        "ok": true,
+        "wall": 5,
+        "respawns": 0
+       },
+       {
+        "name": "rival Dovane",
+        "total": 1908,
+        "seconds": 102.66,
+        "won": false,
+        "margin": -6126,
+        "ok": true,
+        "wall": 17,
+        "respawns": 0
+       },
+       {
+        "name": "rival Halvik",
+        "total": 1576,
+        "seconds": 111.03,
+        "won": false,
+        "margin": -6458,
+        "ok": true,
+        "wall": 25,
+        "respawns": 0
+       },
+       {
+        "name": "rival Sarrow",
+        "total": 3183,
+        "seconds": 95.4,
+        "won": false,
+        "margin": -4724,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Sarrow 0",
+        "total": 3124,
+        "seconds": 95.21,
+        "won": false,
+        "margin": -4910,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Sarrow 1",
+        "total": 4878,
+        "seconds": 92.97,
+        "won": false,
+        "margin": -1758,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "near near rival Sarrow 1 2",
+        "total": 3160,
+        "seconds": 95.76,
+        "won": false,
+        "margin": -4620,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "near near rival Sarrow 1 3",
+        "total": 1849,
+        "seconds": 108.16,
+        "won": false,
+        "margin": -6185,
+        "ok": true,
+        "wall": 28,
+        "respawns": 0
+       },
+       {
+        "name": "near near rival Sarrow 1 4",
+        "total": 5130,
+        "seconds": 91.82,
+        "won": false,
+        "margin": -1887,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "near near rival Sarrow 1 5",
+        "total": 4878,
+        "seconds": 92.97,
+        "won": false,
+        "margin": -1758,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "near near rival Sarrow 1 6",
+        "total": 2421,
+        "seconds": 99.3,
+        "won": false,
+        "margin": -5613,
+        "ok": true,
+        "wall": 16,
+        "respawns": 0
+       },
+       {
+        "name": "near near rival Sarrow 1 7",
+        "total": 3190,
+        "seconds": 95.78,
+        "won": false,
+        "margin": -4717,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       }
+      ]
+     },
+     "pads": {
+      "best": {
+       "name": "rival Sarrow",
+       "total": 3116,
+       "rival": 7907,
+       "seconds": 97.36,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -4791,
+       "wallHits": 12,
+       "hard": 5,
+       "respawns": 0,
+       "parts": {
+        "drift": 2300,
+        "clean": 204,
+        "pace": 363,
+        "leads": 127,
+        "line": 0,
+        "close": 122,
+        "clear": 0
+       }
+      },
+      "most": {
+       "name": "rival Sarrow",
+       "total": 3116,
+       "rival": 7907,
+       "seconds": 97.36,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -4791,
+       "wallHits": 12,
+       "hard": 5,
+       "respawns": 0,
+       "parts": {
+        "drift": 2300,
+        "clean": 204,
+        "pace": 363,
+        "leads": 127,
+        "line": 0,
+        "close": 122,
+        "clear": 0
+       }
+      },
+      "fastest": {
+       "name": "near rival Sarrow 6",
+       "total": 3109,
+       "rival": 8034,
+       "seconds": 94.2,
+       "rivalSeconds": 93.73,
+       "won": false,
+       "margin": -4925,
+       "wallHits": 6,
+       "hard": 5,
+       "respawns": 0,
+       "parts": {
+        "drift": 2428,
+        "clean": 306,
+        "pace": 375,
+        "leads": 0,
+        "line": 0,
+        "close": 0,
+        "clear": 0
+       }
+      },
+      "clean": 21,
+      "tried": 21,
+      "bestDrive": {
+       "SLIDE_GAIN": 0.676,
+       "PROGRESS": 125,
+       "KEEP": 827,
+       "ANGLE_CAP": 50.96,
+       "EDGE_SAFE": 0.8,
+       "EDGE_COST": 713,
+       "ENTRY": 27.79,
+       "VMAX": 30.16,
+       "CHAIN_KEEP": 3030,
+       "CHAIN_MARGIN": 0.56,
+       "AY_MAX": 5.39,
+       "OUTSIDE": 0.148,
+       "SETUP": 78.45,
+       "WINDOW_PRE": 14.24,
+       "WINDOW_POST": 6.96,
+       "LINK": 12.27,
+       "HB_TIME": 0.336,
+       "HB_OVER": 5.04,
+       "HB_STEER": 0.07
+      },
+      "rows": [
+       {
+        "name": "default",
+        "total": 1333,
+        "seconds": 109.12,
+        "won": false,
+        "margin": -6701,
+        "ok": true,
+        "wall": 7,
+        "respawns": 0
+       },
+       {
+        "name": "slide",
+        "total": 1219,
+        "seconds": 104.09,
+        "won": false,
+        "margin": -6815,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "mixed",
+        "total": 2803,
+        "seconds": 97.66,
+        "won": false,
+        "margin": -5231,
+        "ok": true,
+        "wall": 5,
+        "respawns": 0
+       },
+       {
+        "name": "grip",
+        "total": 2103,
+        "seconds": 105.38,
+        "won": false,
+        "margin": -5931,
+        "ok": true,
+        "wall": 3,
+        "respawns": 0
+       },
+       {
+        "name": "slide@8:starter:111",
+        "total": 2760,
+        "seconds": 95.3,
+        "won": false,
+        "margin": -5274,
+        "ok": true,
+        "wall": 3,
+        "respawns": 0
+       },
+       {
+        "name": "mixed@8:starter:111",
+        "total": 1682,
+        "seconds": 105.15,
+        "won": false,
+        "margin": -6352,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "grip@8:starter:111",
+        "total": 2754,
+        "seconds": 100.35,
+        "won": false,
+        "margin": -5280,
+        "ok": true,
+        "wall": 4,
+        "respawns": 0
+       },
+       {
+        "name": "rival Kestrow",
+        "total": 2534,
+        "seconds": 98.73,
+        "won": false,
+        "margin": -5500,
+        "ok": true,
+        "wall": 1,
+        "respawns": 0
+       },
+       {
+        "name": "rival Tolvo",
+        "total": 2146,
+        "seconds": 100.66,
+        "won": false,
+        "margin": -5888,
+        "ok": true,
+        "wall": 2,
+        "respawns": 0
+       },
+       {
+        "name": "rival Varsk",
+        "total": 2968,
+        "seconds": 99.17,
+        "won": false,
+        "margin": -5066,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "rival Dovane",
+        "total": 2248,
+        "seconds": 107.93,
+        "won": false,
+        "margin": -5786,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "rival Halvik",
+        "total": 1585,
+        "seconds": 103.28,
+        "won": false,
+        "margin": -6449,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "rival Sarrow",
+        "total": 3116,
+        "seconds": 97.36,
+        "won": false,
+        "margin": -4791,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Sarrow 0",
+        "total": 2319,
+        "seconds": 99.83,
+        "won": false,
+        "margin": -5715,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Sarrow 1",
+        "total": 2394,
+        "seconds": 95.69,
+        "won": false,
+        "margin": -5513,
+        "ok": true,
+        "wall": 14,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Sarrow 2",
+        "total": 2566,
+        "seconds": 98.63,
+        "won": false,
+        "margin": -5468,
+        "ok": true,
+        "wall": 17,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Sarrow 3",
+        "total": 2681,
+        "seconds": 100.57,
+        "won": false,
+        "margin": -5353,
+        "ok": true,
+        "wall": 11,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Sarrow 4",
+        "total": 2842,
+        "seconds": 96.48,
+        "won": false,
+        "margin": -5192,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Sarrow 5",
+        "total": 2638,
+        "seconds": 97.28,
+        "won": false,
+        "margin": -5396,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Sarrow 6",
+        "total": 3109,
+        "seconds": 94.2,
+        "won": false,
+        "margin": -4925,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "near rival Sarrow 7",
+        "total": 2811,
+        "seconds": 95.63,
+        "won": false,
+        "margin": -5223,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       }
+      ]
+     }
+    },
+    "tourer full": {
+     "old": {
+      "best": {
+       "name": "default",
+       "total": 7933,
+       "rival": 6001,
+       "seconds": 83.82,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 1932,
+       "wallHits": 10,
+       "hard": 7,
+       "respawns": 0,
+       "parts": {
+        "drift": 3672,
+        "clean": 238,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 6,
+        "clear": 1577
+       }
+      },
+      "most": {
+       "name": "default",
+       "total": 7933,
+       "rival": 6001,
+       "seconds": 83.82,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 1932,
+       "wallHits": 10,
+       "hard": 7,
+       "respawns": 0,
+       "parts": {
+        "drift": 3672,
+        "clean": 238,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 6,
+        "clear": 1577
+       }
+      },
+      "fastest": {
+       "name": "near default 1",
+       "total": 6476,
+       "rival": 6001,
+       "seconds": 82.67,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 475,
+       "wallHits": 13,
+       "hard": 7,
+       "respawns": 0,
+       "parts": {
+        "drift": 2069,
+        "clean": 204,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 3,
+        "clear": 1760
+       }
+      },
+      "clean": 21,
+      "tried": 21,
+      "bestDrive": {},
+      "rows": [
+       {
+        "name": "default",
+        "total": 7933,
+        "seconds": 83.82,
+        "won": true,
+        "margin": 1932,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "slide",
+        "total": 1564,
+        "seconds": 101.91,
+        "won": false,
+        "margin": -6470,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "mixed",
+        "total": 4928,
+        "seconds": 87.52,
+        "won": false,
+        "margin": -1454,
+        "ok": true,
+        "wall": 14,
+        "respawns": 0
+       },
+       {
+        "name": "grip",
+        "total": 4758,
+        "seconds": 88.27,
+        "won": false,
+        "margin": -1243,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "slide@8:starter:111",
+        "total": 6588,
+        "seconds": 87.43,
+        "won": true,
+        "margin": 587,
+        "ok": true,
+        "wall": 11,
+        "respawns": 0
+       },
+       {
+        "name": "mixed@8:starter:111",
+        "total": 4004,
+        "seconds": 89.88,
+        "won": false,
+        "margin": -2759,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "grip@8:starter:111",
+        "total": 5383,
+        "seconds": 85.74,
+        "won": false,
+        "margin": -618,
+        "ok": true,
+        "wall": 11,
+        "respawns": 0
+       },
+       {
+        "name": "rival Kestrow",
+        "total": 4956,
+        "seconds": 88.46,
+        "won": false,
+        "margin": -1045,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "rival Tolvo",
+        "total": 7175,
+        "seconds": 87.55,
+        "won": true,
+        "margin": 1174,
+        "ok": true,
+        "wall": 1,
+        "respawns": 0
+       },
+       {
+        "name": "rival Varsk",
+        "total": 4679,
+        "seconds": 91.78,
+        "won": false,
+        "margin": -1322,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "rival Dovane",
+        "total": 4566,
+        "seconds": 89.72,
+        "won": false,
+        "margin": -1435,
+        "ok": true,
+        "wall": 18,
+        "respawns": 0
+       },
+       {
+        "name": "rival Halvik",
+        "total": 4934,
+        "seconds": 97.89,
+        "won": false,
+        "margin": -2592,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "rival Sarrow",
+        "total": 3416,
+        "seconds": 92.72,
+        "won": false,
+        "margin": -3093,
+        "ok": true,
+        "wall": 18,
+        "respawns": 0
+       },
+       {
+        "name": "near default 0",
+        "total": 4159,
+        "seconds": 90.36,
+        "won": false,
+        "margin": -2350,
+        "ok": true,
+        "wall": 16,
+        "respawns": 0
+       },
+       {
+        "name": "near default 1",
+        "total": 6476,
+        "seconds": 82.67,
+        "won": true,
+        "margin": 475,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "near default 2",
+        "total": 4471,
+        "seconds": 89.58,
+        "won": false,
+        "margin": -1657,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "near default 3",
+        "total": 4812,
+        "seconds": 91.98,
+        "won": false,
+        "margin": -1189,
+        "ok": true,
+        "wall": 22,
+        "respawns": 0
+       },
+       {
+        "name": "near default 4",
+        "total": 6612,
+        "seconds": 85.89,
+        "won": true,
+        "margin": 611,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "near default 5",
+        "total": 6021,
+        "seconds": 88.58,
+        "won": true,
+        "margin": 20,
+        "ok": true,
+        "wall": 15,
+        "respawns": 0
+       },
+       {
+        "name": "near default 6",
+        "total": 7788,
+        "seconds": 86.42,
+        "won": true,
+        "margin": 1787,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "near default 7",
+        "total": 4460,
+        "seconds": 91.46,
+        "won": false,
+        "margin": -2430,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       }
+      ]
+     },
+     "new": {
+      "best": {
+       "name": "near near near slide@8:starter:111 0 1 5",
+       "total": 7167,
+       "rival": 6001,
+       "seconds": 88.35,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 1166,
+       "wallHits": 0,
+       "hard": 0,
+       "respawns": 0,
+       "parts": {
+        "drift": 3424,
+        "clean": 374,
+        "pace": 400,
+        "leads": 1397,
+        "line": 636,
+        "close": 81,
+        "clear": 855
+       }
+      },
+      "most": {
+       "name": "near near near slide@8:starter:111 0 1 5",
+       "total": 7167,
+       "rival": 6001,
+       "seconds": 88.35,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 1166,
+       "wallHits": 0,
+       "hard": 0,
+       "respawns": 0,
+       "parts": {
+        "drift": 3424,
+        "clean": 374,
+        "pace": 400,
+        "leads": 1397,
+        "line": 636,
+        "close": 81,
+        "clear": 855
+       }
+      },
+      "fastest": {
+       "name": "near near slide@8:starter:111 0 1",
+       "total": 7146,
+       "rival": 6001,
+       "seconds": 87.36,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 1145,
+       "wallHits": 0,
+       "hard": 0,
+       "respawns": 0,
+       "parts": {
+        "drift": 3241,
+        "clean": 374,
+        "pace": 404,
+        "leads": 1397,
+        "line": 636,
+        "close": 81,
+        "clear": 1013
+       }
+      },
+      "clean": 21,
+      "tried": 21,
+      "bestDrive": {
+       "SLIDE_GAIN": 0.53,
+       "PROGRESS": 34,
+       "KEEP": 425,
+       "ANGLE_CAP": 27.388,
+       "EDGE_SAFE": 2.569,
+       "EDGE_COST": 3000,
+       "ENTRY": 27.978,
+       "VMAX": 33.01,
+       "CHAIN_KEEP": 0,
+       "CHAIN_MARGIN": 0.376,
+       "AY_MAX": 7.39,
+       "OUTSIDE": 0.35,
+       "SETUP": 48.772,
+       "WINDOW_PRE": 5.4,
+       "WINDOW_POST": -9.79,
+       "LINK": 0,
+       "HB_TIME": 0.27,
+       "HB_OVER": 1.207,
+       "HB_STEER": 0.271
+      },
+      "rows": [
+       {
+        "name": "default",
+        "total": 2855,
+        "seconds": 94.16,
+        "won": false,
+        "margin": -4036,
+        "ok": true,
+        "wall": 17,
+        "respawns": 0
+       },
+       {
+        "name": "slide",
+        "total": 965,
+        "seconds": 102.45,
+        "won": false,
+        "margin": -7069,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "mixed",
+        "total": 4151,
+        "seconds": 93.31,
+        "won": false,
+        "margin": -2485,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "grip",
+        "total": 4792,
+        "seconds": 88.63,
+        "won": false,
+        "margin": -1209,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "slide@8:starter:111",
+        "total": 5554,
+        "seconds": 90.01,
+        "won": false,
+        "margin": -447,
+        "ok": true,
+        "wall": 7,
+        "respawns": 0
+       },
+       {
+        "name": "mixed@8:starter:111",
+        "total": 1778,
+        "seconds": 96.73,
+        "won": false,
+        "margin": -5748,
+        "ok": true,
+        "wall": 4,
+        "respawns": 0
+       },
+       {
+        "name": "grip@8:starter:111",
+        "total": 1937,
+        "seconds": 95.88,
+        "won": false,
+        "margin": -5843,
+        "ok": true,
+        "wall": 11,
+        "respawns": 0
+       },
+       {
+        "name": "rival Kestrow",
+        "total": 4149,
+        "seconds": 91.41,
+        "won": false,
+        "margin": -2487,
+        "ok": true,
+        "wall": 7,
+        "respawns": 0
+       },
+       {
+        "name": "rival Tolvo",
+        "total": 5412,
+        "seconds": 90.98,
+        "won": false,
+        "margin": -589,
+        "ok": true,
+        "wall": 8,
+        "respawns": 0
+       },
+       {
+        "name": "rival Varsk",
+        "total": 4709,
+        "seconds": 93.17,
+        "won": false,
+        "margin": -1292,
+        "ok": true,
+        "wall": 7,
+        "respawns": 0
+       },
+       {
+        "name": "rival Dovane",
+        "total": 1562,
+        "seconds": 94.45,
+        "won": false,
+        "margin": -6091,
+        "ok": true,
+        "wall": 23,
+        "respawns": 0
+       },
+       {
+        "name": "rival Halvik",
+        "total": 4397,
+        "seconds": 92.76,
+        "won": false,
+        "margin": -1604,
+        "ok": true,
+        "wall": 16,
+        "respawns": 0
+       },
+       {
+        "name": "rival Sarrow",
+        "total": 5221,
+        "seconds": 90.73,
+        "won": false,
+        "margin": -907,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "near slide@8:starter:111 0",
+        "total": 6019,
+        "seconds": 88.25,
+        "won": true,
+        "margin": 18,
+        "ok": true,
+        "wall": 5,
+        "respawns": 0
+       },
+       {
+        "name": "near near slide@8:starter:111 0 1",
+        "total": 7146,
+        "seconds": 87.36,
+        "won": true,
+        "margin": 1145,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "near near near slide@8:starter:111 0 1 2",
+        "total": 6818,
+        "seconds": 87.46,
+        "won": true,
+        "margin": 817,
+        "ok": true,
+        "wall": 2,
+        "respawns": 0
+       },
+       {
+        "name": "near near near slide@8:starter:111 0 1 3",
+        "total": 4728,
+        "seconds": 90.88,
+        "won": false,
+        "margin": -1400,
+        "ok": true,
+        "wall": 8,
+        "respawns": 0
+       },
+       {
+        "name": "near near near slide@8:starter:111 0 1 4",
+        "total": 5247,
+        "seconds": 89.76,
+        "won": false,
+        "margin": -1262,
+        "ok": true,
+        "wall": 4,
+        "respawns": 0
+       },
+       {
+        "name": "near near near slide@8:starter:111 0 1 5",
+        "total": 7167,
+        "seconds": 88.35,
+        "won": true,
+        "margin": 1166,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "near near near near slide@8:starter:111 0 1 5 6",
+        "total": 7078,
+        "seconds": 88.18,
+        "won": true,
+        "margin": 1077,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "near near near near slide@8:starter:111 0 1 5 7",
+        "total": 2514,
+        "seconds": 94.56,
+        "won": false,
+        "margin": -5520,
+        "ok": true,
+        "wall": 4,
+        "respawns": 0
+       }
+      ]
+     },
+     "pads": {
+      "best": {
+       "name": "mixed",
+       "total": 7273,
+       "rival": 6001,
+       "seconds": 87.59,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 1272,
+       "wallHits": 4,
+       "hard": 2,
+       "respawns": 0,
+       "parts": {
+        "drift": 3554,
+        "clean": 272,
+        "pace": 403,
+        "leads": 1397,
+        "line": 636,
+        "close": 35,
+        "clear": 976
+       }
+      },
+      "most": {
+       "name": "mixed",
+       "total": 7273,
+       "rival": 6001,
+       "seconds": 87.59,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 1272,
+       "wallHits": 4,
+       "hard": 2,
+       "respawns": 0,
+       "parts": {
+        "drift": 3554,
+        "clean": 272,
+        "pace": 403,
+        "leads": 1397,
+        "line": 636,
+        "close": 35,
+        "clear": 976
+       }
+      },
+      "fastest": {
+       "name": "near mixed 2",
+       "total": 6680,
+       "rival": 6001,
+       "seconds": 85.31,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 679,
+       "wallHits": 3,
+       "hard": 2,
+       "respawns": 0,
+       "parts": {
+        "drift": 2592,
+        "clean": 306,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 3,
+        "clear": 1339
+       }
+      },
+      "clean": 21,
+      "tried": 21,
+      "bestDrive": {
+       "SLIDE_GAIN": 0.416,
+       "PROGRESS": 92,
+       "KEEP": 585,
+       "ANGLE_CAP": 35.38,
+       "EDGE_SAFE": 1.74,
+       "EDGE_COST": 2525,
+       "ENTRY": 29,
+       "VMAX": 26.08,
+       "CHAIN_KEEP": 264,
+       "CHAIN_MARGIN": 0.21,
+       "AY_MAX": 5.32,
+       "OUTSIDE": 0.626,
+       "SETUP": 34.27,
+       "WINDOW_PRE": 6.38,
+       "WINDOW_POST": 20,
+       "LINK": 46.97,
+       "HB_TIME": 0.162,
+       "HB_OVER": 1.51,
+       "HB_STEER": 0.05
+      },
+      "rows": [
+       {
+        "name": "default",
+        "total": 2361,
+        "seconds": 99.03,
+        "won": false,
+        "margin": -5419,
+        "ok": true,
+        "wall": 1,
+        "respawns": 0
+       },
+       {
+        "name": "slide",
+        "total": 1151,
+        "seconds": 102.76,
+        "won": false,
+        "margin": -6883,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "mixed",
+        "total": 7273,
+        "seconds": 87.59,
+        "won": true,
+        "margin": 1272,
+        "ok": true,
+        "wall": 4,
+        "respawns": 0
+       },
+       {
+        "name": "grip",
+        "total": 2503,
+        "seconds": 95.31,
+        "won": false,
+        "margin": -4515,
+        "ok": true,
+        "wall": 3,
+        "respawns": 0
+       },
+       {
+        "name": "slide@8:starter:111",
+        "total": 6324,
+        "seconds": 86.71,
+        "won": true,
+        "margin": 323,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "mixed@8:starter:111",
+        "total": 1709,
+        "seconds": 99.18,
+        "won": false,
+        "margin": -6325,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "grip@8:starter:111",
+        "total": 3464,
+        "seconds": 94.48,
+        "won": false,
+        "margin": -3173,
+        "ok": true,
+        "wall": 4,
+        "respawns": 0
+       },
+       {
+        "name": "rival Kestrow",
+        "total": 3353,
+        "seconds": 92.48,
+        "won": false,
+        "margin": -3537,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "rival Tolvo",
+        "total": 3161,
+        "seconds": 93.34,
+        "won": false,
+        "margin": -4237,
+        "ok": true,
+        "wall": 5,
+        "respawns": 0
+       },
+       {
+        "name": "rival Varsk",
+        "total": 2639,
+        "seconds": 95.28,
+        "won": false,
+        "margin": -5395,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "rival Dovane",
+        "total": 2294,
+        "seconds": 99.41,
+        "won": false,
+        "margin": -5486,
+        "ok": true,
+        "wall": 8,
+        "respawns": 0
+       },
+       {
+        "name": "rival Halvik",
+        "total": 2202,
+        "seconds": 102.13,
+        "won": false,
+        "margin": -5705,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "rival Sarrow",
+        "total": 4116,
+        "seconds": 90.64,
+        "won": false,
+        "margin": -2520,
+        "ok": true,
+        "wall": 11,
+        "respawns": 0
+       },
+       {
+        "name": "near mixed 0",
+        "total": 7092,
+        "seconds": 85.83,
+        "won": true,
+        "margin": 1091,
+        "ok": true,
+        "wall": 3,
+        "respawns": 0
+       },
+       {
+        "name": "near mixed 1",
+        "total": 6497,
+        "seconds": 86.43,
+        "won": true,
+        "margin": 496,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "near mixed 2",
+        "total": 6680,
+        "seconds": 85.31,
+        "won": true,
+        "margin": 679,
+        "ok": true,
+        "wall": 3,
+        "respawns": 0
+       },
+       {
+        "name": "near mixed 3",
+        "total": 3136,
+        "seconds": 98.19,
+        "won": false,
+        "margin": -4390,
+        "ok": true,
+        "wall": 5,
+        "respawns": 0
+       },
+       {
+        "name": "near mixed 4",
+        "total": 2702,
+        "seconds": 94.08,
+        "won": false,
+        "margin": -4951,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "near mixed 5",
+        "total": 6373,
+        "seconds": 90.89,
+        "won": true,
+        "margin": 372,
+        "ok": true,
+        "wall": 7,
+        "respawns": 0
+       },
+       {
+        "name": "near mixed 6",
+        "total": 4075,
+        "seconds": 91.83,
+        "won": false,
+        "margin": -2942,
+        "ok": true,
+        "wall": 5,
+        "respawns": 0
+       },
+       {
+        "name": "near mixed 7",
+        "total": 4201,
+        "seconds": 92.52,
+        "won": false,
+        "margin": -2943,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "verdicts": [
+  {
+   "rival": "r3",
+   "car": "tourer",
+   "handling": "new",
+   "barCar": true,
+   "flip": false,
+   "points": 28.2,
+   "time": -2.2,
+   "noClean": false,
+   "pass": true
+  },
+  {
+   "rival": "r3",
+   "car": "tourer",
+   "handling": "pads",
+   "barCar": true,
+   "flip": false,
+   "points": -22.1,
+   "time": 0.3,
+   "noClean": false,
+   "pass": false
+  },
+  {
+   "rival": "r3",
+   "car": "tourer full",
+   "handling": "new",
+   "barCar": true,
+   "flip": false,
+   "points": -9.7,
+   "time": 5.7,
+   "noClean": false,
+   "pass": false
+  },
+  {
+   "rival": "r3",
+   "car": "tourer full",
+   "handling": "pads",
+   "barCar": true,
+   "flip": false,
+   "points": -8.3,
+   "time": 3.2,
+   "noClean": false,
+   "pass": false
+  }
+ ]
+}

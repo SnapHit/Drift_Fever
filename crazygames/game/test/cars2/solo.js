@@ -4,7 +4,9 @@
    (lib.js solo) drives each career track alone over the career's laps,
    in each car plain and fully upgraded, on 'old' (main's), 'new' (round
    2's handling on Easy, ?cars=2) and 'pads' (that on the slider). On
-   each handling he drives every driving in lib.js candidates() and
+   each handling he drives every driving in lib.js candidates(), then
+   --random drawn from the driver's ranges and --search near the most
+   points (the same draws on every handling: expert.js says why), and
    keeps his best: the most points and the best time among clean runs
    (finished, no put back, a player's hands). The bar: on every track,
    the most points no more than 5 per cent under main's and the best
@@ -18,6 +20,7 @@ import * as C from './lib.js';
 import { CAREER } from '../../src/loop/modes.js';
 
 const args = process.argv.slice(2), arg = (k, d) => args.includes(k) ? args[args.indexOf(k) + 1] : d;
+const FITTED = args.includes('--fitted');   // also the drivings searched on main's handling for one track (PLAYERS.AT, the rivals' own): biased towards main's, kept to show it
 const KNOWN = args.includes('--known');
 const CONFIGS = arg('--configs', KNOWN ? 'fastback full' : C.CONFIGS.filter(c => c.car !== 'starter').map(c => c.label).join(',')).split(',').map(l => C.configByLabel(l.trim())).filter(Boolean);
 const TRACKS = arg('--tracks', KNOWN ? '0,8,20' : CAREER.map((_, i) => i).join(',')).split(',').map(Number);
@@ -26,14 +29,25 @@ const EXTRA = JSON.parse(arg('--extra', KNOWN ? '{"fastback":{"VEHICLE":{"HOLD_C
 const OUT = arg('--out', KNOWN ? 'known' : null);
 export const SOLO = { POINTS: 0.05, TIME: 0.02 };
 
+const RANDOM = +arg('--random', 12), SEARCH = +arg('--search', 12);
+const RANGES = { SLIDE_GAIN: [0.15, 1.5], PROGRESS: [15, 140], KEEP: [0, 1500], ANGLE_CAP: [25, 55], EDGE_SAFE: [0.8, 3], EDGE_COST: [200, 3000], ENTRY: [16, 29], VMAX: [24, 34], CHAIN_KEEP: [0, 4000], CHAIN_MARGIN: [0, 0.6], AY_MAX: [5, 9], OUTSIDE: [0, 0.8], SETUP: [15, 80], WINDOW_PRE: [0, 30], WINDOW_POST: [-10, 20], LINK: [0, 60], HB_TIME: [0.1, 0.5], HB_OVER: [0.5, 6], HB_STEER: [0.05, 0.5] };   // as expert.js
+const round = (k, v) => /KEEP|COST|PROGRESS/.test(k) ? Math.round(v) : +v.toFixed(3);
 function best(index, tune) {
-  const rows = C.candidates(index).map(c => ({ name: c.name, ...C.solo(index, tune, c.drive) }));
+  const rows = C.candidates(index, FITTED).map(c => ({ name: c.name, drive: c.drive, ...C.solo(index, tune, c.drive) }));
+  let rs = 2000 + index;
+  const rnd = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647; };
+  for (let k = 0; k < RANDOM; k++) { const drive = {}; for (const key of Object.keys(RANGES)) { const [a, b] = RANGES[key]; drive[key] = round(key, a + (b - a) * rnd()); } rows.push({ name: 'random ' + k, drive, ...C.solo(index, tune, drive) }); }
+  for (let k = 0; k < SEARCH; k++) {
+    const ok0 = rows.filter(C.clean), top = ok0.length ? ok0.reduce((a, b) => (b.total > a.total ? b : a)) : rows[0], drive = Object.assign({}, top.drive);
+    for (const key of Object.keys(RANGES)) { const [a, b] = RANGES[key]; if (rnd() < 0.3) { const cur = drive[key] !== undefined ? drive[key] : C.RIVAL_DRIVE[key]; drive[key] = round(key, Math.max(a, Math.min(b, cur + (rnd() - 0.5) * (b - a) * 0.25))); } }
+    rows.push({ name: 'near ' + top.name, drive, ...C.solo(index, tune, drive) });
+  }
   const ok = rows.filter(C.clean);
   const most = ok.length ? ok.reduce((a, b) => (b.total > a.total ? b : a)) : null, fastest = ok.length ? ok.reduce((a, b) => (b.seconds < a.seconds ? b : a)) : null;
   return { most: most && { name: most.name, total: most.total, seconds: most.seconds, wallHits: most.wallHits }, fastest: fastest && { name: fastest.name, total: fastest.total, seconds: fastest.seconds, wallHits: fastest.wallHits }, clean: ok.length, tried: rows.length };
 }
 
-const out = { extra: EXTRA, handlings: HANDLINGS, bars: SOLO, results: {} };
+const out = { random: RANDOM, search: SEARCH, extra: EXTRA, handlings: HANDLINGS, bars: SOLO, results: {} };
 const file = 'solo' + (OUT ? '-' + OUT : '') + '.json';
 const t0 = Date.now();
 for (const cfg of CONFIGS) {
