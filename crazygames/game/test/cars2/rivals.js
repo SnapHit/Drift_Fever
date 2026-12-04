@@ -12,14 +12,18 @@
    and is reported. The player's run must agree between main and this
    branch without the switch; with it, it differs (it is the point).
    With the switch the four cars are put in CARS2.SHIP in the page (it is
-   empty as shipped); a fourth side, the switch as shipped, must be the
-   same to the bit as without it, player and rival.
+   empty as the build session shipped it); a fourth side, the switch as
+   shipped, must be the same to the bit as without it when SHIP is empty,
+   and as the four put in SHIP in the page when all four are in it (the
+   reviewer's merge on 4 December), player and rival.
    Known answer: Varsk (the fastback) with one driving number moved one
    per cent (his ENTRY) no longer agrees.
 
    node game/test/cars2/rivals.js   writes review/cars2/rivals.json */
 import * as F from '../first/lib.js';
 import * as C from './lib.js';
+import { CARS2 } from '../../src/tune.js';
+const SHIPPED_ALL = ['hatch', 'tourer', 'fastback', 'driftbuild'].every(c => CARS2.SHIP.includes(c));
 
 const IDS = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6'];
 const CAR = { car: 'fastback', up: { power: 3, grip: 3, steer: 3 } };
@@ -56,7 +60,9 @@ const his = r => r && JSON.stringify([r.rivalPoints, r.rivalHash]), mine = r => 
 for (const id of IDS) {
   const a = main[id], b = plain[id], c = on[id];
   C.say(!!a && his(a) === his(b) && his(a) === his(c) && !a.errors && !b.errors && !c.errors, id + ': his race the same to the bit on main (' + F.mainCommit() + '), this branch, and this branch with ?cars=2 (the player in the full fastback, held cruise ' + (c && c.hold) + ' with, ' + (b && b.hold) + ' without): his own points ' + (a ? [a, b, c].map(r => r && Math.round(r.rivalPoints)).join(', ') + ', hash ' + (a.rivalHash === (b && b.rivalHash) && a.rivalHash === (c && c.rivalHash) ? 'the same' : 'DIFFERENT') + ' (his totals with the lead bonus won against the player ' + [a, b, c].map(r => r && r.rival).join(', ') + ')' : 'no result'));
-  C.say(!!shipped[id] && mine(shipped[id]) === mine(b) && his(shipped[id]) === his(b), id + ': as shipped (CARS2.SHIP empty) the switch changes nothing: the player\'s run and his the same to the bit as without it (' + (shipped[id] ? shipped[id].score : '-') + ')');
+  /* as shipped: with CARS2.SHIP empty the switch must change nothing; with all four in it (the reviewer's merge, 4 December) it must be the same to the bit as the four put in SHIP in the page */
+  const ref = SHIPPED_ALL ? c : b;
+  C.say(!!shipped[id] && mine(shipped[id]) === mine(ref) && his(shipped[id]) === his(ref), id + ': as shipped (CARS2.SHIP ' + (SHIPPED_ALL ? 'all four' : 'empty') + ') the switch ' + (SHIPPED_ALL ? 'drives the player as the four put in SHIP in the page' : 'changes nothing') + ': the player\'s run and his the same to the bit (' + (shipped[id] ? shipped[id].score : '-') + ')');
   C.say(!!a && mine(a) === mine(b), id + ': the player\'s run the same to the bit on main and this branch without the switch: ' + (a ? a.score + ' in ' + a.steps + ' steps' : '-') + ' and ' + (b ? b.score + ' in ' + b.steps + ' steps' : '-') + '; with it ' + (c ? c.score + ' in ' + c.steps + ' steps' : '-'));
 }
 C.say(his(moved.r3) !== his(on.r3), 'known answer: Varsk with his ENTRY moved one per cent races otherwise (his own points ' + (moved.r3 ? Math.round(moved.r3.rivalPoints) : '-') + ' against ' + (on.r3 ? Math.round(on.r3.rivalPoints) : '-') + '): ' + (his(moved.r3) !== his(on.r3) ? 'CAUGHT' : 'MISSED'));
