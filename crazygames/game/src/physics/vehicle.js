@@ -421,12 +421,7 @@ export function stepVehicle(s, input, dt) {
      profile, and then this is the held turn's scrub exactly as it was. */
   if (V.HOLD_SCRUB > 0) {
     const sa = Math.abs(input.steer), part = V.PART_FROM > 0 && sa >= V.PART_FROM && sa < 1;
-    /* HELD_SCRUB (briefs/HELD-TURN.md, with the held turn's clock): a
-       full steer bleeds only once the clock has closed the cap all the
-       way (HELD_FULL), so a good driver's short full steer through a
-       fast corner keeps its speed; a part steer on the slider as before.
-       0 in TUNE and in FIRST: as it always was. */
-    s.holdT = !s.drifting && ((sa >= 1 && (!V.HELD_SCRUB || s.heldT >= V.HELD_FULL)) || part) ? s.holdT + dt : 0;
+    s.holdT = !s.drifting && (sa >= 1 || part) ? s.holdT + dt : 0;
     const cruise = part ? V.HOLD_CRUISE + (V.PART_CRUISE - V.HOLD_CRUISE) * (1 - sa) / (1 - V.PART_FROM) : V.HOLD_CRUISE;
     const sp = Math.hypot(s.wvx, s.wvz);
     if (s.holdT > V.HOLD_AFTER && sp > cruise) { const k = Math.max(cruise, sp - V.HOLD_SCRUB * dt) / sp; s.wvx *= k; s.wvz *= k; }

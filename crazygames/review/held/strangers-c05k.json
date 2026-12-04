@@ -1,0 +1,6611 @@
+{
+ "variant": "c05k",
+ "results": {
+  "starter": {
+   "slider:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 2,
+      "worst": 6.67,
+      "sum": 24.66
+     },
+     "hardPerLap": {
+      "median": 0.67,
+      "worst": 2,
+      "sum": 8.33
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 5
+     },
+     "seconds": {
+      "median": 69.74,
+      "worst": 82.48,
+      "sum": 704
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 71.68,
+      "contactsPerLap": 5,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 70.05,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 72.1,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 82.48,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 77.13,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1.33,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 69.74,
+      "contactsPerLap": 3,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 64.8,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 64.92,
+      "contactsPerLap": 2,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 66.46,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 64.64,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 6,
+      "worst": 13.33,
+      "sum": 68.99
+     },
+     "hardPerLap": {
+      "median": 2.33,
+      "worst": 4.67,
+      "sum": 26.01
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 2,
+      "sum": 5
+     },
+     "seconds": {
+      "median": 119.34,
+      "worst": 133.05,
+      "sum": 1185.42
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 120.5,
+      "contactsPerLap": 11,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 120.57,
+      "contactsPerLap": 6,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 122.71,
+      "contactsPerLap": 9,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 133.05,
+      "contactsPerLap": 13.33,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 122.97,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 119.34,
+      "contactsPerLap": 7,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 110.7,
+      "contactsPerLap": 6,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 111.03,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 111.43,
+      "contactsPerLap": 6,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 113.12,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 8.33,
+      "worst": 16.67,
+      "sum": 92.67
+     },
+     "hardPerLap": {
+      "median": 3.33,
+      "worst": 8,
+      "sum": 44.34
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 6
+     },
+     "seconds": {
+      "median": 112.56,
+      "worst": 139.16,
+      "sum": 1158.49
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 116.65,
+      "contactsPerLap": 14.33,
+      "hardPerLap": 6.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 112.56,
+      "contactsPerLap": 8.67,
+      "hardPerLap": 6.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 113.03,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 139.16,
+      "contactsPerLap": 16.67,
+      "hardPerLap": 8,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 121.06,
+      "contactsPerLap": 8.33,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 119.72,
+      "contactsPerLap": 10.67,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 109.74,
+      "contactsPerLap": 6,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 110.94,
+      "contactsPerLap": 7.33,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 108.13,
+      "contactsPerLap": 9,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 107.5,
+      "contactsPerLap": 5,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 0,
+      "worst": 2.67,
+      "sum": 6.34
+     },
+     "hardPerLap": {
+      "median": 0,
+      "worst": 1.33,
+      "sum": 2.66
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 2,
+      "sum": 4
+     },
+     "seconds": {
+      "median": 86.11,
+      "worst": 91.39,
+      "sum": 861.87
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 91.39,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 87.97,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 88.58,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 87.51,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 86.7,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 84.6,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 83.13,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 86.11,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 82.48,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 83.4,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 2,
+      "worst": 7,
+      "sum": 29.66
+     },
+     "hardPerLap": {
+      "median": 1.67,
+      "worst": 2.33,
+      "sum": 14
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 2
+     },
+     "spins": {
+      "median": 1,
+      "worst": 4,
+      "sum": 13
+     },
+     "seconds": {
+      "median": 141.07,
+      "worst": 148.49,
+      "sum": 1416.75
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 148.49,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 145.04,
+      "contactsPerLap": 2,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 141.07,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 147.17,
+      "contactsPerLap": 7,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 140.63,
+      "contactsPerLap": 2,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 141.47,
+      "contactsPerLap": 3,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 140.2,
+      "contactsPerLap": 5,
+      "hardPerLap": 2,
+      "putBack": 1,
+      "spins": 4
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 141.12,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 2,
+      "putBack": 1,
+      "spins": 2
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 137.52,
+      "contactsPerLap": 2,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 134.04,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 1,
+      "worst": 4.67,
+      "sum": 17.34
+     },
+     "hardPerLap": {
+      "median": 0.67,
+      "worst": 2,
+      "sum": 6.67
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 1,
+      "sum": 3
+     },
+     "seconds": {
+      "median": 137.53,
+      "worst": 147.62,
+      "sum": 1401.6
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 147.62,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 146.46,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 144.73,
+      "contactsPerLap": 2,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 144.44,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 140.58,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 137.53,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 0.33,
+      "putBack": 1,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 133.94,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 136.29,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 134.93,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 135.08,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     }
+    ]
+   }
+  },
+  "hatch": {
+   "slider:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 2.33,
+      "worst": 16.33,
+      "sum": 35.33
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 2.67,
+      "sum": 12.33
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 5
+     },
+     "seconds": {
+      "median": 64.88,
+      "worst": 79.03,
+      "sum": 670.23
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 68.61,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 67.72,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 68.83,
+      "contactsPerLap": 3,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 79.03,
+      "contactsPerLap": 16.33,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 71.23,
+      "contactsPerLap": 2,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 64.41,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 60.06,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 63.27,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 62.19,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 64.88,
+      "contactsPerLap": 3,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 1
+     }
+    ]
+   },
+   "slider:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 6.33,
+      "worst": 9,
+      "sum": 62.35
+     },
+     "hardPerLap": {
+      "median": 2.33,
+      "worst": 3.67,
+      "sum": 24.33
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 1,
+      "worst": 3,
+      "sum": 12
+     },
+     "seconds": {
+      "median": 115.57,
+      "worst": 128.34,
+      "sum": 1156.59
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 119.63,
+      "contactsPerLap": 9,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 116.03,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 116.95,
+      "contactsPerLap": 6,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 128.34,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 125.72,
+      "contactsPerLap": 6.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 115.57,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 109.94,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 108.91,
+      "contactsPerLap": 7.67,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 107.7,
+      "contactsPerLap": 6,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 107.8,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 1
+     }
+    ]
+   },
+   "slider:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 8.67,
+      "worst": 13,
+      "sum": 89
+     },
+     "hardPerLap": {
+      "median": 3.67,
+      "worst": 6,
+      "sum": 39.01
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 11
+     },
+     "seconds": {
+      "median": 106.23,
+      "worst": 129.91,
+      "sum": 1113.6
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 108.1,
+      "contactsPerLap": 10.33,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 106.23,
+      "contactsPerLap": 9.33,
+      "hardPerLap": 5,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 110.99,
+      "contactsPerLap": 10.67,
+      "hardPerLap": 5,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 129.91,
+      "contactsPerLap": 13,
+      "hardPerLap": 6,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 124.56,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 114.26,
+      "contactsPerLap": 11,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 104.03,
+      "contactsPerLap": 7.67,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 105.33,
+      "contactsPerLap": 8,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 105.38,
+      "contactsPerLap": 8.67,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 104.81,
+      "contactsPerLap": 5,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 0.33,
+      "worst": 2,
+      "sum": 5.99
+     },
+     "hardPerLap": {
+      "median": 0.33,
+      "worst": 0.33,
+      "sum": 1.98
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 10
+     },
+     "seconds": {
+      "median": 84.55,
+      "worst": 88.58,
+      "sum": 853.65
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 88.58,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 88.21,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 85.96,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 86.33,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 86.21,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 83.28,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 84.55,
+      "contactsPerLap": 2,
+      "hardPerLap": 0.33,
+      "putBack": 1,
+      "spins": 2
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 83.44,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 83.89,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 83.2,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 4.67,
+      "worst": 6.33,
+      "sum": 39.33
+     },
+     "hardPerLap": {
+      "median": 1.33,
+      "worst": 2.67,
+      "sum": 15.01
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 3
+     },
+     "spins": {
+      "median": 3,
+      "worst": 7,
+      "sum": 34
+     },
+     "seconds": {
+      "median": 140.36,
+      "worst": 148.63,
+      "sum": 1417
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 148.63,
+      "contactsPerLap": 5,
+      "hardPerLap": 2.67,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 148.39,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 141.83,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 141.8,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 138.77,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 143.12,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 2.33,
+      "putBack": 1,
+      "spins": 5
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 137.53,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 140.36,
+      "contactsPerLap": 6.33,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 7
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 140.07,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 1.67,
+      "putBack": 1,
+      "spins": 5
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 136.5,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 4
+     }
+    ]
+   },
+   "buttons:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 3,
+      "worst": 6.33,
+      "sum": 26.65
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 1.67,
+      "sum": 9.66
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 3,
+      "sum": 5
+     },
+     "spins": {
+      "median": 2,
+      "worst": 7,
+      "sum": 29
+     },
+     "seconds": {
+      "median": 138.42,
+      "worst": 145.21,
+      "sum": 1389.84
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 145.21,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 142.62,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 139.46,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 142.11,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 141.34,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.33,
+      "putBack": 1,
+      "spins": 7
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 133.58,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 138.42,
+      "contactsPerLap": 6.33,
+      "hardPerLap": 1.67,
+      "putBack": 3,
+      "spins": 6
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 136.12,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.33,
+      "putBack": 1,
+      "spins": 2
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 135.81,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 5
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 135.17,
+      "contactsPerLap": 3,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 4
+     }
+    ]
+   }
+  },
+  "hatch full": {
+   "slider:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 3.67,
+      "worst": 9.33,
+      "sum": 45.67
+     },
+     "hardPerLap": {
+      "median": 1.33,
+      "worst": 4.67,
+      "sum": 17.33
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 2,
+      "sum": 4
+     },
+     "seconds": {
+      "median": 63.99,
+      "worst": 83.99,
+      "sum": 661.76
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 67.17,
+      "contactsPerLap": 8.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 63.99,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 71.52,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 83.99,
+      "contactsPerLap": 9.33,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 71.83,
+      "contactsPerLap": 3,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 74.21,
+      "contactsPerLap": 8,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 57.86,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 56.83,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 56.48,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 57.88,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 8,
+      "worst": 22.33,
+      "sum": 104.34
+     },
+     "hardPerLap": {
+      "median": 3.33,
+      "worst": 8.67,
+      "sum": 42.66
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 2,
+      "worst": 8,
+      "sum": 28
+     },
+     "seconds": {
+      "median": 118.93,
+      "worst": 140.41,
+      "sum": 1177.03
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 129.27,
+      "contactsPerLap": 22.33,
+      "hardPerLap": 7.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 124.63,
+      "contactsPerLap": 16,
+      "hardPerLap": 4.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 120.16,
+      "contactsPerLap": 8.67,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 140.41,
+      "contactsPerLap": 16.67,
+      "hardPerLap": 8.67,
+      "putBack": 1,
+      "spins": 8
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 118.93,
+      "contactsPerLap": 8,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 126.33,
+      "contactsPerLap": 11,
+      "hardPerLap": 4.33,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 97.93,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 104.47,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 105.63,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 109.27,
+      "contactsPerLap": 7,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 4
+     }
+    ]
+   },
+   "slider:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 6.67,
+      "worst": 21,
+      "sum": 87.67
+     },
+     "hardPerLap": {
+      "median": 3.67,
+      "worst": 7,
+      "sum": 39.66
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 2,
+      "sum": 5
+     },
+     "seconds": {
+      "median": 106.83,
+      "worst": 135.86,
+      "sum": 1092.99
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 106.83,
+      "contactsPerLap": 11,
+      "hardPerLap": 4.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 114.93,
+      "contactsPerLap": 8,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 115.23,
+      "contactsPerLap": 10,
+      "hardPerLap": 5,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 135.86,
+      "contactsPerLap": 21,
+      "hardPerLap": 7,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 116.93,
+      "contactsPerLap": 6.33,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 110.5,
+      "contactsPerLap": 9.33,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 93.4,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 101.13,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 98.48,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 99.7,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 0,
+      "worst": 3,
+      "sum": 8
+     },
+     "hardPerLap": {
+      "median": 0,
+      "worst": 1,
+      "sum": 2.66
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 10
+     },
+     "seconds": {
+      "median": 84.47,
+      "worst": 93.35,
+      "sum": 861.28
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 93.35,
+      "contactsPerLap": 3,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 88.74,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 86.58,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 87.03,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 87.3,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.33,
+      "putBack": 1,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 84.16,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 83.08,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 83.29,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 84.47,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 83.28,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 4,
+      "worst": 9,
+      "sum": 45.34
+     },
+     "hardPerLap": {
+      "median": 1.33,
+      "worst": 2.33,
+      "sum": 14.33
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 4
+     },
+     "spins": {
+      "median": 5,
+      "worst": 8,
+      "sum": 46
+     },
+     "seconds": {
+      "median": 141.3,
+      "worst": 150.73,
+      "sum": 1429.43
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 150.73,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 2,
+      "putBack": 1,
+      "spins": 5
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 146.44,
+      "contactsPerLap": 4,
+      "hardPerLap": 2,
+      "putBack": 1,
+      "spins": 7
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 142.43,
+      "contactsPerLap": 2,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 147.63,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 2,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 141.27,
+      "contactsPerLap": 3,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 5
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 146.84,
+      "contactsPerLap": 9,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 8
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 141.3,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 1.67,
+      "putBack": 1,
+      "spins": 5
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 138.52,
+      "contactsPerLap": 4,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 139.21,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 6
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 135.06,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     }
+    ]
+   },
+   "buttons:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 2.33,
+      "worst": 10,
+      "sum": 30.99
+     },
+     "hardPerLap": {
+      "median": 0.67,
+      "worst": 3.67,
+      "sum": 12
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 2,
+      "worst": 9,
+      "sum": 29
+     },
+     "seconds": {
+      "median": 139.86,
+      "worst": 150.9,
+      "sum": 1399.5
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 146.12,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 150.9,
+      "contactsPerLap": 10,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 9
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 142.68,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 140.61,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 140.07,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 136.25,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 139.86,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 6
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 134.5,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 135.09,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 133.42,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     }
+    ]
+   }
+  },
+  "tourer": {
+   "slider:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 1.67,
+      "worst": 7.67,
+      "sum": 21.35
+     },
+     "hardPerLap": {
+      "median": 0.67,
+      "worst": 4,
+      "sum": 10.34
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 3
+     },
+     "seconds": {
+      "median": 65.92,
+      "worst": 86.38,
+      "sum": 685.72
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 70.74,
+      "contactsPerLap": 2,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 67.81,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 69.61,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 86.38,
+      "contactsPerLap": 7.67,
+      "hardPerLap": 4,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 76.36,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 65.92,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 58.77,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 63.34,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 61.42,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 65.37,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 6.67,
+      "worst": 15.33,
+      "sum": 86.99
+     },
+     "hardPerLap": {
+      "median": 3,
+      "worst": 6.33,
+      "sum": 34.67
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 9
+     },
+     "seconds": {
+      "median": 112.66,
+      "worst": 139.57,
+      "sum": 1188.54
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 112.66,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 118.35,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 124.94,
+      "contactsPerLap": 14.33,
+      "hardPerLap": 4.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 139.57,
+      "contactsPerLap": 15.33,
+      "hardPerLap": 5.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 132.61,
+      "contactsPerLap": 12.67,
+      "hardPerLap": 6.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 124.8,
+      "contactsPerLap": 12.33,
+      "hardPerLap": 3,
+      "putBack": 1,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 106.24,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 108.06,
+      "contactsPerLap": 6,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 109.88,
+      "contactsPerLap": 8.33,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 111.43,
+      "contactsPerLap": 3,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 2
+     }
+    ]
+   },
+   "slider:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 12,
+      "worst": 33,
+      "sum": 125.99
+     },
+     "hardPerLap": {
+      "median": 4.33,
+      "worst": 7,
+      "sum": 45.67
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 9
+     },
+     "seconds": {
+      "median": 116,
+      "worst": 145.24,
+      "sum": 1173.7
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 116.69,
+      "contactsPerLap": 12.33,
+      "hardPerLap": 5.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 116,
+      "contactsPerLap": 9,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 121.2,
+      "contactsPerLap": 14.33,
+      "hardPerLap": 5.67,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 145.24,
+      "contactsPerLap": 33,
+      "hardPerLap": 7,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 127.53,
+      "contactsPerLap": 13.67,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 121.68,
+      "contactsPerLap": 10.33,
+      "hardPerLap": 4.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 101.49,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 102.78,
+      "contactsPerLap": 5,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 113.62,
+      "contactsPerLap": 12,
+      "hardPerLap": 5.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 107.47,
+      "contactsPerLap": 13,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 0.67,
+      "worst": 3.33,
+      "sum": 14.67
+     },
+     "hardPerLap": {
+      "median": 0.33,
+      "worst": 0.67,
+      "sum": 4.34
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 2
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 5
+     },
+     "seconds": {
+      "median": 87.3,
+      "worst": 90.73,
+      "sum": 871.36
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 90.73,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 0.33,
+      "putBack": 1,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 90.15,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 87.53,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 89.51,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 87.3,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 88.76,
+      "contactsPerLap": 3,
+      "hardPerLap": 0.67,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 83.17,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 84.77,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 86.11,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 83.33,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 3.33,
+      "worst": 5.67,
+      "sum": 31.67
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 2,
+      "sum": 11.66
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 2,
+      "sum": 8
+     },
+     "seconds": {
+      "median": 139.82,
+      "worst": 150.02,
+      "sum": 1420.75
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 148.94,
+      "contactsPerLap": 4,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 150.02,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 2,
+      "putBack": 1,
+      "spins": 1
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 143.98,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 145.78,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 141.45,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 138.53,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 138.62,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 139.82,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 136.05,
+      "contactsPerLap": 2,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 137.56,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 2.33,
+      "worst": 6.33,
+      "sum": 30.33
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 2.67,
+      "sum": 14
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 1,
+      "worst": 2,
+      "sum": 8
+     },
+     "seconds": {
+      "median": 138.66,
+      "worst": 148.98,
+      "sum": 1417.55
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 148.98,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 145.07,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 146.07,
+      "contactsPerLap": 4,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 148.16,
+      "contactsPerLap": 6.33,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 143.12,
+      "contactsPerLap": 3,
+      "hardPerLap": 1.33,
+      "putBack": 1,
+      "spins": 1
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 138.45,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 135.82,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 138.66,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 135.93,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 137.29,
+      "contactsPerLap": 2,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   }
+  },
+  "tourer full": {
+   "slider:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 3.33,
+      "worst": 16.33,
+      "sum": 48.99
+     },
+     "hardPerLap": {
+      "median": 2,
+      "worst": 4.67,
+      "sum": 22
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "seconds": {
+      "median": 71.91,
+      "worst": 86.49,
+      "sum": 699.66
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 71.91,
+      "contactsPerLap": 4,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 72.97,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 80.41,
+      "contactsPerLap": 7,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 86.49,
+      "contactsPerLap": 16.33,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 77.53,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 74.02,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 55.36,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 58.38,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 60.23,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 62.36,
+      "contactsPerLap": 3,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 7.33,
+      "worst": 19.67,
+      "sum": 93.67
+     },
+     "hardPerLap": {
+      "median": 3.67,
+      "worst": 8.67,
+      "sum": 42.01
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 4
+     },
+     "spins": {
+      "median": 1,
+      "worst": 3,
+      "sum": 11
+     },
+     "seconds": {
+      "median": 116.08,
+      "worst": 138.57,
+      "sum": 1185.59
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 126.34,
+      "contactsPerLap": 14,
+      "hardPerLap": 6.67,
+      "putBack": 1,
+      "spins": 1
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 116.08,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 134.09,
+      "contactsPerLap": 12.67,
+      "hardPerLap": 6,
+      "putBack": 1,
+      "spins": 2
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 138.57,
+      "contactsPerLap": 19.67,
+      "hardPerLap": 8.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 127.67,
+      "contactsPerLap": 8.33,
+      "hardPerLap": 3,
+      "putBack": 1,
+      "spins": 1
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 122.78,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 99.57,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 101.03,
+      "contactsPerLap": 7,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 110.8,
+      "contactsPerLap": 10,
+      "hardPerLap": 4,
+      "putBack": 1,
+      "spins": 1
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 108.66,
+      "contactsPerLap": 7.33,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 2
+     }
+    ]
+   },
+   "slider:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 13,
+      "worst": 34.33,
+      "sum": 148.34
+     },
+     "hardPerLap": {
+      "median": 8,
+      "worst": 10,
+      "sum": 71.67
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 2,
+      "worst": 3,
+      "sum": 15
+     },
+     "seconds": {
+      "median": 121.57,
+      "worst": 142.23,
+      "sum": 1183.08
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 122.96,
+      "contactsPerLap": 13.67,
+      "hardPerLap": 8.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 121.57,
+      "contactsPerLap": 13,
+      "hardPerLap": 8.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 134.83,
+      "contactsPerLap": 22.67,
+      "hardPerLap": 9.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 142.23,
+      "contactsPerLap": 34.33,
+      "hardPerLap": 10,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 135.48,
+      "contactsPerLap": 14,
+      "hardPerLap": 8,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 121.83,
+      "contactsPerLap": 10,
+      "hardPerLap": 8.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 101.93,
+      "contactsPerLap": 14,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 101.78,
+      "contactsPerLap": 7.33,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 98.03,
+      "contactsPerLap": 9.67,
+      "hardPerLap": 6,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 102.44,
+      "contactsPerLap": 9.67,
+      "hardPerLap": 5,
+      "putBack": 0,
+      "spins": 2
+     }
+    ]
+   },
+   "buttons:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 0,
+      "worst": 4.33,
+      "sum": 6.99
+     },
+     "hardPerLap": {
+      "median": 0,
+      "worst": 0.67,
+      "sum": 1.66
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 6
+     },
+     "seconds": {
+      "median": 86.49,
+      "worst": 94.04,
+      "sum": 872.34
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 94.04,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 91.17,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 88.36,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 88.98,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 86.68,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 86.49,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 84.48,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 84.23,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 84.2,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 83.71,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 2,
+      "worst": 7,
+      "sum": 31.67
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 3,
+      "sum": 12.34
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 3
+     },
+     "spins": {
+      "median": 1,
+      "worst": 3,
+      "sum": 13
+     },
+     "seconds": {
+      "median": 142.64,
+      "worst": 149.76,
+      "sum": 1430.16
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 149.54,
+      "contactsPerLap": 5,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 148.08,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 1.33,
+      "putBack": 1,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 144.73,
+      "contactsPerLap": 2,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 149.76,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 142.64,
+      "contactsPerLap": 3,
+      "hardPerLap": 0.67,
+      "putBack": 1,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 147.82,
+      "contactsPerLap": 7,
+      "hardPerLap": 3,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 136.8,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 138.38,
+      "contactsPerLap": 2,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 136.08,
+      "contactsPerLap": 2,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 136.33,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 1,
+      "worst": 6,
+      "sum": 17.67
+     },
+     "hardPerLap": {
+      "median": 0.33,
+      "worst": 2.33,
+      "sum": 7.32
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 4,
+      "sum": 7
+     },
+     "seconds": {
+      "median": 138.91,
+      "worst": 148.33,
+      "sum": 1411.22
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 148.33,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 0.67,
+      "putBack": 1,
+      "spins": 2
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 144.31,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 147.64,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 144.83,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 147.78,
+      "contactsPerLap": 6,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 138.91,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 133.79,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 135.88,
+      "contactsPerLap": 2,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 133.59,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 136.16,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   }
+  },
+  "fastback": {
+   "slider:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 3,
+      "worst": 21,
+      "sum": 52.33
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 5.33,
+      "sum": 17
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "seconds": {
+      "median": 62.94,
+      "worst": 86.74,
+      "sum": 662.27
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 66.57,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 66.82,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 69.12,
+      "contactsPerLap": 10,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 86.74,
+      "contactsPerLap": 21,
+      "hardPerLap": 5.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 69.14,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 62.94,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 60.12,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 60.78,
+      "contactsPerLap": 2,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 59.48,
+      "contactsPerLap": 3,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 60.56,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 8.67,
+      "worst": 16.33,
+      "sum": 102.33
+     },
+     "hardPerLap": {
+      "median": 3.67,
+      "worst": 7,
+      "sum": 41.66
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 5,
+      "sum": 12
+     },
+     "seconds": {
+      "median": 116.71,
+      "worst": 133.58,
+      "sum": 1158.21
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 120.7,
+      "contactsPerLap": 12.33,
+      "hardPerLap": 7,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 119.98,
+      "contactsPerLap": 8.67,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 116.71,
+      "contactsPerLap": 16.33,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 133.58,
+      "contactsPerLap": 14.33,
+      "hardPerLap": 6,
+      "putBack": 1,
+      "spins": 5
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 122.9,
+      "contactsPerLap": 13,
+      "hardPerLap": 5.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 116.99,
+      "contactsPerLap": 7.33,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 102.92,
+      "contactsPerLap": 6.33,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 111.5,
+      "contactsPerLap": 8.67,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 104.65,
+      "contactsPerLap": 8.67,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 108.28,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 10,
+      "worst": 29.67,
+      "sum": 136.67
+     },
+     "hardPerLap": {
+      "median": 5.33,
+      "worst": 10,
+      "sum": 64
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 2,
+      "worst": 3,
+      "sum": 18
+     },
+     "seconds": {
+      "median": 110.79,
+      "worst": 140.1,
+      "sum": 1130.5
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 112.33,
+      "contactsPerLap": 20.33,
+      "hardPerLap": 10,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 115.26,
+      "contactsPerLap": 15.33,
+      "hardPerLap": 6.33,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 110.79,
+      "contactsPerLap": 11.33,
+      "hardPerLap": 6.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 140.1,
+      "contactsPerLap": 29.67,
+      "hardPerLap": 9.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 125.11,
+      "contactsPerLap": 9.67,
+      "hardPerLap": 5,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 118.46,
+      "contactsPerLap": 18,
+      "hardPerLap": 8.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 101.24,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 103.11,
+      "contactsPerLap": 7.67,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 98.52,
+      "contactsPerLap": 9,
+      "hardPerLap": 5.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 105.58,
+      "contactsPerLap": 10,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 3
+     }
+    ]
+   },
+   "buttons:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 0.67,
+      "worst": 1.67,
+      "sum": 7.67
+     },
+     "hardPerLap": {
+      "median": 0.33,
+      "worst": 0.67,
+      "sum": 3.33
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 2,
+      "sum": 8
+     },
+     "seconds": {
+      "median": 84.65,
+      "worst": 88.44,
+      "sum": 848.95
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 86.4,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 88.44,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 85.28,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 85.46,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 86.88,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 84.65,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 83.41,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 84.01,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 82.88,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 81.54,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 3.33,
+      "worst": 8.67,
+      "sum": 44.34
+     },
+     "hardPerLap": {
+      "median": 1.33,
+      "worst": 3.33,
+      "sum": 16.99
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 2
+     },
+     "spins": {
+      "median": 2,
+      "worst": 4,
+      "sum": 19
+     },
+     "seconds": {
+      "median": 138.68,
+      "worst": 148.76,
+      "sum": 1404.97
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 148.76,
+      "contactsPerLap": 7.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 144.85,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 138.68,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 147.58,
+      "contactsPerLap": 8.67,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 141.84,
+      "contactsPerLap": 5,
+      "hardPerLap": 1.67,
+      "putBack": 1,
+      "spins": 4
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 140.12,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 133.93,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 137.34,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1.33,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 137.86,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 134.01,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 1
+     }
+    ]
+   },
+   "buttons:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 2.33,
+      "worst": 7.67,
+      "sum": 37.99
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 3.33,
+      "sum": 14.34
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 1,
+      "worst": 3,
+      "sum": 13
+     },
+     "seconds": {
+      "median": 137.79,
+      "worst": 146.96,
+      "sum": 1392.18
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 143.02,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 1.33,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 142.28,
+      "contactsPerLap": 6,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 144.23,
+      "contactsPerLap": 4,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 146.96,
+      "contactsPerLap": 7.67,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 143.83,
+      "contactsPerLap": 7.67,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 137.79,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 133.06,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 133.37,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 133.55,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 134.09,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 1
+     }
+    ]
+   }
+  },
+  "fastback full": {
+   "slider:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 4,
+      "worst": 12.33,
+      "sum": 45.67
+     },
+     "hardPerLap": {
+      "median": 2,
+      "worst": 4.33,
+      "sum": 18.65
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 1,
+      "sum": 3
+     },
+     "seconds": {
+      "median": 64.16,
+      "worst": 78.47,
+      "sum": 649.35
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 64.16,
+      "contactsPerLap": 5,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 66.01,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 69.58,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 78.47,
+      "contactsPerLap": 12.33,
+      "hardPerLap": 4.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 70.01,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 70.64,
+      "contactsPerLap": 4,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 56.11,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 60.71,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 55.95,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 57.71,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 9.33,
+      "worst": 20.33,
+      "sum": 116.32
+     },
+     "hardPerLap": {
+      "median": 4.33,
+      "worst": 9.67,
+      "sum": 50.33
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 1,
+      "worst": 4,
+      "sum": 17
+     },
+     "seconds": {
+      "median": 112.52,
+      "worst": 134.93,
+      "sum": 1127.7
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 118.72,
+      "contactsPerLap": 19.67,
+      "hardPerLap": 7.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 112.52,
+      "contactsPerLap": 11.67,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 125.38,
+      "contactsPerLap": 16,
+      "hardPerLap": 6.33,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 134.93,
+      "contactsPerLap": 20.33,
+      "hardPerLap": 9.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 119.48,
+      "contactsPerLap": 12,
+      "hardPerLap": 5,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 112.55,
+      "contactsPerLap": 9.33,
+      "hardPerLap": 4.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 103.83,
+      "contactsPerLap": 8.33,
+      "hardPerLap": 4.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 101.55,
+      "contactsPerLap": 6.33,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 98.96,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 99.78,
+      "contactsPerLap": 7.33,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 13.67,
+      "worst": 30.67,
+      "sum": 166.01
+     },
+     "hardPerLap": {
+      "median": 6.67,
+      "worst": 9.67,
+      "sum": 69.99
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 2,
+      "worst": 6,
+      "sum": 24
+     },
+     "seconds": {
+      "median": 108.84,
+      "worst": 127.08,
+      "sum": 1109.3
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 114.1,
+      "contactsPerLap": 26.67,
+      "hardPerLap": 9.67,
+      "putBack": 0,
+      "spins": 5
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 108.84,
+      "contactsPerLap": 13.67,
+      "hardPerLap": 8.33,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 121.23,
+      "contactsPerLap": 22.33,
+      "hardPerLap": 6.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 127.08,
+      "contactsPerLap": 30.67,
+      "hardPerLap": 7.33,
+      "putBack": 1,
+      "spins": 1
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 114.58,
+      "contactsPerLap": 12.67,
+      "hardPerLap": 5.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 121.03,
+      "contactsPerLap": 14.67,
+      "hardPerLap": 8.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 99.54,
+      "contactsPerLap": 12.33,
+      "hardPerLap": 5.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 98.53,
+      "contactsPerLap": 8.67,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 104.6,
+      "contactsPerLap": 14.33,
+      "hardPerLap": 8.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 99.77,
+      "contactsPerLap": 10,
+      "hardPerLap": 6.33,
+      "putBack": 0,
+      "spins": 6
+     }
+    ]
+   },
+   "buttons:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 0.67,
+      "worst": 1.67,
+      "sum": 6.68
+     },
+     "hardPerLap": {
+      "median": 0.33,
+      "worst": 1,
+      "sum": 3.32
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 2,
+      "sum": 6
+     },
+     "seconds": {
+      "median": 83.89,
+      "worst": 88.4,
+      "sum": 846.11
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 87.87,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 87.43,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 85.31,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 88.4,
+      "contactsPerLap": 1,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 85.42,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 83.89,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 81.68,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 82.18,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 80.63,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 83.3,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 1
+     }
+    ]
+   },
+   "buttons:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 3.33,
+      "worst": 7,
+      "sum": 35.32
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 2.33,
+      "sum": 12.32
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 1,
+      "worst": 6,
+      "sum": 19
+     },
+     "seconds": {
+      "median": 138.75,
+      "worst": 149.62,
+      "sum": 1390.39
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 149.62,
+      "contactsPerLap": 7,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 145.72,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 6
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 140.6,
+      "contactsPerLap": 2,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 142.31,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 138.75,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 138.8,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 136.38,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 134.07,
+      "contactsPerLap": 3,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 131.88,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 132.26,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 2.67,
+      "worst": 5.67,
+      "sum": 31.01
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 2.67,
+      "sum": 13.01
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 1,
+      "worst": 4,
+      "sum": 17
+     },
+     "seconds": {
+      "median": 138.82,
+      "worst": 142.47,
+      "sum": 1371.7
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 142.34,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 142.47,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 140.92,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 139.11,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 138.82,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 142.28,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 2.67,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 131.83,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 132.41,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 132.4,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 129.12,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 1
+     }
+    ]
+   }
+  },
+  "driftbuild": {
+   "slider:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 1.33,
+      "worst": 7,
+      "sum": 26
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 4,
+      "sum": 11.32
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "seconds": {
+      "median": 63.25,
+      "worst": 83.61,
+      "sum": 668.4
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 69.52,
+      "contactsPerLap": 4,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 63.71,
+      "contactsPerLap": 4.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 72.57,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 83.61,
+      "contactsPerLap": 7,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 73.63,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 63.25,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 59.45,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 61.49,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 60.39,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 60.78,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 7.33,
+      "worst": 22.33,
+      "sum": 110.34
+     },
+     "hardPerLap": {
+      "median": 3.67,
+      "worst": 7.33,
+      "sum": 40.99
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 1,
+      "worst": 6,
+      "sum": 19
+     },
+     "seconds": {
+      "median": 120.73,
+      "worst": 137.48,
+      "sum": 1200.28
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 126.48,
+      "contactsPerLap": 15,
+      "hardPerLap": 7.33,
+      "putBack": 0,
+      "spins": 5
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 131.88,
+      "contactsPerLap": 22.33,
+      "hardPerLap": 6.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 128.27,
+      "contactsPerLap": 13.67,
+      "hardPerLap": 4.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 137.48,
+      "contactsPerLap": 21.67,
+      "hardPerLap": 6.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 128.49,
+      "contactsPerLap": 6.67,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 6
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 120.73,
+      "contactsPerLap": 11.67,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 104.76,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 108.7,
+      "contactsPerLap": 7.33,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 109.11,
+      "contactsPerLap": 7,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 104.38,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 8,
+      "worst": 20.67,
+      "sum": 105.34
+     },
+     "hardPerLap": {
+      "median": 3.67,
+      "worst": 9,
+      "sum": 44.67
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 12
+     },
+     "seconds": {
+      "median": 107.43,
+      "worst": 139.31,
+      "sum": 1127.69
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 114.7,
+      "contactsPerLap": 12,
+      "hardPerLap": 9,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 107.43,
+      "contactsPerLap": 8,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 122.34,
+      "contactsPerLap": 12.33,
+      "hardPerLap": 5.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 139.31,
+      "contactsPerLap": 16.33,
+      "hardPerLap": 6.67,
+      "putBack": 1,
+      "spins": 1
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 126.53,
+      "contactsPerLap": 7.67,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 108.93,
+      "contactsPerLap": 20.67,
+      "hardPerLap": 5,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 100.98,
+      "contactsPerLap": 6,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 100.58,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 101.66,
+      "contactsPerLap": 8.67,
+      "hardPerLap": 3,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 105.23,
+      "contactsPerLap": 8,
+      "hardPerLap": 3.67,
+      "putBack": 0,
+      "spins": 3
+     }
+    ]
+   },
+   "buttons:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 0,
+      "worst": 2.67,
+      "sum": 4.33
+     },
+     "hardPerLap": {
+      "median": 0,
+      "worst": 1.33,
+      "sum": 2.33
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 3,
+      "sum": 5
+     },
+     "seconds": {
+      "median": 85.68,
+      "worst": 91.58,
+      "sum": 856.96
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 91.58,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 87.68,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 86.59,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 87.03,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 85.68,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 85.81,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 82.86,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 83.63,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 82.48,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 83.62,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     }
+    ]
+   },
+   "buttons:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 2,
+      "worst": 8,
+      "sum": 28.01
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 2.33,
+      "sum": 11.65
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 2,
+      "worst": 6,
+      "sum": 25
+     },
+     "seconds": {
+      "median": 142.07,
+      "worst": 145.63,
+      "sum": 1412.3
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 145.63,
+      "contactsPerLap": 3,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 144.62,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 142.07,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 143.28,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 143.85,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 6
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 145.02,
+      "contactsPerLap": 8,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 136.13,
+      "contactsPerLap": 2,
+      "hardPerLap": 0.33,
+      "putBack": 1,
+      "spins": 2
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 139.15,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 136.87,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 135.68,
+      "contactsPerLap": 1.33,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 2
+     }
+    ]
+   },
+   "buttons:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 1,
+      "worst": 5.33,
+      "sum": 22.98
+     },
+     "hardPerLap": {
+      "median": 0.33,
+      "worst": 2.33,
+      "sum": 8.33
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 4,
+      "sum": 10
+     },
+     "seconds": {
+      "median": 139.86,
+      "worst": 146.08,
+      "sum": 1391.73
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 144.21,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 144.53,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 0.33,
+      "putBack": 1,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 144.42,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 146.08,
+      "contactsPerLap": 3.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 143.46,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 139.86,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 130.33,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 133.6,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 132.91,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 132.33,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   }
+  },
+  "driftbuild full": {
+   "slider:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 5,
+      "worst": 11.33,
+      "sum": 56.67
+     },
+     "hardPerLap": {
+      "median": 2,
+      "worst": 5.67,
+      "sum": 23.66
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 2,
+      "sum": 4
+     },
+     "seconds": {
+      "median": 70.53,
+      "worst": 87.57,
+      "sum": 682.31
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 72.95,
+      "contactsPerLap": 6.33,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 70.53,
+      "contactsPerLap": 5,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 77.93,
+      "contactsPerLap": 10,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 87.57,
+      "contactsPerLap": 11.33,
+      "hardPerLap": 5.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 71.79,
+      "contactsPerLap": 7.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 72.03,
+      "contactsPerLap": 5.67,
+      "hardPerLap": 2,
+      "putBack": 1,
+      "spins": 1
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 56.45,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 57.72,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 55.52,
+      "contactsPerLap": 2.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 59.82,
+      "contactsPerLap": 2,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 8,
+      "worst": 21.33,
+      "sum": 87.32
+     },
+     "hardPerLap": {
+      "median": 2.33,
+      "worst": 12.67,
+      "sum": 42.32
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 0,
+      "worst": 5,
+      "sum": 10
+     },
+     "seconds": {
+      "median": 112.16,
+      "worst": 148.28,
+      "sum": 1139.42
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 113.02,
+      "contactsPerLap": 10,
+      "hardPerLap": 5,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 117.58,
+      "contactsPerLap": 8.33,
+      "hardPerLap": 4,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 129.18,
+      "contactsPerLap": 12.33,
+      "hardPerLap": 6.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 148.28,
+      "contactsPerLap": 21.33,
+      "hardPerLap": 12.67,
+      "putBack": 0,
+      "spins": 5
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 123.57,
+      "contactsPerLap": 9,
+      "hardPerLap": 4.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 112.16,
+      "contactsPerLap": 8,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 97.05,
+      "contactsPerLap": 4.33,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 99.39,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 99.57,
+      "contactsPerLap": 7.33,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 99.62,
+      "contactsPerLap": 3,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "slider:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 13.67,
+      "worst": 27,
+      "sum": 151.33
+     },
+     "hardPerLap": {
+      "median": 5,
+      "worst": 7.33,
+      "sum": 51.99
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 0,
+      "sum": 0
+     },
+     "spins": {
+      "median": 1,
+      "worst": 2,
+      "sum": 10
+     },
+     "seconds": {
+      "median": 107.29,
+      "worst": 129.77,
+      "sum": 1121.16
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 107.29,
+      "contactsPerLap": 13.67,
+      "hardPerLap": 5,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 116.26,
+      "contactsPerLap": 26,
+      "hardPerLap": 5,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 127.3,
+      "contactsPerLap": 27,
+      "hardPerLap": 7.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 129.77,
+      "contactsPerLap": 21,
+      "hardPerLap": 6,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 126.04,
+      "contactsPerLap": 9.33,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 123.75,
+      "contactsPerLap": 14.33,
+      "hardPerLap": 5.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 92.63,
+      "contactsPerLap": 7.33,
+      "hardPerLap": 4.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 100.4,
+      "contactsPerLap": 9.33,
+      "hardPerLap": 6.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 97.19,
+      "contactsPerLap": 9.67,
+      "hardPerLap": 5.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 100.53,
+      "contactsPerLap": 13.67,
+      "hardPerLap": 3.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:0": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 0,
+      "worst": 2.67,
+      "sum": 5.34
+     },
+     "hardPerLap": {
+      "median": 0,
+      "worst": 0.67,
+      "sum": 2.33
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 0,
+      "worst": 1,
+      "sum": 2
+     },
+     "seconds": {
+      "median": 85.56,
+      "worst": 89.47,
+      "sum": 865.12
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 89.24,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 89,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 87.42,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 87.75,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 89.47,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 85.56,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 83.97,
+      "contactsPerLap": 0,
+      "hardPerLap": 0,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 84.47,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 84.72,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 1,
+      "spins": 1
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 83.52,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     }
+    ]
+   },
+   "buttons:8": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 2.67,
+      "worst": 7,
+      "sum": 34
+     },
+     "hardPerLap": {
+      "median": 1,
+      "worst": 2.33,
+      "sum": 11.99
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 2,
+      "worst": 4,
+      "sum": 19
+     },
+     "seconds": {
+      "median": 142.22,
+      "worst": 149.03,
+      "sum": 1425.47
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 145.43,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 148.15,
+      "contactsPerLap": 7,
+      "hardPerLap": 1.67,
+      "putBack": 1,
+      "spins": 1
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 142.22,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 149.03,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 143.14,
+      "contactsPerLap": 2.67,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 145.27,
+      "contactsPerLap": 6,
+      "hardPerLap": 2.33,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 141.73,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 136.21,
+      "contactsPerLap": 0.33,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 137.35,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 3
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 136.94,
+      "contactsPerLap": 1.67,
+      "hardPerLap": 1,
+      "putBack": 0,
+      "spins": 2
+     }
+    ]
+   },
+   "buttons:20": {
+    "summary": {
+     "contactsPerLap": {
+      "median": 3.67,
+      "worst": 6,
+      "sum": 32.67
+     },
+     "hardPerLap": {
+      "median": 1.33,
+      "worst": 2,
+      "sum": 12.34
+     },
+     "putBack": {
+      "median": 0,
+      "worst": 1,
+      "sum": 1
+     },
+     "spins": {
+      "median": 2,
+      "worst": 4,
+      "sum": 20
+     },
+     "seconds": {
+      "median": 138.92,
+      "worst": 148.2,
+      "sum": 1410.35
+     },
+     "unfinished": 0
+    },
+    "runs": [
+     {
+      "seed": 1,
+      "finished": true,
+      "seconds": 148.2,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 2,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 2,
+      "finished": true,
+      "seconds": 147.45,
+      "contactsPerLap": 6,
+      "hardPerLap": 2,
+      "putBack": 1,
+      "spins": 3
+     },
+     {
+      "seed": 3,
+      "finished": true,
+      "seconds": 141.79,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 1
+     },
+     {
+      "seed": 4,
+      "finished": true,
+      "seconds": 146.16,
+      "contactsPerLap": 4,
+      "hardPerLap": 1.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 5,
+      "finished": true,
+      "seconds": 138.35,
+      "contactsPerLap": 0.67,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 0
+     },
+     {
+      "seed": 6,
+      "finished": true,
+      "seconds": 141.93,
+      "contactsPerLap": 5,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 7,
+      "finished": true,
+      "seconds": 138.46,
+      "contactsPerLap": 3.67,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 8,
+      "finished": true,
+      "seconds": 135.51,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.67,
+      "putBack": 0,
+      "spins": 2
+     },
+     {
+      "seed": 9,
+      "finished": true,
+      "seconds": 138.92,
+      "contactsPerLap": 5.33,
+      "hardPerLap": 1.67,
+      "putBack": 0,
+      "spins": 4
+     },
+     {
+      "seed": 10,
+      "finished": true,
+      "seconds": 133.58,
+      "contactsPerLap": 1,
+      "hardPerLap": 0.33,
+      "putBack": 0,
+      "spins": 2
+     }
+    ]
+   }
+  }
+ }
+}
