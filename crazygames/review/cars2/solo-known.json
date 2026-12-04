@@ -1,0 +1,144 @@
+{
+ "random": 12,
+ "search": 12,
+ "extra": {
+  "fastback": {
+   "VEHICLE": {
+    "HOLD_CRUISE": 12
+   }
+  }
+ },
+ "handlings": [
+  "old",
+  "new"
+ ],
+ "bars": {
+  "POINTS": 0.05,
+  "TIME": 0.02
+ },
+ "results": {
+  "fastback full": {
+   "0": {
+    "old": {
+     "most": {
+      "name": "default",
+      "total": 3358,
+      "seconds": 57.21,
+      "wallHits": 10
+     },
+     "fastest": {
+      "name": "near default",
+      "total": 815,
+      "seconds": 51.41,
+      "wallHits": 12
+     },
+     "clean": 27,
+     "tried": 28
+    },
+    "new": {
+     "most": {
+      "name": "random 11",
+      "total": 3180,
+      "seconds": 50.64,
+      "wallHits": 4
+     },
+     "fastest": {
+      "name": "near random 11",
+      "total": 2021,
+      "seconds": 48.69,
+      "wallHits": 3
+     },
+     "clean": 28,
+     "tried": 28,
+     "points": -5.3,
+     "time": -5.3,
+     "pass": false
+    }
+   },
+   "8": {
+    "old": {
+     "most": {
+      "name": "near near near grip",
+      "total": 5130,
+      "seconds": 88.93,
+      "wallHits": 13
+     },
+     "fastest": {
+      "name": "near near grip",
+      "total": 3004,
+      "seconds": 83.78,
+      "wallHits": 13
+     },
+     "clean": 28,
+     "tried": 28
+    },
+    "new": {
+     "most": {
+      "name": "mixed",
+      "total": 6882,
+      "seconds": 85.79,
+      "wallHits": 2
+     },
+     "fastest": {
+      "name": "random 7",
+      "total": 4318,
+      "seconds": 82.35,
+      "wallHits": 0
+     },
+     "clean": 28,
+     "tried": 28,
+     "points": 34.2,
+     "time": -1.7,
+     "pass": true
+    }
+   },
+   "20": {
+    "old": {
+     "most": {
+      "name": "near slide",
+      "total": 7316,
+      "seconds": 103.32,
+      "wallHits": 6
+     },
+     "fastest": {
+      "name": "grip",
+      "total": 3894,
+      "seconds": 81.93,
+      "wallHits": 6
+     },
+     "clean": 28,
+     "tried": 28
+    },
+    "new": {
+     "most": {
+      "name": "near near near near random 11",
+      "total": 5508,
+      "seconds": 83.4,
+      "wallHits": 0
+     },
+     "fastest": {
+      "name": "default",
+      "total": 3124,
+      "seconds": 80.14,
+      "wallHits": 5
+     },
+     "clean": 28,
+     "tried": 28,
+     "points": -24.7,
+     "time": -2.2,
+     "pass": false
+    }
+   }
+  }
+ },
+ "summary": {
+  "fastback full new": {
+   "failed": [
+    1,
+    21
+   ],
+   "worstPoints": -24.7,
+   "worstTime": -1.7
+  }
+ }
+}

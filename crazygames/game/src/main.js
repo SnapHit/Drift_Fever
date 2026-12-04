@@ -20,7 +20,7 @@
    that track, one click from driving it; ?controls=pro drives a keyboard
    or a gamepad with throttle, brake and handbrake, and ?pro=a, b or c
    picks the handling (briefs/PRO-CONTROLS.md, input/mode.js). */
-import { TUNE, LOOP, FIRST, NEWPLAY } from './tune.js';
+import { TUNE, LOOP, FIRST, NEWPLAY, CARS2 } from './tune.js';
 import { createWorld, STEP } from './physics/world.js';
 import { createDriver } from './physics/driver.js';
 import { groundByName } from './ground/track.js';
@@ -31,7 +31,7 @@ import { createChaseCamera, carOnScreen } from './camera/chase.js';
 import { LOOK as TRACK_LOOK } from './tracks/mesh.js';
 import { createInput } from './input/input.js';
 import { controls } from './input/mode.js';
-import { EASY, PADS, handlingFor, ghostFields, proVariant, firstStarter, profileOf } from './physics/profile.js';
+import { EASY, PADS, handlingFor, ghostFields, proVariant, roundTwo, profileOf } from './physics/profile.js';
 import { createScoring } from './scoring/drift.js';
 import { createHud } from './ui/hud.js';
 import { createScreens } from './ui/screens.js';
@@ -54,6 +54,7 @@ import { carById, carBox, carRev, carTune, upgradeLevels, ROSTER, UPGRADE_STATS,
 import { createShowroom } from './garage/showroom.js';
 import { lookOf, owns, isItem, KINDS, ITEMS, priceOf } from './garage/cosmetics.js';
 import { FIRST_ON } from './first.js';
+import { CARS2_ON } from './cars2.js';
 import { START_PARK, MAP_ON, PADS_ON } from './newplay.js';
 import { createMap } from './ui/map.js';
 import { FX_ON } from './fx.js';
@@ -549,8 +550,9 @@ function ghostFor(key, track) {
 /* The first minute's starter (briefs/FIRST-MINUTE.md, ?first=2) keeps
    its ghosts under first: in front of the track's key, so a run with the
    switch never replaces a ghost from before it; without the switch the
-   keys are as they always were. */
-const firstKey = (key, profile) => firstStarter(save.state.car, profile) ? 'first:' + key : key;
+   keys are as they always were. Every paid car on round 2's handling
+   (briefs/ALL-CARS.md, ?cars=2) keeps its ghosts there too. */
+const firstKey = (key, profile) => roundTwo(save.state.car, profile) ? 'first:' + key : key;
 /* The ghost a run races: on Pro its own best, else the Easy one (which
    replays as Easy, the way it was driven); on Easy only the Easy one, as
    always. The first minute's starter races its own, else a ghost of
@@ -732,8 +734,10 @@ function finishRun() {
   /* a Pro run's best keeps its own ghost, and the ghost records how it was driven (an Easy one records nothing new) */
   const gkey = ghostKey(spec.key);
   const prevGhost = ghostFor(gkey, app.track);
+  /* a paid car's ghost from round 2's handling (briefs/ALL-CARS.md, ?cars=2) is not raced without the switch, but it is only replaced by a better run: saves are additive */
+  const kept = !CARS2_ON && !prevGhost ? save.ghost(gkey) : null, keptCars2 = kept && kept.car !== 'starter' && kept.rev === CARS2.REV[kept.car] ? kept : null;
   let ghostSaved = false;
-  if (steps >= LOOP.GHOST_MIN_STEPS && (!prevGhost || score > prevGhost.score)) {
+  if (steps >= LOOP.GHOST_MIN_STEPS && (!prevGhost || score > prevGhost.score) && !(keptCars2 && keptCars2.score >= score)) {
     ghostSaved = save.setGhost(gkey, { score, best, car: save.state.car, paint: save.state.cars[save.state.car].paint, steps, hash: app.world.hash(), tape: compactTape(tape), when: Date.now(), seconds: app.runTime, gen: app.track.version || 1, ...(spec.mode === 'career' ? { seed: spec.seed } : {}), rev: carRev(save.state.car, app.profile), up: upgradeLevels(save.state.cars[save.state.car].up), look: lookOf(save.state.cars[save.state.car]), ...ghostFields(app.profile) });
   }
   app.results = { ...(FIRST_ON ? { shop: shopPick() } : {}), finished: true, score, best, parts: { drift: scoring.state.drift, clean: scoring.state.clean, pace: scoring.state.pace }, cleanSectors: app.race ? app.race.state.clean + ' of ' + app.race.state.sectors : '', stars, newStars, targets: app.targets, coins, improved, mode: spec.mode, name: spec.name, seconds: app.runTime, nextIndex, laps: app.laps, kind: app.track.kind, ghostSaved, steps, hash: app.world.hash(), missions, missionTally: missionTally(save.state, CAREER.length), unlock, note, offer, label: runHead(spec) ? runHead(spec).label : '', code: spec.mode === 'lab' ? spec.code : null };

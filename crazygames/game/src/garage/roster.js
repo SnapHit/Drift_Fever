@@ -13,8 +13,9 @@
    None of these is balanced; they are characters for the author to play.
    The dimensions follow the car models' specs (length, wheelbase, track,
    wheel radius) so the physics box matches what is drawn. */
-import { TUNE, LOOP, FIRST } from '../tune.js';
+import { TUNE, LOOP, FIRST, CARS2 } from '../tune.js';
 import { FIRST_ON } from '../first.js';
+import { CARS2_ON } from '../cars2.js';
 
 export const PAINTS = [
   { id: 'cyan',    hex: 0x19d8ff, name: 'cyan' },
@@ -79,7 +80,12 @@ export function paintById(id) { return PAINTS.find(p => p.id === id) || PAINTS[0
    recorded on the old handling is not replayed on the new (8 November
    2026: the four paid cars made at least as quick as the starter, which
    had been made faster on 5 November and left them behind). */
-export function carRev(id, profile) { return id === 'starter' && FIRST_ON && !(profile && profile.controls === 'pro') ? FIRST.rev : carById(id).rev || 1; }   // the first minute's starter has its own on Easy (briefs/FIRST-MINUTE.md; physics/profile.js firstStarter): neither handling replays the other's ghosts
+export function carRev(id, profile) {
+  const pro = !!(profile && profile.controls === 'pro');
+  if (id === 'starter' && FIRST_ON && !pro) return FIRST.rev;   // the first minute's starter has its own on Easy (briefs/FIRST-MINUTE.md; physics/profile.js firstStarter): neither handling replays the other's ghosts
+  if (id !== 'starter' && CARS2_ON && FIRST_ON && !pro && CARS2.SHIP.includes(id) && CARS2.REV[id]) return CARS2.REV[id];   // and so does every paid car on round 2's handling (briefs/ALL-CARS.md, ?cars=2; physics/profile.js cars2Car)
+  return carById(id).rev || 1;
+}
 
 export const UPGRADE_STATS = ['power', 'grip', 'steer'];
 export const UPGRADE_NAMES = { power: 'Power', grip: 'Grip', steer: 'Steering' };

@@ -51,7 +51,9 @@ export async function openPage(env, viewport, query, opts) {
     /* the new player's three switches, the default since 30 November 2026 (src/newplay.js): asked off unless a probe names them, as the probes' presses, tapes and empty profiles were made before them */
     + (/(^|&)start=/.test(query || '') ? '' : '&start=title') + (/(^|&)map=/.test(query || '') ? '' : '&map=0') + (/(^|&)pads=/.test(query || '') ? '' : '&pads=1')
     /* the park twice the size and the faster loan, the default since 30 November 2026 (park/layout.js): asked off unless a probe names it, as the park's lines, hands and bars were made in main's park */
-    + (/(^|&)park=/.test(query || '') ? '' : '&park=1');
+    + (/(^|&)park=/.test(query || '') ? '' : '&park=1')
+    /* every car on round 2's handling (briefs/ALL-CARS.md, src/cars2.js): asked off unless a probe names it, as every earlier switch was */
+    + (/(^|&)cars=/.test(query || '') ? '' : '&cars=1');
   await page.goto(env.url + '?' + q, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.__ready === true || (document.getElementById('fail') && !document.getElementById('fail').hidden), null, { timeout: 120000 });
   const failed = await page.evaluate(() => { const f = document.getElementById('fail'); return f && !f.hidden ? f.textContent : null; });

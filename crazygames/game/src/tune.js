@@ -386,6 +386,60 @@ export const NEWPLAY = {
   },
 };
 
+/* EVERY CAR ON ROUND 2'S HANDLING (briefs/ALL-CARS.md, 4 December 2026,
+   behind ?cars=2, src/cars2.js): the four paid cars, as the player
+   drives them on Easy or on the slider and pedals, get FIRST's VEHICLE
+   and ASSIST over the car as the garage tunes it (its own numbers and
+   its upgrades), as the starter does, then CAR's numbers for that car
+   over that, the same way (VEHICLE sets a number, SCALE multiplies the
+   handling's own; physics/profile.js). Never TUNE, never the roster's
+   own numbers, never a rival (a rival builds his own tune and never
+   comes through handlingFor), never the park's loan (NEWPLAY.LOAN keeps
+   FIRST alone). Pro keeps every car as it was.
+   SHIP: the cars the switch puts on round 2's handling. A car not in it
+   is stopped: it keeps main's handling, switch or not (physics/profile.js
+   cars2Car, garage/roster.js carRev). EMPTY since 4 December 2026: with
+   the best numbers found (CAR below) every paid car failed the brief's
+   expert bar while passing the newcomers' on the career tracks, and the
+   brief says to stop such a car (review/cars2/REPORT.md). The strong
+   look-ahead driver beats Sarrow in the hatch, the full fastback and the
+   full drift build on main's handling and loses to him in all three on
+   round 2's, on Easy and on the slider, with 35 to 50 per cent fewer
+   points (the drift build loses Dovane on the slider too, and the full
+   tourer Varsk on Easy); what does it is the held turn and the kick:
+   with them taken out the full fastback and drift build beat Sarrow
+   again (expert-proposal-noheld-s7.json), but the held turn is what
+   keeps a newcomer off the walls. The probes put the cars in SHIP in
+   the page to measure the switch's working.
+   REV: each car's handling revision with the switch (garage/roster.js
+   carRev): 100 and up, so it never meets a roster revision; bump a
+   car's when its numbers here change, so its old ghosts are not raced.
+   CAR: a car's own numbers, only where a measure in game/test/cars2/
+   failed with FIRST's alone; each says what it does and what measured
+   it. */
+export const CARS2 = {
+  SHIP: [],
+  REV: { hatch: 101, tourer: 101, fastback: 101, driftbuild: 101 },
+  CAR: {
+    /* DRIFT_CARVE 0.9 on every paid car (measured, not shipped: SHIP above): the car's own carve (TUNE's), not
+       FIRST's 0.55. FIRST widened the starter's slides because a stranger's
+       slide at 17 to 19 m/s on track 1 carved inside every corner; a paid
+       car slides faster, and with FIRST's carve the strong look-ahead
+       driver, fully upgraded, lost 3 to 20 per cent of his time against
+       every rival and the full fastback, the full drift build and the full
+       tourer lost Dovane, Sarrow and Varsk (game/test/cars2/expert.js,
+       review/cars2/expert-bar-first*.json); with it his time is main's or
+       better against five of six (expert-bar-carve*.json), and the scripted
+       newcomers on the slider still meet fewer walls, are never put back
+       and see fewer camera cuts than without the switch on every career
+       track measured (newcomer.js, newcomer-carve.json) */
+    hatch:      { ASSIST: { DRIFT_CARVE: 0.9 } },
+    tourer:     { ASSIST: { DRIFT_CARVE: 0.9 } },
+    fastback:   { ASSIST: { DRIFT_CARVE: 0.9 } },
+    driftbuild: { ASSIST: { DRIFT_CARVE: 0.9 } },
+  },
+};
+
 /* What the ?tune=1 panel shows: path, label, min, max, step. */
 export const PANEL = [
   ['VEHICLE.ACCEL',          'accel m/s2',        3,   16,  0.5],
