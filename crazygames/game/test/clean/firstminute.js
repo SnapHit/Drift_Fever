@@ -49,8 +49,8 @@ const PAGE = ({ seconds, shoot }) => (async () => {
       const c = inter(box, mid) / (mid.w * mid.h);
       const key = id + ': ' + text.slice(0, 90);
       if (!seen[key]) seen[key] = { id, text: text.slice(0, 200), first: t, last: t, box, cover: c };
-      seen[key].last = t; seen[key].cover = Math.max(seen[key].cover, c);
-      if (/^callout /.test(id)) for (const q of HUDQ) { const h = document.querySelector(q); if (!h || !visible(h)) continue; let hr = h.getBoundingClientRect(); if (q === '#total') { const g = document.createRange(); g.selectNodeContents(h); hr = g.getBoundingClientRect(); } if (inter(box, { x: hr.left, y: hr.top, w: hr.width, h: hr.height }) > 1) (seen[key].over = seen[key].over || {})[q] = 1; }
+      seen[key].last = t; if (c > seen[key].cover) { seen[key].cover = c; seen[key].worstBox = box; }
+      if (/^callout /.test(id)) for (const q of HUDQ) { const h = document.querySelector(q); if (!h || !visible(h)) continue; let hr = h.getBoundingClientRect(); if (q === '#total') { const rs = ['#totalN', '#totalL'].map(z => { const g = document.createRange(); g.selectNodeContents(document.querySelector(z)); return g.getBoundingClientRect(); }).filter(z => z.width); if (!rs.length) continue; const x0 = Math.min(...rs.map(z => z.left)), y0 = Math.min(...rs.map(z => z.top)); hr = { left: x0, top: y0, width: Math.max(...rs.map(z => z.right)) - x0, height: Math.max(...rs.map(z => z.bottom)) - y0 }; } if (inter(box, { x: hr.left, y: hr.top, w: hr.width, h: hr.height }) > 1) (seen[key].over = seen[key].over || {})[q] = [Math.round(hr.left), Math.round(hr.top), Math.round(hr.width), Math.round(hr.height), 'at', box.x, box.y, box.w, box.h]; }
       cover += c; now.push(id);
     }
     timeline.push({ t, cover: Math.round(cover * 1000) / 1000, pieces: now.join(' ') });
@@ -105,7 +105,7 @@ const now = await measure(Q + '&clean=2'), before = await measure(Q + '&clean=1'
 const a = judge(now, 'shipped', true), b = judge(before, 'before', false);
 for (const k of Object.keys(a)) {
   say(a[k].msgs.length === 0 && now[k].errors.length === 0, k + ', as shipped: no message over the middle in ' + SECONDS + ' s (' + (a[k].msgs.map(m => m.id + ' ' + Math.round(m.cover * 100) + '% "' + m.text.slice(0, 40) + '"').join('; ') || 'none') + '); the score\'s pops at most ' + Math.round(a[k].worstPop.cover * 100) + '%' + (a[k].worstPop.text ? ' ("' + a[k].worstPop.text.slice(0, 30) + '")' : ''));
-  say(a[k].calls.length > 0 && a[k].callBad.length === 0 && a[k].stacked <= 1, k + ', as shipped: ' + a[k].calls.length + ' callouts, one at a time (most at once ' + a[k].stacked + '), none over the middle or the HUD (' + (a[k].callBad.map(m => '"' + m.text + '" ' + Math.round(m.cover * 100) + '% ' + Object.keys(m.over || {}).join(' ')).join('; ') || 'none') + ')');
+  say(a[k].calls.length > 0 && a[k].callBad.length === 0 && a[k].stacked <= 1, k + ', as shipped: ' + a[k].calls.length + ' callouts, one at a time (most at once ' + a[k].stacked + '), none over the middle or the HUD (' + (a[k].callBad.map(m => '"' + m.text + '" ' + Math.round(m.cover * 100) + '% ' + JSON.stringify(m.worstBox || null) + ' ' + JSON.stringify(m.over || {})).join('; ') || 'none') + ')');
   say(b[k].msgs.length > 0, 'known answer: ' + k + ' before the clean pass (?clean=1): ' + b[k].msgs.length + ' messages over the middle, up to ' + Math.round(Math.max(0, ...b[k].msgs.map(m => m.cover)) * 100) + '%: ' + (b[k].msgs.length ? 'CAUGHT' : 'MISSED'));
 }
 const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..', 'review', 'clean');

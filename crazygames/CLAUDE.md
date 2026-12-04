@@ -1533,3 +1533,30 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `start/boot.js`, `cars2/rivals.js`, `cars2/ghosts.js`, rerun against
   ca04442). Running in its own session: `briefs/HELD-TURN.md`, a held
   turn that keeps newcomers off walls and costs a good driver nothing.
+- 4 December 2026, night, after the author played on his phone on its
+  side and found messages over most of the middle of the screen inside
+  30 seconds: **the clean first minute is the default** (`src/newplay.js`
+  `CLEAN`; `?clean=1` is the game before it), by his word: "the new
+  player should be dropped into a completely clean and intuitive driving
+  experience". Measured from an empty save with a scripted thumb for 60 s
+  at four sizes (`game/test/clean/firstminute.js`): before, 11 to 13
+  messages covered up to all of the middle (the loan's tip, GO, steer,
+  slide and brake prompts, the chain's explanation, SKIP, and score
+  callouts stacking down the road); now none. On touch no prompts on a
+  first run of anything (GO, the slider and BRAKE say what they do; BRAKE
+  finds its reverse by use); **a keyboard or a gamepad still gets its key
+  prompts**, the reviewer's call, as nothing on screen shows which key
+  slides and CrazyGames asks for the controls in play; HOW TO PLAY still
+  runs them. No park tip. One callout at a time, small, under the score
+  (under the park's readout on a desktop, under the points pill in a
+  race, at the bottom between the slider and pedals on a phone on its
+  side); a banked or lost chain is shown by its flight or its break and
+  not also said, and a park level by its readout and not also called.
+  **The stunt park always drives the loaned drift build**, from the menu
+  too, never the starter. **A save that has only driven the park lands in
+  the park again** (`parkOnly` in `loop/save.js`); it had opened on the
+  title once the park had been seen, which is what the author met on a
+  second load in a private tab (a private tab keeps its storage until the
+  last private tab closes). `game/test/clean/return.js` measures both
+  (known answer: `?clean=1` lands on the title and drives the starter).
+  **The probes' harness asks for `clean=1`** unless a probe names it.

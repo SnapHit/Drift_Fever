@@ -83,6 +83,7 @@
   body.clean .callout { font-size: clamp(14px, 2.2vw, 18px); letter-spacing: 0.08em; }
   @media (orientation: landscape) { body.clean #hud.battle #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 100px); } }
   @media (orientation: portrait) { body.clean #hud.battle #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 134px); } }
+  @media (orientation: landscape) and (min-height: 501px) { body.clean #hud.inpark #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 112px); } }   /* under the park's readout */
   @media (orientation: landscape) and (max-height: 500px) { body.clean #hud #callouts { top: auto; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 14px); } }
   @keyframes rise { 0% { opacity: 0; transform: translateY(12px) scale(0.9); } 15% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px); } }
   #readout { position: absolute; right: max(12px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; opacity: 0.85; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
