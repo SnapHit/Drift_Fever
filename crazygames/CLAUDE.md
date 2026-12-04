@@ -51,10 +51,12 @@ DESIGN.md gives, from briefs in `briefs/`.
   live site and nowhere else. The reviewer checks it first (its report,
   its known answers, and `park/same.js`, `look/switch.js`,
   `controls/easy.js` and `start/boot.js` without its switch), then merges
-  and pushes. Anything he has not made the default sits behind a switch
-  that only the address reaches, and the reply gives him that address,
-  so a player who does not ask never meets it. A default changes only on
-  his word.
+  and pushes. **Since 5 December 2026, by his word, there are no new
+  switches: a merged build is the default on driftfever.com**, and he
+  tests it there ("I don't want you to build on subfolders anymore").
+  The old states that already have a switch keep it (`?look=1`,
+  `?first=1`, `?park=1`, `?cars=1`, `?clean=1` and the rest), for the
+  probes and for comparison.
 - `tools/build-site.js` copies everything under `game/` into `dist/`
   except `test/` folders, `*.test.js` and folders holding a `.noship`
   file; `game/later/` does not count towards the initial download.
@@ -1578,3 +1580,15 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `SHIP` empty. **The reviewer kept all four in `SHIP`** at the merge,
   under the rule above; only `?cars=2` reaches them. The kind wall's
   spins and the camera are outside that brief and not yet briefed.
+- 5 December 2026, by the author's word ("merge the changes to main so
+  your latest updates become the default"): **every car on round 2's
+  handling, with the held turn, is the default** (`src/cars2.js`;
+  `?cars=1` is every car as before, to the bit; `?cars=2` still means
+  on), and no new work goes behind a switch (the rule above).
+  `game/test/cars2/shipped.js` opens a stranger's address: all four paid
+  cars on round 2's handling at revision 102 (known answer: `?cars=1`
+  reads revision 2 and off, caught). A paid car's ghosts recorded on the
+  old handling stay in the save and are no longer raced; the next run
+  worth keeping records a new one. The probes' harness already asked
+  for `cars=1`. Not changed by it: the starter, the park's loan, Pro,
+  every rival.

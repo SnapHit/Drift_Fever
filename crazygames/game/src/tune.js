@@ -409,7 +409,8 @@ export const NEWPLAY = {
    is stopped: it keeps main's handling, switch or not (physics/profile.js
    cars2Car, garage/roster.js carRev). ALL FOUR, by the author's word
    (4 December 2026) that every build is merged and reviewed on the live
-   site: only ?cars=2 reaches them, so nobody drives them unasked. The
+   site, and the default since 5 December 2026 by his word (src/cars2.js;
+   ?cars=1 for every car as before). The
    held turn's session left it empty, as its measures support
    (briefs/HELD-TURN.md, review/held/REPORT.md). The first attempt (crazygames-all-cars) stopped every car: the
    strong look-ahead driver lost Sarrow in the hatch, the full fastback
