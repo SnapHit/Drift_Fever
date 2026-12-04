@@ -1841,6 +1841,955 @@
      }
     }
    }
+  },
+  "r3": {
+   "rival": "Varsk",
+   "track": 8,
+   "laps": 3,
+   "his": {
+    "points": 6001,
+    "seconds": 93.73,
+    "hash": "76.34375060977395,0.46215256141234196,-3.0637688611694105,0.44234430369634764,25.39827946472119,-0.2500520228995478,0.007123148709541048,8.958703542239137,0,0,0,14.738255536441434,8.16555678712832|11247,0,0|6581,11247"
+   },
+   "cars": {
+    "fastback full": {
+     "old": {
+      "best": {
+       "name": "near near near random 3 2 6 7",
+       "total": 9171,
+       "rival": 6001,
+       "seconds": 77.5,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 3170,
+       "wallHits": 6,
+       "hard": 5,
+       "respawns": 0,
+       "parts": {
+        "drift": 4516,
+        "clean": 306,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 0,
+        "clear": 1909
+       }
+      },
+      "most": {
+       "name": "near near near random 3 2 6 7",
+       "total": 9171,
+       "rival": 6001,
+       "seconds": 77.5,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 3170,
+       "wallHits": 6,
+       "hard": 5,
+       "respawns": 0,
+       "parts": {
+        "drift": 4516,
+        "clean": 306,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 0,
+        "clear": 1909
+       }
+      },
+      "fastest": {
+       "name": "near near near near random 3 2 6 7 15",
+       "total": 8513,
+       "rival": 6001,
+       "seconds": 77.48,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 2512,
+       "wallHits": 2,
+       "hard": 1,
+       "respawns": 0,
+       "parts": {
+        "drift": 3790,
+        "clean": 374,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 0,
+        "clear": 1909
+       }
+      },
+      "clean": 35,
+      "tried": 36,
+      "bestDrive": {
+       "SLIDE_GAIN": 1.376,
+       "PROGRESS": 57,
+       "KEEP": 22,
+       "ANGLE_CAP": 54.814,
+       "EDGE_SAFE": 2.388,
+       "EDGE_COST": 1382,
+       "ENTRY": 23.294,
+       "VMAX": 29.263,
+       "CHAIN_KEEP": 3960,
+       "CHAIN_MARGIN": 0.178,
+       "AY_MAX": 6.835,
+       "OUTSIDE": 0.293,
+       "SETUP": 44.432,
+       "WINDOW_PRE": 19.723,
+       "WINDOW_POST": -1.108,
+       "LINK": 10.931,
+       "HB_TIME": 0.151,
+       "HB_OVER": 5.92,
+       "HB_STEER": 0.125
+      },
+      "rows": [
+       {
+        "name": "default",
+        "total": 6322,
+        "seconds": 85.44,
+        "won": true,
+        "margin": 321,
+        "ok": true,
+        "wall": 17,
+        "respawns": 0
+       },
+       {
+        "name": "slide",
+        "total": 1850,
+        "seconds": 101.75,
+        "won": false,
+        "margin": -6057,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "mixed",
+        "total": 8059,
+        "seconds": 87.74,
+        "won": true,
+        "margin": 2058,
+        "ok": true,
+        "wall": 8,
+        "respawns": 0
+       },
+       {
+        "name": "grip",
+        "total": 5513,
+        "seconds": 87.44,
+        "won": false,
+        "margin": -488,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "random 0",
+        "total": 2091,
+        "seconds": 99.16,
+        "won": false,
+        "margin": -5816,
+        "ok": true,
+        "wall": 31,
+        "respawns": 0
+       },
+       {
+        "name": "random 1",
+        "total": 4077,
+        "seconds": 99.05,
+        "won": false,
+        "margin": -3830,
+        "ok": true,
+        "wall": 20,
+        "respawns": 0
+       },
+       {
+        "name": "random 2",
+        "total": 3903,
+        "seconds": 90.99,
+        "won": false,
+        "margin": -2733,
+        "ok": false,
+        "wall": 22,
+        "respawns": 1
+       },
+       {
+        "name": "random 3",
+        "total": 8118,
+        "seconds": 79.12,
+        "won": true,
+        "margin": 2117,
+        "ok": true,
+        "wall": 8,
+        "respawns": 0
+       },
+       {
+        "name": "random 4",
+        "total": 1520,
+        "seconds": 103.9,
+        "won": false,
+        "margin": -6514,
+        "ok": true,
+        "wall": 29,
+        "respawns": 0
+       },
+       {
+        "name": "random 5",
+        "total": 5755,
+        "seconds": 93.2,
+        "won": false,
+        "margin": -246,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "random 6",
+        "total": 7055,
+        "seconds": 80.74,
+        "won": true,
+        "margin": 1054,
+        "ok": true,
+        "wall": 16,
+        "respawns": 0
+       },
+       {
+        "name": "random 7",
+        "total": 3513,
+        "seconds": 94.73,
+        "won": false,
+        "margin": -4521,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "random 8",
+        "total": 6210,
+        "seconds": 88.92,
+        "won": true,
+        "margin": 209,
+        "ok": true,
+        "wall": 25,
+        "respawns": 0
+       },
+       {
+        "name": "random 9",
+        "total": 2480,
+        "seconds": 99.53,
+        "won": false,
+        "margin": -5554,
+        "ok": true,
+        "wall": 22,
+        "respawns": 0
+       },
+       {
+        "name": "random 10",
+        "total": 1307,
+        "seconds": 103.53,
+        "won": false,
+        "margin": -6473,
+        "ok": true,
+        "wall": 23,
+        "respawns": 0
+       },
+       {
+        "name": "random 11",
+        "total": 5144,
+        "seconds": 103.64,
+        "won": false,
+        "margin": -2763,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "random 12",
+        "total": 5854,
+        "seconds": 82.7,
+        "won": false,
+        "margin": -147,
+        "ok": true,
+        "wall": 22,
+        "respawns": 0
+       },
+       {
+        "name": "random 13",
+        "total": 3501,
+        "seconds": 99.41,
+        "won": false,
+        "margin": -4406,
+        "ok": true,
+        "wall": 14,
+        "respawns": 0
+       },
+       {
+        "name": "random 14",
+        "total": 1971,
+        "seconds": 103.38,
+        "won": false,
+        "margin": -5936,
+        "ok": true,
+        "wall": 21,
+        "respawns": 0
+       },
+       {
+        "name": "random 15",
+        "total": 1645,
+        "seconds": 105.43,
+        "won": false,
+        "margin": -6389,
+        "ok": true,
+        "wall": 21,
+        "respawns": 0
+       },
+       {
+        "name": "near random 3 0",
+        "total": 6755,
+        "seconds": 84.88,
+        "won": true,
+        "margin": 754,
+        "ok": true,
+        "wall": 16,
+        "respawns": 0
+       },
+       {
+        "name": "near random 3 1",
+        "total": 7116,
+        "seconds": 82.6,
+        "won": true,
+        "margin": 1115,
+        "ok": true,
+        "wall": 16,
+        "respawns": 0
+       },
+       {
+        "name": "near random 3 2",
+        "total": 8252,
+        "seconds": 79.92,
+        "won": true,
+        "margin": 2251,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "near near random 3 2 3",
+        "total": 6658,
+        "seconds": 86.24,
+        "won": true,
+        "margin": 657,
+        "ok": true,
+        "wall": 15,
+        "respawns": 0
+       },
+       {
+        "name": "near near random 3 2 4",
+        "total": 6592,
+        "seconds": 82.28,
+        "won": true,
+        "margin": 591,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "near near random 3 2 5",
+        "total": 7735,
+        "seconds": 77.76,
+        "won": true,
+        "margin": 1734,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "near near random 3 2 6",
+        "total": 8305,
+        "seconds": 79.9,
+        "won": true,
+        "margin": 2304,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "near near near random 3 2 6 7",
+        "total": 9171,
+        "seconds": 77.5,
+        "won": true,
+        "margin": 3170,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "near near near near random 3 2 6 7 8",
+        "total": 5480,
+        "seconds": 83.48,
+        "won": false,
+        "margin": -521,
+        "ok": true,
+        "wall": 20,
+        "respawns": 0
+       },
+       {
+        "name": "near near near near random 3 2 6 7 9",
+        "total": 7836,
+        "seconds": 78.3,
+        "won": true,
+        "margin": 1835,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "near near near near random 3 2 6 7 10",
+        "total": 6656,
+        "seconds": 81.93,
+        "won": true,
+        "margin": 655,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "near near near near random 3 2 6 7 11",
+        "total": 6289,
+        "seconds": 81.49,
+        "won": true,
+        "margin": 288,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "near near near near random 3 2 6 7 12",
+        "total": 5586,
+        "seconds": 85.63,
+        "won": false,
+        "margin": -415,
+        "ok": true,
+        "wall": 17,
+        "respawns": 0
+       },
+       {
+        "name": "near near near near random 3 2 6 7 13",
+        "total": 8209,
+        "seconds": 81.52,
+        "won": true,
+        "margin": 2208,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "near near near near random 3 2 6 7 14",
+        "total": 7418,
+        "seconds": 82.4,
+        "won": true,
+        "margin": 1417,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "near near near near random 3 2 6 7 15",
+        "total": 8513,
+        "seconds": 77.48,
+        "won": true,
+        "margin": 2512,
+        "ok": true,
+        "wall": 2,
+        "respawns": 0
+       }
+      ]
+     },
+     "new": {
+      "best": {
+       "name": "random 10",
+       "total": 12175,
+       "rival": 6001,
+       "seconds": 85.08,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 6174,
+       "wallHits": 0,
+       "hard": 0,
+       "respawns": 0,
+       "parts": {
+        "drift": 7970,
+        "clean": 374,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 16,
+        "clear": 1375
+       }
+      },
+      "most": {
+       "name": "random 10",
+       "total": 12175,
+       "rival": 6001,
+       "seconds": 85.08,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 6174,
+       "wallHits": 0,
+       "hard": 0,
+       "respawns": 0,
+       "parts": {
+        "drift": 7970,
+        "clean": 374,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 16,
+        "clear": 1375
+       }
+      },
+      "fastest": {
+       "name": "near random 10 1",
+       "total": 10284,
+       "rival": 6001,
+       "seconds": 81.88,
+       "rivalSeconds": 93.73,
+       "won": true,
+       "margin": 4283,
+       "wallHits": 4,
+       "hard": 1,
+       "respawns": 0,
+       "parts": {
+        "drift": 5584,
+        "clean": 340,
+        "pace": 407,
+        "leads": 1397,
+        "line": 636,
+        "close": 34,
+        "clear": 1886
+       }
+      },
+      "clean": 36,
+      "tried": 36,
+      "bestDrive": {
+       "SLIDE_GAIN": 0.194,
+       "PROGRESS": 15,
+       "KEEP": 295,
+       "ANGLE_CAP": 28.059,
+       "EDGE_SAFE": 2.759,
+       "EDGE_COST": 2840,
+       "ENTRY": 28.719,
+       "VMAX": 32.006,
+       "CHAIN_KEEP": 3380,
+       "CHAIN_MARGIN": 0.177,
+       "AY_MAX": 6.971,
+       "OUTSIDE": 0.659,
+       "SETUP": 17.773,
+       "WINDOW_PRE": 1.507,
+       "WINDOW_POST": -7.605,
+       "LINK": 37.844,
+       "HB_TIME": 0.39,
+       "HB_OVER": 3.526,
+       "HB_STEER": 0.168
+      },
+      "rows": [
+       {
+        "name": "default",
+        "total": 4774,
+        "seconds": 88.18,
+        "won": false,
+        "margin": -1354,
+        "ok": true,
+        "wall": 15,
+        "respawns": 0
+       },
+       {
+        "name": "slide",
+        "total": 2464,
+        "seconds": 100.83,
+        "won": false,
+        "margin": -5570,
+        "ok": true,
+        "wall": 1,
+        "respawns": 0
+       },
+       {
+        "name": "mixed",
+        "total": 7583,
+        "seconds": 88.23,
+        "won": true,
+        "margin": 1582,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "grip",
+        "total": 2984,
+        "seconds": 93.26,
+        "won": false,
+        "margin": -3906,
+        "ok": true,
+        "wall": 21,
+        "respawns": 0
+       },
+       {
+        "name": "random 0",
+        "total": 4901,
+        "seconds": 91.6,
+        "won": false,
+        "margin": -1608,
+        "ok": true,
+        "wall": 10,
+        "respawns": 0
+       },
+       {
+        "name": "random 1",
+        "total": 5972,
+        "seconds": 85.39,
+        "won": false,
+        "margin": -29,
+        "ok": true,
+        "wall": 11,
+        "respawns": 0
+       },
+       {
+        "name": "random 2",
+        "total": 3259,
+        "seconds": 93.58,
+        "won": false,
+        "margin": -3758,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "random 3",
+        "total": 5357,
+        "seconds": 86.78,
+        "won": false,
+        "margin": -644,
+        "ok": true,
+        "wall": 20,
+        "respawns": 0
+       },
+       {
+        "name": "random 4",
+        "total": 7308,
+        "seconds": 84.73,
+        "won": true,
+        "margin": 1307,
+        "ok": true,
+        "wall": 5,
+        "respawns": 0
+       },
+       {
+        "name": "random 5",
+        "total": 5845,
+        "seconds": 88.56,
+        "won": false,
+        "margin": -156,
+        "ok": true,
+        "wall": 15,
+        "respawns": 0
+       },
+       {
+        "name": "random 6",
+        "total": 1557,
+        "seconds": 97.68,
+        "won": false,
+        "margin": -6350,
+        "ok": true,
+        "wall": 30,
+        "respawns": 0
+       },
+       {
+        "name": "random 7",
+        "total": 7494,
+        "seconds": 87.45,
+        "won": true,
+        "margin": 1493,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "random 8",
+        "total": 5501,
+        "seconds": 93.09,
+        "won": false,
+        "margin": -500,
+        "ok": true,
+        "wall": 11,
+        "respawns": 0
+       },
+       {
+        "name": "random 9",
+        "total": 4412,
+        "seconds": 93.85,
+        "won": false,
+        "margin": -2987,
+        "ok": true,
+        "wall": 16,
+        "respawns": 0
+       },
+       {
+        "name": "random 10",
+        "total": 12175,
+        "seconds": 85.08,
+        "won": true,
+        "margin": 6174,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "random 11",
+        "total": 3512,
+        "seconds": 95.62,
+        "won": false,
+        "margin": -4522,
+        "ok": true,
+        "wall": 1,
+        "respawns": 0
+       },
+       {
+        "name": "random 12",
+        "total": 4552,
+        "seconds": 91.88,
+        "won": false,
+        "margin": -2465,
+        "ok": true,
+        "wall": 8,
+        "respawns": 0
+       },
+       {
+        "name": "random 13",
+        "total": 4746,
+        "seconds": 91.81,
+        "won": false,
+        "margin": -1382,
+        "ok": true,
+        "wall": 9,
+        "respawns": 0
+       },
+       {
+        "name": "random 14",
+        "total": 10304,
+        "seconds": 82.87,
+        "won": true,
+        "margin": 4303,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "random 15",
+        "total": 7799,
+        "seconds": 87.08,
+        "won": true,
+        "margin": 1798,
+        "ok": true,
+        "wall": 13,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 0",
+        "total": 7664,
+        "seconds": 86.56,
+        "won": true,
+        "margin": 1663,
+        "ok": true,
+        "wall": 5,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 1",
+        "total": 10284,
+        "seconds": 81.88,
+        "won": true,
+        "margin": 4283,
+        "ok": true,
+        "wall": 4,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 2",
+        "total": 6663,
+        "seconds": 88.75,
+        "won": true,
+        "margin": 662,
+        "ok": true,
+        "wall": 12,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 3",
+        "total": 2332,
+        "seconds": 94.66,
+        "won": false,
+        "margin": -5702,
+        "ok": true,
+        "wall": 7,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 4",
+        "total": 9500,
+        "seconds": 84.98,
+        "won": true,
+        "margin": 3499,
+        "ok": true,
+        "wall": 2,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 5",
+        "total": 9984,
+        "seconds": 85.53,
+        "won": true,
+        "margin": 3983,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 6",
+        "total": 7445,
+        "seconds": 87.04,
+        "won": true,
+        "margin": 936,
+        "ok": true,
+        "wall": 8,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 7",
+        "total": 9300,
+        "seconds": 85.03,
+        "won": true,
+        "margin": 3172,
+        "ok": true,
+        "wall": 4,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 8",
+        "total": 11061,
+        "seconds": 84.8,
+        "won": true,
+        "margin": 5060,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 9",
+        "total": 7644,
+        "seconds": 88.31,
+        "won": true,
+        "margin": 1643,
+        "ok": true,
+        "wall": 7,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 10",
+        "total": 6635,
+        "seconds": 89.35,
+        "won": true,
+        "margin": 507,
+        "ok": true,
+        "wall": 8,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 11",
+        "total": 7905,
+        "seconds": 89.13,
+        "won": true,
+        "margin": 1904,
+        "ok": true,
+        "wall": 5,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 12",
+        "total": 10856,
+        "seconds": 82.28,
+        "won": true,
+        "margin": 4855,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 13",
+        "total": 10743,
+        "seconds": 84.06,
+        "won": true,
+        "margin": 4742,
+        "ok": true,
+        "wall": 0,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 14",
+        "total": 8491,
+        "seconds": 87.83,
+        "won": true,
+        "margin": 2490,
+        "ok": true,
+        "wall": 6,
+        "respawns": 0
+       },
+       {
+        "name": "near random 10 15",
+        "total": 8865,
+        "seconds": 83.79,
+        "won": true,
+        "margin": 2864,
+        "ok": true,
+        "wall": 2,
+        "respawns": 0
+       }
+      ]
+     }
+    }
+   }
   }
- }
+ },
+ "verdicts": [
+  {
+   "rival": "r1",
+   "car": "fastback full",
+   "handling": "new",
+   "barCar": true,
+   "flip": false,
+   "points": 20.8,
+   "time": -10,
+   "noClean": false,
+   "pass": true
+  },
+  {
+   "rival": "r2",
+   "car": "fastback full",
+   "handling": "new",
+   "barCar": true,
+   "flip": false,
+   "points": 28.9,
+   "time": -8,
+   "noClean": false,
+   "pass": true
+  },
+  {
+   "rival": "r3",
+   "car": "fastback full",
+   "handling": "new",
+   "barCar": true,
+   "flip": false,
+   "points": 32.8,
+   "time": 5.7,
+   "noClean": false,
+   "pass": false
+  }
+ ]
 }
