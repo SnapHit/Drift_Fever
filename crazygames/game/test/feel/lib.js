@@ -53,7 +53,9 @@ export async function openPage(env, viewport, query, opts) {
     /* the park twice the size and the faster loan, the default since 30 November 2026 (park/layout.js): asked off unless a probe names it, as the park's lines, hands and bars were made in main's park */
     + (/(^|&)park=/.test(query || '') ? '' : '&park=1')
     /* every car on round 2's handling (briefs/ALL-CARS.md, src/cars2.js): asked off unless a probe names it, as every earlier switch was */
-    + (/(^|&)cars=/.test(query || '') ? '' : '&cars=1');
+    + (/(^|&)cars=/.test(query || '') ? '' : '&cars=1')
+    /* the clean first minute (src/newplay.js CLEAN, the default since 4 December 2026): asked off unless a probe names it, as the probes' prompts, park tips and the menu's park car predate it */
+    + (/(^|&)clean=/.test(query || '') ? '' : '&clean=1');
   await page.goto(env.url + '?' + q, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.__ready === true || (document.getElementById('fail') && !document.getElementById('fail').hidden), null, { timeout: 120000 });
   const failed = await page.evaluate(() => { const f = document.getElementById('fail'); return f && !f.hidden ? f.textContent : null; });

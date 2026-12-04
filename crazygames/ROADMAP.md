@@ -123,6 +123,11 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **The clean first minute is the default** since 4 December, by his
+  word after playing on his phone on its side: no prompts or tips on
+  touch, one small callout at a time out of the road, the stunt park
+  always in the loaned drift build, and a save that has only driven the
+  park lands back in it. `?clean=1` for before.
 - **The new player round is the default** since 30 November, by his
   word after playing it ("definitely the way forward"): a first visit
   lands in the stunt park in the loaned drift build, the corner map is

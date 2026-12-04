@@ -85,10 +85,11 @@ purchases, no accounts.
   driftfever.com does not.
 - Hides its own full screen button inside their frame (they forbid a
   custom one and provide theirs).
-- A new player lands on the title, where the main button (CAREER,
-  start here) is one click from a run of the first track. Their
-  gameplay page asks for gameplay at once or one click at most. The
-  controls are prompted during that first run and can be skipped.
+- A new player lands driving in the stunt park, no click (their
+  gameplay page asks for gameplay at once or one click at most). On
+  touch the controls are labelled on screen (the slider, GO, BRAKE)
+  and nothing else is said; on a keyboard or a gamepad the keys are
+  prompted during the first run and can be skipped.
 
 ## Checked against their requirements
 

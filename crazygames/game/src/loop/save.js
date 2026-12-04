@@ -67,6 +67,14 @@ export function untouched(state) {
     && UPGRADE_STATS.every(k => !(c.up && c.up[k])) && KINDS.every(k => !(c.own && c.own[k] && c.own[k].length) && c[k] === STANDARD[k]);
 }
 
+/* Has this save only ever driven the stunt park (newplay.js CLEAN, 4
+   December 2026): untouched but for the park's levels, its coins, the
+   park seen and the prompts: no run finished, no rival raced, no Lab
+   code, no mission, no ghost, and the garage as it came. Reads only. */
+export function parkOnly(state) {
+  return untouched(Object.assign({}, state, { coins: 0, onboarded: false, park: { won: {}, seen: false } }));
+}
+
 const isNum = v => typeof v === 'number' && isFinite(v);
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const carIds = new Set(ROSTER.map(c => c.id));
