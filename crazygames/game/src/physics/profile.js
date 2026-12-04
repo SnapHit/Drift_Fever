@@ -24,7 +24,7 @@ export const PADS = Object.freeze({ controls: 'pads' });
 /* A set of numbers layered over a handling pair (or TUNE itself for
    null): VEHICLE and ASSIST set a number, SCALE multiplies the pair's
    own. A Pro variant is layered so, and the first minute's starter. */
-function layer(base, X) {
+export function layer(base, X) {
   const bv = base ? base.VEHICLE : TUNE.VEHICLE, ba = base ? base.ASSIST : TUNE.ASSIST;
   const V = Object.assign(Object.create(bv), X.VEHICLE || {}), A = Object.assign(Object.create(ba), X.ASSIST || {});
   for (const k of Object.keys(X.SCALE || {})) {

@@ -1,0 +1,586 @@
+{
+ "WALLS": {
+  "SPEED": 25,
+  "ANGLES": [
+   15,
+   35,
+   70
+  ],
+  "AFTER": 0.5,
+  "LIMIT": 4,
+  "TRACK": 0,
+  "AT": 0.45
+ },
+ "along": 20,
+ "cars": {
+  "starter": {
+   "old": [
+    {
+     "angle": 15,
+     "met": 30.5,
+     "kept": 0.73,
+     "nose": 1.5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 27.5,
+     "kept": 0.52,
+     "nose": 5.2,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.4,
+     "kept": 0.57,
+     "nose": -38.5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ],
+   "new": [
+    {
+     "angle": 15,
+     "met": 30.5,
+     "kept": 0.73,
+     "nose": 1.5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 27.5,
+     "kept": 0.52,
+     "nose": 5.2,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.4,
+     "kept": 0.57,
+     "nose": -38.5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ]
+  },
+  "hatch": {
+   "old": [
+    {
+     "angle": 15,
+     "met": 31,
+     "kept": 0.77,
+     "nose": 0.7,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 27.8,
+     "kept": 0.55,
+     "nose": 2.8,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.7,
+     "kept": 0,
+     "nose": 81.8,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ],
+   "new": [
+    {
+     "angle": 15,
+     "met": 31,
+     "kept": 0.74,
+     "nose": 1.3,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 27.8,
+     "kept": 0.47,
+     "nose": 6.4,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.7,
+     "kept": 0.59,
+     "nose": -35.5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ]
+  },
+  "hatch full": {
+   "old": [
+    {
+     "angle": 15,
+     "met": 32.5,
+     "kept": 0.8,
+     "nose": 0.6,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 28.6,
+     "kept": 0.58,
+     "nose": 2.5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 27.2,
+     "kept": 0,
+     "nose": 79.7,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ],
+   "new": [
+    {
+     "angle": 15,
+     "met": 32.5,
+     "kept": 0.76,
+     "nose": 1.4,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 28.6,
+     "kept": 0.49,
+     "nose": 6.1,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 27.2,
+     "kept": 0.6,
+     "nose": -35.6,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ]
+  },
+  "tourer": {
+   "old": [
+    {
+     "angle": 15,
+     "met": 30.6,
+     "kept": 0.76,
+     "nose": 0.8,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 27.5,
+     "kept": 0.6,
+     "nose": 1.1,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.4,
+     "kept": 0,
+     "nose": 74.6,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ],
+   "new": [
+    {
+     "angle": 15,
+     "met": 30.6,
+     "kept": 0.73,
+     "nose": 1.5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 27.5,
+     "kept": 0.64,
+     "nose": -15.9,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.4,
+     "kept": 0.58,
+     "nose": -38,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ]
+  },
+  "tourer full": {
+   "old": [
+    {
+     "angle": 15,
+     "met": 32,
+     "kept": 0.79,
+     "nose": 0.8,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 28.2,
+     "kept": 0.59,
+     "nose": 3.3,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.8,
+     "kept": 0,
+     "nose": 74.3,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ],
+   "new": [
+    {
+     "angle": 15,
+     "met": 32,
+     "kept": 0.75,
+     "nose": 1.5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 28.2,
+     "kept": 0.7,
+     "nose": 0,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.8,
+     "kept": 0.58,
+     "nose": -40.5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ]
+  },
+  "fastback": {
+   "old": [
+    {
+     "angle": 15,
+     "met": 31.8,
+     "kept": 0.79,
+     "nose": 0.7,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 28.1,
+     "kept": 0.58,
+     "nose": 3.5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.8,
+     "kept": 0,
+     "nose": 77,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ],
+   "new": [
+    {
+     "angle": 15,
+     "met": 31.8,
+     "kept": 0.76,
+     "nose": 1.4,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 28.1,
+     "kept": 0.55,
+     "nose": 5,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.8,
+     "kept": 0.58,
+     "nose": -37.4,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ]
+  },
+  "fastback full": {
+   "old": [
+    {
+     "angle": 15,
+     "met": 33.3,
+     "kept": 0.82,
+     "nose": 0.7,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 28.8,
+     "kept": 0.62,
+     "nose": 3.3,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 27.3,
+     "kept": 0,
+     "nose": 76.3,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ],
+   "new": [
+    {
+     "angle": 15,
+     "met": 33.3,
+     "kept": 0.78,
+     "nose": 1.4,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 28.8,
+     "kept": 0.77,
+     "nose": -5.2,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 27.3,
+     "kept": 0.58,
+     "nose": -39.3,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ]
+  },
+  "driftbuild": {
+   "old": [
+    {
+     "angle": 15,
+     "met": 31.2,
+     "kept": 0.78,
+     "nose": 0.7,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 27.9,
+     "kept": 0.56,
+     "nose": 3.6,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.7,
+     "kept": 0,
+     "nose": 79.8,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ],
+   "new": [
+    {
+     "angle": 15,
+     "met": 31.2,
+     "kept": 0.74,
+     "nose": 1.4,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 27.9,
+     "kept": 0.52,
+     "nose": 5.4,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 26.7,
+     "kept": 0.58,
+     "nose": -36.9,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ]
+  },
+  "driftbuild full": {
+   "old": [
+    {
+     "angle": 15,
+     "met": 32.6,
+     "kept": 0.81,
+     "nose": 0.7,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 28.6,
+     "kept": 0.59,
+     "nose": 3.2,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 27.1,
+     "kept": 0,
+     "nose": 78.4,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ],
+   "new": [
+    {
+     "angle": 15,
+     "met": 32.6,
+     "kept": 0.77,
+     "nose": 1.3,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 35,
+     "met": 28.6,
+     "kept": 0.54,
+     "nose": 5.3,
+     "hard": true,
+     "put": false,
+     "touched": true
+    },
+    {
+     "angle": 70,
+     "met": 27.1,
+     "kept": 0.59,
+     "nose": -37.2,
+     "hard": true,
+     "put": false,
+     "touched": true
+    }
+   ]
+  }
+ },
+ "known": [
+  {
+   "angle": 15,
+   "met": 30.5,
+   "kept": 0.76,
+   "nose": 0.7,
+   "hard": true,
+   "put": false,
+   "touched": true
+  },
+  {
+   "angle": 35,
+   "met": 27.5,
+   "kept": 0.54,
+   "nose": 3.7,
+   "hard": true,
+   "put": false,
+   "touched": true
+  },
+  {
+   "angle": 70,
+   "met": 26.4,
+   "kept": 0,
+   "nose": 76.8,
+   "hard": true,
+   "put": false,
+   "touched": true
+  }
+ ]
+}
