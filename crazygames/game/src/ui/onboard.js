@@ -16,6 +16,7 @@
 import { LOOP, PROFILES, FIRST } from '../tune.js';
 import { keyLabel } from '../input/layout.js';
 import { FIRST_ON } from '../first.js';
+import { autoGoStored } from '../input/pads.js';
 
 const KEYS = {
   steer: '<span class="keys"><kbd>&#9664;</kbd><kbd>&#9654;</kbd><i>or</i><kbd data-code="KeyA">A</kbd><kbd data-code="KeyD">D</kbd></span>',
@@ -107,7 +108,10 @@ export function createOnboarding(root, onSkip) {
   function show(step) {
     st.step = step; st.stepT = 0; st.steerT = 0; st.hbT = 0; st.shown.push(step);
     const touch = st.source === 'touch', pad = st.source === 'pad';
-    if (st.mode === 'pads' && (touch || step === 'go')) { setPrompt('<b>' + PADS_TEXT[step] + '</b><span class="arrow ' + PADS_AT[step][1] + '">&#9660;</span>', PADS_AT[step][0]); return; }
+    if (st.mode === 'pads' && (touch || step === 'go')) {
+      const auto = step === 'go' && autoGoStored(), at = PADS_AT[auto ? 'steer' : step];   // with STEERING DRIVES on (input/pads.js), the slider is the way to go
+      setPrompt('<b>' + (auto ? 'Thumb on the slider to drive' : PADS_TEXT[step]) + '</b><span class="arrow ' + at[1] + '">&#9660;</span>', at[0]); return;
+    }
     if (st.mode === 'pro' && !(touch && TEXT[step])) {
       /* Pro's words (a Pro run gone over to touch keeps them for drive and hold, which touch does not have) */
       const text = lettered(PRO_TEXT[step][pad ? 'pad' : 'keys']);

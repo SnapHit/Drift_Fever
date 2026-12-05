@@ -77,6 +77,7 @@ export function createScreens(root, onAction) {
         ${info.sound ? `<button type="button" class="fsbtn" data-action="sound">${soundIcon(info.sound === 'off')}<span>SOUND ${info.sound === 'on' ? 'ON' : 'OFF'}</span></button>` : ''}
         ${info.sound ? `<button type="button" class="fsbtn" data-action="music"><span>&#9835;</span><span>MUSIC ${info.music === 'on' ? 'ON' : 'OFF'}</span></button>` : ''}
         <button type="button" class="fsbtn" data-action="onboard"><span>?</span><span>HOW TO PLAY</span></button>
+        ${info.autoGo ? `<button type="button" class="fsbtn" data-action="autogo"><span>&#9650;</span><span>AUTO GO ${info.autoGo === 'on' ? 'ON' : 'OFF'}</span></button>` : ''}
         ${info.controls && info.controls.source !== 'touch' ? `<button type="button" class="fsbtn" data-action="controls"><span>CONTROLS ${info.controls.pro ? 'PRO' : 'EASY'}</span></button>` : ''}
       </div>
       <p class="hint">${hintLine(info.controls)}</p>`);

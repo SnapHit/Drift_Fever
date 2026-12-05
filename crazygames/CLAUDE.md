@@ -1840,3 +1840,33 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `game/test/start/reset.js` (known answer: under automation without it
   nothing goes); `start/boot.js`, `clean/return.js`, `park/same.js`
   rerun.
+- 6 December 2026, **steering drives**, from the first outside player's
+  feedback (an experienced gamer, through the author: "for mobile play,
+  go, brake, and steering is an uncomfortable grip ... sometimes you need
+  to brake and hit go at the same time while steering ... steering having
+  the accelerator built in. By default. And an option to toggle that off
+  for people who use a different grip"), the author's go-ahead. On the
+  slider and pedals a thumb on the slider, centred or not, holds the
+  throttle as GO does (`PADS.AUTO_GO` in `input/pads.js`; GO lights,
+  `.go.auto`), so the right thumb is free for BRAKE: steer and BRAKE
+  slides with the throttle on, BRAKE with the slider centred slows the
+  car (41 to 26 m/s in 1.5 s), and with the thumb off the slider BRAKE
+  still reverses a stopped car. GO still drives on its own. The title's
+  AUTO GO ON/OFF, on touch only, keeps the choice on the device
+  (`driftfever.cg.autogo`); the onboarding's go prompt follows it.
+  `game/test/newplay/autogo.js` (known answer: AUTO GO off, the resting
+  thumb leaves the car still). **The cost, measured and not hidden:** the
+  scripted strangers on the slider, whose only way to ease off was to
+  lift GO and who seldom brake, now cannot ease off without lifting the
+  steering thumb: on track 1 they meet a wall 11 times a lap (was 9) and
+  earn a star in 4 of 10 (was 6) (`newplay/pads.js`); in the park their
+  walls are 240 in two minutes for six (was 76) and the outer wall 152
+  (was 23), and the bigger park no longer beats the old edges for them
+  (`park2/room.js` fails, 152 against 97); one of six had no park level
+  inside 60 s (`first15/reward.js`). How much of that is the scripted
+  players, built for manual GO, and how much is real, only people can
+  say; the lever if it is real is the default (`AUTO_GO` false), one
+  line. Rerun, passing: `park/same.js`, `controls/easy.js`,
+  `start/boot.js`, `newplay/reverse.js`, `clean/return.js`,
+  `clean/firstminute.js`, `journey/tenminutes.js`, `first15/page.js`,
+  `park2/exit.js`.

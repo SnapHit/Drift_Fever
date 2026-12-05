@@ -123,6 +123,11 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **Steering drives** since 6 December, from the first outside
+  player's feedback: on touch a thumb on the slider holds the throttle,
+  so the other thumb only brakes; AUTO GO on the title turns it off.
+  Scripted newcomers do worse with it (they cannot ease off), so real
+  players decide.
 - **The stunt park is 30 per cent bigger each way** since 6 December,
   the room added round the edges: scripted newcomers meet its outer wall
   a third as often.

@@ -20,7 +20,22 @@ export const PADS = {
   DEAD:     0.06,     // share of the slider's half either side of the centre that is no steering, so a thumb at rest on the knob does not steer
   CURVE:    1.6,      // the slider's share to this power is the steering, so half way is a gentle 0.33 and the end is full lock (1, straight, was tried first: the scripted strangers met 2.33 walls a lap, worst 12.7; at 1.6, 2, worst 6.7; game/test/newplay/pads.js)
   SPRING:   true,     // the knob back to the centre when the thumb lets go (the known answer turns it off: game/test/newplay/pads.js)
+  /* STEERING DRIVES (6 December 2026, the first outside player's word,
+     taken by the author: "steering having the accelerator built in. By
+     default. And an option to toggle that off for people who use a
+     different grip"; "for mobile play, go, brake, and steering is an
+     uncomfortable grip ... sometimes you need to brake and hit go at the
+     same time while steering"). While a thumb is on the slider, centred
+     or not, the throttle is held as GO holds it, so the right thumb is
+     free for BRAKE alone: steer and BRAKE is a slide with the throttle
+     on, BRAKE with the slider centred slows the car, and BRAKE with the
+     thumb off the slider and the car stopped still reverses. GO still
+     drives on its own. The title's AUTO GO toggles it, a preference of
+     the device (AUTO_GO_KEY, never the save); on unless set off. */
+  AUTO_GO:     true,
+  AUTO_GO_KEY: 'driftfever.cg.autogo',
 };
+export const autoGoStored = () => { try { const v = window.localStorage.getItem(PADS.AUTO_GO_KEY); return v === null ? PADS.AUTO_GO : v !== '0'; } catch (e) { return PADS.AUTO_GO; } };
 
 export function createPads(root, onActive, onRestart) {
   const el = document.createElement('div');
@@ -36,6 +51,7 @@ export function createPads(root, onActive, onRestart) {
   const pointers = new Map();          // pointerId -> 'slider', a pedal's name, or null
   let steer = 0, sliderPointer = null, shown = false;
   const opts = { spring: PADS.SPRING };
+  let autoGo = autoGoStored(), goLit = false;
   function show() { if (!shown) { shown = true; el.classList.add('on'); } }
   if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) show();
   window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') show(); }, { passive: true });
@@ -94,13 +110,15 @@ export function createPads(root, onActive, onRestart) {
   restart.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); onRestart(); });
   root.appendChild(restart);
 
-  const out = { steer: 0, throttle: 0, brake: 0, handbrake: 0, go: 0 };
+  const out = { steer: 0, throttle: 0, brake: 0, handbrake: 0, go: 0, auto: 0 };
   return {
     el, show, restartButton: restart, pads: true, opts,
     setVisible(v) { el.classList.toggle('hidden', !v); restart.classList.toggle('hidden', !v); if (!v) { pointers.clear(); letGo(); recount(); } },
     read() {
       out.steer = steer; out.throttle = 0; out.brake = 0;
-      out.handbrake = held.hb ? 1 : 0; out.go = held.go ? 1 : 0;
+      const auto = autoGo && sliderPointer !== null && !held.go;
+      out.handbrake = held.hb ? 1 : 0; out.go = held.go || auto ? 1 : 0; out.auto = auto ? 1 : 0;
+      if (auto !== goLit) { goLit = auto; pedals.go.classList.toggle('auto', auto); }   // GO lit while the slider drives, so the player sees why the car goes
       return out;
     },
     /* for the probes: a pedal by name ('go', 'hb', or the buttons' 'left' and 'right' as the slider's ends), and the thumb on the slider at a place along it, -1 to +1 of the knob's travel, as a finger would put it (null lets go): the steering is then what the slider makes of that place */
@@ -116,5 +134,7 @@ export function createPads(root, onActive, onRestart) {
       onActive();
     },
     get steer() { return steer; },
+    get autoGo() { return autoGo; },
+    setAutoGo(v) { autoGo = !!v; try { window.localStorage.setItem(PADS.AUTO_GO_KEY, autoGo ? '1' : '0'); } catch (e) { /* no storage: this visit only */ } },
   };
 }
