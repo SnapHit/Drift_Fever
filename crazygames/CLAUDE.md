@@ -1697,3 +1697,43 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `-portrait-1080x1620.mp4`, both 18.8 s, 60 frames a second, silent,
   45 and 31 MB, not committed (`brand/.gitignore`); the 15 November cut
   is in `brand/video/old-15nov/`.
+- 5 December 2026, night, **the first fifteen minutes** (the author's
+  "review and improve the first 15 minutes of gameplay"; probes in
+  `game/test/first15/`, pictures in `review/first15/`). Two changes, both
+  the default, neither touching the physics, a tune or a save.
+  (1) **The goal is on the screen in a run.** Nothing in a run named a
+  star: the total counted up under POINTS and the targets were first
+  seen on the results. The line under the total (which read the best, or
+  nothing on a first run) now names the next star's points, live: "380
+  for 1 star", "900 for 2 stars", "1,580 for 3 stars" (`goalLine` in
+  `loop/modes.js`); on a track whose three stars are won it is the best
+  to beat, as before, and a race is unchanged. A star crossed mid run is
+  heard as it is won. A run's callout sits under the line on a phone
+  upright and on a desktop (it sat where the line is). `first15/goal.js`
+  in Node, `first15/page.js` in the page at 844x390, 390x844 and
+  1280x720: the line right in every reading of track 1, touching no
+  button, map, lap or speed, no callout over it (known answer: a race's
+  grid names no star).
+  (2) **GO AGAIN says why.** Its line read "DRIFT / BRAKE, Enter or R",
+  a button a phone has not had since the pedals; it now says how far the
+  run fell short of its next star ("42 more points for 3 stars", the
+  journey's own first run: 1,538 against 1,580), or "Enter or R" with
+  all three (`againLine`, `first15/again.js`).
+  Measured and left alone: **the park's first reward is quick enough**
+  (`first15/reward.js`, six strangers on the slider, the park as it
+  ships: the first level at 12.9 to 33.1 s, median 20, all inside 60 s,
+  2 to 4 levels in the first minute). Bronze for the long slide and the
+  big chain eased to 60 m and 250 points moved two strangers' first
+  level by 2.3 and 3.2 s and nobody else's, so it was dropped. What the
+  probe does show: **the park goes quiet in its second minute** (3 of 6
+  win nothing more after 60 s; the three levels that come by wandering,
+  slide, chain and tour, are spent, and in two minutes nobody scored a
+  gate sideways or a donut, and one stranger alone won the trap, the
+  loop and the wall), and nothing then points at the CAREER arch, which
+  is west of a start that faces north and not in the first view. `newplay/loan.js --query` never reaches
+  the page (the query sits inside a comment), so it measures the old
+  park on the buttons whatever is asked. Not done, proposed: a nudge to
+  the arch once the easy bronzes are won; silver steps nearer bronze;
+  REMATCH's line in a race ("DRIFT / BRAKE, Enter or R" still); CAREER
+  as the title's main button until Rookie is well under way (after one
+  career run it is the daily).

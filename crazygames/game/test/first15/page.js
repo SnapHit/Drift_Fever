@@ -1,11 +1,12 @@
 /* THE GOAL IN A RUN AND THE REASON TO GO AGAIN, IN THE PAGE (the first
    fifteen minutes, 5 December 2026). A stranger's address as it ships,
-   from an empty save, on a phone on its side and upright: out of the
+   from an empty save, on a phone on its side and upright and on a desktop: out of the
    park by its way out, career track 1 driven by the look-ahead driver
    with a player's hands. Every second of the run the line under the
    total is read against the score and the run's own targets (it names
    the next star's points), and its box against the HUD's buttons, the
-   map and the speed (it touches none). At the results the line under GO
+   map and the speed (it touches none), and against any callout up
+   (none lies over it: before, a run's callouts sat where it is). At the results the line under GO
    AGAIN names the points short of the next star. Pictures in
    review/first15/.
    Known answer: on a race's grid (Kestrow) the same reading finds no
@@ -26,16 +27,18 @@ const READ = () => {
   let n = 0; for (const t of T) if (score >= t) n++;
   const hits = [];
   for (const o of document.querySelectorAll('#hud button, #map, canvas.map, #speed, #lap, #clock')) { const q = o.getBoundingClientRect(), cs = getComputedStyle(o); if (!q.width || o.hidden || cs.display === 'none' || cs.visibility === 'hidden') continue; if (r.width && r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top) hits.push(o.id || o.className || o.tagName); }
-  return { state: L.app.state, score: Math.round(score), stars: n, next: n < T.length ? Math.round(T[n]) : null, text: el.textContent, hits, inside: r.left >= 0 && r.right <= innerWidth, w: Math.round(r.width) };
+  const co = [...document.querySelectorAll('#callouts > *')].filter(x => x.getBoundingClientRect().height > 0)[0]; let call = null;
+  if (co && r.width) { const g = document.createRange(); g.selectNodeContents(co); const q = g.getBoundingClientRect(); call = r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top; }
+  return { call, state: L.app.state, score: Math.round(score), stars: n, next: n < T.length ? Math.round(T[n]) : null, text: el.textContent, hits, inside: r.left >= 0 && r.right <= innerWidth, w: Math.round(r.width) };
 };
 const names = s => s.next !== null && s.text === s.next.toLocaleString('en-AU') + ' for ' + (s.stars + 1) + ' star' + (s.stars ? 's' : '');
 const FRAMES = ({ n, draw }) => { const F = window.__feel; F.draw = !!draw; for (let i = 0; i < n; i++) { window.__clock += 1000 / 60; F.frame(window.__clock); if (window.__loop.app.state === 'results') break; } return window.__loop.app.state; };
 
 const env = await R.start(), report = {};
 try {
-  for (const vp of [{ width: 844, height: 390 }, { width: 390, height: 844 }]) {
+  for (const vp of [{ width: 844, height: 390, touch: true }, { width: 390, height: 844, touch: true }, { width: 1280, height: 720, touch: false }]) {
     const tag = vp.width + 'x' + vp.height;
-    const pg = await R.openPage(env, vp, Q, { touch: true }), page = pg.page;
+    const pg = await R.openPage(env, { width: vp.width, height: vp.height }, Q, { touch: vp.touch }), page = pg.page;
     await page.waitForFunction(() => window.__loop && window.__loop.app.state === 'free', null, { timeout: 180000 });
     await page.evaluate(() => { window.__clock = window.__clock || 1000; window.__loop.action('park-exit'); });
     await page.evaluate(FRAMES, { n: 5, draw: false });
@@ -52,6 +55,9 @@ try {
     say(live.length > 10 && !wrong.length, tag + ' the line names the next star in ' + (live.length - wrong.length) + ' of ' + live.length + ' readings (stars passed in the run: ' + Math.max(...seen.map(r => r.stars)) + ')' + (wrong[0] ? ' first wrong: ' + JSON.stringify(wrong[0]) : ''));
     say(new Set(live.map(r => r.text)).size >= 2, tag + ' it moved on as stars were won: ' + [...new Set(seen.map(r => r.text))].join(' | '));
     say(!hit.length, tag + ' it touches no button, map, lap or speed and stays in the frame (' + hit.length + ' of ' + seen.length + ' readings; widest ' + Math.max(...seen.map(r => r.w)) + ' px)' + (hit[0] ? ' ' + JSON.stringify(hit[0].hits) : ''));
+    const bad = seen.find(r => r.call); if (bad) console.log('  ' + JSON.stringify(bad));
+    const calls = seen.filter(r => r.call !== null);
+    say(calls.length > 0 && !calls.some(r => r.call), tag + ' a callout never lies over it (' + calls.filter(r => r.call).length + ' of ' + calls.length + ' readings with a callout up)');
     const res = await page.evaluate(() => { const x = window.__loop.results(), T = window.__loop.app.targets, b = document.querySelector('#screens.on [data-action="again"] small'); const r = b && b.getBoundingClientRect(), p = b && b.parentElement.getBoundingClientRect(); return { score: x.score, stars: x.stars, targets: T.map(Math.round), line: b && b.textContent, fits: !!r && r.left >= p.left && r.right <= p.right }; });
     const short = res.stars < 3 ? Math.max(1, Math.ceil(res.targets[res.stars] - res.score)) : null;
     say(short === null ? res.line === 'Enter or R' : res.line === short.toLocaleString('en-AU') + ' more point' + (short === 1 ? '' : 's') + ' for ' + (res.stars + 1) + ' star' + (res.stars ? 's' : ''), tag + ' results, ' + Math.round(res.score) + ' points and ' + res.stars + ' stars of ' + res.targets.join(', ') + ': GO AGAIN reads "' + res.line + '"');

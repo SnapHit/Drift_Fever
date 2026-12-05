@@ -123,6 +123,12 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **The goal on the screen in a run** since 5 December, night: the
+  line under a run's total names the next star's points as it is driven
+  ("380 for 1 star"), a star is heard as it is won, and the results' GO
+  AGAIN says how far short of the next star the run fell. Measured and
+  left: the park's first reward (20 s at the median); it goes quiet in
+  its second minute, with nothing pointing at the arch.
 - **Holding a slide, the park's cues and its way out** since 5
   December, after he played on his phone: BRAKE held with the slider
   now holds a slide (it had no throttle on the pedals and died in about
