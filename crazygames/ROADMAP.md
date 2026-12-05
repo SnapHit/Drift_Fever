@@ -130,7 +130,7 @@ that small changes get the same answer.
 - **The next car, when the coins cover it** since 6 December: the
   results' way to the garage names the next car up the ladder before
   any wheels or paint, and opens the garage on it with BUY live. The
-  music plays tracks 1, 4, 2, 3.
+  music plays gospel, east coast rap, west coast rap, then disco.
 - **The goal on the screen in a run** since 5 December, night: the
   line under a run's total names the next star's points as it is driven
   ("380 for 1 star"), a star is heard as it is won, and the results' GO
