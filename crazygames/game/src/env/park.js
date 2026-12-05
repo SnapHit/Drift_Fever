@@ -108,6 +108,8 @@ function plateTexture(THREE, text, hex) {
 
 export function buildPark(THREE, ground, o) {
   const K = PARK_LOOK, G = ground.park, b = ground.bounds, preset = o.preset, dark = !!preset.lamps;
+  /* the second lines and the taller bands and beams are the park twice the size's (5 December 2026); the old park (?park=1) keeps its one line */
+  const HOW = G.exit ? K.HOW : {}, BH = G.exit ? K.BAND2_H : K.BAND_H, BM = G.exit ? K.BEAM2 : K.BEAM, fitOf = f => (G.exit ? f : undefined);
   const group = new THREE.Group(); group.name = 'park';
   const disposables = [];
   const keep = x => { disposables.push(x); return x; };
@@ -252,7 +254,7 @@ export function buildPark(THREE, ground, o) {
   const bands = [];     // { place, mat }: for the dimming
   const solids = [];    // { id, x, z, r, h, opacity, mats }
   function band(place, x, y, z, r, h) {
-    const tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place), K.HOW[place]));
+    const tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place), HOW[place]));
     const mat = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: true, side: THREE.DoubleSide }));
     mat.color.setScalar(K.BAND_GAIN[preset.name] || 0.95);
     const m = new THREE.Mesh(keep(new THREE.CylinderGeometry(r, r, h, 28, 1, true)), mat);
@@ -269,7 +271,7 @@ export function buildPark(THREE, ground, o) {
     f.position.set(s.x, K.FOOT_H / 2, s.z); f.castShadow = true; f.name = 'park:pillar'; f.renderOrder = 2; group.add(f);
     const mats = [body, foot];
     /* the donut pillar and the eight's two carry their name; a gate's name is on its beam */
-    if (!s.place.startsWith('gate') && s.place !== 'trap' && s.place !== 'exit') mats.push(band(s.place, s.x, s.h - K.BAND2_H / 2 - 0.25, s.z, s.r + K.BAND_OUT, K.BAND2_H));
+    if (!s.place.startsWith('gate') && s.place !== 'trap' && s.place !== 'exit') mats.push(band(s.place, s.x, s.h - BH / 2 - 0.25, s.z, s.r + K.BAND_OUT, BH));
     solids.push({ id: s.id, x: s.x, z: s.z, r: s.r, h: s.h, place: s.place, opacity: 1, mats });
   }
   /* THE PARK TWICE THE SIZE'S SOLIDS (briefs/PARK-2.md): the big loop's
@@ -298,28 +300,28 @@ export function buildPark(THREE, ground, o) {
     for (const q of list) solids.push({ id: q.id, x: q.x, z: q.z, r: q.r, h: q.h, place: q.place, opacity: 1, mats, shared: place });
     return mats;
   };
-  if (G.ring) { const mats = merged('ring'), q = G.solids.find(o => o.place === 'ring'); mats.push(band('ring', q.x, q.h - K.BAND2_H / 2 - 0.25, q.z, q.r + K.BAND_OUT, K.BAND2_H)); }
+  if (G.ring) { const mats = merged('ring'), q = G.solids.find(o => o.place === 'ring'); mats.push(band('ring', q.x, q.h - BH / 2 - 0.25, q.z, q.r + K.BAND_OUT, BH)); }
   if (G.trap) merged('trap');
   /* the gates' beams, lettered both sides, fading with their piers */
   for (const [place, g] of G.gates.map(q => ['gate-' + q.id, q]).concat(G.exit ? [['exit', G.exit]] : [])) {
-    const len = g.gap + 4 * g.piers.length, tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place), K.HOW[place], g.gap / len));
+    const len = g.gap + 4 * g.piers.length, tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place), HOW[place], fitOf(g.gap / len)));
     tex.repeat.set(1 / 2, 1);
     const face = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: true })), side = keep(new THREE.MeshLambertMaterial({ color: K.PILLAR_FOOT, transparent: true }));
     face.color.setScalar(K.BAND_GAIN[preset.name] || 0.95);
-    const beam = new THREE.Mesh(keep(new THREE.BoxGeometry(len, K.BEAM2[0], K.BEAM2[1])), [side, side, side, side, face, face]);
-    beam.position.set(g.x, g.h - K.BEAM2[0] / 2, g.z); if (g.along === 'x') beam.rotation.y = Math.PI / 2;
+    const beam = new THREE.Mesh(keep(new THREE.BoxGeometry(len, BM[0], BM[1])), [side, side, side, side, face, face]);
+    beam.position.set(g.x, g.h - BM[0] / 2, g.z); if (g.along === 'x') beam.rotation.y = Math.PI / 2;
     beam.castShadow = true; beam.name = 'park:beam'; beam.renderOrder = 2; group.add(beam);
     bands.push({ place, mat: face, gain: K.BAND_GAIN[preset.name] || 0.95 }); info.bands++;
     for (const s of solids) if (s.place === place) s.mats.push(face, side);
   }
   /* the speed trap's beam (the park twice the size), lettered, one material all round (one draw call), fading with its piers */
   if (G.trap) {
-    const T = G.trap, place = 'trap', len = T.gap + 4 * T.piers.length, tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place), K.HOW[place], T.gap / len));
+    const T = G.trap, place = 'trap', len = T.gap + 4 * T.piers.length, tex = keep(bandTexture(THREE, K.NAMES[place], paintOf(place), HOW[place], fitOf(T.gap / len)));
     tex.repeat.set(1 / 2, 1);
     const face = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: true }));
     face.color.setScalar(K.BAND_GAIN[preset.name] || 0.95);
-    const beam = new THREE.Mesh(keep(new THREE.BoxGeometry(len, K.BEAM2[0], K.BEAM2[1])), face);
-    beam.position.set(T.x, T.h - K.BEAM2[0] / 2, T.z);   // across the runway, east to west
+    const beam = new THREE.Mesh(keep(new THREE.BoxGeometry(len, BM[0], BM[1])), face);
+    beam.position.set(T.x, T.h - BM[0] / 2, T.z);   // across the runway, east to west
     beam.castShadow = true; beam.name = 'park:beam'; beam.renderOrder = 2; group.add(beam);
     bands.push({ place, mat: face, gain: K.BAND_GAIN[preset.name] || 0.95 }); info.bands++;
     const sm = solids.find(q => q.place === place); if (sm) sm.mats.push(face);
@@ -328,7 +330,7 @@ export function buildPark(THREE, ground, o) {
   function pole(place, x, z, y0) {
     const P = K.POLE, m = new THREE.Mesh(keep(new THREE.CylinderGeometry(P.r, P.r, P.h - y0, 8)), keep(new THREE.MeshLambertMaterial({ color: K.PILLAR })));
     m.position.set(x, y0 + (P.h - y0) / 2, z); m.name = 'park:pole'; group.add(m);
-    band(place, x, P.h - K.BAND2_H / 2, z, P.band, K.BAND2_H);
+    band(place, x, P.h - BH / 2, z, P.band, BH);
   }
   for (const t of G.wall.tips) pole('wall', t.x, t.z, G.wall.h);
   { const S = G.slalom; pole('slalom', (S.x[0] + S.x[S.n - 1]) / 2, S.z - 16, 0); }

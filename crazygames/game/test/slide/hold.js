@@ -111,6 +111,25 @@ if (isMain) {
   const base = carTune('driftbuild', FULL), old = loanTune(layer(layer(layer(base, FIRST), NEWPLAY.PADS), { VEHICLE: { BRAKE_DRIVES: 0 } }), NEWPLAY.LOAN, true);
   const ka = Math.max(...[20, 30].map(sp => hold(old, THUMBS['slider held over, BRAKE held'], { speed: sp }).live));
   say(ka < 2.5, 'known answer: the loan with BRAKE_DRIVES 0 (the pedals before) holds that slide ' + ka + ' s at most: ' + (ka < 2 ? 'CAUGHT' : 'MISSED'));
+  /* after a review (5 December 2026): a slide that ends at a standstill must not leave BRAKE driving.
+     GO 2 s, BRAKE with the slider over 0.75 s, BRAKE alone to a stop, nothing 0.5 s, then BRAKE with
+     the slider at 0.6 for 2 s: the car must not drive forward (the world then reverses it). And a
+     slide held on BRAKE must come to rest, not circle for ever. Known answer: the gate taken off. */
+  const stopped = (t) => {
+    const c = createVehicle(0, 0, 0, t), I = (st, th, hb, n) => { for (let i = 0; i < n; i++) stepVehicle(c, { steer: st, throttle: th, brake: 0, handbrake: hb }, STEP); };
+    I(0, 1, 0, 240); I(1, 0, 1, 90); let k = 0; while (c.speed > 0.05 && k++ < 2400) I(0, 0, 1, 1); I(0, 0, 0, 60);
+    let most = 0; for (let i = 0; i < 240; i++) { I(slider(0.6), 0, 1, 1); most = Math.max(most, -Math.sin(c.yaw) * c.wvx - Math.cos(c.yaw) * c.wvz); }
+    const d = createVehicle(0, 0, 0, t); for (let i = 0; i < 120 * 30 && d.speed < 27; i++) stepVehicle(d, { steer: 0, throttle: 1, brake: 0, handbrake: 0 }, STEP);
+    for (let i = 0; i < 120 * 18; i++) stepVehicle(d, { steer: 1, throttle: 0, brake: 0, handbrake: 1 }, STEP);
+    return { forward: +most.toFixed(2), rest: +d.speed.toFixed(2) };
+  };
+  const st = shipped.map(n => [n, stopped(T[n])]);
+  say(st.every(([, r]) => r.forward < 1), 'after a slide that stopped, BRAKE with the slider drives no car forward (most ' + Math.max(...st.map(([, r]) => r.forward)) + ' m/s)');
+  /* held on BRAKE with full steer, every car settles into a slow donut (about 4 m/s; 2.6 on TUNE itself), as before BRAKE_DRIVES: it must settle within 1 m/s of that (the gate taken off, the loan circled 1.4 faster) */
+  const st0 = shipped.map(n => stopped(layer(T[n], { VEHICLE: { BRAKE_DRIVES: 0 } })));
+  say(st.every(([, r], i) => r.rest <= st0[i].rest + 1), 'a slide held on BRAKE settles to the donut it did before BRAKE drove (' + st.map(([n, r], i) => r.rest + ' against ' + st0[i].rest).join(', ') + ' m/s)');
+  const ungated = loanTune(layer(layer(layer(base, FIRST), NEWPLAY.PADS), { ASSIST: { DRIFT_MIN_SPEED: -1 } }), NEWPLAY.LOAN, true), ug = stopped(ungated);
+  say(ug.forward >= 1, 'known answer: the gate taken off (DRIFT_MIN_SPEED below 0) drives forward ' + ug.forward + ' m/s: ' + (ug.forward >= 1 ? 'CAUGHT' : 'MISSED'));
   console.log(fails ? fails + ' failed' : 'all passed');
   if (args.includes('--json')) fs.writeFileSync(args[args.indexOf('--json') + 1], JSON.stringify(out, null, 1));
   process.exit(fails ? 1 : 0);

@@ -851,8 +851,8 @@ function startFree(opts) {
   if ((!CLEAN || inputSource() !== 'touch') && save.needsOnboarding()) onboard.start(inputSource(), app.profile.controls); else if (onboard.active) onboard.stop(false);   // a new player who picks the park first was shown the controls there (until newplay.js CLEAN)
   app.spec = { mode: 'free', key: 'free', name: 'Stunt park' };
   app.track = freeGround(LOOP.PARK.PRESETS[app.parkVisits % LOOP.PARK.PRESETS.length]);
-  if (app.track.park) app.track.park.brakeWord = touchFirst() ? 'BRAKE' : 'SPACE';   // the practice lines painted at the start name the button the player has (env/park.js PRACTISE)
-  app.exitSide = 0; app.exitAsked = false;
+  if (app.track.park) { const src = input.record.source; app.track.park.brakeWord = src === 'pad' ? 'A' : src === 'keys' && input.keyUsed ? 'SPACE' : touchFirst() ? 'BRAKE' : 'SPACE'; }   // the practice lines painted at the start name the button the player has (env/park.js PRACTISE): the input in use once there is one, else the device's
+  app.exitSide = 0; app.exitAsked = false; app.exitPrev = null;
   app.parkVisits++;
   if (app.loan) setGround(app.track, app.loan.car, app.loan.paint, null, app.loan);
   else setGround(app.track, save.state.car, save.state.cars[save.state.car].paint);
@@ -908,8 +908,9 @@ function parkFrame(dt) {
   const X = app.track.park && app.track.park.exit;
   if (X) {
     const c0 = app.world.car, u = X.along === 'x' ? c0.x - X.x : c0.z - X.z, v = X.along === 'x' ? c0.z - X.z : c0.x - X.x, side = u > 0 ? 1 : -1;
-    if (app.exitSide && side !== app.exitSide && side === (X.out || side) && Math.abs(v) < X.gap / 2) app.exitAsked = true;
-    app.exitSide = side;
+    /* where the car crossed the line, between last frame's place and this one's, must be between the piers (a long frame at speed could end past a pier's outside) */
+    if (app.exitSide && side !== app.exitSide && side === (X.out || side) && app.exitPrev) { const p = app.exitPrev, t = p.u / (p.u - u), vc = p.v + (v - p.v) * (isFinite(t) ? t : 1); if (Math.abs(vc) < X.gap / 2) app.exitAsked = true; }
+    app.exitSide = side; app.exitPrev = { u, v };
   }
   const L = J.live, c = L.id ? challengeById(L.id) : null;
   hud.park(L, c ? c.label : '', c ? sayValue(L.id, L.value) : '', L.id ? (save.state.park.won[L.id] || 0) : 0, dt);

@@ -346,8 +346,8 @@ export const FIRST = {
      ladder keeps its order and its prices; a held steer is still capped
      at HOLD_CRUISE, so the corners are as they were and the gain is on
      the straights. physics/profile.js handlingFor applies it; never the
-     loan (it has its own), rivals (their own tunes), Pro, ?first=1 or
-     ?cars=1. game/test/pace/career.js measures it. */
+     loan (it has its own), rivals (their own tunes), Pro or ?first=1;
+     ?cars=1 keeps the paid cars at the old pace, the starter at this. game/test/pace/career.js measures it. */
   PACE: { SCALE: { ACCEL: 1.22, TOP_SPEED: 1.33, DRAG: 0.77 } },
   VEHICLE: {
     HOLD_GRIP:      0.9,     // a held button at speed asks for nine tenths of the front's grip: held, the car settles at 18.4 m/s on a 22 m circle (main: 12.9 m/s on 11 m), tighter than every corner of track 1 (34 m and up), so holding it always makes the corner and the thumb only has to let go (game/test/first/newcomer.js)
@@ -413,7 +413,7 @@ export const NEWPLAY = {
      handling, as FIRST is (physics/profile.js). rev is kept with its
      ghosts (pads: keys), so a change here leaves the old ones unraced */
   PADS: {
-    rev: 4,                // 4 since 5 December 2026, evening: a held turn bleeds sooner and harder (HOLD_SCRUB, HOLD_AFTER), with the career's pace; 3 the same morning: BRAKE drives in a slide (BRAKE_DRIVES); 2 since 30 November 2026: BRAKE reverses a stopped car, so a run of rev 1 that held BRAKE at a standstill would not replay
+    rev: 5,                // 5 since 5 December 2026, night: BRAKE drives only above DRIFT_MIN_SPEED (vehicle.js); 4 the same evening: a held turn bleeds sooner and harder (HOLD_SCRUB, HOLD_AFTER), with the career's pace; 3 the same morning: BRAKE drives in a slide (BRAKE_DRIVES); 2 since 30 November 2026: BRAKE reverses a stopped car, so a run of rev 1 that held BRAKE at a standstill would not replay
     VEHICLE: {
       PART_FROM:   0.3,    // a slider held past three tenths of the way bleeds speed as a held button does (first measured: with none, strangers on the slider averaged 24 m/s against 18 on the buttons and met 2.67 walls a lap)
       PART_CRUISE: 27,     // m/s at three tenths, falling to HOLD_CRUISE (19) at the end of the slider

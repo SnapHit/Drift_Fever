@@ -157,8 +157,13 @@ export function stepVehicle(s, input, dt) {
      (game/test/slide/hold.js). In a drift, BRAKE held with steering
      drives as GO does; BRAKE alone still brakes, and at a standstill
      still reverses (physics/world.js reads the input before this). 0 in
-     TUNE: this never runs for a car without it. */
-  if (V.BRAKE_DRIVES > 0 && s.drifting && input.handbrake > 0 && input.steer !== 0) throttleIn = Math.max(throttleIn, V.BRAKE_DRIVES);
+     TUNE: this never runs for a car without it. Only while the car is
+     moving forward faster than DRIFT_MIN_SPEED (5 December 2026, after a
+     review): the drift flag is only judged above LOW_SPEED, so a slide
+     that ended at a standstill left it set, and BRAKE with the slider
+     over then drove the car forward in circles instead of reversing it;
+     and a slide held on BRAKE settled into a 4.4 m/s circle for ever. */
+  if (V.BRAKE_DRIVES > 0 && s.drifting && input.handbrake > 0 && input.steer !== 0 && vx > A.DRIFT_MIN_SPEED) throttleIn = Math.max(throttleIn, V.BRAKE_DRIVES);
   let assist = 0;
   if (vx > V.LOW_SPEED && A.LEVEL > 0) {
     /* The spin control. A spin is a yaw rate running away, not an angle:
