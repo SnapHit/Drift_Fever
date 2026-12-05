@@ -46,7 +46,7 @@ import { createRace } from './scoring/race.js';
 import { fullscreenSupported, toggleFullscreen, onFullscreenChange, fullscreenIcon } from './ui/fullscreen.js';
 import { createSound, soundIcon } from './audio/sound.js';
 import { createGhost, compactTape } from './loop/ghost.js';
-import { CAREER, CHAPTERS, chapterOf, chapterOpen, chapterNeeds, starsToOpen, careerSpec, dailySpec, careerUnlocked, starTargets, starScale, starsFor, coinsFor, lapsFor } from './loop/modes.js';
+import { CAREER, CHAPTERS, chapterOf, chapterOpen, chapterNeeds, starsToOpen, careerSpec, dailySpec, careerUnlocked, starTargets, starScale, starsFor, coinsFor, lapsFor, goalLine } from './loop/modes.js';
 import { missionsFor, allMissionsFor, createMissionJudge, missionTally } from './loop/missions.js';
 import { DEFAULT_SETTINGS, tidySettings, labSpec, specFromCode, randomSeed, linkFor, crossoverOffered, format as formatCode } from './lab/lab.js';
 import { drawPlan } from './tracks/plan.js';
@@ -363,6 +363,13 @@ function frame(t) {
     sound.ui('star', 3); sound.ui('coin', 0, 0.2);
   }
   if (app.missionsShown > 0 && S === 'drive') { app.missionsShown -= dt; if (app.missionsShown <= 0) hud.setMissions(null); }
+  if ((S === 'drive' || S === 'countdown') && app.targets && app.spec && app.spec.mode !== 'battle') {
+    hud.setToBeat(goalLine(scoring.state.total, app.targets, app.beatBest));
+    /* a star crossed mid run is heard as it is won, not first at the results */
+    const got = S === 'drive' ? starsFor(scoring.state.total, app.targets) : 0;
+    if (got > (app.starsHeard || 0) && S === 'drive') sound.ui('star', got);
+    app.starsHeard = got;
+  }
   hud.update(scoring, pose, scene.camera, THREE, view, dt, app.lead ? app.lead.state.player.total : 0);
   if (map && (S === 'drive' || S === 'countdown' || S === 'free')) map.update(pose, app.progress ? app.progress.state : null, g, rv ? rv.pose : null);
   if (app.rival && (S === 'drive' || S === 'countdown')) {
@@ -672,7 +679,8 @@ function startRun(spec, opts) {
   const rec = spec.mode === 'battle' ? null : raceGhost(spec.key, app.track);   // no ghost is kept for a battle
   app.ghost = rec ? createGhost(app.track, rec) : null;
   scene.setGhost(rec ? rec.car : null, rec ? rec.paint : null, rec ? rec.look : null);   // a ghost wears what it ran in; one from before the garage round, the standard ones
-  hud.setToBeat(rec ? 'best ' + rec.score : spec.mode === 'lab' ? (save.labBest(spec.code) ? 'best ' + save.labBest(spec.code).best : '') : (save.state.career[String(spec.index)] ? 'best ' + save.state.career[String(spec.index)].best : ''));
+  app.beatBest = rec ? rec.score : spec.mode === 'lab' ? (save.labBest(spec.code) ? save.labBest(spec.code).best : 0) : (save.state.career[String(spec.index)] ? save.state.career[String(spec.index)].best : 0);
+  hud.setToBeat(goalLine(0, spec.mode === 'battle' ? null : app.targets, app.beatBest));   // the next star's points, live (the frame keeps it), or the best to beat
   /* a race: the rival beside the player on the grid, solid, and the lead gates */
   if (spec.mode === 'battle') {
     const def = raceDef;
