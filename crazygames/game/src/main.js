@@ -40,7 +40,7 @@ import { createSdk } from './sdk/crazygames.js';
 import { createOnboarding, cornerAhead } from './ui/onboard.js';
 import { createTunePanel, loadSavedTune } from './ui/tune.js';
 import { createDebug } from './ui/debug.js';
-import { createSave, untouched, parkOnly } from './loop/save.js';
+import { createSave, untouched, parkOnly, newStarter } from './loop/save.js';
 import { createProgress } from './loop/progress.js';
 import { createRace } from './scoring/race.js';
 import { fullscreenSupported, toggleFullscreen, onFullscreenChange, fullscreenIcon } from './ui/fullscreen.js';
@@ -659,7 +659,7 @@ function shopPick() {
 /* nothing bought yet: the starter alone, in its own paint, no upgrade and no cosmetic */
 function freshGarage(S) {
   const c = S.cars.starter;
-  return Object.keys(S.cars).length === 1 && !!c && c.paint === carById('starter').paint && UPGRADE_STATS.every(k => !(c.up && c.up[k])) && KINDS.every(k => !(c.own && c.own[k] && c.own[k].length));
+  return Object.keys(S.cars).length === 1 && !!c && (c.paint === carById('starter').paint || c.paint === NEWPLAY.STARTER_PAINT) && UPGRADE_STATS.every(k => !(c.up && c.up[k])) && KINDS.every(k => !(c.own && c.own[k] && c.own[k].length));
 }
 
 function startRun(spec, opts) {
@@ -667,6 +667,7 @@ function startRun(spec, opts) {
   app.spec = spec; app.key = spec.key;
   chooseProfile(opts);
   app.track = trackFor(spec);
+  if (CLEAN && spec.mode === 'career' && newStarter(save.state)) save.setPaint('starter', NEWPLAY.STARTER_PAINT);   // a new player's first career run: the starter in the loan's colour (6 December 2026, NEWPLAY.STARTER_PAINT)
   const carId = save.state.car, paint = save.state.cars[carId].paint;
   const raceDef = spec.mode === 'battle' ? rivalById(spec.rival) : null;
   /* a race starts level: the rival on his side of the grid, the player on the other */

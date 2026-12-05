@@ -1804,3 +1804,24 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   screen. `game/test/park2/beacon.js` (10 arrows, each on the way and
   pointing at the arch, each pulsing, crests in order towards it; known
   answer `?park=1`, none); pictures in `review/park2/cues/`.
+  (3) **A new player's career car is the loan's colour** ("once the new
+  player starts the first mission of the career, their car should be
+  coloured yellow ... less jarring"): a save with no career track
+  finished, the starter alone and in its own cyan, has the starter
+  painted amber (`NEWPLAY.STARTER_PAINT`, the loan's and the cover's
+  colour) as its first career run starts, through the arch or from the
+  menu (`newStarter` in `loop/save.js`, `startRun` in `main.js`, with
+  `CLEAN`), and keeps it as any paint is kept. A returning player's
+  starter keeps its paint, cyan included. `untouched` counts a starter
+  in amber as unchanged, so a first career run left unfinished still
+  lands back in the park. `game/test/first15/yellow.js` (known answer:
+  `?clean=1` keeps cyan). One side effect: the results' first paint
+  offer is no longer amber, which the starter now wears.
+  Rerun, all passing: `park/same.js`, `controls/easy.js`,
+  `start/boot.js`, `look/switch.js`, `clean/return.js`,
+  `clean/firstminute.js`, `journey/tenminutes.js`, `park2/exit.js`,
+  `park2/shipped.js`, `first15/page.js`, `first15/nextcar.js`,
+  `loop/quota.js`. Failing on the commit before too, so not from these
+  changes and not fixed: `newplay/start.js`'s known answer, and the old
+  save checks of `garage/saves.js` and `park/saves.js` (each builds its
+  "old" side from current main, which has moved on).

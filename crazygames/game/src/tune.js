@@ -415,6 +415,14 @@ export const FIRST = {
    in the stunt park with ?start=park: the cover car, lent for the park
    and never written to the save (main.js startFree). */
 export const NEWPLAY = {
+  /* THE NEW PLAYER'S STARTER IN THE LOAN'S COLOUR (6 December 2026, by the
+     author's word: "once the new player starts the first mission of the
+     career, their car should be coloured yellow to make the transition
+     from the stunt park car to the career car less jarring"). A save with
+     no career run, the starter alone and in its own cyan, has the starter
+     painted this as its first career run starts (main.js startRun, with
+     newplay.js CLEAN); kept, as any paint is. */
+  STARTER_PAINT: 'amber',
   LOAN: {
     car:   'driftbuild',                                  // the drift build, the dearest car
     paint: 'amber',                                       // as on the cover (brand/covers/hero-*)

@@ -129,6 +129,8 @@ that small changes get the same answer.
 - **The CAREER arch is lit** since 6 December: pulsing yellow arrows on
   the floor run to it, and the floor before it says DRIVE THROUGH THE
   ARCH TO START YOUR CAREER.
+- **A new player's starter is amber**, the park car's colour, from the
+  first career run, since 6 December.
 - **Turning no longer slows the car** since 6 December, by his word:
   only BRAKE does. The held turn had pinned every car at 96 km/h with
   the slider half over. Scripted newcomers who never brake now meet

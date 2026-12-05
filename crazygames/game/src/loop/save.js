@@ -15,7 +15,7 @@
    ('pro:career:3'), beside the Easy one, and its record carries how it
    was driven (controls, variant, prorev), which validGhost keeps. An Easy
    ghost carries none of it and is stored exactly as before. */
-import { LOOP, PROFILES } from '../tune.js';
+import { LOOP, PROFILES, NEWPLAY } from '../tune.js';
 import { ROSTER, PAINTS, upgradeLevels, UPGRADE_STATS } from '../garage/roster.js';
 import { RIVALS } from '../rivals/roster.js';
 import { carCosmetics, lookOf, isItem, owns, priceOf, STANDARD, KINDS } from '../garage/cosmetics.js';
@@ -57,13 +57,14 @@ export function finishedRuns(state) { return Object.keys(state.career).length > 
    first): no run finished, no coins, the park never visited and no level
    of it won, no rival raced, no Lab code, no mission, no ghost, the
    prompts never seen, and the garage as it came: the starter alone,
-   chosen, in its own paint, nothing bought for it. Anything else is a
-   returning player. Reads only. */
+   chosen, in its own paint (or the new player's, NEWPLAY.STARTER_PAINT,
+   given as a first career run starts), nothing bought for it. Anything
+   else is a returning player. Reads only. */
 export function untouched(state) {
   const c = state.cars.starter, none = o => !o || Object.keys(o).length === 0;
   return !finishedRuns(state) && !state.onboarded && state.coins === 0 && !(state.park && (state.park.seen || !none(state.park.won)))
     && none(state.rivals) && none(state.lab && state.lab.codes) && none(state.missions) && none(state.ghosts)
-    && state.car === 'starter' && Object.keys(state.cars).length === 1 && !!c && c.paint === 'cyan'
+    && state.car === 'starter' && Object.keys(state.cars).length === 1 && !!c && (c.paint === 'cyan' || c.paint === NEWPLAY.STARTER_PAINT)
     && UPGRADE_STATS.every(k => !(c.up && c.up[k])) && KINDS.every(k => !(c.own && c.own[k] && c.own[k].length) && c[k] === STANDARD[k]);
 }
 
@@ -71,6 +72,15 @@ export function untouched(state) {
    December 2026): untouched but for the park's levels, its coins, the
    park seen and the prompts: no run finished, no rival raced, no Lab
    code, no mission, no ghost, and the garage as it came. Reads only. */
+/* Is this a new player's first career run to come (6 December 2026): no
+   career track ever driven to its end, the starter alone, chosen, in its
+   own cyan. Then the starter takes the loan's colour (NEWPLAY.STARTER_PAINT).
+   Reads only. */
+export function newStarter(state) {
+  const c = state.cars.starter;
+  return !Object.keys(state.career || {}).length && state.car === 'starter' && Object.keys(state.cars).length === 1 && !!c && c.paint === 'cyan';
+}
+
 export function parkOnly(state) {
   return untouched(Object.assign({}, state, { coins: 0, onboarded: false, park: { won: {}, seen: false } }));
 }
