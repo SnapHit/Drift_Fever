@@ -237,6 +237,12 @@ export function createWorld(ground, opts) {
   function kindWall(sp0) {
     const V = tune ? tune.VEHICLE : TUNE.VEHICLE;
     if (!(V.WALL_KIND > 0)) return;
+    /* WALL_NO_DRIFT (5 December 2026): the travel is put along the wall at
+       once and the nose follows over a third of a second, and in that time
+       the slip read as a slide starting, which the drift controller then
+       held: newcomers' spins at the kind wall. For this long after a touch
+       a slip starts no drift (vehicle.js); BRAKE still does. 0 in TUNE */
+    if (V.WALL_NO_DRIFT > 0) car.wallHold = V.WALL_NO_DRIFT;
     const nx = world.wallNx, nz = world.wallNz;
     let tx = -nz, tz = nx, dx, dz;
     /* the way down the road: the centre's heading there, or the car's travel in the car park */

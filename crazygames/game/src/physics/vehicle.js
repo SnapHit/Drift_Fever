@@ -51,6 +51,7 @@ export function createVehicle(x, z, yaw, tune) {
     surf: null,           // the road's slope under the car, written by the world (see above)
     hb: 0,                // handbrake state, 1 locked, easing back to 0
     drifting: 0,          // 1 while the drift controller holds the slide
+    wallHold: 0,          // s left in which a slip starts no drift, after the kind wall (WALL_NO_DRIFT)
     boost: 0,             // s of slingshot boost left
     driftT: 0,            // s the current drift has lasted, its credit towards a boost
     prevBeta: 0,          // last step's slide angle, for the damping
@@ -148,6 +149,7 @@ export function stepVehicle(s, input, dt) {
   s.slip = beta;
   let steerIn = input.steer;
   let throttleIn = input.throttle;
+  if (s.wallHold > 0) s.wallHold = Math.max(0, s.wallHold - dt);
   /* BRAKE_DRIVES (the pedals' profile, 5 December 2026): on the slider
      and pedals one thumb works GO and BRAKE, so a slide held on BRAKE had
      no throttle and died with the speed in 1.2 to 1.7 s, where the
@@ -329,7 +331,7 @@ export function stepVehicle(s, input, dt) {
     const absB = Math.abs(beta), dir = beta > 0 ? 1 : -1;
     /* a slide past DRIFT_ENTER starts a drift, and so does the handbrake
        at speed: tap DRIFT and the tail kicks out to the drift angle */
-    if (!s.drifting && (absB > A.DRIFT_ENTER * DEG || (s.hb > 0.5 && vx > A.DRIFT_MIN_SPEED && input.steer !== 0))) s.drifting = 1;
+    if (!s.drifting && ((absB > A.DRIFT_ENTER * DEG && !(s.wallHold > 0)) || (s.hb > 0.5 && vx > A.DRIFT_MIN_SPEED && input.steer !== 0))) s.drifting = 1;   // a slip just after the kind wall (wallHold, world.js WALL_NO_DRIFT) starts none
     else if (s.drifting && absB < A.DRIFT_EXIT * DEG && s.hb === 0) s.drifting = 0;
     if (!s.drifting) s.driftTarget = 0;
     if (s.drifting) {

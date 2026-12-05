@@ -21,7 +21,7 @@ import { makeSliderThumbs } from './slider.js';
 
 const args = process.argv.slice(2), arg = (k, d) => args.includes(k) ? args[args.indexOf(k) + 1] : d;
 const RUNS = +arg('--runs', 10), SIDES = arg('--sides', 'buttons,slider,known').split(','), EXTRA = arg('--query', '');
-const TRY = arg('--pads', null);   // a trial of the pedals' profile, as JSON over NEWPLAY.PADS ({"VEHICLE": {...}, "ASSIST": {...}}), for tuning; the report's numbers are without it
+const TRY = arg('--pads', null);   // a trial of the pedals' profile, as JSON over NEWPLAY.PADS ({"VEHICLE": {...}, "ASSIST": {...}}, and PACE for FIRST.PACE's SCALE), for tuning; the report's numbers are without it
 const SEEDS = Array.from({ length: RUNS }, (_, i) => 1 + i);
 
 /* the first minute's runner, taught the slider: the stranger's thumb goes to the pads' slider and GO and BRAKE / DRIFT to the pedals */
@@ -43,7 +43,7 @@ async function sideRuns(name) {
   try {
     const pg = await S.R.openPage(env, F.PHONE, query, { touch: true });
     await pg.page.evaluate(RUNNER);
-    if (TRY) await pg.page.evaluate(async j => { const T = await import('/src/tune.js'), P = await import('/src/input/pads.js'); for (const k of ['VEHICLE', 'ASSIST']) Object.assign(T.NEWPLAY.PADS[k], j[k] || {}); Object.assign(P.PADS, j.UI || {}); }, JSON.parse(TRY));   // UI: the slider's own numbers (input/pads.js PADS)
+    if (TRY) await pg.page.evaluate(async j => { const T = await import('/src/tune.js'), P = await import('/src/input/pads.js'); for (const k of ['VEHICLE', 'ASSIST']) Object.assign(T.NEWPLAY.PADS[k], j[k] || {}); Object.assign(P.PADS, j.UI || {}); if (j.PACE) T.FIRST.PACE.SCALE = j.PACE; }, JSON.parse(TRY));   // UI: the slider's own numbers (input/pads.js PADS)
     for (const seed of SEEDS) {
       await pg.page.evaluate(() => { const L = window.__loop; try { localStorage.clear(); } catch (e) { /* none */ } L.save.reset(); L.action('title'); window.__feel.input.touch.show(); });
       const r = await pg.page.evaluate(({ seed, slider, tweak }) => window.__first.run(seed, { slider, tweak }), { seed, slider: name !== 'buttons', tweak: name === 'known' ? SPRINGLESS : null });

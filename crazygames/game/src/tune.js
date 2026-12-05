@@ -90,6 +90,7 @@ export const TUNE = {
     WALL_KIND:          0,       // share of the speed it met a wall with that the car keeps along the wall (0: the wall as always)
     WALL_NOSE:          0,       // degrees the nose must point into a wall before it is turned along it
     WALL_TURN:          0,       // rad/s of yaw per radian the nose is off the wall's line, while it touches
+    WALL_NO_DRIFT:      0,       // s after a kind wall's touch in which a slip starts no drift (5 December 2026; 0: as always)
     /* THE SLIDER (briefs/NEW-PLAYER.md, ?pads=2): 0 here, so no car and
        no other controls change; only the pedals' profile (NEWPLAY.PADS)
        sets them, and only with the held turn's scrub (HOLD_SCRUB) on */
@@ -412,7 +413,7 @@ export const NEWPLAY = {
      handling, as FIRST is (physics/profile.js). rev is kept with its
      ghosts (pads: keys), so a change here leaves the old ones unraced */
   PADS: {
-    rev: 3,                // 3 since 5 December 2026: BRAKE drives in a slide (BRAKE_DRIVES); 2 since 30 November 2026: BRAKE reverses a stopped car, so a run of rev 1 that held BRAKE at a standstill would not replay
+    rev: 4,                // 4 since 5 December 2026, evening: a held turn bleeds sooner and harder (HOLD_SCRUB, HOLD_AFTER), with the career's pace; 3 the same morning: BRAKE drives in a slide (BRAKE_DRIVES); 2 since 30 November 2026: BRAKE reverses a stopped car, so a run of rev 1 that held BRAKE at a standstill would not replay
     VEHICLE: {
       PART_FROM:   0.3,    // a slider held past three tenths of the way bleeds speed as a held button does (first measured: with none, strangers on the slider averaged 24 m/s against 18 on the buttons and met 2.67 walls a lap)
       PART_CRUISE: 27,     // m/s at three tenths, falling to HOLD_CRUISE (19) at the end of the slider
@@ -431,6 +432,19 @@ export const NEWPLAY = {
          With this, they meet the bars as before (newplay/pads.js: a star
          in 10 of 10, 2 wall contacts a lap, worst 6.67, no put backs). */
       BRAKE_DRIVES: 1,
+      /* 5 December 2026, evening, with the career's pace (FIRST.PACE): the
+         faster starter put the strangers on the slider into track 1's walls
+         4.67 times a lap (worst 12.67) against 2, and 7 of 10 earned a
+         star. A held turn now bleeds from 0.15 s (FIRST's 0.3) at 32 m/s^2
+         (FIRST's 14), so a thumb held into a corner sheds the straight's
+         new speed before it: 2.33 a lap, worst 8.67, a star in 10 of 10,
+         no put backs (newplay/pads.js; tried: 20 and 0.3, 4.33; 24 and
+         0.2, 2.67; with the pace cut to 1.12, 3; HOLD_CRUISE 17, 2.67).
+         Still a third of a touch a lap over the bar of 2: the faster car is
+         the author's ask. The buttons, at the pace as it is, 2 a lap (worst
+         3.33, first/newcomer.js) */
+      HOLD_SCRUB: 32,
+      HOLD_AFTER: 0.15,
       BRAKE_REVERSE: 0.25, // s of BRAKE held, GO let go and the car stopped before it reverses (the author, 30 November 2026: a car stuck facing a wall); short enough to feel at once, long enough that a stop does not lurch backwards
     },
     ASSIST: {},
