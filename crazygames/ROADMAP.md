@@ -123,6 +123,9 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **The stunt park is 30 per cent bigger each way** since 6 December,
+  the room added round the edges: scripted newcomers meet its outer wall
+  a third as often.
 - **Turning no longer slows the car** since 6 December, by his word:
   only BRAKE does. The held turn had pinned every car at 96 km/h with
   the slider half over. Scripted newcomers who never brake now meet

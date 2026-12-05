@@ -59,7 +59,14 @@ export const PARK = {
 /* THE PARK TWICE THE SIZE (?park=2): PARK's places where they stand, in
    a bigger wall, and the two new places. */
 export const PARK2 = {
-  BOUNDS:       { minX: -150, maxX: 275, minZ: -190, maxZ: 100 },   // 425 by 290 m, 2.05 times PARK's 300 by 200: its west and south edges kept, 90 m added to the north and 125 m to the east
+  /* 553 by 378 m since 6 December 2026, by the author's word ("add another
+     30% of empty space around the edges ... not hitting the wall too often
+     while they're playing and learning"): each side 1.3 times, the space
+     shared evenly round all four edges (64 m more to the west and to the
+     east, 44 m more to the north and to the south), every place where it
+     stood. Was 425 by 290 m (-150 to 275, -190 to 100), 2.05 times PARK's
+     300 by 200 with its west and south edges kept. */
+  BOUNDS:       { minX: -214, maxX: 339, minZ: -234, maxZ: 144 },
   /* the big loop, dead ahead of the start beyond the cones: a ring of cones round a pillar, to slide round outside the cones, in one chain. A held slide in the loan circles at 17 to 23 m (a held steer, with or without the slide, measured on open ground), inside the cones, so it asks for a lighter thumb: a part steer on the slider, or a held button let go now and then */
   RING:         { x: 0, z: -136, r: 30, out: 44, n: 16, h: 14 },   // the centre (a pillar, with the name on it, taller than the others so it shows over the cones from the start), the cones' radius, the lane's outer edge (painted), the cones round it, the pillar's height
   /* the speed trap: a runway up the east side, south to north, and the trap across it between two piers, with 115 m of open floor beyond it to slow down in or turn */
@@ -68,7 +75,8 @@ export const PARK2 = {
      "there's no way to intuitively exit the stunt park ... add an exit as
      a physical thing they can drive through to begin their career"): an
      arch of two piers and a lettered beam on the open floor west of the
-     start, by the south wall, driven through westward, away from the
+     start, by the south wall (58 m from it since the park grew on 6
+     December 2026), driven through westward, away from the
      start (the other way it is only an arch). Off every line between the start and a place, and between the
      places (the nearest, the start to the narrow gate, passes 25 m north
      of its north pier), so nobody drives through it on the way to

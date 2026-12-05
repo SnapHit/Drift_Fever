@@ -1780,3 +1780,14 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   his play finds the corners too hard, the levers are a gentle scrub at
   full lock only, or the career's pace (`FIRST.PACE`), not a return to
   the old pin.
+- 6 December 2026, morning, by the author's word, for the first player:
+  (1) **The stunt park is 1.3 times as wide and as deep**, 553 by 378 m
+  (`PARK2.BOUNDS`; was 425 by 290), the room added evenly round all four
+  edges (64 m west and east, 44 m north and south), every place, cone
+  and the start where they stood: "add another 30% of empty space around
+  the edges ... not hitting the wall too often while they're playing and
+  learning". Six scripted strangers on the slider, two minutes each
+  (`game/test/park2/room.js`, the known answer the old edges put back in
+  the page): the outer wall met 23 times in all against 74, worst
+  stranger 7 against 37, every wall 76 against 169, time within 25 m of
+  the edge 10 per cent against 27. `?park=1` is unchanged.
