@@ -1743,9 +1743,10 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
 - 6 December 2026, after the author's play on his phone, two of three.
   (1) **The music plays gospel, east coast rap, west coast rap, then
   disco**, and round again (`SOUND.MUSIC_FILES` in `audio/sound.js`:
-  files 4, 2, 3, 1), by his word after two tries that went by the
-  files' numbers. Talk about the tracks by style: track-1 is disco,
-  track-2 east coast rap, track-3 west coast rap, track-4 gospel. (2) **The results name the next car the moment the coins cover
+  files 2, 4, 3, 1), by his word after three tries, the last of which
+  had gospel and east coast rap the wrong way round. By his ear: track-1
+  is disco, track-2 gospel, track-3 west coast rap, track-4 east coast
+  rap. Talk about the tracks by style. (2) **The results name the next car the moment the coins cover
   it** ("the player is always prompted to upgrade their car to the next
   available one as soon as they have enough points"): he had the coins
   for the hatch and the results' way to the garage offered him wheels.
