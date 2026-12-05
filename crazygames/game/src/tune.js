@@ -331,7 +331,23 @@ export const PROFILES = {
    the other's ghosts; the switch's ghosts are kept under their own key
    as well (first:career:0), so nothing in a save is replaced. */
 export const FIRST = {
-  rev: 3,      // 3 since 5 December 2026: the kick only while BRAKE is held (KICK_PRESSED), so a starter ghost of 2 drove another car
+  rev: 4,      // 4 since 5 December 2026, evening: the career's pace (PACE); 3 the same morning: the kick only while BRAKE is held (KICK_PRESSED), so a starter ghost of 2 drove another car
+  /* THE CAREER'S PACE (5 December 2026, evening, by the author's word: "on
+     career we need to get rid of the first starter car(s), they're too
+     slow and crap"). Out of the park a player met the career in the
+     starter at 0 to 100 km/h in 2.75 s and 184 km/h flat out (the light
+     hatch 2.49 s, 184), having just driven the park's loan at 1.50 s and
+     282: the career was a step down from the first minute. Now every car
+     on this handling, the starter and the paid cars alike, drives at the
+     loan's pace, its own numbers scaled as the loan's are
+     (NEWPLAY.LOAN.FAST): the starter 0 to 100 in about 2.2 s and some 245
+     km/h, and the drift build with every upgrade exactly the loan. The
+     ladder keeps its order and its prices; a held steer is still capped
+     at HOLD_CRUISE, so the corners are as they were and the gain is on
+     the straights. physics/profile.js handlingFor applies it; never the
+     loan (it has its own), rivals (their own tunes), Pro, ?first=1 or
+     ?cars=1. game/test/pace/career.js measures it. */
+  PACE: { SCALE: { ACCEL: 1.22, TOP_SPEED: 1.33, DRAG: 0.77 } },
   VEHICLE: {
     HOLD_GRIP:      0.9,     // a held button at speed asks for nine tenths of the front's grip: held, the car settles at 18.4 m/s on a 22 m circle (main: 12.9 m/s on 11 m), tighter than every corner of track 1 (34 m and up), so holding it always makes the corner and the thumb only has to let go (game/test/first/newcomer.js)
     HOLD_SLIP:      2,       // degrees for the tyres' own slip, so the circle is about the one asked for
@@ -462,7 +478,7 @@ export const NEWPLAY = {
 export const CARS2 = {
   SHIP: ['hatch', 'tourer', 'fastback', 'driftbuild'],
   /* 102 since 4 December 2026 (briefs/HELD-TURN.md): the held turn's clock and the pressed kick below change the handling, so ghosts recorded on the first attempt's 101 are not raced */
-  REV: { hatch: 102, tourer: 102, fastback: 102, driftbuild: 102 },
+  REV: { hatch: 103, tourer: 103, fastback: 103, driftbuild: 103 },   // 103 since 5 December 2026, evening: the career's pace (FIRST.PACE)
   CAR: {
     /* DRIFT_CARVE 0.9 on every paid car (measured, not shipped: SHIP above): the car's own carve (TUNE's), not
        FIRST's 0.55. FIRST widened the starter's slides because a stranger's

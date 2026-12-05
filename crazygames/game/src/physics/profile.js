@@ -12,6 +12,7 @@
    A profile is { controls: 'easy' } or { controls: 'pro', variant }, and
    a ghost records one of those, so it replays with the handling it was
    driven with (loop/ghost.js). */
+import { loanTune } from '../park/loan.js';
 import { TUNE, PROFILES, FIRST, NEWPLAY, CARS2 } from '../tune.js';
 import { carTune } from '../garage/roster.js';
 import { FIRST_ON } from '../first.js';
@@ -81,11 +82,16 @@ export function handlingFor(carId, up, profile, first) {
   /* the first minute's starter, on Easy (briefs/FIRST-MINUTE.md); and
      any car asked for with first, as the park's loan is
      (briefs/NEW-PLAYER.md, NEWPLAY.LOAN.first) */
-  if (firstStarter(carId, profile) || (first && FIRST_ON && !(profile && profile.controls === 'pro'))) base = layer(base, FIRST);
+  const starter = firstStarter(carId, profile), paid = !starter && !first && cars2Car(carId, profile);
+  if (starter || (first && FIRST_ON && !(profile && profile.controls === 'pro'))) base = layer(base, FIRST);
   /* every paid car the player drives, with ?cars=2 (briefs/ALL-CARS.md):
      FIRST and the car's own numbers; never the loan, which keeps FIRST
      alone above */
-  else if (cars2Car(carId, profile)) base = roundTwoLayer(base, carId);
+  else if (paid) base = roundTwoLayer(base, carId);
+  /* the career's pace (FIRST.PACE, 5 December 2026): the starter and every
+     paid car on this handling at the loan's pace; never the loan itself
+     (first), which takes its own in park/loan.js */
+  if ((starter && !first) || paid) base = loanTune(base, { FAST: FIRST.PACE }, true);
   /* the slider and the pedals (briefs/NEW-PLAYER.md), on any car */
   if (profile && profile.controls === 'pads') return layer(base, NEWPLAY.PADS);
   const P = profile && profile.controls === 'pro' ? proVariant(profile.variant) : null;
