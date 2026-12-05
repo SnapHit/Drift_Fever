@@ -205,6 +205,11 @@ that small changes get the same answer.
 ## Decisions waiting on the author
 
 
+- **Fewer spins at walls in the paid cars** since 5 December, night: a
+  wall no longer starts a slide for 0.4 s on the career's tracks; for
+  scripted newcomers on Pro and Legend, spins fell from 8 to 2 and
+  camera cuts from 11 to 4. The park's CAREER arch counts one way only,
+  out, so nobody wanders through it by chance.
 - **The career at the park's pace** since 5 December, evening: every
   career car is about a third faster in a straight line, the starter 0
   to 100 in 2.0 s (was 2.75) and 240 km/h (was 184), the fully upgraded

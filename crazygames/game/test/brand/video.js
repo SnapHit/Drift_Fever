@@ -22,17 +22,18 @@ page.on('pageerror', e => console.log('ERR', String(e).slice(0, 300)));
 await page.addInitScript(`(function () { window.requestAnimationFrame = function () { return 0; }; window.cancelAnimationFrame = function () {}; })();`);
 await page.goto(env.url + '?renderer=webgl2&tier=high&adapt=0&title=1', { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
-await page.evaluate(({ RIVAL, HANDS }) => {
+await page.evaluate(({ RIVAL, HANDS, PRESET }) => {
   try { localStorage.clear(); } catch (e) {}
   const L = window.__loop, S = L.save; S.reset(); S.setOnboarded();
   S.state.cars.driftbuild = { paint: 'amber', up: { power: 3, grip: 3, steer: 3 }, wheels: 'blades', glow: 'violet', smoke: 'standard', own: { wheels: ['blades'], glow: ['violet'], smoke: [] } };
   S.state.car = 'driftbuild';
   S.state.rivals = { r1: { won: true, best: 1 }, r2: { won: true, best: 1 } };   // not a first race: no instructions panel
   window.__feel.draw = false;
-  L.startRun({ ...L.battleSpec(RIVAL), preset: 'night' }); L.skipCountdown();
+  const spec = L.battleSpec(RIVAL); if (PRESET) spec.preset = PRESET;   // the track's own time of day unless PRESET says (5 December 2026: the first cut forced night on a dusk track, which the game never does)
+  L.startRun(spec); L.skipCountdown();
   window.__feel.setDriver({ player: 'slide', drive: L.RIVALS.find(r => r.id === HANDS).drive });
   window.__clock = 1000;
-}, { RIVAL: process.env.RIVAL || 'r3', HANDS: process.env.HANDS || 'r6' });
+}, { RIVAL: process.env.RIVAL || 'r3', HANDS: process.env.HANDS || 'r6', PRESET: process.env.PRESET || null });
 await R.seedRandom(page, 7);
 const step = (n, draw) => page.evaluate(({ n, draw }) => { const F = window.__feel; F.draw = draw; for (let i = 0; i < n; i++) { window.__clock += 1000 / 60; F.frame(window.__clock); } }, { n, draw });
 if (mode === 'scan') {
