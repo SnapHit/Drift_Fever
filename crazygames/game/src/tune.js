@@ -332,7 +332,7 @@ export const PROFILES = {
    the other's ghosts; the switch's ghosts are kept under their own key
    as well (first:career:0), so nothing in a save is replaced. */
 export const FIRST = {
-  rev: 4,      // 4 since 5 December 2026, evening: the career's pace (PACE); 3 the same morning: the kick only while BRAKE is held (KICK_PRESSED), so a starter ghost of 2 drove another car
+  rev: 5,      // 5 since 6 December 2026: a turn bleeds no speed (HOLD_SCRUB 0, TURN_LIFT 0.7); 4 since 5 December 2026, evening: the career's pace (PACE); 3 the same morning: the kick only while BRAKE is held (KICK_PRESSED), so a starter ghost of 2 drove another car
   /* THE CAREER'S PACE (5 December 2026, evening, by the author's word: "on
      career we need to get rid of the first starter car(s), they're too
      slow and crap"). Out of the park a player met the career in the
@@ -343,9 +343,9 @@ export const FIRST = {
      loan's pace, its own numbers scaled as the loan's are
      (NEWPLAY.LOAN.FAST): the starter 0 to 100 in about 2.2 s and some 245
      km/h, and the drift build with every upgrade exactly the loan. The
-     ladder keeps its order and its prices; a held steer is still capped
-     at HOLD_CRUISE, so the corners are as they were and the gain is on
-     the straights. physics/profile.js handlingFor applies it; never the
+     ladder keeps its order and its prices; a held steer was then still
+     capped at HOLD_CRUISE (no longer since 6 December 2026: a turn bleeds
+     no speed, VEHICLE below). physics/profile.js handlingFor applies it; never the
      loan (it has its own), rivals (their own tunes), Pro or ?first=1;
      ?cars=1 keeps the paid cars at the old pace, the starter at this. game/test/pace/career.js measures it. */
   PACE: { SCALE: { ACCEL: 1.22, TOP_SPEED: 1.33, DRAG: 0.77 } },
@@ -355,8 +355,27 @@ export const FIRST = {
     HOLD_RATE:      9,       // shares of the held angle a second (the plain starter turns in at 3.2 locks a second, so full steer took a third of a second to reach a lock five times the held one): a tap of 100 ms turns the car 3.4, 2.8 and 2.2 degrees at 14, 20 and 25 m/s, and 200 ms 6.7, 6.9 and 5.4 (main: 3.3 to 3.4, and 8.6 to 11)
     HOLD_RETURN:    12,      // and lets go as quickly (5)
     HOLD_CRUISE:    19,      // m/s a held turn bleeds down towards (68 km/h; par pace is 18), instead of TURN_LIFT's 13
-    HOLD_SCRUB:     14,      // m/s^2: from 30 m/s on the first straight to the cruise in under a second, so a held button into the first corner turns instead of running wide
-    HOLD_AFTER:     0.3,     // s of a full steer held before it bleeds: a stranger's long press into a corner does, a quick pulse never
+    /* NO SPEED LOST TO A TURN (6 December 2026, the author, after play in
+       the hatch on a phone upright: "the car slows down significantly when
+       I turn it. It shouldn't do that - it should only slow when I hit
+       brake"). The held turn's scrub had bled a held steer down to
+       HOLD_CRUISE (19 m/s, 68 km/h) at 14 m/s^2 after 0.3 s, and on the
+       slider (NEWPLAY.PADS) at 32 m/s^2 after 0.15 s from three tenths of
+       the way over, down to 27 m/s (96 km/h) at half over: every car,
+       from any speed, pinned there in a fraction of a second
+       (game/test/turn/speed.js). Now none: HOLD_SCRUB 0, so HOLD_CRUISE
+       and HOLD_AFTER are never read, and the drive eases off a little less
+       at full steer (TURN_LIFT 0.7, TUNE's 0.85), so a turn held on GO
+       keeps its speed (it lost up to 2.8 m/s over 3 s at 0.85) and never
+       gathers the straight's. Speed into a corner is now the player's to
+       shed with BRAKE. The cost, measured: scripted strangers on the slider
+       on track 1, who hold GO and seldom brake, meet a wall 9 times a lap
+       (was 2.33) and 6 in 10 earn a star (was 10), with no put backs
+       (game/test/newplay/pads.js); on the keys 8.33 a lap and a star in 8
+       of 10 (first/newcomer.js --only keys-easy). */
+    HOLD_SCRUB:     0,
+    HOLD_AFTER:     0.3,     // read only with HOLD_SCRUB above 0
+    TURN_LIFT:      0.7,     // share of the drive eased off at full steer on grip (TUNE 0.85): a held turn on GO neither slows nor gathers speed
     TURN_LIFT_FROM: 15,      // m/s the held turn's drive cut starts at (was 10, which held every held turn to 46 km/h)
     WALL_KIND:      0.75,    // a wall met keeps three quarters of the speed, along the wall
     WALL_NOSE:      10,      // degrees into a wall before the nose is turned along it
@@ -402,7 +421,7 @@ export const NEWPLAY = {
     up:    { power: 3, grip: 3, steer: 3 },               // every upgrade step
     look:  { wheels: 'blades', glow: 'violet', smoke: 'standard' },   // tri-blade wheels and the violet underglow, as on the cover
     first: true,                                          // it drives on round 2's handling (FIRST over the car), by the author's word on 29 November 2026: as briefed, without it, ten scripted newcomers won 2 park levels in 3 minutes against the starter's 4, earned 160 coins against 530 and were put back on the road 5 times against 2; with it 4 levels, 530 coins, 1 put back (game/test/newplay/loan.js, review/newplay/loan-with-round2-handling.json)
-    /* about 30 per cent faster in a straight line, with the park twice the size (briefs/PARK-2.md, ?park=2; park/loan.js layers it over the loan's handling, never TUNE or the roster). On main's loan 0 to 100 km/h takes 1.96 s and the top speed is 216 km/h, held back by the drag (DRAG times v squared against a drive that falls to nothing at TOP_SPEED). ACCEL alone moves the launch, TOP_SPEED and DRAG together the top: 1.51 s and 281 km/h (game/test/park2/speed.js). A held steer is still capped at FIRST's HOLD_CRUISE (19 m/s), so corners are as they were and the gain shows on straights: the runway and the open floor */
+    /* about 30 per cent faster in a straight line, with the park twice the size (briefs/PARK-2.md, ?park=2; park/loan.js layers it over the loan's handling, never TUNE or the roster). On main's loan 0 to 100 km/h takes 1.96 s and the top speed is 216 km/h, held back by the drag (DRAG times v squared against a drive that falls to nothing at TOP_SPEED). ACCEL alone moves the launch, TOP_SPEED and DRAG together the top: 1.51 s and 281 km/h (game/test/park2/speed.js). A held steer was then capped at FIRST's HOLD_CRUISE (19 m/s); since 6 December 2026 a turn bleeds no speed (FIRST.VEHICLE) */
     FAST: {
       SCALE: { ACCEL: 1.22, TOP_SPEED: 1.33, DRAG: 0.77 },
     },
@@ -413,10 +432,11 @@ export const NEWPLAY = {
      handling, as FIRST is (physics/profile.js). rev is kept with its
      ghosts (pads: keys), so a change here leaves the old ones unraced */
   PADS: {
-    rev: 5,                // 5 since 5 December 2026, night: BRAKE drives only above DRIFT_MIN_SPEED (vehicle.js); 4 the same evening: a held turn bleeds sooner and harder (HOLD_SCRUB, HOLD_AFTER), with the career's pace; 3 the same morning: BRAKE drives in a slide (BRAKE_DRIVES); 2 since 30 November 2026: BRAKE reverses a stopped car, so a run of rev 1 that held BRAKE at a standstill would not replay
+    rev: 6,                // 6 since 6 December 2026: a turn bleeds no speed (FIRST.VEHICLE's note); 5 since 5 December 2026, night: BRAKE drives only above DRIFT_MIN_SPEED (vehicle.js); 4 the same evening: a held turn bleeds sooner and harder (HOLD_SCRUB, HOLD_AFTER), with the career's pace; 3 the same morning: BRAKE drives in a slide (BRAKE_DRIVES); 2 since 30 November 2026: BRAKE reverses a stopped car, so a run of rev 1 that held BRAKE at a standstill would not replay
     VEHICLE: {
-      PART_FROM:   0.3,    // a slider held past three tenths of the way bleeds speed as a held button does (first measured: with none, strangers on the slider averaged 24 m/s against 18 on the buttons and met 2.67 walls a lap)
-      PART_CRUISE: 27,     // m/s at three tenths, falling to HOLD_CRUISE (19) at the end of the slider
+      /* PART_FROM and PART_CRUISE (a slider past three tenths bleeding
+         speed) and the harder held turn's scrub below are gone since 6
+         December 2026: a turn bleeds no speed (FIRST.VEHICLE's note) */
       /* 5 December 2026, after the author: "it's impossible to hold a slide
          for longer than about a second". One thumb works GO and BRAKE, so a
          slide held on BRAKE, as the buttons' DRIFT always held one, had no
@@ -432,19 +452,6 @@ export const NEWPLAY = {
          With this, they meet the bars as before (newplay/pads.js: a star
          in 10 of 10, 2 wall contacts a lap, worst 6.67, no put backs). */
       BRAKE_DRIVES: 1,
-      /* 5 December 2026, evening, with the career's pace (FIRST.PACE): the
-         faster starter put the strangers on the slider into track 1's walls
-         4.67 times a lap (worst 12.67) against 2, and 7 of 10 earned a
-         star. A held turn now bleeds from 0.15 s (FIRST's 0.3) at 32 m/s^2
-         (FIRST's 14), so a thumb held into a corner sheds the straight's
-         new speed before it: 2.33 a lap, worst 8.67, a star in 10 of 10,
-         no put backs (newplay/pads.js; tried: 20 and 0.3, 4.33; 24 and
-         0.2, 2.67; with the pace cut to 1.12, 3; HOLD_CRUISE 17, 2.67).
-         Still a third of a touch a lap over the bar of 2: the faster car is
-         the author's ask. The buttons, at the pace as it is, 2 a lap (worst
-         3.33, first/newcomer.js) */
-      HOLD_SCRUB: 32,
-      HOLD_AFTER: 0.15,
       BRAKE_REVERSE: 0.25, // s of BRAKE held, GO let go and the car stopped before it reverses (the author, 30 November 2026: a car stuck facing a wall); short enough to feel at once, long enough that a stop does not lurch backwards
     },
     ASSIST: {},
@@ -492,7 +499,7 @@ export const NEWPLAY = {
 export const CARS2 = {
   SHIP: ['hatch', 'tourer', 'fastback', 'driftbuild'],
   /* 102 since 4 December 2026 (briefs/HELD-TURN.md): the held turn's clock and the pressed kick below change the handling, so ghosts recorded on the first attempt's 101 are not raced */
-  REV: { hatch: 104, tourer: 104, fastback: 104, driftbuild: 104 },   // 104 since 5 December 2026, night: a wall starts no drift (WALL_NO_DRIFT, CAR below); 103 the same evening: the career's pace (FIRST.PACE)
+  REV: { hatch: 105, tourer: 105, fastback: 105, driftbuild: 105 },   // 105 since 6 December 2026: a turn bleeds no speed (FIRST.VEHICLE's note); 104 since 5 December 2026, night: a wall starts no drift (WALL_NO_DRIFT, CAR below); 103 the same evening: the career's pace (FIRST.PACE)
   CAR: {
     /* DRIFT_CARVE 0.9 on every paid car (measured, not shipped: SHIP above): the car's own carve (TUNE's), not
        FIRST's 0.55. FIRST widened the starter's slides because a stranger's

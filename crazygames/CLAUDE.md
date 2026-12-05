@@ -1757,3 +1757,24 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   coins buy. `game/test/first15/nextcar.js`, seven saves (known answer:
   on 13693e6 four of them fail, and the first names the tri-blade
   wheels, as he met it).
+  (3) **A turn bleeds no speed** ("the car slows down significantly
+  when I turn it. It shouldn't do that - it should only slow when I hit
+  brake", in the hatch on a phone upright). Measured in Node
+  (`game/test/turn/speed.js`): on the slider every car, from any speed,
+  was pinned at 96 km/h within a fraction of a second with the slider
+  half over and at 68 km/h all the way, by the held turn's scrub (FIRST
+  14 m/s^2 after 0.3 s; the pedals' profile 32 after 0.15 s, from three
+  tenths of the way over through `PART_FROM`). Upright the slider is
+  narrower, so a thumb sits further over. Now `FIRST.VEHICLE.HOLD_SCRUB`
+  0, the pedals' `PART_*` and harder scrub gone, and `TURN_LIFT` 0.7
+  (TUNE's 0.85 lost up to 2.8 m/s over 3 s at full lock): a turn held on
+  GO neither slows nor gathers the straight's speed, on every round 2
+  car, the loan, keys and the slider. `FIRST.rev` 5, `CARS2.REV` 105,
+  `NEWPLAY.PADS.rev` 6. **The cost, measured and accepted by his word:**
+  scripted strangers on track 1, who hold GO and seldom brake, meet a
+  wall 9 times a lap on the slider (was 2.33, worst 22.67) and a star in
+  6 of 10 (was 10), and 8.33 a lap on the keys (star 8 of 10); no put
+  backs. Speed into a corner is now the player's to shed with BRAKE. If
+  his play finds the corners too hard, the levers are a gentle scrub at
+  full lock only, or the career's pace (`FIRST.PACE`), not a return to
+  the old pin.

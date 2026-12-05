@@ -123,6 +123,10 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **Turning no longer slows the car** since 6 December, by his word:
+  only BRAKE does. The held turn had pinned every car at 96 km/h with
+  the slider half over. Scripted newcomers who never brake now meet
+  track 1's walls about 9 times a lap (was 2.33).
 - **The next car, when the coins cover it** since 6 December: the
   results' way to the garage names the next car up the ladder before
   any wheels or paint, and opens the garage on it with BUY live. The
