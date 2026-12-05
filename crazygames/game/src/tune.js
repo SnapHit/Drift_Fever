@@ -332,7 +332,7 @@ export const PROFILES = {
    the other's ghosts; the switch's ghosts are kept under their own key
    as well (first:career:0), so nothing in a save is replaced. */
 export const FIRST = {
-  rev: 4,      // 4 since 5 December 2026, evening: the career's pace (PACE); 3 the same morning: the kick only while BRAKE is held (KICK_PRESSED), so a starter ghost of 2 drove another car
+  rev: 5,      // 5 since 5 December 2026, night: a wall starts no drift (WALL_NO_DRIFT); 4 the same evening: the career's pace (PACE); 3 the same morning: the kick only while BRAKE is held (KICK_PRESSED), so a starter ghost of 2 drove another car
   /* THE CAREER'S PACE (5 December 2026, evening, by the author's word: "on
      career we need to get rid of the first starter car(s), they're too
      slow and crap"). Out of the park a player met the career in the
@@ -360,6 +360,17 @@ export const FIRST = {
     TURN_LIFT_FROM: 15,      // m/s the held turn's drive cut starts at (was 10, which held every held turn to 46 km/h)
     WALL_KIND:      0.75,    // a wall met keeps three quarters of the speed, along the wall
     WALL_NOSE:      10,      // degrees into a wall before the nose is turned along it
+    /* 5 December 2026, night: for 0.4 s after the kind wall's touch, on a
+       track, a slip starts no drift (world.js, vehicle.js): the travel put
+       along the wall while the nose came round read as a slide starting,
+       and the drift controller held it, the newcomers' spins at the wall
+       on Pro and Legend in the paid cars. Strangers on the slider in the
+       hatch and the full tourer on Pro track 1 and Legend track 5 (6 runs
+       each, at the career's pace): spins 8 to 2 in all, camera cuts 11 to
+       4, contacts about the same (cars2/newcomer.js,
+       review/cars2/newcomer-wallbase.json, -wallnodrift.json). Not in the
+       park, where it cut no spins and put cars back more */
+    WALL_NO_DRIFT:  0.4,
     WALL_TURN:      3,       // rad/s per radian: the nose comes round in about a third of a second (6 swung it at 200 degrees a second; 2 left more scrapes)
   },
   ASSIST: {
@@ -492,7 +503,7 @@ export const NEWPLAY = {
 export const CARS2 = {
   SHIP: ['hatch', 'tourer', 'fastback', 'driftbuild'],
   /* 102 since 4 December 2026 (briefs/HELD-TURN.md): the held turn's clock and the pressed kick below change the handling, so ghosts recorded on the first attempt's 101 are not raced */
-  REV: { hatch: 103, tourer: 103, fastback: 103, driftbuild: 103 },   // 103 since 5 December 2026, evening: the career's pace (FIRST.PACE)
+  REV: { hatch: 104, tourer: 104, fastback: 104, driftbuild: 104 },   // 104 since 5 December 2026, night: a wall starts no drift (FIRST WALL_NO_DRIFT); 103 the same evening: the career's pace (FIRST.PACE)
   CAR: {
     /* DRIFT_CARVE 0.9 on every paid car (measured, not shipped: SHIP above): the car's own carve (TUNE's), not
        FIRST's 0.55. FIRST widened the starter's slides because a stranger's

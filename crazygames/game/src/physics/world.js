@@ -241,8 +241,11 @@ export function createWorld(ground, opts) {
        once and the nose follows over a third of a second, and in that time
        the slip read as a slide starting, which the drift controller then
        held: newcomers' spins at the kind wall. For this long after a touch
-       a slip starts no drift (vehicle.js); BRAKE still does. 0 in TUNE */
-    if (V.WALL_NO_DRIFT > 0) car.wallHold = V.WALL_NO_DRIFT;
+       a slip starts no drift (vehicle.js); BRAKE still does. On a track
+       only: in the park it cut no spins and put a car back more often
+       (game/test/cars2/newcomer.js, review/cars2/newcomer-wall*.json).
+       0 in TUNE */
+    if (V.WALL_NO_DRIFT > 0 && ground.centre.length) car.wallHold = V.WALL_NO_DRIFT;
     const nx = world.wallNx, nz = world.wallNz;
     let tx = -nz, tz = nx, dx, dz;
     /* the way down the road: the centre's heading there, or the car's travel in the car park */
