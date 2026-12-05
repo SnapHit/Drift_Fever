@@ -1741,9 +1741,9 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   as the title's main button until Rookie is well under way (after one
   career run it is the daily).
 - 6 December 2026, after the author's play on his phone, two of three.
-  (1) **The music plays tracks 3, 4, 2, 1**, then round again
-  (`SOUND.MUSIC_FILES` in `audio/sound.js`; was 1, 2, 3, 4), by his
-  word. (2) **The results name the next car the moment the coins cover
+  (1) **The music plays tracks 1, 4, 2, 3**, then round again
+  (`SOUND.MUSIC_FILES` in `audio/sound.js`; was 1, 2, 3, 4, then 3, 4,
+  2, 1 for an hour, then tracks 1 and 3 swapped), by his word. (2) **The results name the next car the moment the coins cover
   it** ("the player is always prompted to upgrade their car to the next
   available one as soon as they have enough points"): he had the coins
   for the hatch and the results' way to the garage offered him wheels.
