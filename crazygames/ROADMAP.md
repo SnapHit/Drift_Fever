@@ -126,6 +126,9 @@ that small changes get the same answer.
 - **The stunt park is 30 per cent bigger each way** since 6 December,
   the room added round the edges: scripted newcomers meet its outer wall
   a third as often.
+- **The CAREER arch is lit** since 6 December: pulsing yellow arrows on
+  the floor run to it, and the floor before it says DRIVE THROUGH THE
+  ARCH TO START YOUR CAREER.
 - **Turning no longer slows the car** since 6 December, by his word:
   only BRAKE does. The held turn had pinned every car at 96 km/h with
   the slider half over. Scripted newcomers who never brake now meet

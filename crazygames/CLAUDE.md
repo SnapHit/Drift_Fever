@@ -1791,3 +1791,16 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   the page): the outer wall met 23 times in all against 74, worst
   stranger 7 against 37, every wall 76 against 169, time within 25 m of
   the edge 10 per cent against 27. `?park=1` is unchanged.
+  (2) **The way out is lit** ("pulsing lights ... on the floor and pulse
+  towards the arch with arrows ... a message on the ground"): glowing
+  yellow arrows on the floor every 5 m from the start to the arch and on
+  through it, with a wave of light running towards the arch at 16 m/s
+  (`EXIT_PULSE` in `env/park.js`: one instanced mesh with a soft
+  texture and a colour per arrow, the form the smoke uses, which draws on
+  his phone; the wave set in `update()`), and two lines on the floor
+  before it, DRIVE THROUGH THE ARCH at 34 m and TO START YOUR CAREER at
+  23 m, in place of the painted CAREER (the beam still says it). Seen
+  from the start, facing north, the arrows glow at the left edge of the
+  screen. `game/test/park2/beacon.js` (10 arrows, each on the way and
+  pointing at the arch, each pulsing, crests in order towards it; known
+  answer `?park=1`, none); pictures in `review/park2/cues/`.

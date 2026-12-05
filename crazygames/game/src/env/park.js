@@ -67,6 +67,29 @@ export const PARK_LOOK = {
   PRACTISE:    { lines: ['STEER + {brake} = SLIDE', 'HOLD {brake} TO KEEP SLIDING'], x: 0, z0: 74, w: 11, l: 7.5, gap: 1.5, colour: 0xe8e4d8 },   // two lines (a third, 25 m out, did not read from the start), 11 m across so the first fits a phone held upright
   /* the way to the exit: chevrons from the start's west side to the arch, and its name on the floor in front of it */
   EXIT_GUIDE:  { every: 7, from: 8, to: 12, size: 1.6 },
+  /* THE WAY OUT, LIT (6 December 2026, by the author's word: "the start
+     career arch should have pulsing lights making it clearer ... pulsing
+     on the floor and pulse towards the arch with arrows. There should
+     also be a message on the ground"). Glowing arrows on the floor from
+     the start to the arch and on into it, lit by a wave that runs
+     towards the arch, over the painted guide, and two lines on the floor
+     before it. The arrows are one instanced mesh with a soft texture and
+     a colour per arrow (drawn as the smoke is, the form known to draw on
+     the author's phone), the wave set each frame in update(). */
+  EXIT_PULSE: {
+    every: 5,          // m between arrows along the way
+    from: 6,           // m from the start to the first
+    size: [5.2, 4.2],  // m across and along, glow included
+    colour: 0xffd34d,  // warm yellow, as the starter the arch leads to
+    base: 0.35,        // the arrow's own light between waves
+    peak: 2.2,         // at the crest of a wave (over 1: added light, so it glows over a pale floor and blooms where there is bloom)
+    speed: 16,         // m/s the waves run towards the arch
+    wave: 30,          // m from one wave to the next
+    sharp: 5,          // how narrow a crest is (a power of the wave)
+    lines: [{ text: 'DRIVE THROUGH THE ARCH', at: 34 }, { text: 'TO START YOUR CAREER', at: 23 }],   // m before the arch, along the way; the far line read first, and higher on the screen
+    line: [16, 5.2],   // m across and along each line's plate
+    clear: 3.5,        // m of floor kept clear of arrows round a line
+  },
   /* the park twice the size's paint: the big loop's lane and the runway */
   RUNWAY:      { dash: [6, 6], bars: 5, chevrons: [40, 70, 100], run_on: 30 },   // m of edge line and gap, the start's bars, chevrons at these m before the trap, and paint carried on past it
   RING_ARROWS: 8,            // arrows round the loop's lane, pointing the way round (either way counts; the arrows only say it goes round)
@@ -95,8 +118,24 @@ function bandTexture(THREE, text, hex, how, fit) {
 /* letters on the ground: one line on a canvas, drawn on a plate w by l
    metres lying flat, its top towards -z turned by yaw, so it reads from
    a car facing the plate's top */
-function plateTexture(THREE, text, hex) {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
+/* one arrow of the way out: a chevron pointing up the texture (towards -v), with a soft glow round it */
+function arrowTexture(THREE) {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, 128, 128);
+  g.strokeStyle = '#ffffff'; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.shadowColor = 'rgba(255,255,255,0.9)';
+  for (const [w, blur, a] of [[30, 26, 0.35], [18, 14, 0.6], [11, 0, 1]]) {
+    g.globalAlpha = a; g.lineWidth = w; g.shadowBlur = blur;
+    g.beginPath(); g.moveTo(24, 92); g.lineTo(64, 40); g.lineTo(104, 92); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function plateTexture(THREE, text, hex, wide) {
+  const c = document.createElement('canvas'); c.width = wide ? 2048 : 1024; c.height = 256;
   const g = c.getContext('2d'), col = '#' + hex.toString(16).padStart(6, '0');
   g.clearRect(0, 0, c.width, c.height);
   g.font = '900 200px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -336,8 +375,8 @@ export function buildPark(THREE, ground, o) {
   { const S = G.slalom; pole('slalom', (S.x[0] + S.x[S.n - 1]) / 2, S.z - 16, 0); }
 
   /* ---- letters on the ground: the practice lines at the start, and CAREER before the way out ---- */
-  function plate(text, hex, x, z, w, l, yaw) {
-    const mat = keep(new THREE.MeshBasicMaterial({ map: keep(plateTexture(THREE, text, hex)), transparent: true, depthWrite: false, fog: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+  function plate(text, hex, x, z, w, l, yaw, wide) {
+    const mat = keep(new THREE.MeshBasicMaterial({ map: keep(plateTexture(THREE, text, hex, wide)), transparent: true, depthWrite: false, fog: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
     mat.color.setScalar(K.PAINT_GAIN[preset.name] || 0.8);
     const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, l)), mat);
     m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, yaw || 0, 0); m.position.set(x, K.PAINT_Y + 0.005, z); m.renderOrder = 1; m.name = 'park:plate'; group.add(m);
@@ -349,7 +388,43 @@ export function buildPark(THREE, ground, o) {
     Pr.lines.forEach((t, i) => plate(t.replace('{brake}', word), Pr.colour, ground.start.x + Pr.x, Pr.z0 - i * (Pr.l + Pr.gap) - Pr.l / 2, Pr.w, Pr.l, 0));
     /* CAREER on the floor before the arch, on the start's side, read by a car driving to it */
     const g = G.exit, s0 = ground.start, yaw = Math.atan2(-(g.x - s0.x), -(g.z - s0.z));
-    plate('CAREER', K.PAINT.exit, g.x + 14, g.z, 12, 6, yaw);
+    const Pu = K.EXIT_PULSE, dx = g.x - s0.x, dz = g.z - s0.z, len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len;
+    for (const ln of Pu.lines) plate(ln.text, K.PAINT.exit, g.x - ux * ln.at, g.z - uz * ln.at, Pu.line[0], Pu.line[1], yaw, true);
+  }
+  /* ---- the way out, lit: arrows on the floor with a wave running to the arch (EXIT_PULSE) ---- */
+  const beacon = { n: 0, t: 0, at: [], mesh: null };
+  if (G.exit) {
+    const Pu = K.EXIT_PULSE, g = G.exit, s0 = ground.start, dx = g.x - s0.x, dz = g.z - s0.z, len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len;
+    const yaw = Math.atan2(-ux, -uz);   // an arrow pointing along the way, towards the arch
+    const list = [];
+    for (let d = Pu.from; d < len - 1; d += Pu.every) {
+      const a = len - d;   // m before the arch
+      if (Pu.lines.some(ln => Math.abs(a - ln.at) < Pu.line[1] / 2 + Pu.clear)) continue;
+      list.push({ x: s0.x + ux * d, z: s0.z + uz * d, a, yaw });
+    }
+    /* and on through the arch along its own line, the way it counts (park.exit.out) */
+    const ox = g.along === 'x' ? g.out : 0, oz = g.along === 'z' ? g.out : 0, oyaw = Math.atan2(-ox, -oz);
+    for (const a of [0, -Pu.every]) list.push({ x: g.x - ox * a, z: g.z - oz * a, a, yaw: oyaw });
+    const geo = keep(new THREE.PlaneGeometry(Pu.size[0], Pu.size[1]));
+    geo.rotateX(-Math.PI / 2);
+    const mat = keep(new THREE.MeshBasicMaterial({ map: keep(arrowTexture(THREE)), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+    const mesh = new THREE.InstancedMesh(geo, mat, list.length);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3(), cl = new THREE.Color(Pu.colour);
+    list.forEach((p, i) => { e.set(0, p.yaw, 0); q.setFromEuler(e); at.set(p.x, K.PAINT_Y + 0.012, p.z); m4.compose(at, q, one); mesh.setMatrixAt(i, m4); mesh.setColorAt(i, cl.clone().multiplyScalar(Pu.base)); });
+    mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+    mesh.name = 'park:exitpulse'; mesh.renderOrder = 2; mesh.frustumCulled = false;
+    group.add(mesh);
+    Object.assign(beacon, { n: list.length, at: list.map(p => p.a), mesh, colour: cl, pts: list });
+    info.exitArrows = list.length;
+  }
+  /* the wave's light on an arrow d m before the arch at time t: crests run towards the arch at EXIT_PULSE.speed */
+  const pulseAt = (a, t) => { const Pu = K.EXIT_PULSE, ph = ((a + t * Pu.speed) / Pu.wave) % 1, c = 0.5 + 0.5 * Math.cos(ph * Math.PI * 2); return Pu.base + (Pu.peak - Pu.base) * Math.pow(c, Pu.sharp); };
+  const tmpC = new THREE.Color();
+  function pulse(dt) {
+    if (!beacon.mesh) return;
+    beacon.t += dt > 0 && dt < 0.25 ? dt : 0;
+    for (let i = 0; i < beacon.n; i++) { tmpC.copy(beacon.colour).multiplyScalar(pulseAt(beacon.at[i], beacon.t)); beacon.mesh.setColorAt(i, tmpC); }
+    beacon.mesh.instanceColor.needsUpdate = true;
   }
 
   /* ---- the lamps round the outside, and the pools of light ---- */
@@ -393,6 +468,7 @@ export function buildPark(THREE, ground, o) {
   let fadeOn = true;
   const sharedPlaces = [...new Set(solids.filter(q => q.shared).map(q => q.shared))];
   function update(dt, camera, pose) {
+    pulse(dt);
     const F = K.FADE, cx = camera.position.x, cy = camera.position.y, cz = camera.position.z, px = pose.x, py = (pose.y || 0) + 0.7, pz = pose.z;
     const dx = px - cx, dz = pz - cz, l2 = dx * dx + dz * dz || 1;
     for (const s of solids) {
@@ -434,6 +510,7 @@ export function buildPark(THREE, ground, o) {
     solidsState: () => solids.map(s => ({ id: s.id, x: s.x, z: s.z, r: s.r, h: s.h, opacity: s.opacity })),
     bandsState: () => bands.map(bd => ({ place: bd.place, gain: bd.mat.color.r })),
     setFade(on) { fadeOn = !!on; },
+    beaconState: () => ({ n: beacon.n, t: beacon.t, at: beacon.at.slice(), pts: (beacon.pts || []).map(p => ({ x: p.x, z: p.z, yaw: p.yaw })), light: beacon.at.map(a => +pulseAt(a, beacon.t).toFixed(3)) }),
     dispose() { for (const d of disposables) if (d && d.dispose) d.dispose(); },
   };
 }
