@@ -1740,3 +1740,20 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   REMATCH's line in a race ("DRIFT / BRAKE, Enter or R" still); CAREER
   as the title's main button until Rookie is well under way (after one
   career run it is the daily).
+- 6 December 2026, after the author's play on his phone, two of three.
+  (1) **The music plays tracks 3, 4, 2, 1**, then round again
+  (`SOUND.MUSIC_FILES` in `audio/sound.js`; was 1, 2, 3, 4), by his
+  word. (2) **The results name the next car the moment the coins cover
+  it** ("the player is always prompted to upgrade their car to the next
+  available one as soon as they have enough points"): he had the coins
+  for the hatch and the results' way to the garage offered him wheels.
+  The next car is the cheapest not owned and dearer than the one driven
+  (`nextCar` in `main.js`), offered before any cosmetic or paint and
+  whatever has been bought ("LIGHT HATCH, a faster car, your coins buy
+  it now"); pressed, the garage opens on Cars with that car picked and
+  BUY live. With the coins short of it, the line is as it was (a
+  cosmetic or paint while nothing is bought, else nothing). A lost
+  race's `garageTip` is unchanged: it still names the dearest car the
+  coins buy. `game/test/first15/nextcar.js`, seven saves (known answer:
+  on 13693e6 four of them fail, and the first names the tri-blade
+  wheels, as he met it).

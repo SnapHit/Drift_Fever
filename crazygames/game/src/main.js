@@ -631,10 +631,20 @@ function firstTargets(spec) { return FIRST_ON && spec.mode === 'career' && spec.
 /* What the coins already buy (briefs/FIRST-MINUTE.md priority 2), for the
    results' way to the garage: while nothing has been bought, the dearest
    cosmetic the coins buy for the chosen car, else a new paint (FIRST.SHOP_PAINT,
-   the cover car's), or null when the coins buy nothing yet. */
+   the cover car's), or null when the coins buy nothing yet. Before any of
+   that, always, by the author's word on 6 December 2026: the next car up
+   the ladder (the cheapest not owned and dearer than the one driven) the
+   moment the coins cover it. */
+function nextCar(S) {
+  const mine = carById(S.car);
+  return ROSTER.filter(c => !S.cars[c.id] && c.price > mine.price).sort((a, b) => a.price - b.price)[0] || null;
+}
 function shopPick() {
   const S = save.state, id = S.car, mine = S.cars[id];
-  if (!FIRST_ON || !mine || !freshGarage(S)) return null;
+  if (!FIRST_ON || !mine) return null;
+  const car = nextCar(S);
+  if (car && car.price <= S.coins) return { kind: 'car', item: car.id, name: car.name, price: car.price, hex: paintById(car.paint).hex };
+  if (!freshGarage(S)) return null;
   let best = null;
   for (const kind of KINDS) for (const it of ITEMS[kind]) {
     const p = priceOf(kind, it.id);
@@ -951,7 +961,7 @@ function onAction(action, arg) {
     case 'garage': app.picked = null; app.tab = 'cars'; app.preview = {}; showMenu('garage'); break;
     case 'garage-tab': app.tab = arg; showGarage(); break;
     /* the results' way to the garage (briefs/FIRST-MINUTE.md): the garage on the item the coins buy, shown on the car, its BUY one press away */
-    case 'shop': { const [kind, item] = String(arg || '').split(':'); app.picked = null; app.tab = kind === 'paint' || KINDS.includes(kind) ? kind : 'cars'; app.preview = {}; if (kind === 'paint' ? !!PAINTS.find(p => p.id === item) : KINDS.includes(kind) && isItem(kind, item)) app.preview[kind] = item; showMenu('garage'); break; }
+    case 'shop': { const [kind, item] = String(arg || '').split(':'); app.picked = kind === 'car' && ROSTER.some(c => c.id === item) && !save.state.cars[item] ? item : null; app.tab = kind === 'paint' || KINDS.includes(kind) ? kind : 'cars'; app.preview = {}; if (kind === 'paint' ? !!PAINTS.find(p => p.id === item) : KINDS.includes(kind) && isItem(kind, item)) app.preview[kind] = item; showMenu('garage'); break; }
     case 'free': startFree(); break;
     case 'park': app.inPark = false; showMenu('park'); break;   // the list from the title: DRIVE starts the park
     case 'park-back': closeParkList(); break;

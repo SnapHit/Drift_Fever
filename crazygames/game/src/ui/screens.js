@@ -385,10 +385,11 @@ export function createScreens(root, onAction) {
   /* THE WAY TO THE GARAGE (briefs/FIRST-MINUTE.md priority 2, ?first=2):
      what the coins already buy, shown with its colour and price, one
      press from the garage where it is on the car and BUY is the button.
-     s: { kind, item, name, price, hex } (main.js shopPick) */
+     s: { kind, item, name, price, hex } (main.js shopPick); kind 'car' is the
+     next car up the ladder, opened in the garage's Cars with BUY on it */
   function shopLine(s) {
     const sw = s.hex === null || s.hex === undefined ? '' : `<span class="sw" style="--c:${hexOf(s.hex)}"></span>`;
-    return `<button type="button" class="shopgo" data-action="shop" data-arg="${esc(s.kind)}:${esc(s.item)}">${sw}<span class="what"><b>${esc(s.name.toUpperCase())}</b><small>your coins buy it now &middot; ${coin(s.price)}</small></span><span class="go">GARAGE &#9654;</span></button>`;
+    return `<button type="button" class="shopgo" data-action="shop" data-arg="${esc(s.kind)}:${esc(s.item)}">${sw}<span class="what"><b>${esc(s.name.toUpperCase())}</b><small>${s.kind === 'car' ? 'a faster car &middot; ' : ''}your coins buy it now &middot; ${coin(s.price)}</small></span><span class="go">GARAGE &#9654;</span></button>`;
   }
   /* r: { score, best, stars, targets, coins, improved, mode, name, label, seconds, nextIndex, unlock, note, laps, kind, missions, code, shop } */
   function results(r) {
