@@ -86,13 +86,16 @@ try {
     await frames(60 * 60, 'park', false); await frames(2, 'none', true);
     await step('1 a minute driving the park', s => s.state === 'free');
     /* 2. the arch, driven through from its east side */
-    await page.evaluate(() => { const F = window.__feel, L = window.__loop, c = F.world.car; c.x = -45; c.z = 86; c.yaw = Math.PI / 2; c.wvx = -14; c.wvz = 0; c.r = 0; L.app.exitSide = 0; F.inject = { steer: 0, throttle: 1, brake: 0, handbrake: 0 }; });
+    await page.evaluate(() => { const F = window.__feel, L = window.__loop, c = F.world.car; c.x = -45; c.z = 86; c.yaw = Math.PI / 2; c.wvx = -14; c.wvz = 0; c.r = 0; Object.assign(c, { steerDriver: 0, steer: 0, hb: 0, hbGrip: 0, drifting: 0, driftTarget: 0, prevBeta: 0, holdT: 0, heldT: 0, wallHold: 0, slip: 0 }); L.app.exitSide = 0;   /* put at the arch's east side, still and straight: whatever slide the minute in the park left */ F.inject = { steer: 0, throttle: 1, brake: 0, handbrake: 0 }; });
     await frames(240, 'keep', false);
     await page.evaluate(() => { window.__feel.inject = null; });
     await step('2 through the CAREER arch', s => s.state === 'countdown' && s.mode === 'career' && s.index === 0);
     /* 3. track 1 to its results, the look-ahead driver with a player's hands */
-    await page.evaluate(() => { const L = window.__loop; window.__feel.setDriver({ player: 'mixed', drive: L.RIVALS[0].drive }); });
-    let r = await frames(60 * 240, 'run', false);
+    let r = { frames: 0 };
+    if ((await page.evaluate(() => window.__loop.app.state)) === 'countdown') {
+      await page.evaluate(() => { const L = window.__loop; window.__feel.setDriver({ player: 'mixed', drive: L.RIVALS[0].drive }); });
+      r = await frames(60 * 240, 'run', false);
+    }
     await step('3 track 1 driven to its results', s => s.state === 'results', { frames: r.frames });
     const res1 = await page.evaluate(() => { const x = window.__loop.results(); return x && { score: x.score, stars: x.stars }; });
     /* 4. the results' main button */
@@ -119,7 +122,7 @@ try {
     const drive = await click('free');
     await frames(30, 'none', true);
     await step('6 the stunt park from the title', s => toPark && drive && s.state === 'free');
-    await page.evaluate(() => { const F = window.__feel, L = window.__loop, c = F.world.car; c.x = -45; c.z = 86; c.yaw = Math.PI / 2; c.wvx = -14; c.wvz = 0; c.r = 0; L.app.exitSide = 0; F.inject = { steer: 0, throttle: 1, brake: 0, handbrake: 0 }; });
+    await page.evaluate(() => { const F = window.__feel, L = window.__loop, c = F.world.car; c.x = -45; c.z = 86; c.yaw = Math.PI / 2; c.wvx = -14; c.wvz = 0; c.r = 0; Object.assign(c, { steerDriver: 0, steer: 0, hb: 0, hbGrip: 0, drifting: 0, driftTarget: 0, prevBeta: 0, holdT: 0, heldT: 0, wallHold: 0, slip: 0 }); L.app.exitSide = 0;   /* put at the arch's east side, still and straight: whatever slide the minute in the park left */ F.inject = { steer: 0, throttle: 1, brake: 0, handbrake: 0 }; });
     await frames(240, 'keep', false);
     await page.evaluate(() => { window.__feel.inject = null; });
     await step('6 out through the arch to the career', s => s.state === 'countdown' && s.mode === 'career');

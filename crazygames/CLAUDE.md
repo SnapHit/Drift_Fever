@@ -1640,3 +1640,30 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   twice the size, so `?park=1` is unchanged.
   Held for a later round, by his word: the starter cars in the career
   ("too slow and crap").
+- 5 December 2026, evening, by the author's word ("on career we need to
+  get rid of the first starter car(s), they're too slow and crap"; then
+  "do everything in order without checking in"): **the career's pace**
+  (`FIRST.PACE` in `tune.js`, applied by `physics/profile.js`
+  `handlingFor`). Out of the park a new player met the career in the
+  starter at 0 to 100 km/h in 2.75 s and 184 km/h flat out, having just
+  driven the loan at 1.50 s and 282. Every car on round 2's handling,
+  starter and paid alike, now takes the loan's own scaling (ACCEL x1.22,
+  TOP_SPEED x1.33, DRAG x0.77): the starter 2.04 s and 240 km/h, the
+  hatch 1.85 s, the fastback 1.70 s, and the drift build with every
+  upgrade exactly the loan (`game/test/pace/career.js`; known answer:
+  `?first=1&cars=1` reads the old pace). The ladder keeps its order and
+  its prices; nothing in a save changes; the loan, rivals, Pro,
+  `?first=1` and `?cars=1` are untouched; `FIRST.rev` 4, `CARS2.REV`
+  103, so ghosts of the old pace are kept and not raced. The faster
+  starter put the strangers on the slider into track 1's walls 4.67
+  times a lap (worst 12.67, a star 7 in 10); on the slider a held turn
+  now bleeds from 0.15 s at 32 m/s^2 (`NEWPLAY.PADS` `HOLD_AFTER`,
+  `HOLD_SCRUB`; rev 4): 2.33 a lap (worst 8.67), a star 10 in 10, no
+  put backs. **That is a third of a contact a lap over the newcomers'
+  bar of 2**, accepted for the faster car he asked for, and
+  `newplay/pads.js` still reports it as a fail. The buttons: 2 a lap
+  (worst 3.33). Rivals' races are easier with a faster player: tune by
+  his play. Also `game/test/journey/tenminutes.js`: a stranger's first
+  ten minutes end to end by real clicks (the park, the arch, two career
+  tracks by the look-ahead driver, every title screen and back, the park
+  again and out), at 844x390 and 1280x720.

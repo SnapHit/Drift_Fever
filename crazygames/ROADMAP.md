@@ -205,8 +205,11 @@ that small changes get the same answer.
 ## Decisions waiting on the author
 
 
-- Next round, by his word (5 December): replace the career's starter
-  cars, "too slow and crap". Held until he says go.
+- **The career at the park's pace** since 5 December, evening: every
+  career car is about a third faster in a straight line, the starter 0
+  to 100 in 2.0 s (was 2.75) and 240 km/h (was 184), the fully upgraded
+  drift build the park's car exactly. Newcomers on the slider touch a
+  wall a third of a time more a lap than before.
 - Pro's rework is dropped from the plan (his word, 23 November). If
   round 5's strangers on a desktop or CrazyGames ask for throttle
   control, its starting point is in `controls/release.js`: a slide that
