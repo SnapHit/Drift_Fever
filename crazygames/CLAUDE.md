@@ -1719,6 +1719,9 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   run fell short of its next star ("42 more points for 3 stars", the
   journey's own first run: 1,538 against 1,580), or "Enter or R" with
   all three (`againLine`, `first15/again.js`).
+  Rerun on the branch, all passing: `park/same.js`, `controls/easy.js`,
+  `start/boot.js`, `journey/tenminutes.js` at both sizes,
+  `newplay/runfit.js`, `clean/firstminute.js`.
   Measured and left alone: **the park's first reward is quick enough**
   (`first15/reward.js`, six strangers on the slider, the park as it
   ships: the first level at 12.9 to 33.1 s, median 20, all inside 60 s,
