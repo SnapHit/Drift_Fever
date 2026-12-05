@@ -1685,3 +1685,15 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   sent to the career (`cars2/newcomer.js`, which now shuts the arch for
   its park runs). Both checked by `park2/exit.js`, `journey/tenminutes.js`
   and the usual regressions.
+- 5 December 2026, night: **the preview video drawn again**
+  (`game/test/brand/video.js`, now on the track's own time of day; the
+  first cut forced night on a dusk track). The drift build fully
+  upgraded, at the career's pace, against Varsk on Upper deck at dusk,
+  driven by the look-ahead driver with Halvik's numbers (`RIVAL=r3
+  HANDS=r5`, from frame 2221: the best of five drivings scanned, no wall
+  touched, within 20 m of Varsk 56 per cent of the time), 1,080 frames
+  in each shape, the cover held 0.8 s and faded over 0.4 s into the
+  race: `brand/video/drift-fever-preview-landscape-1920x1080.mp4` and
+  `-portrait-1080x1620.mp4`, both 18.8 s, 60 frames a second, silent,
+  45 and 31 MB, not committed (`brand/.gitignore`); the 15 November cut
+  is in `brand/video/old-15nov/`.
