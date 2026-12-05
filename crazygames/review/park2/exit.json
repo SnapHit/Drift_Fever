@@ -53,6 +53,32 @@
   "errors": []
  },
  "back": {
+  "state": "free",
+  "mode": "free",
+  "car": {
+   "id": "driftbuild",
+   "paint": "amber",
+   "look": {
+    "wheels": "blades",
+    "glow": "violet",
+    "smoke": "standard"
+   },
+   "up": {
+    "power": 3,
+    "grip": 3,
+    "steer": 3
+   }
+  },
+  "carNow": "starter",
+  "t": 4.02,
+  "exit": true,
+  "x": 78,
+  "z": 86,
+  "speed": 61.1,
+  "minGap": 5,
+  "errors": []
+ },
+ "next": {
   "state": "countdown",
   "mode": "career",
   "index": 1,

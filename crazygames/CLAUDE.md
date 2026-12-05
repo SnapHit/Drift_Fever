@@ -1667,3 +1667,21 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   ten minutes end to end by real clicks (the park, the arch, two career
   tracks by the look-ahead driver, every title screen and back, the park
   again and out), at 844x390 and 1280x720.
+- 5 December 2026, night (the author's "do everything in order"): two
+  more. (1) **A kind wall starts no drift on the paid cars**
+  (`CARS2.CAR` `WALL_NO_DRIFT` 0.4 s, `world.js` `kindWall` on a track
+  only, `vehicle.js` `wallHold`; `CARS2.REV` 104): the travel put along
+  the wall while the nose came round read as a slide starting, which the
+  drift controller then held, the newcomers' spins at walls on Pro and
+  Legend. Strangers on the slider in the hatch and the full tourer, Pro
+  track 1 and Legend track 5, 6 runs each: spins 8 to 2 in all, camera
+  cuts 11 to 4, contacts about the same
+  (`review/cars2/newcomer-wall*.json`). On track 1 mixed: contacts down
+  (hatch 3.33 to 2, full tourer 6.67 to 5.33), stars in 6 runs 6 to 5
+  and 4 to 1. Not in the park (no fewer spins, more put backs) and not
+  on the starter (track 1's contacts on the slider 2.33 to 3.33). (2)
+  **The park's arch counts one way, out** (westward, `park.exit.out`):
+  a scripted stranger wandering the park crossed it by chance and was
+  sent to the career (`cars2/newcomer.js`, which now shuts the arch for
+  its park runs). Both checked by `park2/exit.js`, `journey/tenminutes.js`
+  and the usual regressions.

@@ -1,0 +1,845 @@
+{
+ "runs": 6,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "contexts": [
+  "t0",
+  "t8",
+  "t20"
+ ],
+ "tracks": {
+  "t0": 0,
+  "t8": 8,
+  "t20": 20
+ },
+ "extra": null,
+ "results": {
+  "hatch": {
+   "on": {
+    "t0": {
+     "runs": [
+      {
+       "seed": 1,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 68.25,
+       "score": 594,
+       "stars": 1,
+       "contactsPerLap": 3.33,
+       "hardPerLap": 1.33,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 2,
+       "meanV": 24.53,
+       "finished": true
+      },
+      {
+       "seed": 2,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 64.5,
+       "score": 511,
+       "stars": 1,
+       "contactsPerLap": 1,
+       "hardPerLap": 0.33,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 25.51,
+       "finished": true
+      },
+      {
+       "seed": 3,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 69.03,
+       "score": 431,
+       "stars": 1,
+       "contactsPerLap": 2,
+       "hardPerLap": 1.33,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 2,
+       "meanV": 24.04,
+       "finished": true
+      },
+      {
+       "seed": 4,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 83.75,
+       "score": 344,
+       "stars": 0,
+       "contactsPerLap": 3.67,
+       "hardPerLap": 1.67,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 2,
+       "meanV": 20.07,
+       "finished": true
+      },
+      {
+       "seed": 5,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 74.73,
+       "score": 454,
+       "stars": 1,
+       "contactsPerLap": 1.33,
+       "hardPerLap": 1,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 21.94,
+       "finished": true
+      },
+      {
+       "seed": 6,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 66.62,
+       "score": 455,
+       "stars": 1,
+       "contactsPerLap": 1.67,
+       "hardPerLap": 1,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 24.33,
+       "finished": true
+      }
+     ],
+     "summary": {
+      "runs": 6,
+      "withStar": 5,
+      "finished": 6,
+      "seconds": {
+       "median": 69.03,
+       "worst": 83.75
+      },
+      "score": {
+       "median": 455,
+       "worst": 344
+      },
+      "stars": {
+       "median": 1,
+       "worst": 0
+      },
+      "contactsPerLap": {
+       "median": 2,
+       "worst": 3.67
+      },
+      "hardPerLap": {
+       "median": 1.33,
+       "worst": 1.67
+      },
+      "putBack": {
+       "median": 0,
+       "worst": 0
+      },
+      "cameraCuts": {
+       "median": 0,
+       "worst": 0
+      },
+      "spins": {
+       "median": 2,
+       "worst": 2
+      },
+      "meanV": {
+       "median": 24.33,
+       "worst": 20.07
+      }
+     }
+    },
+    "t8": {
+     "runs": [
+      {
+       "seed": 1,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 113.4,
+       "score": 491,
+       "stars": 0,
+       "contactsPerLap": 9.67,
+       "hardPerLap": 3,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 1,
+       "meanV": 23.6,
+       "finished": true
+      },
+      {
+       "seed": 2,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 113.2,
+       "score": 900,
+       "stars": 0,
+       "contactsPerLap": 5.67,
+       "hardPerLap": 2.33,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 23.3,
+       "finished": true
+      },
+      {
+       "seed": 3,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 119.6,
+       "score": 466,
+       "stars": 0,
+       "contactsPerLap": 7,
+       "hardPerLap": 3.67,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 2,
+       "meanV": 22.36,
+       "finished": true
+      },
+      {
+       "seed": 4,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 136.17,
+       "score": 367,
+       "stars": 0,
+       "contactsPerLap": 19,
+       "hardPerLap": 6.33,
+       "putBack": 0,
+       "cameraCuts": 3,
+       "spins": 1,
+       "meanV": 20.1,
+       "finished": true
+      },
+      {
+       "seed": 5,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 135.63,
+       "score": 492,
+       "stars": 0,
+       "contactsPerLap": 12.67,
+       "hardPerLap": 4,
+       "putBack": 1,
+       "cameraCuts": 0,
+       "spins": 1,
+       "meanV": 19.63,
+       "finished": true
+      },
+      {
+       "seed": 6,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 118.73,
+       "score": 594,
+       "stars": 0,
+       "contactsPerLap": 6.67,
+       "hardPerLap": 3.67,
+       "putBack": 1,
+       "cameraCuts": 0,
+       "spins": 3,
+       "meanV": 22.18,
+       "finished": true
+      }
+     ],
+     "summary": {
+      "runs": 6,
+      "withStar": 0,
+      "finished": 6,
+      "seconds": {
+       "median": 119.6,
+       "worst": 136.17
+      },
+      "score": {
+       "median": 492,
+       "worst": 367
+      },
+      "stars": {
+       "median": 0,
+       "worst": 0
+      },
+      "contactsPerLap": {
+       "median": 9.67,
+       "worst": 19
+      },
+      "hardPerLap": {
+       "median": 3.67,
+       "worst": 6.33
+      },
+      "putBack": {
+       "median": 0,
+       "worst": 1
+      },
+      "cameraCuts": {
+       "median": 0,
+       "worst": 3
+      },
+      "spins": {
+       "median": 1,
+       "worst": 3
+      },
+      "meanV": {
+       "median": 22.36,
+       "worst": 19.63
+      }
+     }
+    },
+    "t20": {
+     "runs": [
+      {
+       "seed": 1,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 105.47,
+       "score": 419,
+       "stars": 0,
+       "contactsPerLap": 10,
+       "hardPerLap": 2.67,
+       "putBack": 0,
+       "cameraCuts": 1,
+       "spins": 0,
+       "meanV": 25.68,
+       "finished": true
+      },
+      {
+       "seed": 2,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 109.55,
+       "score": 435,
+       "stars": 0,
+       "contactsPerLap": 11.67,
+       "hardPerLap": 5.67,
+       "putBack": 0,
+       "cameraCuts": 1,
+       "spins": 1,
+       "meanV": 24.88,
+       "finished": true
+      },
+      {
+       "seed": 3,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 109.63,
+       "score": 580,
+       "stars": 0,
+       "contactsPerLap": 8,
+       "hardPerLap": 3,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 24.85,
+       "finished": true
+      },
+      {
+       "seed": 4,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 131,
+       "score": 333,
+       "stars": 0,
+       "contactsPerLap": 12,
+       "hardPerLap": 4.33,
+       "putBack": 0,
+       "cameraCuts": 1,
+       "spins": 0,
+       "meanV": 20.98,
+       "finished": true
+      },
+      {
+       "seed": 5,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 129.9,
+       "score": 361,
+       "stars": 0,
+       "contactsPerLap": 5.67,
+       "hardPerLap": 4.33,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 20.51,
+       "finished": true
+      },
+      {
+       "seed": 6,
+       "profile": "pads",
+       "car": "hatch",
+       "seconds": 109.97,
+       "score": 453,
+       "stars": 0,
+       "contactsPerLap": 6.67,
+       "hardPerLap": 3,
+       "putBack": 0,
+       "cameraCuts": 2,
+       "spins": 0,
+       "meanV": 24.59,
+       "finished": true
+      }
+     ],
+     "summary": {
+      "runs": 6,
+      "withStar": 0,
+      "finished": 6,
+      "seconds": {
+       "median": 109.97,
+       "worst": 131
+      },
+      "score": {
+       "median": 435,
+       "worst": 333
+      },
+      "stars": {
+       "median": 0,
+       "worst": 0
+      },
+      "contactsPerLap": {
+       "median": 10,
+       "worst": 12
+      },
+      "hardPerLap": {
+       "median": 4.33,
+       "worst": 5.67
+      },
+      "putBack": {
+       "median": 0,
+       "worst": 0
+      },
+      "cameraCuts": {
+       "median": 1,
+       "worst": 2
+      },
+      "spins": {
+       "median": 0,
+       "worst": 1
+      },
+      "meanV": {
+       "median": 24.85,
+       "worst": 20.51
+      }
+     }
+    },
+    "errors": []
+   }
+  },
+  "tourer full": {
+   "on": {
+    "t0": {
+     "runs": [
+      {
+       "seed": 1,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 73.52,
+       "score": 355,
+       "stars": 0,
+       "contactsPerLap": 7.33,
+       "hardPerLap": 3,
+       "putBack": 0,
+       "cameraCuts": 1,
+       "spins": 0,
+       "meanV": 22.89,
+       "finished": true
+      },
+      {
+       "seed": 2,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 69.27,
+       "score": 446,
+       "stars": 1,
+       "contactsPerLap": 2.67,
+       "hardPerLap": 1,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 23.9,
+       "finished": true
+      },
+      {
+       "seed": 3,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 79.52,
+       "score": 360,
+       "stars": 0,
+       "contactsPerLap": 5,
+       "hardPerLap": 2.33,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 21.43,
+       "finished": true
+      },
+      {
+       "seed": 4,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 84.78,
+       "score": 356,
+       "stars": 0,
+       "contactsPerLap": 10,
+       "hardPerLap": 4.33,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 20.38,
+       "finished": true
+      },
+      {
+       "seed": 5,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 80.12,
+       "score": 379,
+       "stars": 0,
+       "contactsPerLap": 5.33,
+       "hardPerLap": 2.33,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 1,
+       "meanV": 20.97,
+       "finished": true
+      },
+      {
+       "seed": 6,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 78.08,
+       "score": 356,
+       "stars": 0,
+       "contactsPerLap": 5,
+       "hardPerLap": 3,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 21.55,
+       "finished": true
+      }
+     ],
+     "summary": {
+      "runs": 6,
+      "withStar": 1,
+      "finished": 6,
+      "seconds": {
+       "median": 79.52,
+       "worst": 84.78
+      },
+      "score": {
+       "median": 360,
+       "worst": 355
+      },
+      "stars": {
+       "median": 0,
+       "worst": 0
+      },
+      "contactsPerLap": {
+       "median": 5.33,
+       "worst": 10
+      },
+      "hardPerLap": {
+       "median": 3,
+       "worst": 4.33
+      },
+      "putBack": {
+       "median": 0,
+       "worst": 0
+      },
+      "cameraCuts": {
+       "median": 0,
+       "worst": 1
+      },
+      "spins": {
+       "median": 0,
+       "worst": 1
+      },
+      "meanV": {
+       "median": 21.55,
+       "worst": 20.38
+      }
+     }
+    },
+    "t8": {
+     "runs": [
+      {
+       "seed": 1,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 116.85,
+       "score": 557,
+       "stars": 0,
+       "contactsPerLap": 9.67,
+       "hardPerLap": 6,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 1,
+       "meanV": 23.04,
+       "finished": true
+      },
+      {
+       "seed": 2,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 121.42,
+       "score": 417,
+       "stars": 0,
+       "contactsPerLap": 7,
+       "hardPerLap": 3.33,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 22.14,
+       "finished": true
+      },
+      {
+       "seed": 3,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 128.9,
+       "score": 466,
+       "stars": 0,
+       "contactsPerLap": 8,
+       "hardPerLap": 5.67,
+       "putBack": 0,
+       "cameraCuts": 5,
+       "spins": 2,
+       "meanV": 21.15,
+       "finished": true
+      },
+      {
+       "seed": 4,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 140.78,
+       "score": 323,
+       "stars": 0,
+       "contactsPerLap": 14,
+       "hardPerLap": 8,
+       "putBack": 2,
+       "cameraCuts": 2,
+       "spins": 4,
+       "meanV": 19.54,
+       "finished": true
+      },
+      {
+       "seed": 5,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 128.05,
+       "score": 487,
+       "stars": 0,
+       "contactsPerLap": 5.67,
+       "hardPerLap": 3.67,
+       "putBack": 0,
+       "cameraCuts": 2,
+       "spins": 0,
+       "meanV": 20.77,
+       "finished": true
+      },
+      {
+       "seed": 6,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 123.98,
+       "score": 472,
+       "stars": 0,
+       "contactsPerLap": 10.67,
+       "hardPerLap": 4,
+       "putBack": 0,
+       "cameraCuts": 1,
+       "spins": 0,
+       "meanV": 21.58,
+       "finished": true
+      }
+     ],
+     "summary": {
+      "runs": 6,
+      "withStar": 0,
+      "finished": 6,
+      "seconds": {
+       "median": 128.05,
+       "worst": 140.78
+      },
+      "score": {
+       "median": 472,
+       "worst": 323
+      },
+      "stars": {
+       "median": 0,
+       "worst": 0
+      },
+      "contactsPerLap": {
+       "median": 9.67,
+       "worst": 14
+      },
+      "hardPerLap": {
+       "median": 5.67,
+       "worst": 8
+      },
+      "putBack": {
+       "median": 0,
+       "worst": 2
+      },
+      "cameraCuts": {
+       "median": 2,
+       "worst": 5
+      },
+      "spins": {
+       "median": 1,
+       "worst": 4
+      },
+      "meanV": {
+       "median": 21.58,
+       "worst": 19.54
+      }
+     }
+    },
+    "t20": {
+     "runs": [
+      {
+       "seed": 1,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 97.47,
+       "score": 470,
+       "stars": 0,
+       "contactsPerLap": 10,
+       "hardPerLap": 6,
+       "putBack": 0,
+       "cameraCuts": 1,
+       "spins": 0,
+       "meanV": 27.93,
+       "finished": true
+      },
+      {
+       "seed": 2,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 112.3,
+       "score": 425,
+       "stars": 0,
+       "contactsPerLap": 5,
+       "hardPerLap": 2,
+       "putBack": 0,
+       "cameraCuts": 0,
+       "spins": 0,
+       "meanV": 23.83,
+       "finished": true
+      },
+      {
+       "seed": 3,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 128.63,
+       "score": 343,
+       "stars": 0,
+       "contactsPerLap": 13,
+       "hardPerLap": 6.33,
+       "putBack": 0,
+       "cameraCuts": 1,
+       "spins": 0,
+       "meanV": 21.1,
+       "finished": true
+      },
+      {
+       "seed": 4,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 134.6,
+       "score": 338,
+       "stars": 0,
+       "contactsPerLap": 25.33,
+       "hardPerLap": 9.33,
+       "putBack": 0,
+       "cameraCuts": 2,
+       "spins": 0,
+       "meanV": 20.57,
+       "finished": true
+      },
+      {
+       "seed": 5,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 127.18,
+       "score": 440,
+       "stars": 0,
+       "contactsPerLap": 9,
+       "hardPerLap": 4,
+       "putBack": 0,
+       "cameraCuts": 2,
+       "spins": 0,
+       "meanV": 21.12,
+       "finished": true
+      },
+      {
+       "seed": 6,
+       "profile": "pads",
+       "car": "tourer full",
+       "seconds": 127.45,
+       "score": 329,
+       "stars": 0,
+       "contactsPerLap": 11.33,
+       "hardPerLap": 6.33,
+       "putBack": 0,
+       "cameraCuts": 1,
+       "spins": 1,
+       "meanV": 21.44,
+       "finished": true
+      }
+     ],
+     "summary": {
+      "runs": 6,
+      "withStar": 0,
+      "finished": 6,
+      "seconds": {
+       "median": 127.45,
+       "worst": 134.6
+      },
+      "score": {
+       "median": 425,
+       "worst": 329
+      },
+      "stars": {
+       "median": 0,
+       "worst": 0
+      },
+      "contactsPerLap": {
+       "median": 11.33,
+       "worst": 25.33
+      },
+      "hardPerLap": {
+       "median": 6.33,
+       "worst": 9.33
+      },
+      "putBack": {
+       "median": 0,
+       "worst": 0
+      },
+      "cameraCuts": {
+       "median": 1,
+       "worst": 2
+      },
+      "spins": {
+       "median": 0,
+       "worst": 1
+      },
+      "meanV": {
+       "median": 21.44,
+       "worst": 20.57
+      }
+     }
+    },
+    "errors": []
+   }
+  }
+ },
+ "verdicts": []
+}
