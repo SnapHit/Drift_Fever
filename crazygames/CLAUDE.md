@@ -1826,3 +1826,17 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   changes and not fixed: `newplay/start.js`'s known answer, and the old
   save checks of `garage/saves.js` and `park/saves.js` (each builds its
   "old" side from current main, which has moved on).
+- 6 December 2026, **every player's progress wiped once**, by the
+  author's word ("It's fine to wipe the settings for all players
+  globally, we still have zero outside players"), so he can play a true
+  first visit on his phone, where clearing a private tab did not clear
+  it. `src/reset.js`, imported first by `main.js`: the first load on any
+  device that has not recorded `RESET.GEN` removes every
+  `driftfever.cg.*` key (every save version, sound, music, controls, the
+  tuner) and records it, so it happens once a device. The original
+  game's `driftfever.*` keys are left alone. To wipe everyone again,
+  change `GEN`. Skipped under automation unless the page sets
+  `window.__resetTest`, as the probes seed saves before load.
+  `game/test/start/reset.js` (known answer: under automation without it
+  nothing goes); `start/boot.js`, `clean/return.js`, `park/same.js`
+  rerun.

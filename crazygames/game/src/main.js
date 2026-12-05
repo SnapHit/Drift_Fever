@@ -20,6 +20,7 @@
    that track, one click from driving it; ?controls=pro drives a keyboard
    or a gamepad with throttle, brake and handbrake, and ?pro=a, b or c
    picks the handling (briefs/PRO-CONTROLS.md, input/mode.js). */
+import { resetDone } from './reset.js';   // first: the global reset of 6 December 2026, before anything reads storage
 import { TUNE, LOOP, FIRST, NEWPLAY, CARS2 } from './tune.js';
 import { createWorld, STEP } from './physics/world.js';
 import { createDriver } from './physics/driver.js';
@@ -1150,6 +1151,7 @@ window.__feel = {
   onScreen(margin) { scene.camera.updateMatrixWorld(); return carOnScreen(THREE, scene.camera, pose, box, margin || 0); },
 };
 window.__loop = {
+  resetDone,   // the keys the global reset removed on this load (src/reset.js), or null
   app, save, LOOP, screens, sound, onboard, standIn: { tracks: TRACK_STAND_IN, cars: CAR_STAND_IN },
   controls, profile: () => app.profile, raceGhostKey: k => ghostKey(k),   // briefs/PRO-CONTROLS.md: the switch, this run's profile, and where its ghost is kept
   lab: { setLab, labSpec, specFromCode, state: () => app.lab && { settings: app.lab.settings, seed: app.lab.seed, code: app.lab.code, message: app.lab.message, error: app.lab.error, track: app.lab.track && { name: app.lab.track.name, length: app.lab.track.length, kind: app.lab.track.kind, corners: app.lab.track.corners.length, bridges: (app.lab.track.bridges || []).length, fallback: !!app.lab.track.fallback, theme: app.lab.track.theme, preset: app.lab.track.preset } } },
