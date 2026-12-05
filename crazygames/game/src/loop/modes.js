@@ -166,6 +166,32 @@ export function starScale(spec) {
 }
 
 export function starsFor(score, targets) { let n = 0; for (const t of targets) if (score >= t) n++; return n; }
+/* The line under a run's total, live: the points the next star asks
+   ("380 for 1 star", then "900 for 2 stars"), so the goal is on the
+   screen while it can still be driven for; the stars were first seen on
+   the results. On a track whose three stars are already won, or once
+   this run has all three, the best to beat, as it always read
+   (game/test/first15/goal.js). best: this track's best score, or none */
+export function goalLine(score, targets, best) {
+  const bestText = best ? 'best ' + best : '';
+  if (!targets || !targets.length) return bestText;
+  if (best >= targets[targets.length - 1]) return bestText;
+  const n = starsFor(score, targets);
+  if (n >= targets.length) return bestText || targets.length + ' stars';
+  return Math.round(targets[n]).toLocaleString('en-AU') + ' for ' + (n + 1) + ' star' + (n ? 's' : '');
+}
+/* The line under the results' GO AGAIN: how many points short of the next
+   star the run was, the reason to go again ("42 more points for 3
+   stars"); with all three won, the keys that start it. It read "DRIFT /
+   BRAKE, Enter or R" on every run, a button a phone has not had since the
+   pedals, while a run 42 short of its third star said nothing of it
+   (game/test/first15/again.js) */
+export function againLine(score, targets) {
+  const n = starsFor(score, targets || []);
+  if (!targets || n >= targets.length) return 'Enter or R';
+  const short = Math.max(1, Math.ceil(targets[n] - score));
+  return short.toLocaleString('en-AU') + ' more point' + (short === 1 ? '' : 's') + ' for ' + (n + 1) + ' star' + (n ? 's' : '');
+}
 
 export function coinsFor(score, stars, mode) {
   const c = score * LOOP.COIN_PER_POINT + stars * LOOP.COIN_PER_STAR;
