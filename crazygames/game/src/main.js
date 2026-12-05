@@ -899,13 +899,16 @@ function parkFrame(dt) {
   }
   restandCones(app.world);
   /* THE WAY OUT (park/layout.js EXIT, 5 December 2026, by the author's
-     word): the arch driven through, either way, between its piers, starts
-     the career at its next track (the first, for a new player); the
-     crossing is judged here and acted on at the next frame's start */
+     word): the arch driven through between its piers, the way out (from
+     the start's side, X.out), starts the career at its next track (the
+     first, for a new player); the crossing is judged here and acted on at
+     the next frame's start. One way only, since a scripted stranger
+     wandering the park crossed it the other way by chance
+     (cars2/newcomer.js, 5 December 2026) */
   const X = app.track.park && app.track.park.exit;
   if (X) {
     const c0 = app.world.car, u = X.along === 'x' ? c0.x - X.x : c0.z - X.z, v = X.along === 'x' ? c0.z - X.z : c0.x - X.x, side = u > 0 ? 1 : -1;
-    if (app.exitSide && side !== app.exitSide && Math.abs(v) < X.gap / 2) app.exitAsked = true;
+    if (app.exitSide && side !== app.exitSide && side === (X.out || side) && Math.abs(v) < X.gap / 2) app.exitAsked = true;
     app.exitSide = side;
   }
   const L = J.live, c = L.id ? challengeById(L.id) : null;

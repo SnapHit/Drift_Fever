@@ -68,8 +68,8 @@ export const PARK2 = {
      "there's no way to intuitively exit the stunt park ... add an exit as
      a physical thing they can drive through to begin their career"): an
      arch of two piers and a lettered beam on the open floor west of the
-     start, by the south wall, driven through either way (east to west or
-     back). Off every line between the start and a place, and between the
+     start, by the south wall, driven through westward, away from the
+     start (the other way it is only an arch). Off every line between the start and a place, and between the
      places (the nearest, the start to the narrow gate, passes 25 m north
      of its north pier), so nobody drives through it on the way to
      anything; the paint at the start points to it, and the map shows it.
@@ -149,7 +149,7 @@ export function stuntPark(two) {
     /* the way out: two piers either side, the line between them driven through east or west */
     const X = PARK2.EXIT, xo = X.gap / 2 + r, xp = [{ x: X.x, z: X.z - xo }, { x: X.x, z: X.z + xo }];
     xp.forEach((p, k) => pillar(p.x, p.z, X.h, 'exit', 'exit-' + k));
-    park.exit = { x: X.x, z: X.z, along: 'x', gap: X.gap, h: X.h, piers: xp };
+    park.exit = { x: X.x, z: X.z, along: 'x', gap: X.gap, h: X.h, piers: xp, out: -1 };   // out: the side of its line the way out leads to (-1: west, away from the start)
     park.places.push('ring', 'trap');
     park.two = true;
   }

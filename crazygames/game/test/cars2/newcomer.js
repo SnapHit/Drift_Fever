@@ -53,6 +53,7 @@ const PARK = `(function () {
       const L = window.__loop, F = window.__feel, A = L.app, S = L.save;
       F.draw = false;
       if (A.state !== 'free') return { error: 'not in the park: ' + A.state };
+      if (A.ground.park && A.ground.park.exit) A.ground.park.exit = null;   // the arch to the career (main.js parkFrame) is shut for these runs: they measure the handling, and a wandering stranger can drive through it
       const world = F.world, park = A.ground.park;
       const th = makeParkSlider(Object.assign({ bounds: A.ground.bounds }, park), seed, {});
       let hard = 0, put = 0;

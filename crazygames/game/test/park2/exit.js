@@ -6,8 +6,9 @@
       track starts (its countdown, career track 1, the player's own car);
    2. driven the same way 9 m north of the arch, outside its piers, the
       car stays in the park;
-   3. through it the other way (east), from a save with a star on track
-      1, the career's next track starts (track 2);
+   3. through it the other way (east), the car stays in the park; and
+      west again, from a save with a star on track 1, the career's next
+      track starts (track 2);
    4. its piers are solid: driven at one, the car stops against it;
    and nothing else in the park moves: ?park=1 has no arch, and the line
    through it stays in the park (the known answer).
@@ -47,17 +48,19 @@ try {
   };
   out.through = await run(Q, { x: -45, z: 86, yaw: Math.PI / 2, speed: 14, secs: 4 });
   out.beside = await run(Q, { x: -45, z: 70, yaw: Math.PI / 2, speed: 14, secs: 4 });
-  out.back = await run(Q, { x: -95, z: 86, yaw: -Math.PI / 2, speed: 14, secs: 4, save: { star1: true } });
+  out.back = await run(Q, { x: -95, z: 86, yaw: -Math.PI / 2, speed: 14, secs: 4 });
+  out.next = await run(Q, { x: -45, z: 86, yaw: Math.PI / 2, speed: 14, secs: 4, save: { star1: true } });
   out.pier = await run(Q, { x: -70, z: 66, yaw: Math.PI, speed: 10, secs: 4 });
   out.known = await run(Q.replace('park=2', 'park=1'), { x: -45, z: 86, yaw: Math.PI / 2, speed: 14, secs: 4 });
 } finally { await env.close(); }
 console.log(JSON.stringify(out));
 say(out.through.state === 'countdown' && out.through.mode === 'career' && out.through.index === 0, '1. through the arch westward, career track 1 starts (' + out.through.state + ', ' + out.through.mode + ' ' + out.through.index + ', after ' + out.through.t + ' s)');
 say(out.beside.state === 'free', '2. 9 m north of it, outside its piers, the car stays in the park (' + out.beside.state + ', at x ' + out.beside.x + ')');
-say(out.back.state === 'countdown' && out.back.mode === 'career' && out.back.index === 1, '3. through it eastward with a star on track 1, the next career track starts (' + out.back.state + ', ' + out.back.mode + ' ' + out.back.index + ')');
+say(out.back.state === 'free', '3. through it eastward, back into the park, the car stays in the park (' + out.back.state + ')');
+say(out.next.state === 'countdown' && out.next.mode === 'career' && out.next.index === 1, '3. westward again with a star on track 1, the next career track starts (' + out.next.state + ', ' + out.next.mode + ' ' + out.next.index + ')');
 say(out.pier.state === 'free' && out.pier.minGap > -0.6, '4. its north pier is solid: driven south at it, the car meets it and goes round it, its centre never nearer its face than ' + out.pier.minGap + ' m (about the car\'s half length), on at ' + out.pier.speed + ' m/s');
 say(!out.known.exit && out.known.state === 'free', 'known answer: ?park=1 has no arch, and the same line stays in the park (' + out.known.state + '): ' + (!out.known.exit && out.known.state === 'free' ? 'CAUGHT' : 'MISSED'));
-say(['through', 'beside', 'back', 'pier', 'known'].every(k => !out[k].errors.length), 'no page errors (' + ['through', 'beside', 'back', 'pier', 'known'].flatMap(k => out[k].errors).join(' | ') + ')');
+say(['through', 'beside', 'back', 'next', 'pier', 'known'].every(k => !out[k].errors.length), 'no page errors (' + ['through', 'beside', 'back', 'next', 'pier', 'known'].flatMap(k => out[k].errors).join(' | ') + ')');
 fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
 console.log(fails ? fails + ' failed' : 'all passed');
 process.exit(fails ? 1 : 0);
