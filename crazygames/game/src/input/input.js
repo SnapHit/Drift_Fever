@@ -45,7 +45,7 @@ import { createTouch } from './touch.js';
 
 export function createInput(root) {
   const keys = new Set();
-  const record = { steer: 0, throttle: 0, brake: 0, handbrake: 0, restart: false, action: false, source: 'keys' };
+  const record = { steer: 0, throttle: 0, brake: 0, handbrake: 0, restart: false, action: false, source: 'keys', auto: false };   // auto: the throttle is held by the car itself, not by a pedal or a key (read only with ?turn=2, main.js)
   let restartEdge = false, actionEdge = false, hbWas = 0;
   let lastKey = 0, lastPad = 0, lastTouch = 0, now = 0;
   let mode = 'easy';
@@ -149,6 +149,8 @@ export function createInput(root) {
       record.throttle = started && TUNE.CONTROLS.AUTO_THROTTLE ? 1 : 0;
       if (record.source === 'touch' && touch.pads) record.throttle = tv.go ? 1 : 0;   // the pedals (briefs/NEW-PLAYER.md, ?pads=2): GO holds the throttle, let go the car rolls
     }
+    /* the car drives itself: on the pedals the slider alone holds the throttle (steering drives), on a keyboard on Easy no go key is held */
+    record.auto = !proHands && record.throttle > 0 && (record.source === 'touch' ? !!(touch.pads && tv.auto) : record.source === 'keys' && !keys.has('go'));
     record.restart = restartEdge;
     if (record.handbrake && !hbWas) actionEdge = true;
     hbWas = record.handbrake;

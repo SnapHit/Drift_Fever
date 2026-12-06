@@ -621,6 +621,38 @@ export function tuneDefaults() { return JSON.parse(JSON.stringify(DEFAULTS)); }
 if (LOOK_ON) Object.assign(TUNE.CAMERA, TUNE.CAMERA.LOOK);
 const DEFAULTS = JSON.parse(JSON.stringify(TUNE));
 
+/* THE TURN (?turn=2, src/turn.js; off unless the address asks, and then
+   nothing here is read). VEHICLE is layered over the player's car on
+   round 2's handling, the starter, every paid car and the park's loan,
+   on Easy and on the slider and pedals (physics/profile.js handlingFor),
+   never Pro, rivals or TUNE; its two numbers are not in TUNE.VEHICLE at
+   all, so the baseline's cars do not carry them. CRUISE is the throttle
+   the car holds by itself (main.js, turn.js cruiseThrottle). rev is
+   added to the car's handling revision with the switch (garage/roster.js
+   carRev), so neither side replays the other's ghosts.
+   Scripted strangers on the slider alone, track 1, 20 of them, 3 laps
+   (game/test/turn2/walls.js): walls a lap 9.5 (worst 21.67) without,
+   2 (worst 7.67) with; a lap takes 18 s against 20, because the car
+   goes round the corners instead of along the walls. Tried: the cruise
+   alone at 24 to 30 m/s, 5.7 to 12.8 a lap (the tyres' 23 to 25 m/s
+   through a 34 m corner is too near it); the grip alone, 5.7 a lap at
+   twice the grip and 2 at four times, with corners entered at 55 m/s;
+   a gentle scrub of 4 to 14 m/s^2 in a held turn, which bends the
+   author's word, 7 to 11 a lap. */
+export const TURN = {
+  rev: 1,
+  VEHICLE: {
+    TURN_RADIUS:   34,     // m: at speed a held steer on grip asks for a circle no wider than this (track 1's tightest corner; the baseline's held turn is 64 m at 32 m/s and 100 m at 40)
+    TURN_GRIP_MAX: 2,      // the most the tyres' grip is multiplied by for it: 34 m up to 33 m/s (119 km/h), wider above, 50 m at 40 m/s
+  },
+  ASSIST: {},
+  SCALE: {},
+  CRUISE: {
+    SPEED: 30,             // m/s (108 km/h) up to which the throttle the car holds by itself is full
+    BAND:  3,              // m/s above it over which it eases to nothing: the car settles near 32.5 m/s (117 km/h), inside what TURN_RADIUS turns
+  },
+};
+
 /* THE GAME LOOP BLOCK: everything tunable about a run that is not the
    car's feel. The countdown, the lap count, how a run's score turns into
    stars and coins, what cars and paint cost, and how the ghost looks.

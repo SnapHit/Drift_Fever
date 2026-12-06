@@ -134,9 +134,23 @@ export function stepVehicle(s, input, dt) {
      it; one over it asks for at least it). heldShare is how far in the
      cap is, 0 to 1; 1 is round 2's held turn exactly. 0 in TUNE and in
      FIRST: this never runs for a car without it. */
-  let heldShare = 1, heldLock = 0;
+  let heldShare = 1, heldLock = 0, gripK = 1;
   if (holding) {
-    const cap = Math.atan(L * V.HOLD_GRIP * V.MU_FRONT * g * (V.LOCK / TUNE.VEHICLE.LOCK) / (speed * speed)) + V.HOLD_SLIP * DEG;
+    /* THE HELD TURN'S GRIP (?turn=2, TURN in tune.js, src/turn.js): the
+       cap above is a share of the tyres' grip, so the faster the car the
+       wider the circle a held steer asks for, 100 m at 40 m/s, and since
+       a turn bleeds no speed (6 December 2026) a held steer into a 34 m
+       corner at a straight's speed met the outside wall. With
+       TURN_RADIUS set, at any speed where the held turn's circle would
+       be wider than TURN_RADIUS it asks for TURN_RADIUS, and both axles
+       are given the grip for it (gripK, no more than TURN_GRIP_MAX);
+       under that speed, and in a slide, nothing changes. Not in TUNE:
+       undefined for every car without it, and gripK is then exactly 1. */
+    if (V.TURN_RADIUS > 0) {
+      const need = speed * speed / V.TURN_RADIUS, has = V.HOLD_GRIP * V.MU_FRONT * g * (V.LOCK / TUNE.VEHICLE.LOCK);
+      if (need > has) gripK = Math.min(V.TURN_GRIP_MAX, need / has);
+    }
+    const cap = Math.atan(L * V.HOLD_GRIP * V.MU_FRONT * g * (V.LOCK / TUNE.VEHICLE.LOCK) * gripK / (speed * speed)) + V.HOLD_SLIP * DEG;
     if (V.HELD_FULL > 0) {
       if (Math.abs(input.steer) * lockDrive > cap) s.heldT = Math.min(V.HELD_FULL, s.heldT + dt);
       else s.heldT = Math.max(0, s.heldT - V.HELD_EASE * dt);
@@ -263,7 +277,7 @@ export function stepVehicle(s, input, dt) {
   s.throttle = throttle; s.brake = brake;
 
   /* ---- the front axle ---- */
-  const muF = V.MU_FRONT, capF = muF * loadF;
+  const muF = V.MU_FRONT * gripK, capF = muF * loadF;
   let FxF = brakeF;
   if (FxF < -capF) FxF = -capF; else if (FxF > capF) FxF = capF;
   const latCapF = capF * Math.sqrt(Math.max(0, 1 - (FxF / capF) * (FxF / capF)));
@@ -285,7 +299,7 @@ export function stepVehicle(s, input, dt) {
      throttle takes POWER_SLIDE of the rear's grip, so lifting gives it
      back. POWER_SLIDE is 0 on Easy and this line never runs there. */
   if (A.POWER_SLIDE && s.drifting && A.LEVEL > 0) driftShare = Math.max(0, driftShare - A.POWER_SLIDE * throttle);
-  const muR = V.MU_REAR * Math.min(1 + (V.HANDBRAKE_GRIP - 1) * hbShare, driftShare);
+  const muR = V.MU_REAR * Math.min(1 + (V.HANDBRAKE_GRIP - 1) * hbShare, driftShare) * gripK;
   const capR = muR * loadR;
   let FxR = driveR + brakeR;
   let spinning = 0;

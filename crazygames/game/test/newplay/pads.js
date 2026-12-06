@@ -12,7 +12,7 @@
    Known answer: the slider with its spring back removed (the knob stays
    where the thumb let it go) reads worse on the table's own numbers.
 
-   node game/test/newplay/pads.js [--runs 10] [--sides buttons,slider,known] [--query extra]   writes review/newplay/pads.json */
+   node game/test/newplay/pads.js [--runs 10] [--sides buttons,slider,known] [--query extra] [--nogo] [--out file.json]   writes review/newplay/pads.json */
 import path from 'node:path';
 import * as F from '../first/lib.js';
 import { clunk, summarise } from '../first/measure.js';
@@ -23,6 +23,7 @@ const args = process.argv.slice(2), arg = (k, d) => args.includes(k) ? args[args
 const RUNS = +arg('--runs', 10), SIDES = arg('--sides', 'buttons,slider,known').split(','), EXTRA = arg('--query', '');
 const TRY = arg('--pads', null);   // a trial of the pedals' profile, as JSON over NEWPLAY.PADS ({"VEHICLE": {...}, "ASSIST": {...}}, and PACE for FIRST.PACE's SCALE), for tuning; the report's numbers are without it
 const SEEDS = Array.from({ length: RUNS }, (_, i) => 1 + i);
+const NOGO = args.includes('--nogo');   // the stranger never touches GO: the slider alone drives (steering drives, AUTO GO), as a newcomer who has found that it does (game/test/turn2/)
 
 /* the first minute's runner, taught the slider: the stranger's thumb goes to the pads' slider and GO and BRAKE / DRIFT to the pedals */
 function patch(src, a, b) { if (src.split(a).length !== 2) throw new Error('the runner moved: ' + a.slice(0, 60)); return src.replace(a, b); }
@@ -30,7 +31,7 @@ let RUNNER = F.RUNNER;
 RUNNER = patch(RUNNER, '(function () {\n', '(function () {\n  const makeSlider = (' + makeSliderThumbs.toString() + ');\n');
 RUNNER = patch(RUNNER, 'const th = makeThumbs(track, seed, { pro: !!o.pro, scale: o.scale });', 'const th = o.slider ? makeSlider(track, seed, { scale: o.scale }) : makeThumbs(track, seed, { pro: !!o.pro, scale: o.scale });');
 RUNNER = patch(RUNNER, 'const held = { left: 0, right: 0, hb: 0, w: 0, s: 0 };', 'const held = { left: 0, right: 0, hb: 0, w: 0, s: 0, go: 0 };');
-RUNNER = patch(RUNNER, "        for (const k of ['left', 'right', 'hb', 'w', 's']) {", "        if (o.slider) { F.input.touch.slide(b.touch ? b.steer : null); for (const k of ['go', 'hb']) { const want = b[k] ? 1 : 0; if (want !== held[k]) { held[k] = want; F.input.touch.press(k, !!want); } } } else\n        for (const k of ['left', 'right', 'hb', 'w', 's']) {");
+RUNNER = patch(RUNNER, "        for (const k of ['left', 'right', 'hb', 'w', 's']) {", "        if (o.slider) { if (o.noGo) b.go = 0; F.input.touch.slide(b.touch ? b.steer : null); for (const k of ['go', 'hb']) { const want = b[k] ? 1 : 0; if (want !== held[k]) { held[k] = want; F.input.touch.press(k, !!want); } } } else\n        for (const k of ['left', 'right', 'hb', 'w', 's']) {");
 RUNNER = patch(RUNNER, '      for (const k of Object.keys(held)) if (held[k]) {', '      if (o.slider) { F.input.touch.slide(null); for (const k of [\'go\', \'hb\']) if (held[k]) F.input.touch.press(k, false); } else\n      for (const k of Object.keys(held)) if (held[k]) {');
 
 const SPRINGLESS = 'window.__feel.input.touch.opts.spring = false;';
@@ -46,7 +47,7 @@ async function sideRuns(name) {
     if (TRY) await pg.page.evaluate(async j => { const T = await import('/src/tune.js'), P = await import('/src/input/pads.js'); for (const k of ['VEHICLE', 'ASSIST']) Object.assign(T.NEWPLAY.PADS[k], j[k] || {}); Object.assign(P.PADS, j.UI || {}); if (j.PACE) T.FIRST.PACE.SCALE = j.PACE; }, JSON.parse(TRY));   // UI: the slider's own numbers (input/pads.js PADS)
     for (const seed of SEEDS) {
       await pg.page.evaluate(() => { const L = window.__loop; try { localStorage.clear(); } catch (e) { /* none */ } L.save.reset(); L.action('title'); window.__feel.input.touch.show(); });
-      const r = await pg.page.evaluate(({ seed, slider, tweak }) => window.__first.run(seed, { slider, tweak }), { seed, slider: name !== 'buttons', tweak: name === 'known' ? SPRINGLESS : null });
+      const r = await pg.page.evaluate(({ seed, slider, tweak, noGo }) => window.__first.run(seed, { slider, tweak, noGo }), { seed, slider: name !== 'buttons', tweak: name === 'known' ? SPRINGLESS : null, noGo: NOGO });
       if (r.error) throw new Error(name + ' seed ' + seed + ': ' + r.error);
       profiles.add(r.profile.controls);
       runs.push({ seed, profile: r.profile, onboard: r.onboard, log: r.log, ...clunk(r, F.COLS) });
@@ -80,6 +81,6 @@ if (res.slider && res.known) {
   const worse = [['stars', k.withStar < m.withStar], ['score', k.score.median < m.score.median], ['contactsPerLap', k.contactsPerLap.median > m.contactsPerLap.median], ['seconds', k.seconds.median > m.seconds.median], ['putBack', k.putBack.median > m.putBack.median]];
   N.say(worse.filter(w => w[1]).length >= 2, 'known answer: the slider without its spring back reads worse on ' + (worse.filter(w => w[1]).map(w => w[0]).join(', ') || 'nothing') + ' (stars ' + m.withStar + ' to ' + k.withStar + ', score ' + m.score.median + ' to ' + k.score.median + ', contacts a lap ' + m.contactsPerLap.median + ' to ' + k.contactsPerLap.median + ', ' + m.seconds.median + ' to ' + k.seconds.median + ' s, put backs ' + m.putBack.median + ' to ' + k.putBack.median + '): ' + (worse.filter(w => w[1]).length >= 2 ? 'CAUGHT' : 'MISSED'));
 }
-N.writeJson(path.join(N.dir, 'pads' + (arg('--sides', null) ? '-' + SIDES.join('-') : '') + (TRY ? '-try' : '') + '.json'), { runs: RUNS, seeds: SEEDS, query: EXTRA, tried: TRY, res });
+N.writeJson(path.join(arg('--out', null) ? path.dirname(arg('--out')) : N.dir, arg('--out', null) ? path.basename(arg('--out')) : 'pads' + (arg('--sides', null) ? '-' + SIDES.join('-') : '') + (TRY ? '-try' : '') + '.json'), { runs: RUNS, seeds: SEEDS, query: EXTRA, tried: TRY, res });
 console.log(N.failed() ? N.failed() + ' failed' : 'all passed');
 process.exit(N.failed() ? 1 : 0);

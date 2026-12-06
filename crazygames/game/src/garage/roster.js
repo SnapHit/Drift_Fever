@@ -13,9 +13,10 @@
    None of these is balanced; they are characters for the author to play.
    The dimensions follow the car models' specs (length, wheelbase, track,
    wheel radius) so the physics box matches what is drawn. */
-import { TUNE, LOOP, FIRST, CARS2 } from '../tune.js';
+import { TUNE, LOOP, FIRST, CARS2, TURN } from '../tune.js';
 import { FIRST_ON } from '../first.js';
 import { CARS2_ON } from '../cars2.js';
+import { TURN_ON } from '../turn.js';
 
 export const PAINTS = [
   { id: 'cyan',    hex: 0x19d8ff, name: 'cyan' },
@@ -82,6 +83,8 @@ export function paintById(id) { return PAINTS.find(p => p.id === id) || PAINTS[0
    had been made faster on 5 November and left them behind). */
 export function carRev(id, profile) {
   const pro = !!(profile && profile.controls === 'pro');
+  /* the turn (?turn=2, src/turn.js) drives another car on round 2's handling: its revision a thousand of TURN.rev on, so a ghost from either side of the switch is not raced on the other */
+  if (TURN_ON && FIRST_ON && !pro && (id === 'starter' || (CARS2_ON && CARS2.SHIP.includes(id) && CARS2.REV[id]))) return (id === 'starter' ? FIRST.rev : CARS2.REV[id]) + 1000 * TURN.rev;
   if (id === 'starter' && FIRST_ON && !pro) return FIRST.rev;   // the first minute's starter has its own on Easy (briefs/FIRST-MINUTE.md; physics/profile.js firstStarter): neither handling replays the other's ghosts
   if (id !== 'starter' && CARS2_ON && FIRST_ON && !pro && CARS2.SHIP.includes(id) && CARS2.REV[id]) return CARS2.REV[id];   // and so does every paid car on round 2's handling (briefs/ALL-CARS.md, ?cars=2; physics/profile.js cars2Car)
   return carById(id).rev || 1;

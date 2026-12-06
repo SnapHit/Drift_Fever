@@ -32,7 +32,7 @@ import { createChaseCamera, carOnScreen } from './camera/chase.js';
 import { LOOK as TRACK_LOOK } from './tracks/mesh.js';
 import { createInput } from './input/input.js';
 import { controls } from './input/mode.js';
-import { EASY, PADS, handlingFor, ghostFields, proVariant, roundTwo, profileOf } from './physics/profile.js';
+import { EASY, PADS, handlingFor, ghostFields, proVariant, roundTwo, profileOf, turned } from './physics/profile.js';
 import { createScoring } from './scoring/drift.js';
 import { createHud } from './ui/hud.js';
 import { createScreens } from './ui/screens.js';
@@ -56,6 +56,7 @@ import { createShowroom } from './garage/showroom.js';
 import { lookOf, owns, isItem, KINDS, ITEMS, priceOf } from './garage/cosmetics.js';
 import { FIRST_ON } from './first.js';
 import { CARS2_ON } from './cars2.js';
+import { TURN_ON, cruiseThrottle } from './turn.js';
 import { START_PARK, MAP_ON, PADS_ON, CLEAN } from './newplay.js';
 import { createMap } from './ui/map.js';
 import { FX_ON } from './fx.js';
@@ -155,6 +156,7 @@ function setGround(ground, carId, paintId, start, mine) {
   app.park = null; hud.setPark(false);
   const own = mine || save.state.cars[carId];
   app.world = createWorld(start ? Object.assign({}, ground, { start }) : ground, { tune: loanTune(handlingFor(carId, own && own.up, app.profile, !!(mine && mine.first)), mine) });   // the loan may drive on round 2's handling (NEWPLAY.LOAN.first), and faster with ?park=2 (NEWPLAY.LOAN.FAST, park/loan.js)
+  app.turned = turned(carId, app.profile, !!(mine && mine.first));   // is this a car the turn reaches (?turn=2, src/turn.js)
   box = carBox(carId);
   scene.setGround(ground);
   if (map) map.setGround(ground);
@@ -272,6 +274,8 @@ function frame(t) {
   const menu = S === 'title' || S === 'career' || S === 'rivals' || S === 'garage' || S === 'lab' || S === 'park';
   if (raw.restart && !menu) { if (S === 'dev' || S === 'free') resetRun(); else if (S === 'drive' || S === 'countdown') startRun(app.spec, { onboard: onboard.active }); }
   let rec = quantise(raw);
+  /* the turn (?turn=2, src/turn.js): the throttle the car holds by itself is a cruise, not the whole of it; a pedal or a key held is the whole as always */
+  if (TURN_ON && raw.auto && !window.__feel.inject && !app.driver && (S === 'drive' || S === 'free') && app.turned) rec.throttle = Math.round(cruiseThrottle(world.car) * 100) / 100;
   let steps = 0;
   if (S === 'countdown') {
     app.countdown -= dt;

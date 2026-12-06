@@ -13,10 +13,11 @@
    a ghost records one of those, so it replays with the handling it was
    driven with (loop/ghost.js). */
 import { loanTune } from '../park/loan.js';
-import { TUNE, PROFILES, FIRST, NEWPLAY, CARS2 } from '../tune.js';
+import { TUNE, PROFILES, FIRST, NEWPLAY, CARS2, TURN } from '../tune.js';
 import { carTune } from '../garage/roster.js';
 import { FIRST_ON } from '../first.js';
 import { CARS2_ON } from '../cars2.js';
+import { TURN_ON } from '../turn.js';
 
 export const EASY = Object.freeze({ controls: 'easy' });
 /* the slider and the pedals on touch (briefs/NEW-PLAYER.md, ?pads=2): Easy's slide, with NEWPLAY.PADS over the car */
@@ -74,6 +75,12 @@ export function profileOf(controls, variant) {
   return controls === 'pro' && proVariant(variant) ? { controls: 'pro', variant } : EASY;
 }
 
+/* The turn's numbers over a pair (TURN in tune.js), whatever the switch
+   says: handlingFor asks it, the probes in Node reach it here. */
+export function turnLayer(base) { return layer(base, TURN); }
+/* Is this car one the turn reaches: on round 2's handling (the starter, a paid car, or a car asked for with first, as the park's loan is), not on Pro */
+export const turned = (carId, profile, first) => roundTwo(carId, profile) || !!(first && FIRST_ON && !(profile && profile.controls === 'pro'));
+
 /* The handling the physics reads for the player's car, upgrades and
    profile. Easy returns exactly carTune's answer, the same object shape
    the game always built, so nothing about an Easy run changes. */
@@ -92,6 +99,8 @@ export function handlingFor(carId, up, profile, first) {
      paid car on this handling at the loan's pace; never the loan itself
      (first), which takes its own in park/loan.js */
   if ((starter && !first) || paid) base = loanTune(base, { FAST: FIRST.PACE }, true);
+  /* the turn (?turn=2, src/turn.js): the held turn's grip over every car on round 2's handling, the loan included; never Pro */
+  if (TURN_ON && turned(carId, profile, first)) base = turnLayer(base);
   /* the slider and the pedals (briefs/NEW-PLAYER.md), on any car */
   if (profile && profile.controls === 'pads') return layer(base, NEWPLAY.PADS);
   const P = profile && profile.controls === 'pro' ? proVariant(profile.variant) : null;
