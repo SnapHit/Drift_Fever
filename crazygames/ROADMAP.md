@@ -123,6 +123,14 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **A turning fix for one tester, behind `?turn=2`** since 6 December,
+  after Justin: "Turning is pretty bad, I seem to always be crashing into
+  walls." Corners were met far faster than the tyres turn. With the
+  switch, the slider's own throttle cruises at 117 km/h (GO gives the
+  full pace) and a held turn at speed keeps a 34 m circle; scripted
+  newcomers on the slider alone meet track 1's walls 3.67 times a lap
+  against 7.67, and every one earns a star. Everyone else plays the
+  baseline; his play decides whether it becomes the default.
 - **Guided goals in the park** since 6 December, after three play
   testers could not tell what to do there: one plain goal at a time
   (the gate, a slide, the donut pillar, then the career arch), with an
