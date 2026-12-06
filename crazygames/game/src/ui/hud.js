@@ -66,7 +66,8 @@ export function createHud(root) {
     <button type="button" id="plist" aria-label="the park's challenges" title="Challenges (L)" hidden><span>&#9776;</span><b id="plistN"></b></button>
     <button type="button" id="exit" aria-label="back to the title">&#10005;</button>
     <button type="button" id="fs" aria-label="full screen" hidden></button>
-    <button type="button" id="snd" aria-label="sound" hidden></button>`;
+    <button type="button" id="snd" aria-label="sound" hidden></button>
+    <div id="rotate" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><g class="ph"><rect x="22" y="10" width="20" height="36" rx="4" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="41" r="1.8" fill="#fff"/></g><path d="M12 40 A22 22 0 0 0 34 58" fill="none" stroke="#ffd34d" stroke-width="3.5" stroke-linecap="round"/><path d="M28 52 L34 58 L27 62" fill="none" stroke="#ffd34d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;   // TURN TO LANDSCAPE (6 December 2026, the author's word): a silent pulsing phone, only on a touch screen held upright, in a run or the park (index.html #rotate)
   root.appendChild(el);
   const total = el.querySelector('#totalN'), live = el.querySelector('#live'), liveN = el.querySelector('#liveN'), liveM = el.querySelector('#liveM');
   const callouts = el.querySelector('#callouts'), speed = el.querySelector('#speed'), angle = el.querySelector('#angle');
@@ -152,12 +153,14 @@ export function createHud(root) {
      and for a moment the level just won and what it paid. It sits under
      the total at the top, never over the car. */
   const parkBox = el.querySelector('#park'), parkT = el.querySelector('#parkT'), parkW = el.querySelector('#parkW'), parkPips = [...el.querySelectorAll('#parkP i')], parkTip = el.querySelector('#parktip'), plist = el.querySelector('#plist'), plistN = el.querySelector('#plistN');
-  const pk = { on: false, text: '', pips: '', won: '', wonT: 0, wonId: null, tipT: 0, tally: '', shown: false };
+  const pk = { on: false, text: '', pips: '', won: '', wonT: 0, wonId: null, tipT: 0, tally: '', shown: false, idle: null, idleOn: false };
   return {
     el, exit, fs, snd, plist,
     /* the park's HUD on or off: the list button with its tally ("7/24") and the readout */
-    setPark(on, tally) {
+    /* idle: [what, where] the readout says while no challenge is live (6 December 2026: a new player did not see the park's purpose), or null */
+    setPark(on, tally, idle) {
       pk.on = !!on; plist.hidden = !on; el.classList.toggle('inpark', !!on);
+      if (idle !== undefined) { pk.idle = idle || null; pk.shown = null; }
       if (!on) { parkBox.hidden = true; parkTip.hidden = true; pk.shown = false; pk.text = ''; pk.pips = ''; pk.won = ''; pk.wonT = 0; pk.tipT = 0; }
       if (on && tally !== undefined && tally !== pk.tally) { pk.tally = tally; plistN.textContent = tally; }
     },
@@ -171,8 +174,13 @@ export function createHud(root) {
       if (pk.tipT > 0) { pk.tipT -= dt; if (pk.tipT <= 0) parkTip.hidden = true; }
       if (pk.wonT > 0) pk.wonT -= dt;
       const winning = pk.wonT > 0;
-      const show = winning || !!live.id;
-      if (show !== pk.shown) { pk.shown = show; parkBox.hidden = !show; }
+      const show = winning || !!live.id, idle = !show && !!pk.idle;
+      if (show !== pk.shown || idle !== pk.idleOn) { pk.shown = show; pk.idleOn = idle; parkBox.hidden = !show && !idle; parkBox.classList.toggle('idle', idle); }
+      if (idle) {   /* nothing live: what the park is for, in the readout's own place, until the career has a run */
+        if (pk.text !== pk.idle[0]) { pk.text = pk.idle[0]; parkT.textContent = pk.idle[0]; }
+        if (pk.won !== pk.idle[1]) { pk.won = pk.idle[1]; parkW.textContent = pk.idle[1]; parkBox.className = 'idle'; }
+        return;
+      }
       if (!show) return;
       /* while a level just won is up, the line is that challenge's (with its count, if it is the one still being counted) */
       const text = winning ? pk.wonLabel + (live.id === pk.wonId ? ' ' + said : '') : label + ' ' + said;

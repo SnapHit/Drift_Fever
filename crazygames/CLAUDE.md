@@ -1914,3 +1914,43 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   balanced drifting now"): the section near the top of this file, and
   its lock, `game/test/baseline/handling.js` with `baseline.json` (16
   cars and inputs, 105 numbers each and a fixed drive).
+- 6 December 2026, from a second play tester and his son, through the
+  author, and his own thought; none of it touches the driving baseline
+  (`baseline/handling.js` passes).
+  (1) **GO smaller, BRAKE bigger** ("make the accelerator a bit smaller
+  so it's easier to tap the brake to initiate a drift"): GO
+  min(14vw, 66px) by min(26vw, 112px, 29vh), BRAKE min(27vw, 128px) by
+  min(36vw, 160px, 38vh) (both were min(20vw, 96px) by min(34vw,
+  150px)); with steering driving, BRAKE is the pedal the right thumb
+  lives on. The vh caps keep a race's first line clear of BRAKE on a
+  phone on its side (`newplay/runfit.js`, which caught it without them).
+  (2) **The parked donut scores nothing in the park** ("you can kind of
+  cheat by just endlessly donuting"): full lock and BRAKE settles into a
+  circle that never ends at about 6 m/s, just over TUNE's 6 m/s scoring
+  floor, so it built the chain's x8 for ever and won the long slide and
+  the big chain sitting still, for coins. In the park twice the size
+  nothing scores below `LOOP.PARK.MIN_SPEED` 9 m/s (`setMinSpeed` in
+  `scoring/drift.js`, set by `startFree`, cleared by `startRun`); a real
+  slide round the donut pillar runs 13 to 20 m/s. The career, races and
+  rivals keep TUNE's 6 (a parked donut there makes 185 points a minute
+  against track 1's 380 first star). `game/test/park2/donut.js` (known
+  answer: the floor off, the same donut builds 826 at x8 and wins the
+  long slide).
+  (3) **The park says what it is for** ("didn't quite understand what
+  the purpose was from initial start"): while no challenge is live, the
+  readout's own place reads WIN STUNTS FOR COINS / FOLLOW THE LIGHTS TO
+  RACE (`LOOP.PARK.PURPOSE`, `.idle` in `index.html`), until the career
+  has a run; any live challenge takes the place as before.
+  (4) **Turn to landscape**, the author's own: on a touch screen held
+  upright, in a run or the park, a silent phone icon pulses and tips on
+  its side, at the right under the map (`#rotate`, `ui/hud.js` and
+  `index.html`), gone when the phone is turned; still under reduced
+  motion.
+  Rerun, passing: `park/same.js`, `controls/easy.js`, `start/boot.js`,
+  `newplay/autogo.js`, `newplay/runfit.js`, `clean/firstminute.js`,
+  `clean/return.js`, `journey/tenminutes.js`, `park2/exit.js`,
+  `park2/beacon.js`. Failing on the commit before too: `park2/hudfit.js`
+  at 844x390 (with `?clean=1`'s tip, the go prompt now points at the
+  slider and sits under it; not shipped, as the clean first minute shows
+  neither) and `first15/reward.js` (one stranger of six wins no park
+  level inside 60 s since steering drives).

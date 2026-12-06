@@ -71,6 +71,7 @@ import { createLead } from './scoring/lead.js';
 import { createPlayer } from './rivals/players.js';
 import { runBench, BENCH } from './bench.js';
 import { createParkJudge, restandCones, challengeById, parkTally, sayValue, LEVELS } from './park/challenges.js';
+import { PARK_TWO } from './park/layout.js';
 import { loanTune } from './park/loan.js';
 
 const query = new URLSearchParams(location.search);
@@ -666,6 +667,7 @@ function freshGarage(S) {
 
 function startRun(spec, opts) {
   endLoan();
+  scoring.setMinSpeed(null);   // a run scores as it always has: the park's floor is the park's (LOOP.PARK.MIN_SPEED)
   app.spec = spec; app.key = spec.key;
   chooseProfile(opts);
   app.track = trackFor(spec);
@@ -879,11 +881,12 @@ function startFree(opts) {
   else setGround(app.track, save.state.car, save.state.cars[save.state.car].paint);
   app.progress = null; app.race = null; app.ghost = null; app.missions = null; hud.setMissions(null); scene.setGhost(null);
   app.park = createParkJudge(app.track); app.parkPaid = 0; app.inPark = false;
+  scoring.setMinSpeed(PARK_TWO ? LOOP.PARK.MIN_SPEED : null);   // the parked donut scores nothing in the park (LOOP.PARK.MIN_SPEED)
   app.state = 'free';
   input.setStarted(false);
   screens.hide(); hud.setVisible(true); hud.setRun('', ''); hud.setToBeat(''); input.touch.setVisible(true);
   hud.setBattle(null);   // a race's points pill must not follow the player into the park (it did until 15 November 2026)
-  hud.setPark(true, parkTallyText());
+  hud.setPark(true, parkTallyText(), PARK_TWO && CLEAN && !Object.keys(save.state.career).length ? LOOP.PARK.PURPOSE : null);   // what the park is for, while no challenge is live, until the career has a run (LOOP.PARK.PURPOSE)
   if (scene.park()) scene.park().setWon(save.state.park.won);
   resetRun();
   /* the first visit: one line on what the park is, once */

@@ -59,6 +59,13 @@
 
   /* the HUD */
   #hud { position: absolute; inset: 0; pointer-events: none; }
+  /* TURN TO LANDSCAPE (6 December 2026, by the author's word: "the game loads on mobile on portrait so we should have a silent but flashing icon to ask the player to turn their phone to landscape for the best experience"): a phone turning on its side, pulsing, at the right under the map (the park's readout has the left under the buttons), clear of the road and the pedals; only on a touch screen held upright, only while the HUD is up (a run or the park), gone the moment the phone is turned */
+  #rotate { display: none; position: absolute; right: max(12px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 302px); width: 64px; height: 64px; border-radius: 16px; background: rgba(10, 14, 30, 0.5); animation: rotpulse 1.1s ease-in-out infinite; pointer-events: none; }
+  #rotate .ph { transform-origin: 32px 28px; animation: rottilt 2.2s ease-in-out infinite; }
+  @media (orientation: portrait) and (pointer: coarse) { #rotate { display: block; } }
+  @keyframes rotpulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+  @keyframes rottilt { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
+  @media (prefers-reduced-motion: reduce) { #rotate, #rotate .ph { animation: none; opacity: 0.85; } }
   #hud > * { pointer-events: none; }
   #total { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: 0.02em; }
   #totalN { font-size: clamp(28px, 6vw, 44px); line-height: 1; display: block; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
@@ -113,6 +120,8 @@
   #park #parkP i.paid { background: #ffd34d; border-color: #ffd34d; }
   #park em { font-style: normal; color: #ffd34d; }
   #park em:empty { display: none; }
+  #park.idle { opacity: 0.85; border-color: rgba(255, 211, 77, 0.45); font-size: clamp(12px, 1.9vw, 16px); }   /* the park's purpose while nothing is live (LOOP.PARK.PURPOSE) */
+  #park.idle #parkP { display: none; }
   #park.won { border-color: #ffd34d; }
   #park.won.bronze { border-color: #e0915a; } #park.won.bronze em { color: #f0a36c; }
   #park.won.silver { border-color: #d5dbea; } #park.won.silver em { color: #e6ebf7; }
@@ -575,8 +584,9 @@
   #pads button { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); width: min(20vw, 96px); height: min(34vw, 150px); border-radius: 18px; box-sizing: border-box; border: 2px solid rgba(255,255,255,0.25); background: rgba(10, 14, 30, 0.45); color: #fff; font-weight: 900; font-size: 17px; letter-spacing: 0.06em; padding: 0; touch-action: none; -webkit-tap-highlight-color: transparent; }
   #pads button span { pointer-events: none; line-height: 1.15; }
   #pads button small { font-size: 12px; font-weight: 800; }
-  #pads .go { right: max(12px, env(safe-area-inset-right)); border-color: rgba(93, 255, 154, 0.7); font-size: 22px; }
-  #pads .brake { right: calc(max(12px, env(safe-area-inset-right)) + min(20vw, 96px) + 10px); border-color: rgba(25, 216, 255, 0.6); }
+  /* GO smaller and BRAKE bigger (6 December 2026, a play tester through the author: "make the accelerator a bit smaller so it's easier to tap the brake to initiate a drift"); with the slider driving (input/pads.js AUTO_GO) GO is the spare pedal and BRAKE the one the right thumb lives on. Were both min(20vw, 96px) by min(34vw, 150px) */
+  #pads .go { right: max(12px, env(safe-area-inset-right)); width: min(14vw, 66px); height: min(26vw, 112px, 29vh); border-color: rgba(93, 255, 154, 0.7); font-size: 17px; }
+  #pads .brake { right: calc(max(12px, env(safe-area-inset-right)) + min(14vw, 66px) + 10px); width: min(27vw, 128px); height: min(36vw, 160px, 38vh); border-color: rgba(25, 216, 255, 0.6); font-size: 20px; }
   #pads .go.down { background: rgba(93, 255, 154, 0.35); border-color: #5dff9a; }
   #pads .go.auto { background: rgba(93, 255, 154, 0.2); border-color: #5dff9a; }   /* GO lit while the slider drives (input/pads.js AUTO_GO) */
   #pads .brake.down { background: rgba(25, 216, 255, 0.35); border-color: var(--cyan); }

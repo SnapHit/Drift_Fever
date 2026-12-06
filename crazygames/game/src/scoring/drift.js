@@ -12,6 +12,10 @@ import { TUNE, TANDEM } from '../tune.js';
 const DEG = 180 / Math.PI;
 
 export function createScoring() {
+  /* a floor on the speed that scores, over TUNE.SCORING.MIN_SPEED, for the
+     stunt park alone (6 December 2026: LOOP.PARK.MIN_SPEED, set by main.js
+     startFree, cleared by startRun); null: TUNE's, as always */
+  let minSpeed = null;
   const s = {
     total: 0,          // banked
     chain: 0,          // points in the open chain, before the multiplier
@@ -74,7 +78,7 @@ export function createScoring() {
     }
     if (world.respawned) { lose(); return; }
     const kmh = car.speed * 3.6;
-    const scoring = angle >= S.MIN_ANGLE && car.speed >= S.MIN_SPEED && car.vx > 0;
+    const scoring = angle >= S.MIN_ANGLE && car.speed >= (minSpeed === null ? S.MIN_SPEED : minSpeed) && car.vx > 0;
     s.near = scoring && world.nearest <= S.PROX_DIST;
     if (scoring) {
       s.drifting = true; s.gap = 0;
@@ -92,5 +96,5 @@ export function createScoring() {
       if (s.gap >= S.BANK_GAP) { s.drifting = false; bank(); }
     }
   }
-  return { state: s, step, reset, bank, lose, award };
+  return { state: s, step, reset, bank, lose, award, setMinSpeed(v) { minSpeed = typeof v === 'number' ? v : null; } };
 }

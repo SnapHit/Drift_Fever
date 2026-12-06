@@ -740,6 +740,25 @@ export const LOOP = {
     PRESETS:        ['dusk', 'night', 'dawn'],   // the park's time of day, the next one each visit
     WON_SHOWN:      2.6,     // s a level just won stays in the readout
     TIP_SHOWN:      6,       // s the first visit's one line stays
+    /* THE PARKED DONUT (6 December 2026, a play tester's son, through the
+       author: "you can kind of cheat by just endlessly donuting"). Full
+       lock and BRAKE held settles into a tight circle that never ends
+       (the loan at 6.4 m/s on a 4.6 m circle; half over, 4.8 m/s on 3.3 m),
+       just over TUNE.SCORING.MIN_SPEED (6), so it scored and built the
+       chain's x8 for ever: the long slide and the big chain could be won
+       sitting still, for coins. In the park twice the size nothing scores
+       below this speed, so the parked donut scores nothing and its chain
+       banks; a real slide round the donut pillar runs 13 to 20 m/s on
+       its 10 to 18 m circle. The driving is untouched (the baseline);
+       the career, races and rivals keep TUNE's 6. */
+    MIN_SPEED:      9,
+    /* WHAT THE PARK IS FOR (6 December 2026, a play tester and his son:
+       "didn't quite understand what the purpose was from initial start").
+       The readout's own place says it while no challenge is live, until
+       the career has a run: what the park pays, and where the career is
+       (the lit arrows run to its arch). Not a pop-up; gone whenever a
+       challenge is counting. */
+    PURPOSE:        ['WIN STUNTS FOR COINS', 'FOLLOW THE LIGHTS TO RACE'],
   },
   /* TRACK LAB (briefs/RETENTION.md 3): a player's own tracks by code.
      What the length words mean to the generator, the feature weights of

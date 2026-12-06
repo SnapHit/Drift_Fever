@@ -123,6 +123,10 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **From the second play tester** since 6 December: GO smaller and
+  BRAKE bigger, a parked donut no longer farms the park's coins, the
+  park says what it is for until the career starts, and a phone held
+  upright shows a pulsing turn-to-landscape icon.
 - **The driving is locked as the baseline** since 6 December, by his
   word after playing it: "plays brilliantly and feels like balanced
   drifting now". Any later change to it is measured against it and
