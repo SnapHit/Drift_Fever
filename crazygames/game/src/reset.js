@@ -5,7 +5,9 @@
    finds RESET.GEN not yet recorded removes every key of this game
    (driftfever.cg.*: the save of every version, the sound and music
    switches, the controls preference, the tuner) and records the
-   generation, so it happens once a device and the next load is a true
+   generation, so it happens once a device (generations: '2026-12-06'
+   the first wipe; '2026-12-06b' at 12:55 the same day, by his word, a line
+   in the sand so every play tester starts from the same build) and the next load is a true
    first visit. The original game's keys (driftfever.* without .cg) are
    left alone. To wipe everyone again, change GEN.
 
@@ -13,7 +15,7 @@
    saves before the page runs, unless the page sets window.__resetTest
    first (game/test/start/reset.js). Every storage call is in try/catch:
    with no storage the game plays as it always has. */
-export const RESET = { GEN: '2026-12-06', MARK: 'driftfever.cg.reset', PREFIX: 'driftfever.cg.' };
+export const RESET = { GEN: '2026-12-06b', MARK: 'driftfever.cg.reset', PREFIX: 'driftfever.cg.' };
 
 export const resetDone = (() => {
   try {

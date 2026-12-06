@@ -1978,3 +1978,8 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   its own (at most once, 6.6 s, 12 per cent of the middle: 3, 2, 10 and
   0 per cent at its four sizes) rather than as clutter; `runfit.js` and
   `start/boot.js` rerun.
+- 6 December 2026, 12:55, **every player's progress wiped again**
+  (`RESET.GEN` '2026-12-06b'), by the author's word: "I'm now in the
+  process of getting playtest feedback at the same time as iterating it
+  so I need to draw a line in the sand". Every play tester's next load
+  of the build at 75ef56d or later starts as a first visit.
