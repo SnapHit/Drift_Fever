@@ -2131,3 +2131,29 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   (still Easy, the car driving itself), and `?turn=2`'s cruise, which a
   keyboard no longer reaches (it holds the throttle only when the car
   does).
+- 7 December 2026, **an iPhone's Safari**, after a play tester on an
+  iPhone, on its side with Safari's bars and tab bar showing ("so much
+  stuff on the screen lol dunno where to look"); most phone players will
+  be on an iPhone. Three findings, all the default.
+  (1) **Safari's `vh` is the height with its bars hidden**, so every vh
+  cap was too big there: BRAKE stood over the map. Every vh in
+  `index.html` now has a `dvh` twin after it (browsers without `dvh`
+  keep the vh).
+  (2) **A very short screen** (on its side, under 340 px tall; Safari
+  left him about 290): the map is hidden, the park's readout smaller,
+  the slider no taller than a quarter of the screen.
+  (3) **Safari gives a page no full screen**, so the button was hidden
+  there. It now shows on an iPhone's Safari (`navigator.standalone`
+  false, `homeScreenHelp` in `ui/fullscreen.js`), pulses on its side as
+  on Android, and pressed it shows how: Share, Add to Home Screen, open
+  it from there (the page already says `apple-mobile-web-app-capable`,
+  so it opens without Safari's bars). It stops pulsing once read; the
+  one line after 20 s says to tap it. Opened from the Home Screen there
+  is no button. **The Home Screen game keeps its own progress** (an
+  iPhone keeps a Home Screen web app's storage apart from Safari's), and
+  the card says so. `game/test/start/iphone.js` plays Safari in Chromium
+  (no Fullscreen API, `standalone` false) at 852x290 and from the Home
+  Screen at 852x393 (known answer: with the Fullscreen API the button
+  never shows the help). Not measured: a real iPhone, its notch's
+  safe area on its side, and the title at 290 px tall, which scrolls to
+  reach its lower buttons as it did before.

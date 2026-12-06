@@ -54,7 +54,7 @@
     body.fx .results .card.split .col.b .unlock, body.fx .results .card.split .col.b .chapnote { text-align: center; }
   }
   #splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-  #splash img { height: clamp(60px, 17vh, 180px); width: auto; max-width: 86vw; }
+  #splash img { height: clamp(60px, 17vh, 180px); height: clamp(60px, 17dvh, 180px); width: auto; max-width: 86vw; }
   #fail { position: fixed; left: 16px; right: 16px; top: 40%; text-align: center; font-size: 16px; }
 
   /* the HUD */
@@ -198,7 +198,7 @@
   #tagMult { margin-left: 6px; color: #fff3a0; }
   #arrow { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; font-weight: 900; font-size: 12px; text-shadow: 0 1px 4px rgba(0,0,0,0.8); will-change: transform; }
   #arrow .ar { display: block; color: var(--rival); font-size: 24px; line-height: 1; }
-  @media (orientation: landscape) and (max-height: 500px) { #hud.battle #count { font-size: clamp(64px, 17vh, 110px); top: 40%; } }   /* the count clear of his total on a short screen */
+  @media (orientation: landscape) and (max-height: 500px) { #hud.battle #count { font-size: clamp(64px, 17vh, 110px); font-size: clamp(64px, 17dvh, 110px); top: 40%; } }   /* the count clear of his total on a short screen */
   #prompt1 { --tx: -50%; position: absolute; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 104px); transform: translateX(-50%); padding: 8px 16px; border-radius: 14px; background: rgba(10,14,30,0.8); border: 2px solid #5dff9a; font-weight: 800; font-size: clamp(15px, 2.4vw, 20px); text-align: center; width: max-content; max-width: min(86vw, 520px); box-sizing: border-box; }
   /* the battle's heading wraps in a box clear of the count: beside it in landscape, over it in portrait */
   #missions.battle { white-space: normal; max-width: min(34vw, 440px); }
@@ -267,10 +267,10 @@
   #screens.on.liveland:has(.screen.title)::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(14,16,30,0.72), rgba(14,16,30,0.86));
     -webkit-mask-image: radial-gradient(var(--land-rx) var(--land-ry) at var(--land-x) var(--land-y), rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.15) 50%, #000 100%); mask-image: radial-gradient(var(--land-rx) var(--land-ry) at var(--land-x) var(--land-y), rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.15) 50%, #000 100%); }
   .screen { min-height: 100%; box-sizing: border-box; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 560px; margin: 0 auto; }
-  .screen .lockup { display: block; height: clamp(40px, 9.5vh, 110px); width: auto; max-width: 46vw; margin: 1vh auto 0; }
-  .screen h1 .wordmark { display: block; height: clamp(60px, 17vh, 180px); width: auto; max-width: 86vw; margin: 0 auto; }
+  .screen .lockup { display: block; height: clamp(40px, 9.5vh, 110px); height: clamp(40px, 9.5dvh, 110px); width: auto; max-width: 46vw; margin: 1vh auto 0; margin: 1dvh auto 0; }
+  .screen h1 .wordmark { display: block; height: clamp(60px, 17vh, 180px); height: clamp(60px, 17dvh, 180px); width: auto; max-width: 86vw; margin: 0 auto; }
   .title .menu { gap: 8px; } .title .menu button.big { min-height: 54px; padding: 8px 14px; }
-  .screen h1 { margin: 2vh 0 0; font-size: clamp(44px, 13vw, 84px); line-height: 0.92; font-weight: 900; letter-spacing: -0.02em; text-align: center; }
+  .screen h1 { margin: 2vh 0 0; margin: 2dvh 0 0; font-size: clamp(44px, 13vw, 84px); line-height: 0.92; font-weight: 900; letter-spacing: -0.02em; text-align: center; }
   .screen h1 span { display: block; }
   .screen h1 span:last-child { color: var(--cyan); }
   .screen .sub { margin: 0 0 8px; font-size: 13px; opacity: 0.7; text-align: center; }
@@ -378,7 +378,7 @@
   .up:disabled { opacity: 0.55; } .up:not(:disabled) { border-color: rgba(25,216,255,0.55); }
   .pips { display: flex; gap: 4px; } .pips i { width: 14px; height: 8px; border-radius: 3px; background: rgba(255,255,255,0.18); } .pips i.on { background: #19d8ff; }
   .screen .sub.pay { color: #ffd34d; opacity: 1; font-weight: 700; }
-  .results .card { width: 100%; max-width: 420px; margin-top: 6vh; align-items: center; min-height: 0; padding: 18px 16px; gap: 10px; }
+  .results .card { width: 100%; max-width: 420px; margin-top: 6vh; margin-top: 6dvh; align-items: center; min-height: 0; padding: 18px 16px; gap: 10px; }
   .results .score .n { display: block; font-size: clamp(48px, 14vw, 80px); font-weight: 900; line-height: 1; color: var(--cyan); }
   .results .score .l { font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.7; }
   .results .stars { font-size: 34px; }
@@ -391,7 +391,7 @@
      them, so no control is ever under it at any scroll position. */
   .lab { max-width: 980px; height: 100%; overflow: hidden; }
   .labgrid { display: grid; grid-template-columns: 1fr; gap: 12px; width: 100%; flex: 1 1 auto; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; align-content: start; }
-  .planbox { position: relative; width: 100%; height: min(30vh, 80vw); border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,0.18); background: #24252b; flex: none; }
+  .planbox { position: relative; width: 100%; height: min(30vh, 80vw); height: min(30dvh, 80vw); border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,0.18); background: #24252b; flex: none; }
   .planbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .planinfo { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 10px; font-size: 12px; font-weight: 700; background: rgba(10,14,30,0.6); text-align: center; } .planinfo em { color: #ffb81c; font-style: normal; }
   .labctl { display: flex; flex-direction: column; gap: 8px; width: 100%; }
@@ -555,15 +555,15 @@
     .title .menu { display: grid; grid-template-columns: 1fr 1fr; max-width: 600px; }
   }
   @media (orientation: landscape) and (max-height: 500px) {
-    .screen h1 { margin-top: 2vh; font-size: 40px; }
-    .screen .lockup { height: 9vh; margin-top: 0; }
-    .screen h1 .wordmark { height: 15vh; }
+    .screen h1 { margin-top: 2vh; margin-top: 2dvh; font-size: 40px; }
+    .screen .lockup { height: 9vh; height: 9dvh; margin-top: 0; }
+    .screen h1 .wordmark { height: 15vh; height: 15dvh; }
     .menu { display: grid; grid-template-columns: 1fr 1fr 1fr; max-width: 640px; }
     .title .menu button.big { min-height: 50px; } .title .menu button.big b { font-size: 16px; }
     .title .menu button.big small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .opts { gap: 6px; flex-wrap: nowrap; } .opts .fsbtn { margin-top: 2px; min-height: 44px; padding: 4px 10px; font-size: 11px; gap: 5px; }
     .title .hint { display: none; }
-    .results .card { margin-top: 1vh; padding: 10px 14px; gap: 6px; }
+    .results .card { margin-top: 1vh; margin-top: 1dvh; padding: 10px 14px; gap: 6px; }
     .results .score .n { font-size: 44px; }
     .results .stars { font-size: 24px; }
   }
@@ -600,9 +600,25 @@
   #pads button span { pointer-events: none; line-height: 1.15; }
   #pads button small { font-size: 12px; font-weight: 800; }
   /* GO smaller and BRAKE bigger (6 December 2026, a play tester through the author: "make the accelerator a bit smaller so it's easier to tap the brake to initiate a drift"); with the slider driving (input/pads.js AUTO_GO) GO is the spare pedal and BRAKE the one the right thumb lives on. Were both min(20vw, 96px) by min(34vw, 150px) */
-  #pads .go { right: max(12px, env(safe-area-inset-right)); width: min(14vw, 66px); height: min(26vw, 112px, 29vh); border-color: rgba(93, 255, 154, 0.7); font-size: 17px; }
-  #pads .brake { right: calc(max(12px, env(safe-area-inset-right)) + min(14vw, 66px) + 10px); width: min(27vw, 128px); height: min(36vw, 160px, 38vh); border-color: rgba(25, 216, 255, 0.6); font-size: 20px; }
+  #pads .go { right: max(12px, env(safe-area-inset-right)); width: min(14vw, 66px); height: min(26vw, 112px, 29vh); height: min(26vw, 112px, 29dvh); border-color: rgba(93, 255, 154, 0.7); font-size: 17px; }
+  #pads .brake { right: calc(max(12px, env(safe-area-inset-right)) + min(14vw, 66px) + 10px); width: min(27vw, 128px); height: min(36vw, 160px, 38vh); height: min(36vw, 160px, 38dvh); border-color: rgba(25, 216, 255, 0.6); font-size: 20px; }
   #pads .go.down { background: rgba(93, 255, 154, 0.35); border-color: #5dff9a; }
+  /* how to play full screen on an iPhone (ui/fullscreen.js homeScreenHelp), over everything, any tap closes it */
+  #homehelp { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(6, 8, 18, 0.6); padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); box-sizing: border-box; touch-action: none; }
+  #homehelp[hidden] { display: none; }
+  #homehelp .card { max-width: 420px; max-height: 100%; overflow: hidden; padding: 14px 18px; border-radius: 16px; background: rgba(16, 20, 40, 0.96); border: 2px solid #ffd34d; color: #fff; font-size: 15px; line-height: 1.35; text-align: left; }
+  #homehelp .t { display: block; color: #ffd34d; font-size: 17px; font-weight: 900; letter-spacing: 0.02em; }
+  #homehelp ol { margin: 8px 0 6px; padding-left: 22px; } #homehelp li { margin: 3px 0; } #homehelp li svg { vertical-align: -3px; }
+  #homehelp p { margin: 4px 0; font-size: 13px; opacity: 0.8; } #homehelp small { display: block; margin-top: 6px; font-size: 12px; opacity: 0.6; }
+  @media (max-height: 340px) { #homehelp .card { font-size: 13px; padding: 10px 14px; } #homehelp .t { font-size: 15px; } #homehelp ol { margin: 4px 0; } }
+  /* A VERY SHORT SCREEN (7 December 2026, a play tester on an iPhone in Safari, on its side with the browser's bars and tab bar showing, about 290 px of game: "so much stuff on the screen lol dunno where to look"). iPhone Safari offers no full screen to a page, so this is how most iPhone players first meet the game. Under 340 px tall: the map goes (the goal's arrow and the lit arrows on the ground say where to go), the park's readout is smaller and sits on the left with the room the map left, and the slider is no taller than a quarter of the screen. Every vh above has a dvh twin, as Safari's vh is the height with its bars hidden. */
+  @media (orientation: landscape) and (max-height: 340px) {
+    #map { display: none !important; }
+    #hud.inpark #park, #park { font-size: 13px; padding: 3px 10px; gap: 6px; }
+    #park.goal { max-width: calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 200px); }
+    #pads .slider { height: min(22vw, 96px, 24vh); height: min(22vw, 96px, 24dvh); }
+    #pads .slider .knob { width: calc(min(22vw, 96px, 24vh) - 14px); height: calc(min(22vw, 96px, 24vh) - 14px); width: calc(min(22vw, 96px, 24dvh) - 14px); height: calc(min(22vw, 96px, 24dvh) - 14px); }
+  }
   #pads .go.auto { background: rgba(93, 255, 154, 0.2); border-color: #5dff9a; }   /* GO lit while the slider drives (input/pads.js AUTO_GO) */
   #pads .brake.down { background: rgba(25, 216, 255, 0.35); border-color: var(--cyan); }
   #onboard.pads .prompt.at-left, #onboard.pads .prompt.at-right { bottom: calc(max(14px, env(safe-area-inset-bottom)) + min(34vw, 150px) + 22px); }

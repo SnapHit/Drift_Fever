@@ -11,9 +11,43 @@ export function fullscreenSupported() {
   try { if (window.self !== window.top) return false; } catch (e) { return false; }
   try { return !!(doc.fullscreenEnabled || doc.webkitFullscreenEnabled) && !!(root.requestFullscreen || root.webkitRequestFullscreen); } catch (e) { return false; }
 }
+/* AN IPHONE'S SAFARI (7 December 2026, a play tester on an iPhone, and
+   most phone players are): it gives a page no full screen, so the button
+   used to be hidden there and the game played under Safari's bars. A
+   page added to the Home Screen opens without them (the
+   apple-mobile-web-app-capable line in index.html), so there the button
+   shows how. navigator.standalone is Safari's own: false in the browser,
+   true opened from the Home Screen, missing everywhere else. */
+export function homeScreenHelp() {
+  try { if (window.self !== window.top) return false; } catch (e) { return false; }
+  try { return navigator.standalone === false && !fullscreenSupported(); } catch (e) { return false; }
+}
+/* the button shows where either works */
+export function fullscreenAvailable() { return fullscreenSupported() || homeScreenHelp(); }
+
+const HOME = {
+  TITLE: 'Play full screen on iPhone',
+  STEPS: ['Tap Share <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> in Safari', 'Choose <b>Add to Home Screen</b>', 'Open Drift Fever from your Home Screen'],
+  NOTE: 'The Home Screen game keeps its own progress.',
+  CLOSE: 'Tap anywhere to close'
+};
+function showHomeScreenHelp() {
+  let box = doc.getElementById('homehelp');
+  if (!box) {
+    box = doc.createElement('div'); box.id = 'homehelp';
+    box.innerHTML = '<div class="card"><b class="t">' + HOME.TITLE + '</b><ol>' + HOME.STEPS.map(s => '<li>' + s + '</li>').join('') + '</ol><p>' + HOME.NOTE + '</p><small>' + HOME.CLOSE + '</small></div>';
+    const close = e => { e.stopPropagation(); e.preventDefault(); box.hidden = true; };
+    box.addEventListener('pointerdown', close); box.addEventListener('touchstart', close, { passive: false });
+    doc.body.appendChild(box);
+  }
+  box.hidden = false;
+  try { root.dataset.homehelp = 'seen'; } catch (e) {}   // the HUD's button stops pulsing once it has been read (ui/hud.js nudge)
+}
+
 export function isFullscreen() { return !!(doc.fullscreenElement || doc.webkitFullscreenElement); }
 
 export function toggleFullscreen() {
+  if (!fullscreenSupported() && homeScreenHelp()) { showHomeScreenHelp(); return; }
   try {
     if (isFullscreen()) {
       const p = doc.exitFullscreen ? doc.exitFullscreen() : doc.webkitExitFullscreen && doc.webkitExitFullscreen();

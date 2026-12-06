@@ -43,6 +43,7 @@ export async function openPage(env, viewport, query, opts) {
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   if (!(opts && opts.liveLoop)) await page.addInitScript(INIT);
+  if (opts && opts.init) await page.addInitScript(opts.init);   // a probe's own, before the page runs (game/test/start/iphone.js plays an iPhone's Safari)
   /* the probes measure the shared simulation with Easy hands unless they ask for Pro (Pro has been the
      default on keys since 22 November 2026; game/test/controls/ asks for it by name), and the game
      before round 2 unless they ask for it (its starter and live title have been the default since 23

@@ -22,7 +22,8 @@ import { CLEAN } from '../newplay.js';
    nothing else ever asks. */
 const isFullscreen = () => { try { return !!(document.fullscreenElement || document.webkitFullscreenElement); } catch (e) { return false; } };   // as ui/fullscreen.js says it, without loading that module where there is no page (Node)
 export const NUDGE = { AFTER: 20, SHOWN: 6,
-  WORDS: { both: 'For the best experience, turn your phone and go full screen', turn: 'For the best experience, turn your phone', full: 'For the best experience, go full screen' } };
+  WORDS: { both: 'For the best experience, turn your phone and go full screen', turn: 'For the best experience, turn your phone', full: 'For the best experience, go full screen',
+    homeBoth: 'For the best experience, turn your phone, then tap the full screen button', homeFull: 'For full screen, tap the pulsing button: add Drift Fever to your Home Screen' } };   // home: an iPhone's Safari, where the button shows how (ui/fullscreen.js homeScreenHelp)
 
 export const HUD_SHOW = {
   GROW:        0.12,     // the live number grows this share per multiplier step
@@ -169,13 +170,14 @@ export function createHud(root) {
   const nd = { t: 0, said: false, showT: 0, fsOn: false };
   function nudge(dt) {
     if (el.classList.contains('hidden') || !mq('(pointer: coarse)')) { if (nd.fsOn) { nd.fsOn = false; fs.classList.remove('nudge'); } return; }
-    const upright = mq('(orientation: portrait)'), fsTo = !fs.hidden && !isFullscreen(), fsNudge = !upright && fsTo;
+    const upright = mq('(orientation: portrait)'), fsTo = !fs.hidden && !isFullscreen() && document.documentElement.dataset.homehelp !== 'seen', fsNudge = !upright && fsTo;
     if (fsNudge !== nd.fsOn) { nd.fsOn = fsNudge; fs.classList.toggle('nudge', fsNudge); }
     const k = dt > 0 && dt < 0.25 ? dt : 0;
     if (nd.showT > 0) { nd.showT -= k; if (nd.showT <= 0 || (!upright && !fsTo)) { nd.showT = 0; orientEl.hidden = true; } return; }
     if (nd.said || (!upright && !fsTo)) return;
     nd.t += k;
-    if (nd.t >= NUDGE.AFTER) { nd.said = true; nd.showT = NUDGE.SHOWN; orientEl.textContent = NUDGE.WORDS[upright ? (!fs.hidden ? 'both' : 'turn') : 'full']; orientEl.hidden = false; }
+    if (nd.t >= NUDGE.AFTER) { nd.said = true; nd.showT = NUDGE.SHOWN; const home = (() => { try { return navigator.standalone === false; } catch (e) { return false; } })();
+      orientEl.textContent = NUDGE.WORDS[upright ? (!fs.hidden ? (home ? 'homeBoth' : 'both') : 'turn') : (home ? 'homeFull' : 'full')]; orientEl.hidden = false; }
   }
   const parkA = el.querySelector('#parkA');
   const pk = { goal: null, goalKey: '', goalAng: null, on: false, text: '', pips: '', won: '', wonT: 0, wonId: null, tipT: 0, tally: '', shown: false, idle: null, idleOn: false };

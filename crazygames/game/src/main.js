@@ -44,7 +44,7 @@ import { createDebug } from './ui/debug.js';
 import { createSave, untouched, parkOnly, newStarter } from './loop/save.js';
 import { createProgress } from './loop/progress.js';
 import { createRace } from './scoring/race.js';
-import { fullscreenSupported, toggleFullscreen, onFullscreenChange, fullscreenIcon } from './ui/fullscreen.js';
+import { fullscreenAvailable, toggleFullscreen, onFullscreenChange, fullscreenIcon } from './ui/fullscreen.js';
 import { createSound, soundIcon } from './audio/sound.js';
 import { createGhost, compactTape } from './loop/ghost.js';
 import { CAREER, CHAPTERS, chapterOf, chapterOpen, chapterNeeds, starsToOpen, careerSpec, dailySpec, careerUnlocked, starTargets, starScale, starsFor, coinsFor, lapsFor, goalLine } from './loop/modes.js';
@@ -1086,7 +1086,7 @@ window.addEventListener('keydown', e => {
   else if (app.state === 'park' && app.inPark) { e.preventDefault(); closeParkList(); }
 });
 /* full screen: a button in the HUD beside the exit, and one on the title */
-if (fullscreenSupported()) { hud.fs.hidden = false; hud.fs.innerHTML = fullscreenIcon(false); }
+if (fullscreenAvailable()) { hud.fs.hidden = false; hud.fs.innerHTML = fullscreenIcon(false); }   // on an iPhone's Safari it shows how to add the game to the Home Screen (ui/fullscreen.js)
 hud.fs.addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
 /* sound on or off: a button in the HUD and one on the title */
 function soundButton() { hud.snd.innerHTML = soundIcon(sound.muted); hud.snd.setAttribute('aria-label', sound.muted ? 'sound off' : 'sound on'); }
