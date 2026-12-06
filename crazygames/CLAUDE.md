@@ -2024,3 +2024,6 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `journey/tenminutes.js`, `clean/return.js`, `park2/exit.js`,
   `park2/beacon.js`, `newplay/runfit.js`; failing as on the commit before:
   `park2/hudfit.js` at 844x390 under `?clean=1`, `first15/reward.js`.
+- 6 December 2026, 17:13, **every player's progress wiped a third time**
+  (`RESET.GEN` '2026-12-06c'), by the author's word, so every play tester
+  meets the guided goals from a first visit.
