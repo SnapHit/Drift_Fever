@@ -1992,3 +1992,35 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   one, else git, else `local`), and the root `publish-check.sh` now
   checks the live label names the commit it is checking. `ready/sizes.js`
   (nothing scrolls at the ten sizes) and `start/boot.js` rerun.
+- 6 December 2026, afternoon, **guided goals in the park**, the author's
+  pick of three fixes after a third play tester (twice, the second time
+  on the build with the purpose line): "I don't know what I'm supposed to
+  be doing. Don't [know] what's a high score or low score. I drive
+  towards what look like 'things' in the background and hit a small
+  wall" and "I don't know what 'follow the lights' means. I can't read
+  what is written on the pillars. Don't know where I'm going or what the
+  point is" (`LOOP.PARK.GUIDE`, `parkGuide` in `main.js`, `parkGoal` in
+  `ui/hud.js`, the beam in `env/park.js`). A new player in the park has
+  one goal at a time in the readout's own place, in the HUD's letters
+  (not on a pillar): 1/4 DRIVE THROUGH THE GATE (dead ahead of the
+  start), 2/4 SLIDE: HOLD BRAKE AND STEER (1.2 s of a scoring slide),
+  3/4 SLIDE PAST THE DONUT PILLAR (a scoring slide within 30 m of it),
+  4/4 NOW RACE: DRIVE THROUGH THE CAREER ARCH. A yellow arrow beside the
+  words turns towards the target and the metres count down, and a
+  pulsing column of light stands on the target in the world. Each of the
+  first three pays 50 coins, with a DONE +50 for 1.6 s; the arch starts
+  the career. The goal holds the readout over a live challenge (a level
+  won still pops). Saved as `park.guide` (goals done; old saves load
+  with none), so a player who leaves comes back to the next; once the
+  career has a run, or all four are done, nothing is guided. The idle
+  purpose line now ends THE CAREER ARCH STARTS THE RACING (was FOLLOW
+  THE LIGHTS TO RACE, which he did not understand). Not touched: the
+  pillars' own lettering, the music (one opinion, by the author's word,
+  left as it is), the driving (`baseline/handling.js` passes).
+  `game/test/park2/guide.js` drives all four goals, a reload and the
+  arch (known answer: `?clean=1` shows no goal). Rerun, passing:
+  `clean/firstminute.js`, `park/same.js`, `controls/easy.js`,
+  `start/boot.js`, `start/orient.js`, `park2/donut.js`,
+  `journey/tenminutes.js`, `clean/return.js`, `park2/exit.js`,
+  `park2/beacon.js`, `newplay/runfit.js`; failing as on the commit before:
+  `park2/hudfit.js` at 844x390 under `?clean=1`, `first15/reward.js`.

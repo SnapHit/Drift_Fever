@@ -177,6 +177,7 @@ export function repair(raw) {
       }
     } else if (raw.park.won !== undefined) fix();
     s.park.seen = raw.park.seen === true;
+    if (isNum(raw.park.guide) && raw.park.guide >= 0 && raw.park.guide <= 9) s.park.guide = Math.floor(raw.park.guide);   // the guided goals done (6 December 2026, LOOP.PARK.GUIDE); missing is none
   } else if (raw.park !== undefined) fix();
   return { state: s, fixes };
 }
@@ -333,6 +334,8 @@ export function createSave(opts) {
       return out;
     },
     setParkSeen() { if (!state.park.seen) { state.park.seen = true; write(); } },
+    /* the guided goals (LOOP.PARK.GUIDE): how many are done, never fewer than before */
+    setGuide(n) { const v = Math.max(state.park.guide || 0, Math.floor(n)); if (v !== (state.park.guide || 0)) { state.park.guide = v; write(); } },
     setLabLast(code) { if (state.lab.last !== code) { state.lab.last = code; write(); } },
     ghost(key) { return state.ghosts[key] || null; },
     setGhost(key, record) {

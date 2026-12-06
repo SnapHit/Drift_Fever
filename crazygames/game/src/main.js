@@ -886,7 +886,8 @@ function startFree(opts) {
   input.setStarted(false);
   screens.hide(); hud.setVisible(true); hud.setRun('', ''); hud.setToBeat(''); input.touch.setVisible(true);
   hud.setBattle(null);   // a race's points pill must not follow the player into the park (it did until 15 November 2026)
-  hud.setPark(true, parkTallyText(), PARK_TWO && CLEAN && !Object.keys(save.state.career).length ? LOOP.PARK.PURPOSE : null);   // what the park is for, while no challenge is live, until the career has a run (LOOP.PARK.PURPOSE)
+  app.guidePrev = null; app.guideSlide = 0; app.guideDoneT = 0; app.guideOn = false; hud.parkGoal(null);   // the guided goals (LOOP.PARK.GUIDE, parkGuide) start afresh with each visit, from the save's next one
+  hud.setPark(true, parkTallyText(), PARK_TWO && CLEAN && !Object.keys(save.state.career).length && (save.state.park.guide || 0) >= LOOP.PARK.GUIDE.STEPS.length ? LOOP.PARK.PURPOSE : null);   // what the park is for, while no challenge is live, until the career has a run (LOOP.PARK.PURPOSE)
   if (scene.park()) scene.park().setWon(save.state.park.won);
   resetRun();
   /* the first visit: one line on what the park is, once */
@@ -936,6 +937,7 @@ function parkFrame(dt) {
     if (app.exitSide && side !== app.exitSide && side === (X.out || side) && app.exitPrev) { const p = app.exitPrev, t = p.u / (p.u - u), vc = p.v + (v - p.v) * (isFinite(t) ? t : 1); if (Math.abs(vc) < X.gap / 2) app.exitAsked = true; }
     app.exitSide = side; app.exitPrev = { u, v };
   }
+  parkGuide(dt);
   const L = J.live, c = L.id ? challengeById(L.id) : null;
   hud.park(L, c ? c.label : '', c ? sayValue(L.id, L.value) : '', L.id ? (save.state.park.won[L.id] || 0) : 0, dt);
   /* the list by gamepad: Y (the top face button) opens it */
@@ -943,6 +945,43 @@ function parkFrame(dt) {
   try { for (const p of navigator.getGamepads ? navigator.getGamepads() : []) if (p && p.buttons[3] && p.buttons[3].pressed) y = true; } catch (e) { y = false; }
   if (y && !padY) { openParkList(); padnav.focus(null); }   // the pad opened it, so the pad's ring is up at once and B goes straight back
   padY = y;
+}
+/* THE GUIDED GOALS (LOOP.PARK.GUIDE, 6 December 2026): a new player's one
+   goal at a time in the park, its arrow and distance in the readout, its
+   beam on the target; each done pays coins and saves, and the last, the
+   career arch, is done by driving through it (park-exit). Only in the park
+   twice the size with the clean first minute, until the career has a run. */
+function guideActive() {
+  const P = app.track && app.track.park;
+  return PARK_TWO && CLEAN && !!P && !!P.exit && !Object.keys(save.state.career).length && (save.state.park.guide || 0) < LOOP.PARK.GUIDE.STEPS.length;
+}
+function parkGuide(dt) {
+  const GD = LOOP.PARK.GUIDE, P = app.track.park, pk = scene.park();
+  if (!guideActive()) { if (app.guideOn) { app.guideOn = false; hud.parkGoal(null); if (pk) pk.setGuide(null); } return; }
+  app.guideOn = true;
+  if (app.guideDoneT > 0) { app.guideDoneT -= dt; hud.parkGoal({ done: true, coins: GD.COINS }); if (pk) pk.setGuide(null); return; }
+  const n = save.state.park.guide || 0, step = GD.STEPS[n], c = app.world.car;
+  const tg = step.target === 'gate-a' ? P.gates.find(q => q.id === 'a') : step.target === 'donut' ? P.donut : step.target === 'exit' ? P.exit : null;
+  const sliding = scoring.state.drifting && scoring.state.gap === 0;
+  let ok = false, dist = null, angle = null;
+  if (tg) {
+    const dx = tg.x - c.x, dz = tg.z - c.z, fx = -Math.sin(c.yaw), fz = -Math.cos(c.yaw), rx = Math.cos(c.yaw), rz = -Math.sin(c.yaw);
+    dist = Math.hypot(dx, dz); angle = Math.atan2(dx * rx + dz * rz, dx * fx + dz * fz);
+  }
+  if (step.id === 'gate') {   /* through between the piers, either way */
+    const u = tg.along === 'z' ? c.z - tg.z : c.x - tg.x, v = tg.along === 'z' ? c.x - tg.x : c.z - tg.z, p = app.guidePrev;
+    if (p && (p.u > 0) !== (u > 0)) { const t = p.u / (p.u - u), vc = p.v + (v - p.v) * (isFinite(t) ? t : 1); if (Math.abs(vc) < tg.gap / 2 + 0.5) ok = true; }
+    app.guidePrev = { u, v };
+  } else if (step.id === 'slide') { app.guideSlide = sliding ? app.guideSlide + dt : 0; ok = app.guideSlide >= step.seconds; }
+  else if (step.id === 'donut') ok = sliding && dist <= step.near;
+  if (ok) {
+    save.setGuide(n + 1); save.addCoins(GD.COINS); app.guideDoneT = GD.DONE_SHOWN; app.guidePrev = null; app.guideSlide = 0;
+    sound.ui('coin', 0, 0); if (FX_ON) scene.fireworks(1);
+    hud.parkGoal({ done: true, coins: GD.COINS }); if (pk) pk.setGuide(null);
+    return;
+  }
+  hud.parkGoal({ n: n + 1, of: GD.STEPS.length, text: step.text.replace('{brake}', P.brakeWord || 'BRAKE'), angle, dist });
+  if (pk) pk.setGuide(tg ? { x: tg.x, z: tg.z } : null);
 }
 /* the list from inside the park: the park waits as it is */
 function openParkList() { if (app.state !== 'free' || !app.park) return; app.inPark = true; showMenu('park'); }
@@ -972,7 +1011,7 @@ function onAction(action, arg) {
     case 'free': startFree(); break;
     case 'park': app.inPark = false; showMenu('park'); break;   // the list from the title: DRIVE starts the park
     case 'park-back': closeParkList(); break;
-    case 'park-exit': { const n = careerNext(); if (n) startRun(careerSpec(n.index)); else { menuGround(); showMenu('career'); } break; }   // the park's way out: the career's next track, or the career's list once every track is done
+    case 'park-exit': { if (guideActive()) save.setGuide(LOOP.PARK.GUIDE.STEPS.length); const n = careerNext(); if (n) startRun(careerSpec(n.index)); else { menuGround(); showMenu('career'); } break; }   // the park's way out: the career's next track, or the career's list once every track is done
     case 'park-info': break;   // a card: nothing to do, it is a button so a gamepad can walk the list
     case 'daily': startRun(dailySpec()); break;
     case 'onboard': startRun(careerSpec(0), { onboard: true }); break;

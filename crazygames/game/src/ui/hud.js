@@ -71,7 +71,7 @@ export function createHud(root) {
     <div id="tag" hidden><b id="tagName"></b><span id="tagMult"></span></div>
     <div id="arrow" hidden><span class="ar">&#9650;</span><b id="arrowD"></b></div>
     <div id="prompt1" hidden></div>
-    <div id="park" hidden><b id="parkT"></b><span id="parkP"><i></i><i></i><i></i></span><em id="parkW"></em></div>
+    <div id="park" hidden><b id="parkT"></b><span id="parkA">&#9650;</span><span id="parkP"><i></i><i></i><i></i></span><em id="parkW"></em></div>
     <div id="parktip" hidden></div>
     <button type="button" id="plist" aria-label="the park's challenges" title="Challenges (L)" hidden><span>&#9776;</span><b id="plistN"></b></button>
     <button type="button" id="exit" aria-label="back to the title">&#10005;</button>
@@ -177,7 +177,8 @@ export function createHud(root) {
     nd.t += k;
     if (nd.t >= NUDGE.AFTER) { nd.said = true; nd.showT = NUDGE.SHOWN; orientEl.textContent = NUDGE.WORDS[upright ? (!fs.hidden ? 'both' : 'turn') : 'full']; orientEl.hidden = false; }
   }
-  const pk = { on: false, text: '', pips: '', won: '', wonT: 0, wonId: null, tipT: 0, tally: '', shown: false, idle: null, idleOn: false };
+  const parkA = el.querySelector('#parkA');
+  const pk = { goal: null, goalKey: '', goalAng: null, on: false, text: '', pips: '', won: '', wonT: 0, wonId: null, tipT: 0, tally: '', shown: false, idle: null, idleOn: false };
   return {
     el, exit, fs, snd, plist,
     /* the park's HUD on or off: the list button with its tally ("7/24") and the readout */
@@ -192,12 +193,26 @@ export function createHud(root) {
     parkTip(text, seconds, cls) { parkTip.textContent = text; parkTip.hidden = false; pk.tipT = seconds || 5; parkTip.className = cls || ''; },   // cls: 'loan' for play first's line (briefs/NEW-PLAYER.md), placed under the prompts' SKIP on a phone
     /* a level just won: { id, label, level (bronze, silver or gold), coins, seconds } */
     parkWon(w) { pk.wonT = w.seconds || 2.6; pk.wonLabel = w.label; pk.wonLevel = w.level; pk.wonCoins = w.coins; pk.wonId = w.id; },
+    /* the guided goal in the readout's place (LOOP.PARK.GUIDE): { n, of, text, angle (radians, 0 ahead, + right) or null, dist (m) or null, done }, or null */
+    parkGoal(g) { pk.goal = g || null; },
     /* every frame in the park: live { id, value, level } from the judge, label and said its words, won the saved level of that challenge */
     park(live, label, said, won, dt) {
       if (!pk.on) return;
       if (pk.tipT > 0) { pk.tipT -= dt; if (pk.tipT <= 0) parkTip.hidden = true; }
       if (pk.wonT > 0) pk.wonT -= dt;
       const winning = pk.wonT > 0;
+      if (pk.goal && !winning) {   /* a guided goal has the readout while it lasts: over a live challenge too, so the way on is always there */
+        const g = pk.goal, key = g.n + '|' + g.text + '|' + (g.done ? 'd' : '') + '|' + (g.dist === null ? '' : Math.round(g.dist / 5) * 5);
+        if (!pk.shown || pk.idleOn !== 'goal') { pk.shown = true; pk.idleOn = 'goal'; parkBox.hidden = false; }
+        if (key !== pk.goalKey) { pk.goalKey = key; pk.text = ''; pk.won = ''; pk.pips = '';
+          parkT.textContent = g.done ? 'DONE' + (g.coins ? '  +' + g.coins : '') : g.n + '/' + g.of + '  ' + g.text;
+          parkW.textContent = g.done || g.dist === null ? '' : Math.round(g.dist) + ' m';
+          parkBox.className = 'goal' + (g.done ? ' done' : ''); }
+        const ang = g.done || g.angle === null ? null : Math.round(g.angle * 180 / Math.PI / 3) * 3;
+        if (ang !== pk.goalAng) { pk.goalAng = ang; parkA.style.display = ang === null ? 'none' : ''; if (ang !== null) parkA.style.transform = 'rotate(' + ang + 'deg)'; }
+        return;
+      }
+      if (pk.idleOn === 'goal') { pk.idleOn = null; pk.shown = null; pk.goalKey = ''; pk.goalAng = undefined; parkA.style.display = 'none'; pk.text = ''; pk.won = ''; parkBox.className = ''; }
       const show = winning || !!live.id, idle = !show && !!pk.idle;
       if (show !== pk.shown || idle !== pk.idleOn) { pk.shown = show; pk.idleOn = idle; parkBox.hidden = !show && !idle; parkBox.classList.toggle('idle', idle); }
       if (idle) {   /* nothing live: what the park is for, in the readout's own place, until the career has a run */

@@ -123,6 +123,11 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **Guided goals in the park** since 6 December, after three play
+  testers could not tell what to do there: one plain goal at a time
+  (the gate, a slide, the donut pillar, then the career arch), with an
+  arrow, the distance and a beam of light on the target, and coins for
+  each.
 - **From the second play tester** since 6 December: GO smaller and
   BRAKE bigger, a parked donut no longer farms the park's coins, the
   park says what it is for until the career starts, and a phone held

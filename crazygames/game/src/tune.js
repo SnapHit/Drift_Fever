@@ -758,7 +758,31 @@ export const LOOP = {
        the career has a run: what the park pays, and where the career is
        (the lit arrows run to its arch). Not a pop-up; gone whenever a
        challenge is counting. */
-    PURPOSE:        ['WIN STUNTS FOR COINS', 'FOLLOW THE LIGHTS TO RACE'],
+    PURPOSE:        ['WIN STUNTS FOR COINS', 'THE CAREER ARCH STARTS THE RACING'],   // was 'FOLLOW THE LIGHTS TO RACE' until a play tester did not know what it meant (6 December 2026)
+    /* THE GUIDED GOALS (6 December 2026, after three play testers in a
+       day landed in the park and could not say what to do, where to go or
+       what a good score was: "I don't know what 'follow the lights' means.
+       I can't read what is written on the pillars. Don't know where I'm
+       going or what the point is"; the author's pick of three fixes). A
+       new player in the park (no career run yet) has one plain goal at a
+       time in the readout's own place, in the HUD's own letters, with an
+       arrow that turns towards its target and the metres to it, and a beam
+       of light standing on the target in the world; each goal done pays
+       coins and the next comes. The last is the career arch, and driving
+       through it starts the career. Saved as park.guide (the goals done),
+       so a player who leaves comes back to the next one. {brake} is the
+       input's own word (ground.park.brakeWord). */
+    GUIDE: {
+      STEPS: [
+        { id: 'gate',  text: 'DRIVE THROUGH THE GATE',             target: 'gate-a' },
+        { id: 'slide', text: 'SLIDE: HOLD {brake} AND STEER',      target: null, seconds: 1.2 },
+        { id: 'donut', text: 'SLIDE PAST THE DONUT PILLAR',        target: 'donut', near: 30 },
+        { id: 'arch',  text: 'NOW RACE: DRIVE THROUGH THE CAREER ARCH', target: 'exit' },
+      ],
+      COINS:   50,          // each goal done, but the last (which starts the career)
+      DONE_SHOWN: 1.6,      // s the readout says DONE before the next goal
+      BEAM:    { width: 3.2, height: 34, colour: 0xffd34d, gain: 1.6, pulse: 1.4 },   // the beam on the target: m across and tall, its colour, light over 1 (added, so it shows by day), pulses a second
+    },
   },
   /* TRACK LAB (briefs/RETENTION.md 3): a player's own tracks by code.
      What the length words mean to the generator, the feature weights of

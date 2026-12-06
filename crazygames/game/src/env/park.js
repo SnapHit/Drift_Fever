@@ -22,6 +22,19 @@
 import { buildProps } from './props.js';
 import { LOOP } from '../tune.js';
 
+/* the guided goal's beam (LOOP.PARK.GUIDE.BEAM): bright at the foot, gone at the top */
+function beamTexture(THREE) {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 256;
+  const g = c.getContext('2d'), v = g.createLinearGradient(0, 256, 0, 0);
+  v.addColorStop(0, 'rgba(255,255,255,1)'); v.addColorStop(0.25, 'rgba(255,255,255,0.55)'); v.addColorStop(1, 'rgba(255,255,255,0)');
+  const h = g.createLinearGradient(0, 0, 64, 0);
+  g.fillStyle = v; g.fillRect(0, 0, 64, 256);
+  g.globalCompositeOperation = 'destination-in';
+  h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(0.5, 'rgba(0,0,0,1)'); h.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = h; g.fillRect(0, 0, 64, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
 export const PARK_LOOK = {
   SLAB:        0x565864,
   BAY:         [0.3, 0.31, 0.35],   // the faint bay lines, linear
@@ -417,6 +430,22 @@ export function buildPark(THREE, ground, o) {
     Object.assign(beacon, { n: list.length, at: list.map(p => p.a), mesh, colour: cl, pts: list });
     info.exitArrows = list.length;
   }
+  /* ---- the guided goal's beam (LOOP.PARK.GUIDE): a column of light standing on the goal's target, built as the plates are ---- */
+  const guide = { mesh: null, mat: null, t: 0, on: false, x: 0, z: 0 };
+  if (G.exit) {
+    const B = LOOP.PARK.GUIDE.BEAM, tex = keep(beamTexture(THREE));
+    guide.mat = keep(new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: true }));
+    guide.mat.color.setHex(B.colour).multiplyScalar(B.gain);
+    const g0 = new THREE.Group(); g0.name = 'park:guidebeam';
+    for (const r of [0, Math.PI / 2]) { const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(B.width, B.height)), guide.mat); m.position.y = B.height / 2; m.rotation.y = r; m.frustumCulled = false; m.renderOrder = 4; g0.add(m); }
+    g0.visible = false; group.add(g0); guide.mesh = g0;
+  }
+  function guidePulse(dt) {
+    if (!guide.mesh || !guide.on) return;
+    const B = LOOP.PARK.GUIDE.BEAM;
+    guide.t += dt > 0 && dt < 0.25 ? dt : 0;
+    guide.mat.color.setHex(B.colour).multiplyScalar(B.gain * (0.75 + 0.25 * Math.sin(guide.t * 2 * Math.PI / B.pulse)));
+  }
   /* the wave's light on an arrow d m before the arch at time t: crests run towards the arch at EXIT_PULSE.speed */
   const pulseAt = (a, t) => { const Pu = K.EXIT_PULSE, ph = ((a + t * Pu.speed) / Pu.wave) % 1, c = 0.5 + 0.5 * Math.cos(ph * Math.PI * 2); return Pu.base + (Pu.peak - Pu.base) * Math.pow(c, Pu.sharp); };
   const tmpC = new THREE.Color();
@@ -469,6 +498,7 @@ export function buildPark(THREE, ground, o) {
   const sharedPlaces = [...new Set(solids.filter(q => q.shared).map(q => q.shared))];
   function update(dt, camera, pose) {
     pulse(dt);
+    guidePulse(dt);
     const F = K.FADE, cx = camera.position.x, cy = camera.position.y, cz = camera.position.z, px = pose.x, py = (pose.y || 0) + 0.7, pz = pose.z;
     const dx = px - cx, dz = pz - cz, l2 = dx * dx + dz * dz || 1;
     for (const s of solids) {
@@ -510,6 +540,9 @@ export function buildPark(THREE, ground, o) {
     solidsState: () => solids.map(s => ({ id: s.id, x: s.x, z: s.z, r: s.r, h: s.h, opacity: s.opacity })),
     bandsState: () => bands.map(bd => ({ place: bd.place, gain: bd.mat.color.r })),
     setFade(on) { fadeOn = !!on; },
+    /* the guided goal's target, { x, z } or null (main.js parkGuide) */
+    setGuide(t) { if (!guide.mesh) return; guide.on = !!t; guide.mesh.visible = !!t; if (t) { guide.x = t.x; guide.z = t.z; guide.mesh.position.set(t.x, 0, t.z); } },
+    guideState: () => ({ on: guide.on, x: guide.x, z: guide.z }),
     beaconState: () => ({ n: beacon.n, t: beacon.t, at: beacon.at.slice(), pts: (beacon.pts || []).map(p => ({ x: p.x, z: p.z, yaw: p.yaw })), light: beacon.at.map(a => +pulseAt(a, beacon.t).toFixed(3)) }),
     dispose() { for (const d of disposables) if (d && d.dispose) d.dispose(); },
   };

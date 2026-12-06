@@ -128,6 +128,12 @@
   #park em:empty { display: none; }
   #park.idle { opacity: 0.85; border-color: rgba(255, 211, 77, 0.45); font-size: clamp(12px, 1.9vw, 16px); }   /* the park's purpose while nothing is live (LOOP.PARK.PURPOSE) */
   #park.idle #parkP { display: none; }
+  /* the guided goal (LOOP.PARK.GUIDE): yellow, an arrow that turns to the target, the metres */
+  #park #parkA { display: none; color: #ffd34d; font-size: 1.05em; line-height: 1; }
+  #park.goal { border-color: #ffd34d; background: rgba(10,14,30,0.78); }
+  #park.goal #parkP { display: none; }
+  #park.goal #parkA { display: inline-block; }
+  #park.goal.done { border-color: #5dff9a; } #park.goal.done #parkT { color: #5dff9a; }
   #park.won { border-color: #ffd34d; }
   #park.won.bronze { border-color: #e0915a; } #park.won.bronze em { color: #f0a36c; }
   #park.won.silver { border-color: #d5dbea; } #park.won.silver em { color: #e6ebf7; }
