@@ -13,6 +13,16 @@
    few elements a second at most. */
 import { FX_ON } from '../fx.js';
 import { CLEAN } from '../newplay.js';
+/* THE PHONE'S BEST SHAPE (6 December 2026, by the author's word): on a
+   touch screen, the turn icon (#rotate) pulses while the phone is held
+   upright; once it is turned, the full screen button pulses until the
+   game is full screen (where the browser offers it); and if either is
+   still to do after NUDGE.AFTER seconds with the HUD up, one line says
+   so, once a visit, for NUDGE.SHOWN seconds. Ignoring both is fine:
+   nothing else ever asks. */
+const isFullscreen = () => { try { return !!(document.fullscreenElement || document.webkitFullscreenElement); } catch (e) { return false; } };   // as ui/fullscreen.js says it, without loading that module where there is no page (Node)
+export const NUDGE = { AFTER: 20, SHOWN: 6,
+  WORDS: { both: 'For the best experience, turn your phone and go full screen', turn: 'For the best experience, turn your phone', full: 'For the best experience, go full screen' } };
 
 export const HUD_SHOW = {
   GROW:        0.12,     // the live number grows this share per multiplier step
@@ -67,6 +77,7 @@ export function createHud(root) {
     <button type="button" id="exit" aria-label="back to the title">&#10005;</button>
     <button type="button" id="fs" aria-label="full screen" hidden></button>
     <button type="button" id="snd" aria-label="sound" hidden></button>
+    <div id="orient" hidden></div>
     <div id="rotate" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><g class="ph"><rect x="22" y="10" width="20" height="36" rx="4" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="41" r="1.8" fill="#fff"/></g><path d="M12 40 A22 22 0 0 0 34 58" fill="none" stroke="#ffd34d" stroke-width="3.5" stroke-linecap="round"/><path d="M28 52 L34 58 L27 62" fill="none" stroke="#ffd34d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;   // TURN TO LANDSCAPE (6 December 2026, the author's word): a silent pulsing phone, only on a touch screen held upright, in a run or the park (index.html #rotate)
   root.appendChild(el);
   const total = el.querySelector('#totalN'), live = el.querySelector('#live'), liveN = el.querySelector('#liveN'), liveM = el.querySelector('#liveM');
@@ -153,6 +164,19 @@ export function createHud(root) {
      and for a moment the level just won and what it paid. It sits under
      the total at the top, never over the car. */
   const parkBox = el.querySelector('#park'), parkT = el.querySelector('#parkT'), parkW = el.querySelector('#parkW'), parkPips = [...el.querySelectorAll('#parkP i')], parkTip = el.querySelector('#parktip'), plist = el.querySelector('#plist'), plistN = el.querySelector('#plistN');
+  /* the phone's best shape (NUDGE above): the full screen button pulses on a phone turned on its side, and the one line once a visit */
+  const orientEl = el.querySelector('#orient'), mq = q => { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
+  const nd = { t: 0, said: false, showT: 0, fsOn: false };
+  function nudge(dt) {
+    if (el.classList.contains('hidden') || !mq('(pointer: coarse)')) { if (nd.fsOn) { nd.fsOn = false; fs.classList.remove('nudge'); } return; }
+    const upright = mq('(orientation: portrait)'), fsTo = !fs.hidden && !isFullscreen(), fsNudge = !upright && fsTo;
+    if (fsNudge !== nd.fsOn) { nd.fsOn = fsNudge; fs.classList.toggle('nudge', fsNudge); }
+    const k = dt > 0 && dt < 0.25 ? dt : 0;
+    if (nd.showT > 0) { nd.showT -= k; if (nd.showT <= 0 || (!upright && !fsTo)) { nd.showT = 0; orientEl.hidden = true; } return; }
+    if (nd.said || (!upright && !fsTo)) return;
+    nd.t += k;
+    if (nd.t >= NUDGE.AFTER) { nd.said = true; nd.showT = NUDGE.SHOWN; orientEl.textContent = NUDGE.WORDS[upright ? (!fs.hidden ? 'both' : 'turn') : 'full']; orientEl.hidden = false; }
+  }
   const pk = { on: false, text: '', pips: '', won: '', wonT: 0, wonId: null, tipT: 0, tally: '', shown: false, idle: null, idleOn: false };
   return {
     el, exit, fs, snd, plist,
@@ -222,6 +246,7 @@ export function createHud(root) {
     },
     /* extra: in a race, the lead and line bonuses the player has banked, shown in his total */
     update(score, pose, camera, THREE, view, dt, extra) {
+      nudge(dt);
       const s = score.state, shownTotal = s.total + (extra || 0);
       if (!tmpV) tmpV = new THREE.Vector3();
       streaks(pose, view, dt || 1 / 60);

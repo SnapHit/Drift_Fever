@@ -1960,3 +1960,21 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   slider and sits under it; not shipped, as the clean first minute shows
   neither) and `first15/reward.js` (one stranger of six wins no park
   level inside 60 s since steering drives).
+- 6 December 2026, **the phone's best shape**, by the author's word ("a
+  flashing icon on the full screen icon after the player has turned
+  their phone. If they choose to ignore both all good but let's just add
+  a message after a sensible number of seconds"): on a touch screen,
+  once the phone is on its side the full screen button pulses yellow
+  until the game is full screen (only where the browser offers full
+  screen; never on an iPhone's Safari or inside another page's frame);
+  and if the phone is still upright, or not yet full screen, 20 s after
+  the HUD is up one line says so ("For the best experience, turn your
+  phone and go full screen", or the half still to do), for 6 s, once a
+  visit, beside the turn icon upright and under the park's readout on
+  its side (`NUDGE` in `ui/hud.js`, `#orient` and `#fs.nudge` in
+  `index.html`). Nothing else ever asks. `game/test/start/orient.js`
+  (upright, on its side, on its side with no full screen; known answer:
+  a desktop gets none). `clean/firstminute.js` now judges the line on
+  its own (at most once, 6.6 s, 12 per cent of the middle: 3, 2, 10 and
+  0 per cent at its four sizes) rather than as clutter; `runfit.js` and
+  `start/boot.js` rerun.

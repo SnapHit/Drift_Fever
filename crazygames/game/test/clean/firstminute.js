@@ -95,12 +95,14 @@ const say = (ok, text) => { if (!ok) failed++; console.log((ok ? 'PASS ' : 'FAIL
 function judge(out, label, list) {
   const res = {};
   for (const [k, r] of Object.entries(out)) {
-    const msgs = r.seen.filter(m => !SCORE.test(m.id) && m.cover > 0), pops = r.seen.filter(m => SCORE.test(m.id));
+    /* #orient is the one line the author asked for on 6 December 2026 (ui/hud.js NUDGE): judged on its own below, not as clutter */
+    const orient = r.seen.filter(m => m.id === 'orient');
+    const msgs = r.seen.filter(m => !SCORE.test(m.id) && m.id !== 'orient' && m.cover > 0), pops = r.seen.filter(m => SCORE.test(m.id));
     const band = b => b.y < r.vh * 0.8 && b.y + b.h > r.vh * 0.2;
     const calls = r.seen.filter(m => /^callout /.test(m.id)), callBad = calls.filter(m => (m.boxes || [m.box]).some(band) || m.over);
     const stacked = Math.max(0, ...r.seen.filter(m => m.id === 'callouts').map(m => (m.text.match(/BIG ANGLE|LONG CHAIN|NEAR MISS|ORANGE WALL|CHAIN LOST|MISSION|\+\d+/g) || []).length));
     const worstPop = pops.reduce((a, b) => b.cover > a.cover ? b : a, { cover: 0 });
-    res[k] = { msgs, worstPop, calls, callBad, stacked };
+    res[k] = { msgs, worstPop, calls, callBad, stacked, orient };
     if (list) for (const m of r.seen) console.log('  ' + k + ' ' + m.first.toFixed(2) + '-' + m.last.toFixed(2) + ' s  cover ' + Math.round(m.cover * 100) + '%  [' + m.id + '] ' + m.text.slice(0, 100));
     if (r.errors.length) console.log('  ' + k + ' errors: ' + r.errors.join(' | '));
   }
@@ -109,6 +111,8 @@ function judge(out, label, list) {
 const now = await measure(Q + '&clean=2'), before = await measure(Q + '&clean=1');
 const a = judge(now, 'shipped', true), b = judge(before, 'before', false);
 for (const k of Object.keys(a)) {
+  const o = a[k].orient;
+  say(o.length <= 1 && o.every(m => m.last - m.first <= 6.6 && m.cover <= 0.12), k + ': the best shape line (ui/hud.js NUDGE) at most once, at most 6.6 s, at most 12% of the middle (' + (o.map(m => m.first.toFixed(1) + ' to ' + m.last.toFixed(1) + ' s, ' + Math.round(m.cover * 100) + '%').join('; ') || 'not shown') + ')');
   say(a[k].msgs.length === 0 && now[k].errors.length === 0, k + ', as shipped: no message over the middle in ' + SECONDS + ' s (' + (a[k].msgs.map(m => m.id + ' ' + Math.round(m.cover * 100) + '% "' + m.text.slice(0, 40) + '"').join('; ') || 'none') + '); the score\'s pops at most ' + Math.round(a[k].worstPop.cover * 100) + '%' + (a[k].worstPop.text ? ' ("' + a[k].worstPop.text.slice(0, 30) + '")' : ''));
   say(a[k].calls.length > 0 && a[k].callBad.length === 0 && a[k].stacked <= 1, k + ', as shipped: ' + a[k].calls.length + ' callouts, one at a time (most at once ' + a[k].stacked + '), none over the HUD or the car and the road ahead (' + (a[k].callBad.map(m => '"' + m.text + '" ' + JSON.stringify((m.boxes || []).slice(0, 4)) + ' ' + JSON.stringify(m.over || {})).join('; ') || 'none') + ')');
   say(b[k].msgs.length > 0, 'known answer: ' + k + ' before the clean pass (?clean=1): ' + b[k].msgs.length + ' messages over the middle, up to ' + Math.round(Math.max(0, ...b[k].msgs.map(m => m.cover)) * 100) + '%: ' + (b[k].msgs.length ? 'CAUGHT' : 'MISSED'));
