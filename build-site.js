@@ -15,7 +15,7 @@
                    links to the pages) still resolves at the root, and
                    the canonical and og:url say /classic/. CLASSIC_DELTA
                    is the bytes they add; publish-check.sh uses it.
-   /music/         the four tracks, which both games play
+   /music/         the tracks: the original game plays the first four, the 3D game all five
    the rest        the seven content pages, their cabinet, the share
                    card, the touch icon, the sitemap and robots.txt
 

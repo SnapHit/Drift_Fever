@@ -1785,7 +1785,13 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   files 2, 4, 3, 1), by his word after three tries, the last of which
   had gospel and east coast rap the wrong way round. By his ear: track-1
   is disco, track-2 gospel, track-3 west coast rap, track-4 east coast
-  rap. Talk about the tracks by style. (2) **The results name the next car the moment the coins cover
+  rap. Talk about the tracks by style. Later the same day, by his word, a
+  fifth: **track-5, R&B and soul, "London 1"**, a very early concept of
+  the main theme (the gospel track, first), played last before the loop;
+  his file re-encoded to match the others (AAC 128 kbit/s, 44.1 kHz
+  stereo, loudness matched, metadata stripped), in the repository's
+  `music/` with `publish-check.sh` checking it; the original game still
+  plays its own four. (2) **The results name the next car the moment the coins cover
   it** ("the player is always prompted to upgrade their car to the next
   available one as soon as they have enough points"): he had the coins
   for the hatch and the results' way to the garage offered him wheels.

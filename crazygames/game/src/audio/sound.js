@@ -63,7 +63,7 @@ export const SOUND = {
   SCRAPE:        0.16,     // the grind while the car slides along a barrier
   UI:            0.35,     // score and menu sounds
   MUSIC:         0.32,     // the music's level
-  MUSIC_FILES:   ['music/track-2.m4a', 'music/track-4.m4a', 'music/track-3.m4a', 'music/track-1.m4a'],   // the live game's own tracks, beside the page, played in this order from the first and round again, by the author's word (6 December 2026): gospel (track-2), east coast rap (track-4), west coast rap (track-3), disco (track-1), the styles as he heard them. Name them by style, not number
+  MUSIC_FILES:   ['music/track-2.m4a', 'music/track-4.m4a', 'music/track-3.m4a', 'music/track-1.m4a', 'music/track-5.m4a'],   // the game's own tracks, beside the page, played in this order from the first and round again, by the author's word (6 December 2026): gospel, the main theme (track-2), east coast rap (track-4), west coast rap (track-3), disco (track-1), then R&B and soul, the theme's early concept, "London 1" (track-5, added the same day, last before the loop). Name them by style, not number
   MUSIC_KEY:     'driftfever.cg.music.v1',
   FILES:         { start: 'engine-start.wav', idle: 'engine-idle.wav', drift: 'drift-loop.wav', load: 'engine-load.wav', launch: 'engine-launch.wav', hitLight: 'hit-light.wav', hitHard: 'hit-hard.wav', hitHard2: 'hit-hard-2.wav' },
   KEY:           'driftfever.cg.sound.v1',

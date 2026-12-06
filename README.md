@@ -8,7 +8,7 @@ A single-file browser drift game. One HTML file, no build step, no dependencies.
 - `SESSION-1-PROMPT.md` is the kickoff prompt for the first build session.
 - `brand/` is the wordmark and icon path data, and the tooling that turns it
   into the favicon and the share card. See `brand/README.md`.
-- `music/` is four original tracks, AAC in m4a, played in order and
+- `music/` is five original tracks, AAC in m4a (the fifth, `track-5`, added 6 December 2026 and played by the 3D game only; the original game plays the first four), played in order and
   looping. Music is ON by default from session thirty nine, which
   reverses BRIEF.md sections 5 and 6 deliberately. What makes it safe is
   in the FEEL block beside the TUNE_ constants: nothing is fetched before

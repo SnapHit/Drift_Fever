@@ -4,9 +4,9 @@
                 tests, with three.js under vendor/
    /greybox/    the stage 2 greybox: the shipped page from public/, the
                 simulation module under sim/, three.js under vendor/, and
-                the four tracks under music/, copied read only from the
+                the tracks under music/, copied read only from the
                 repository's music/ folder
-   /music/      the same four tracks for the new game, streamed after the
+   /music/      the same tracks for the new game, streamed after the
                 first tap, not counted in its initial download
    /status/     the parity status page with the last stamped report
 

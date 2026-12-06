@@ -148,7 +148,7 @@ done
 printf '\n== THE ASSETS THE SITE NEEDS\n\n'
 for p in /cabinet.js /cabinet.css /sitemap.xml /robots.txt /og-card.png \
          /apple-touch-icon-180.png \
-         /music/track-1.m4a /music/track-2.m4a /music/track-3.m4a /music/track-4.m4a; do
+         /music/track-1.m4a /music/track-2.m4a /music/track-3.m4a /music/track-4.m4a /music/track-5.m4a; do
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$p")
   [ "$code" = "200" ] && ok "200   $p" || bad "$code, expected 200   $p"
 done
