@@ -23,7 +23,7 @@ import { CLEAN } from '../newplay.js';
 const isFullscreen = () => { try { return !!(document.fullscreenElement || document.webkitFullscreenElement); } catch (e) { return false; } };   // as ui/fullscreen.js says it, without loading that module where there is no page (Node)
 export const NUDGE = { AFTER: 20, SHOWN: 6,
   WORDS: { both: 'For the best experience, turn your phone and go full screen', turn: 'For the best experience, turn your phone', full: 'For the best experience, go full screen',
-    homeBoth: 'For the best experience, turn your phone, then tap the full screen button', homeFull: 'For full screen, tap the pulsing button: add Drift Fever to your Home Screen' } };   // home: an iPhone's Safari, where the button shows how (ui/fullscreen.js homeScreenHelp)
+    homeBoth: 'For the best experience, turn your phone, then tap the full screen button', homeFull: 'Tap the pulsing button to play full screen' } };   // home: an iPhone's Safari, where the button shows how (ui/fullscreen.js homeScreenHelp)
 
 export const HUD_SHOW = {
   GROW:        0.12,     // the live number grows this share per multiplier step
@@ -81,6 +81,9 @@ export function createHud(root) {
     <div id="orient" hidden></div>
     <div id="rotate" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><g class="ph"><rect x="22" y="10" width="20" height="36" rx="4" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="41" r="1.8" fill="#fff"/></g><path d="M12 40 A22 22 0 0 0 34 58" fill="none" stroke="#ffd34d" stroke-width="3.5" stroke-linecap="round"/><path d="M28 52 L34 58 L27 62" fill="none" stroke="#ffd34d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;   // TURN TO LANDSCAPE (6 December 2026, the author's word): a silent pulsing phone, only on a touch screen held upright, in a run or the park (index.html #rotate)
   root.appendChild(el);
+  /* THE DOCK (briefs/IPHONE.md, 7 December 2026: nothing over the car or the road ahead). On a touch screen the live number, and in a race the place under the car, leave the car: the number sits under the total it is about to join, the place under the lap and the clock (index.html #hud.dock). A desktop keeps both by the car. */
+  const dock = (() => { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
+  if (dock) { el.classList.add('dock'); el.querySelector('#total').appendChild(el.querySelector('#live')); el.querySelector('#runinfo').appendChild(el.querySelector('#meter')); }
   const total = el.querySelector('#totalN'), live = el.querySelector('#live'), liveN = el.querySelector('#liveN'), liveM = el.querySelector('#liveM');
   const callouts = el.querySelector('#callouts'), speed = el.querySelector('#speed'), angle = el.querySelector('#angle');
   const lapEl = el.querySelector('#lap'), clockEl = el.querySelector('#clock'), countEl = el.querySelector('#count'), toBeat = el.querySelector('#toBeat'), exit = el.querySelector('#exit'), fs = el.querySelector('#fs'), snd = el.querySelector('#snd'), missionsEl = el.querySelector('#missions');
@@ -105,6 +108,7 @@ export function createHud(root) {
     d.textContent = text;
     el.appendChild(d);
     const r = total.getBoundingClientRect(), x1 = r.left + r.width / 2, y1 = r.top + r.height / 2;
+    if (dock) { v.x = x1; v.y = r.bottom + 40; }   // docked, the number leaves from under the total
     const anim = d.animate([
       { transform: 'translate(' + v.x + 'px,' + (v.y - 30) + 'px) translate(-50%,-50%) scale(1.25)', opacity: 1 },
       { transform: 'translate(' + ((v.x + x1) / 2) + 'px,' + (Math.min(v.y, y1) - 40) + 'px) translate(-50%,-50%) scale(1.1)', opacity: 1, offset: 0.45 },
@@ -116,6 +120,7 @@ export function createHud(root) {
   }
   /* a lost chain breaks in two and falls */
   function shatter(text) {
+    if (dock) { const r = total.getBoundingClientRect(); v.x = r.left + r.width / 2; v.y = r.bottom + 40; }
     for (const side of [-1, 1]) {
       const d = document.createElement('div');
       d.className = 'shard ' + (side < 0 ? 'l' : 'r');
@@ -168,6 +173,9 @@ export function createHud(root) {
   /* the phone's best shape (NUDGE above): the full screen button pulses on a phone turned on its side, and the one line once a visit */
   const orientEl = el.querySelector('#orient'), mq = q => { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
   const nd = { t: 0, said: false, showT: 0, fsOn: false };
+  /* ONE MESSAGE AT A TIME (briefs/IPHONE.md): the best shape line, a race's first line and the score's callouts share one place on a touch screen (index.html, the events' place), so while one of the two lines is up a callout's words are not shown (its sound, its flight and the score still are), and the best shape line waits for the place to be free */
+  const quiet = () => !prompt1.hidden || (dock && !orientEl.hidden);   // a race's first line and its callouts share a place on a desktop too
+  const busy = () => dock && (!prompt1.hidden || callouts.childElementCount > 0);
   function nudge(dt) {
     if (el.classList.contains('hidden') || !mq('(pointer: coarse)')) { if (nd.fsOn) { nd.fsOn = false; fs.classList.remove('nudge'); } return; }
     const upright = mq('(orientation: portrait)'), fsTo = !fs.hidden && !isFullscreen() && document.documentElement.dataset.homehelp !== 'seen', fsNudge = !upright && fsTo;
@@ -176,7 +184,7 @@ export function createHud(root) {
     if (nd.showT > 0) { nd.showT -= k; if (nd.showT <= 0 || (!upright && !fsTo)) { nd.showT = 0; orientEl.hidden = true; } return; }
     if (nd.said || (!upright && !fsTo)) return;
     nd.t += k;
-    if (nd.t >= NUDGE.AFTER) { nd.said = true; nd.showT = NUDGE.SHOWN; const home = (() => { try { return navigator.standalone === false; } catch (e) { return false; } })();
+    if (nd.t >= NUDGE.AFTER && !busy()) { nd.said = true; nd.showT = NUDGE.SHOWN; const home = (() => { try { return navigator.standalone === false; } catch (e) { return false; } })();
       orientEl.textContent = NUDGE.WORDS[upright ? (!fs.hidden ? (home ? 'homeBoth' : 'both') : 'turn') : (home ? 'homeFull' : 'full')]; orientEl.hidden = false; }
   }
   const parkA = el.querySelector('#parkA');
@@ -250,6 +258,7 @@ export function createHud(root) {
     },
     /* a one line notice that rises and fades like the score's callouts */
     notice(text, kind) {
+      if (quiet()) return;
       if (CLEAN) callouts.textContent = '';   // one at a time (newplay.js CLEAN)
       const d = document.createElement('div');
       d.className = 'callout ' + (kind || 'good');
@@ -259,7 +268,7 @@ export function createHud(root) {
     },
     /* '' for none, else the big number or GO */
     setCount(text, go) {
-      if (text !== lastCount) { lastCount = text; countEl.textContent = text; countEl.classList.toggle('on', !!text); countEl.classList.toggle('go', !!go); if (text) { countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop'); } }
+      if (text !== lastCount) { lastCount = text; if (text) el.classList.toggle('started', !!go);   /* the start lights are over at GO: a touch screen clears the countdown's missions then (index.html #hud.dock.started) */  countEl.textContent = text; countEl.classList.toggle('on', !!text); countEl.classList.toggle('go', !!go); if (text) { countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop'); } }
     },
     /* extra: in a race, the lead and line bonuses the player has banked, shown in his total */
     update(score, pose, camera, THREE, view, dt, extra) {
@@ -296,7 +305,7 @@ export function createHud(root) {
         v.x = (p.x * 0.5 + 0.5) * view.w; v.y = (-p.y * 0.5 + 0.5) * view.h;
         /* in a battle, beside the car on the side away from the rival, as far as the screen allows */
         if (bat.on && bat.rivalX !== null) { const side = bat.rivalX > v.x ? -1 : 1; v.x = Math.max(70, Math.min(view.w - 70, v.x + side * HUD_BATTLE.LIVE_SIDE)); v.y += HUD_BATTLE.LIVE_DOWN; }
-        live.style.transform = 'translate(' + Math.round(v.x) + 'px,' + Math.round(v.y) + 'px)';
+        if (!dock) live.style.transform = 'translate(' + Math.round(v.x) + 'px,' + Math.round(v.y) + 'px)';
       }
       if (s.calloutCount < shown) shown = 0;
       const fresh = Math.min(s.callouts.length, s.calloutCount - shown);
@@ -304,7 +313,7 @@ export function createHud(root) {
         const c = s.callouts[i];
         /* THE CLEAN FIRST MINUTE (newplay.js CLEAN): a banked chain already flies to the total and a lost one already breaks and falls, so neither is said in words as well; one callout at a time, small, out of the road (index.html body.clean) */
         const carried = CLEAN && FX_ON && ((c.kind === 'bank' && !/^(CLEAN|PACE)/.test(c.text)) || (c.kind === 'lost' && lastText));
-        if (!carried) {
+        if (!carried && !quiet()) {
           if (CLEAN) callouts.textContent = '';
           const d = document.createElement('div');
           d.className = 'callout ' + c.kind;
@@ -324,7 +333,8 @@ export function createHud(root) {
       if (b) { vsName.textContent = b.name.toUpperCase(); tagName.textContent = b.name.toUpperCase(); }
     },
     /* one line, once, at the moment it applies */
-    prompt(text, seconds) { prompt1.textContent = text; prompt1.hidden = false; prompt1.classList.remove('in'); void prompt1.offsetWidth; prompt1.classList.add('in'); bat.promptT = seconds || 3; },
+    prompt(text, seconds) { if (!missionsEl.hidden) { missionsEl.hidden = true; missionsEl.innerHTML = ''; }   /* the countdown's box gives way to the race's first line (they met at 800x450) */
+      if (dock) { callouts.textContent = ''; if (!orientEl.hidden) { nd.showT = 0; orientEl.hidden = true; } } prompt1.textContent = text; prompt1.hidden = false; prompt1.classList.remove('in'); void prompt1.offsetWidth; prompt1.classList.add('in'); bat.promptT = seconds || 3; },
     /* every frame of a race: t the close bonus's state, rival, the
        player's score state, rv the rival's drawn pose (or null), lead the
        lead gates' state (scoring/lead.js) */
@@ -360,7 +370,7 @@ export function createHud(root) {
         const text = 'x' + t.mult.toFixed(1) + ' CLOSE';
         if (text !== bat.lastT) { bat.lastT = text; meterT.textContent = text; }
       }
-      meter.style.transform = 'translate(' + Math.round(carPx.x) + 'px,' + Math.round(carPx.y + HUD_BATTLE.METER_BELOW) + 'px) translate(-50%, 0)';
+      if (!dock) meter.style.transform = 'translate(' + Math.round(carPx.x) + 'px,' + Math.round(carPx.y + HUD_BATTLE.METER_BELOW) + 'px) translate(-50%, 0)';
       /* a lead bonus banked by either car: a pop over that car, in its colour */
       if (bat.heard > L.eventCount) bat.heard = 0;
       if (L.eventCount !== bat.heard) {
@@ -368,7 +378,8 @@ export function createHud(root) {
         for (const e of fresh) {
           const mineE = e.who === 'player';
           let x = view.w / 2, y = view.h * 0.3;
-          if (mineE) { x = carPx.x; y = carPx.y - 40; }
+          if (dock) { const r = vs.getBoundingClientRect(); x = r.left + r.width / 2 + (mineE ? -70 : 70); y = r.bottom + 14; }   /* docked: under the points pill, the player's to the left, never over a car */
+          else if (mineE) { x = carPx.x; y = carPx.y - 40; }
           else if (rv) { const q = tmpV.set(rv.pose.x, (rv.pose.y || 0) + HUD_BATTLE.POP_UP, rv.pose.z).project(camera); if (q.z < 1 && Math.abs(q.x) < 1 && Math.abs(q.y) < 1) { x = (q.x * 0.5 + 0.5) * view.w; y = (-q.y * 0.5 + 0.5) * view.h; } else { const r = vs.getBoundingClientRect(); x = r.left + r.width / 2; y = r.bottom + 18; } }
           const d = document.createElement('div');
           d.className = 'leadpop ' + (mineE ? 'you' : 'him') + (e.kind === 'line' ? ' line' : '');

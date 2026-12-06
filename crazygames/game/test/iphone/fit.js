@@ -64,7 +64,7 @@ const HELPERS = rule => {
   const minFont = e => { let m = Infinity; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent.trim() || !shown(n.parentElement)) continue; const r = document.createRange(); r.selectNodeContents(n); if (!r.getBoundingClientRect().width) continue; m = Math.min(m, parseFloat(getComputedStyle(n.parentElement).fontSize)); } return m === Infinity ? null : Math.round(m * 10) / 10; };
   /* name: [selector, kind, how]; kind: message, hud (always there), control (a thumb's), start (the start lights) */
   const PIECES = {
-    total: ['#totalN', 'hud', 'glyphs'], points: ['#totalL', 'hud', 'glyphs'], goalline: ['#toBeat', 'message', 'glyphs'], speed: ['#readout', 'hud', 'box'], lap: ['#runinfo', 'hud', 'glyphs'],
+    total: ['#totalN', 'hud', 'glyphs'], points: ['#totalL', 'hud', 'glyphs'], goalline: ['#toBeat', 'message', 'glyphs'], speed: ['#readout', 'hud', 'box'], lap: ['#lap', 'hud', 'glyphs'], clock: ['#clock', 'hud', 'glyphs'],
     exit: ['#exit', 'hud', 'box'], fs: ['#fs', 'hud', 'box'], snd: ['#snd', 'hud', 'box'], restart: ['#restart', 'hud', 'box'], list: ['#plist', 'hud', 'box'], map: ['#map', 'hud', 'box'], skip: ['#skip', 'hud', 'box'],
     readout: ['#park', 'message', 'box'], tip: ['#parktip', 'message', 'box'], orient: ['#orient', 'message', 'box'], rotate: ['#rotate', 'message', 'box'], missions: ['#missions', 'message', 'box'], prompt1: ['#prompt1', 'message', 'box'],
     vs: ['#vs', 'message', 'box'], meter: ['#meter', 'message', 'box'], callout: ['#callouts > .callout', 'message', 'glyphs'], live: ['#live', 'message', 'kids'], boost: ['#boost.on', 'message', 'glyphs'],
@@ -141,10 +141,11 @@ const DRIVE = ({ seconds, script }) => {
   return { fans, seen, state: window.__loop.app.state, speed: F.pose.speed };
 };
 const ARCH = () => { const F = window.__feel, L = window.__loop, c = F.world.car; c.x = -45; c.z = 86; c.yaw = Math.PI / 2; c.wvx = -14; c.wvz = 0; c.r = 0; Object.assign(c, { steerDriver: 0, steer: 0, hb: 0, hbGrip: 0, drifting: 0, driftTarget: 0, prevBeta: 0, holdT: 0, heldT: 0, wallHold: 0, slip: 0 }); L.app.exitSide = 0; F.inject = { steer: 0, throttle: 1, brake: 0, handbrake: 0 }; let n = 0; while (L.app.state === 'free' && n++ < 240) window.__fit.frames(1); F.inject = null; return L.app.state + ' ' + (L.app.spec && L.app.spec.mode); };
-const RUN = () => {
+const RUN = async () => {
   const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [];
   if (L.app.state !== 'countdown') { L.startRun(L.careerSpec(0)); }
-  T.frames(20); out.push({ stage: 'run: the countdown, heading and missions', p: T.pieces() });
+  T.frames(20); await new Promise(r => setTimeout(r, 380));   // past the box's 0.3 s way in
+  out.push({ stage: 'run: the countdown, heading and missions', p: T.pieces() });
   let n = 0; while (L.app.state === 'countdown' && n++ < 400) T.frames(1);
   T.frames(6); out.push({ stage: 'run: GO, the missions still up', p: T.pieces() });
   return out;
@@ -168,13 +169,13 @@ const RESULTS = () => {
   const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent.trim() || !T.shown(n.parentElement)) continue; const f = parseFloat(getComputedStyle(n.parentElement).fontSize); if (f < 12) small.push(n.textContent.trim().slice(0, 30) + ' ' + f); }
   return { on: true, scrolls: s.scrollHeight > s.clientHeight + 1, scrollH: s.scrollHeight, clientH: s.clientHeight, btn, small };
 };
-const BATTLE = () => {
+const BATTLE = async () => {
   const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [];
-  L.startRun(L.battleSpec(L.RIVALS[0].id)); T.frames(20);
+  L.startRun(L.battleSpec(L.RIVALS[0].id)); T.frames(20); await new Promise(r => setTimeout(r, 380));
   out.push({ stage: 'race: the countdown, heading and points pill', p: T.pieces() });
   let n = 0; while (L.app.state === 'countdown' && n++ < 400) T.frames(1);
   T.frames(60);
-  H.prompt('Slide close to him for more points, ahead or behind', 3.2); T.frames(2);
+  H.prompt('Slide close to him for more points, ahead or behind', 3.2); T.frames(2); await new Promise(r => setTimeout(r, 380));
   { const t = document.querySelector('#totalN'); t.textContent = '124606'; t.dataset.len = '6'; }
   out.push({ stage: 'race: its first line, the pill, the place under the car', p: T.pieces() });
   H.notice('x1.6 CLOSE SLIDE', 'tandem'); out.push({ stage: 'race: a callout', p: T.pieces() });
@@ -193,14 +194,18 @@ const inRegion = (r, rows) => { let a = 0; for (let y = Math.max(0, Math.ceil(r.
 const over = (a, b) => a.x < b.x + b.w - 0.5 && b.x < a.x + a.w - 0.5 && a.y < b.y + b.h - 0.5 && b.y < a.y + a.h - 0.5;
 /* pairs that are one thing or ride together by design */
 const PAIR_OK = new Set(['total|points', 'live|meter']);
-function judge(size, stage, p, rows) {
-  const bad = { region: [], overlap: [], outside: [], small: [], edge: [] }, names = Object.keys(p), [st, sr, sb, sl] = size.sa, W = size.w, H = size.h;
+const GLYPHS = new Set(['total', 'points', 'goalline', 'lap', 'clock', 'callout', 'live', 'boost', 'count']);   // measured by their glyphs' boxes, which stand a few px proud of the ink
+function judge(size, stage, p, rows, carBox) {
+  const bad = { region: [], overlap: [], outside: [], small: [], edge: [], desk: [] }, names = Object.keys(p), [st, sr, sb, sl] = size.sa, W = size.w, H = size.h, touch = size.touch !== false;
+  const kindOf = n => n === 'missions' && /countdown/.test(stage) ? 'start' : p[n].kind;   // the heading and missions are part of the start lights while the car is on the grid
   for (const n of names) { const r = p[n];
-    if (rows && r.kind !== 'start') { const a = inRegion(r, rows); if (a > 4) bad.region.push(n + ' ' + a + ' px2'); }
-    if (r.x < sl - 0.5 || r.y < st - 0.5 || r.x + r.w > W - sr + 0.5 || r.y + r.h > H - sb + 0.5) bad.outside.push(n + ' [' + [r.x, r.y, r.x + r.w, r.y + r.h].map(Math.round).join(',') + ']');
+    if (r.kind === 'control') { if (carBox && over(r, { x: carBox[0], y: carBox[1], w: carBox[2] - carBox[0], h: carBox[3] - carBox[1] })) bad.region.push(n + ' over the car'); }   // a thumb's control may stand on the road beside the car, never on the car
+    else if (rows && kindOf(n) !== 'start') { const a = inRegion(r, rows); if (a > 4) (!touch ? bad.desk : bad.region).push(n + ' ' + a + ' px2'); }
+    const tol = GLYPHS.has(n) ? 5 : 0.5;
+    if (r.x < sl - tol || r.y < st - tol || r.x + r.w > W - sr + tol || r.y + r.h > H - sb + tol) bad.outside.push(n + ' [' + [r.x, r.y, r.x + r.w, r.y + r.h].map(Math.round).join(',') + ']');
     if (r.font !== null && r.font < RULE.MIN_TEXT) bad.small.push(n + ' ' + r.font + ' px');
     if (r.kind === 'control' && (r.x < RULE.EDGE - 0.5 || r.x + r.w > W - RULE.EDGE + 0.5)) bad.edge.push(n + ' ' + Math.round(Math.min(r.x, W - r.x - r.w)) + ' px from the edge'); }
-  for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { const a = names[i], b = names[j]; if (a === 'live' || b === 'live' || p[a].kind === 'start' || p[b].kind === 'start') continue; if (PAIR_OK.has(a + '|' + b) || PAIR_OK.has(b + '|' + a)) continue; if (over(p[a], p[b])) bad.overlap.push(a + ' over ' + b); }
+  for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { const a = names[i], b = names[j]; if (((a === 'live' || b === 'live') && !touch) || a === 'count' || b === 'count') continue; if (PAIR_OK.has(a + '|' + b) || PAIR_OK.has(b + '|' + a)) continue; if (over(p[a], p[b])) bad.overlap.push(a + ' over ' + b); }
   return bad;
 }
 
@@ -245,14 +250,14 @@ function assess(out) {
   const res = {};
   for (const [tag, r] of Object.entries(out)) {
     const size = r.size, rows = spans(r.drives.park.fans.concat(r.drives.run.fans), size.h);
-    const tally = { region: [], overlap: [], outside: [], small: [], edge: [] };
-    for (const s of r.stages) { const b = judge(size, s.stage, s.p, rows); for (const k in tally) for (const x of b[k]) tally[k].push(s.stage + ': ' + x); }
+    const tally = { region: [], overlap: [], outside: [], small: [], edge: [], desk: [] };
+    const c0 = (r.stages[0].car || []), carBox = c0.length ? [Math.min(...c0.map(q => q[0])), Math.min(...c0.map(q => q[1])), Math.max(...c0.map(q => q[0])), Math.max(...c0.map(q => q[1]))] : null;
+    for (const s of r.stages) { const b = judge(size, s.stage, s.p, rows, carBox); for (const k in tally) for (const x of b[k]) tally[k].push(s.stage + ': ' + x); }
     /* the live number and the callouts as they came in the drives */
-    for (const [dn, d] of Object.entries(r.drives)) for (const [k, list] of Object.entries(d.seen)) { let worst = 0, small = null; for (const p of list) { worst = Math.max(worst, inRegion(p, rows)); if (p.font !== null && p.font < RULE.MIN_TEXT) small = p.font; } if (worst > 4) tally.region.push(dn + ' drive: ' + k + ' ' + worst + ' px2 at worst of ' + list.length + ' sightings'); if (small) tally.small.push(dn + ' drive: ' + k + ' ' + small + ' px'); }
+    for (const [dn, d] of Object.entries(r.drives)) for (const [k, list] of Object.entries(d.seen)) { let worst = 0, small = null; for (const p of list) { worst = Math.max(worst, inRegion(p, rows)); if (p.font !== null && p.font < RULE.MIN_TEXT) small = p.font; } if (worst > 4) (size.touch === false ? tally.desk : tally.region).push(dn + ' drive: ' + k + ' ' + worst + ' px2 at worst of ' + list.length + ' sightings'); if (small) tally.small.push(dn + ' drive: ' + k + ' ' + small + ' px'); }
     const startOver = []; for (const s of r.stages) if (s.p.count) { const a = inRegion(s.p.count, rows); if (a > 4) startOver.push(s.stage + ' "' + s.p.count.text + '" ' + a + ' px2'); }
     const resBad = !r.results.on ? ['no results screen'] : r.results.btn.filter(b => !b.in).map(b => b.text + ' off screen').concat(r.results.small.length ? [r.results.small.length + ' texts under 12 px (' + r.results.small.slice(0, 3).join('; ') + ')'] : []);
     const area = rows.reduce((a, s) => a + (s ? s[1] - s[0] : 0), 0), top = rows.findIndex(s => s), bot = rows.length - 1 - rows.slice().reverse().findIndex(s => s);
-    const c0 = (r.stages[0].car || []), carBox = c0.length ? [Math.min(...c0.map(q => q[0])), Math.min(...c0.map(q => q[1])), Math.max(...c0.map(q => q[0])), Math.max(...c0.map(q => q[1]))] : null;
     res[tag] = { carBox, tally, startOver, resBad, env: r.env, envOk: r.env.join() === size.sa.join(), region: { share: +(area / (size.w * size.h)).toFixed(3), top, bottom: bot, topSpan: rows[top + 2] ? rows[top + 2].map(Math.round) : null, midSpan: rows[Math.round((top + bot) / 2)].map(Math.round) }, errors: r.errors, arch: r.arch };
   }
   return res;
@@ -267,6 +272,7 @@ for (const [tag, a] of Object.entries(A)) {
   const s = now[tag].size, n = Object.values(a.tally).reduce((x, l) => x + l.length, 0) + a.resBad.length;
   console.log('\n' + tag + '  ' + s.name + '  (insets ' + s.sa.join(' ') + '; clear region ' + Math.round(a.region.share * 100) + '% of the screen, rows ' + a.region.top + ' to ' + a.region.bottom + '; the car at rest ' + JSON.stringify(a.carBox) + ')');
   say(a.envOk, tag + ' the page reads the insets set (' + a.env.join(' ') + ')');
+  if (a.tally.desk.length) console.log('     reported, not judged (a desktop is as it was: the live number and a race\'s place by the car, the keys\' prompts, the missions for 2.5 s after GO): in the clear region: ' + [...new Set(a.tally.desk.map(x => x.slice(x.lastIndexOf(': ') + 2).replace(/ \d+ px2.*/, '')))].join(', ') + ' (' + a.tally.desk.length + ')');
   for (const k in KINDS) say(a.tally[k].length === 0, tag + ' ' + KINDS[k] + ': ' + (a.tally[k].length ? a.tally[k].length + ': ' + [...new Set(a.tally[k])].slice(0, 8).join(' | ') : 'none'));
   say(a.resBad.length === 0, tag + ' 6. the results: ' + (a.resBad.join(' | ') || 'every button on screen, no small text') + (now[tag].results.scrolls ? ' (the screen scrolls: ' + now[tag].results.scrollH + ' in ' + now[tag].results.clientH + ')' : ''));
   say(a.errors.length === 0 && /countdown career/.test(a.arch), tag + ' the arch starts the career (' + a.arch + '), no page errors ' + a.errors.join(' | '));
