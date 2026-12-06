@@ -632,12 +632,13 @@ const DEFAULTS = JSON.parse(JSON.stringify(TUNE));
    carRev), so neither side replays the other's ghosts.
    Scripted strangers on the slider alone, track 1, 20 of them, 3 laps
    (game/test/turn2/walls.js): walls a lap 9.5 (worst 21.67) without,
-   2 (worst 7.67) with; a lap takes 18 s against 20, because the car
+   1.33 (worst 5.33) with; a lap takes 18 s against 20, because the car
    goes round the corners instead of along the walls. Tried: the cruise
    alone at 24 to 30 m/s, 5.7 to 12.8 a lap (the tyres' 23 to 25 m/s
    through a 34 m corner is too near it); the grip alone, 5.7 a lap at
    twice the grip and 2 at four times, with corners entered at 55 m/s;
-   a gentle scrub of 4 to 14 m/s^2 in a held turn, which bends the
+   a cruise of 36 m/s and up needs two and a half times the grip; a
+   gentle scrub of 4 to 14 m/s^2 in a held turn, which bends the
    author's word, 7 to 11 a lap. */
 export const TURN = {
   rev: 1,

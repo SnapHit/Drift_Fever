@@ -1,0 +1,1761 @@
+{
+ "runs": 10,
+ "facts": {
+  "off": {
+   "on": false,
+   "radius": null,
+   "gripMax": null,
+   "rev": 5,
+   "profile": "pads",
+   "resting": {
+    "speed": 61.97,
+    "top": 61.97,
+    "throttle": 1
+   },
+   "restingLast": {
+    "speed": 63.28,
+    "top": 63.28,
+    "throttle": 1
+   },
+   "withGo": {
+    "speed": 65.85,
+    "top": 65.85,
+    "throttle": 1
+   },
+   "errors": []
+  },
+  "on": {
+   "on": true,
+   "radius": 34,
+   "gripMax": 2,
+   "rev": 1005,
+   "profile": "pads",
+   "resting": {
+    "speed": 32.66,
+    "top": 32.66,
+    "throttle": 1
+   },
+   "restingLast": {
+    "speed": 32.65,
+    "top": 32.66,
+    "throttle": 1
+   },
+   "withGo": {
+    "speed": 56.33,
+    "top": 56.33,
+    "throttle": 1
+   },
+   "errors": []
+  }
+ },
+ "keys": {
+  "off": {
+   "summary": {
+    "runs": 10,
+    "withStar": 8,
+    "finished": 10,
+    "seconds": {
+     "median": 74.22,
+     "worst": 84.62
+    },
+    "score": {
+     "median": 438,
+     "worst": 285
+    },
+    "stars": {
+     "median": 1,
+     "worst": 0
+    },
+    "coins": {
+     "median": 233,
+     "worst": 88
+    },
+    "meanV": {
+     "median": 23.71,
+     "worst": 20.64
+    },
+    "toPace": {
+     "median": 1.38,
+     "worst": 1.38
+    },
+    "toPaceHigh": {
+     "median": 1.8,
+     "worst": 1.8
+    },
+    "crawlS": {
+     "median": 2.42,
+     "worst": 5.3
+    },
+    "steerShare": {
+     "median": 0.9,
+     "worst": 0.92
+    },
+    "vSteering": {
+     "median": 23.43,
+     "worst": 20.41
+    },
+    "vNotSteering": {
+     "median": 26.79,
+     "worst": 20.69
+    },
+    "pressesPer10s": {
+     "median": 7.72,
+     "worst": 11.36
+    },
+    "swapsPer10s": {
+     "median": 5.85,
+     "worst": 7.67
+    },
+    "wander": {
+     "median": 0.42,
+     "worst": 0.5
+    },
+    "contactsPerLap": {
+     "median": 8.33,
+     "worst": 14
+    },
+    "hardPerLap": {
+     "median": 3.67,
+     "worst": 5.33
+    },
+    "impactMean": {
+     "median": 7.38,
+     "worst": 10.16
+    },
+    "impactMax": {
+     "median": 20.46,
+     "worst": 22.85
+    },
+    "lossPerContact": {
+     "median": 6.14,
+     "worst": 10.01
+    },
+    "lossTotal": {
+     "median": 150.09,
+     "worst": 196.63
+    },
+    "scrapeS": {
+     "median": 2.52,
+     "worst": 4.33
+    },
+    "shakeMax": {
+     "median": 0.81,
+     "worst": 0.81
+    },
+    "yawKickMean": {
+     "median": 93.44,
+     "worst": 156.19
+    },
+    "putBack": {
+     "median": 0,
+     "worst": 2
+    },
+    "offTrack": {
+     "median": 0,
+     "worst": 0
+    },
+    "slides": {
+     "median": 11,
+     "worst": 8
+    },
+    "slideSecondsMean": {
+     "median": 0.79,
+     "worst": 0.43
+    },
+    "slideSecondsTotal": {
+     "median": 8.58,
+     "worst": 4.75
+    },
+    "slidesOverOneSecond": {
+     "median": 5,
+     "worst": 1
+    },
+    "slideAngleMean": {
+     "median": 23.93,
+     "worst": 19.82
+    },
+    "slidesIntoWall": {
+     "median": 8,
+     "worst": 13
+    },
+    "endFallMean": {
+     "median": 69,
+     "worst": 80
+    },
+    "endFallMax": {
+     "median": 72,
+     "worst": 102
+    },
+    "spins": {
+     "median": 2,
+     "worst": 3
+    },
+    "spinsFromWall": {
+     "median": 2,
+     "worst": 3
+    },
+    "driftPresses": {
+     "median": 4,
+     "worst": 7
+    },
+    "driftPressStarts": {
+     "median": 1,
+     "worst": 1
+    },
+    "slideEndsWithThumbs": {
+     "median": 0.5,
+     "worst": 0.13
+    },
+    "driftAlonePresses": {
+     "median": 4,
+     "worst": 6
+    },
+    "driftAloneLoss": {
+     "median": 7.58,
+     "worst": 9.92
+    },
+    "countdownS": {
+     "median": 3.02,
+     "worst": 3.02
+    },
+    "promptS": {
+     "median": 13.67,
+     "worst": 14.25
+    },
+    "infoS": {
+     "median": 9.02,
+     "worst": 9.03
+    },
+    "lineToResultsS": {
+     "median": 0.95,
+     "worst": 0.95
+    },
+    "cameraTurnMax": {
+     "median": 7.9,
+     "worst": 8.9
+    },
+    "cameraCuts": {
+     "median": 4,
+     "worst": 10
+    },
+    "cameraCutsInDrive": {
+     "median": 4,
+     "worst": 10
+    },
+    "cameraCutsAtPutBack": {
+     "median": 0,
+     "worst": 0
+    },
+    "cameraCutsAtFinish": {
+     "median": 0,
+     "worst": 0
+    },
+    "cameraCutsInCountdown": {
+     "median": 0,
+     "worst": 0
+    },
+    "fovStepMax": {
+     "median": 5,
+     "worst": 5.6
+    }
+   },
+   "errors": [],
+   "runs": [
+    {
+     "seed": 1,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 75.45,
+     "score": 389,
+     "stars": 1,
+     "coins": 228,
+     "cleanSectors": "1 of 12",
+     "parts": {
+      "drift": 157,
+      "clean": 24,
+      "pace": 208
+     },
+     "finished": true,
+     "meanV": 22.4,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 0,
+     "steerShare": 0.91,
+     "vSteering": 22.06,
+     "vNotSteering": 26.22,
+     "pressesPer10s": 7.72,
+     "swapsPer10s": 5.19,
+     "wander": 0.45,
+     "contactsPerLap": 8,
+     "hardPerLap": 4.33,
+     "impactMean": 8.06,
+     "impactMax": 20.79,
+     "lossPerContact": 6.48,
+     "lossTotal": 155.44,
+     "scrapeS": 2.52,
+     "shakeMax": 0.81,
+     "yawKickMean": 82.53,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 16,
+     "slideSecondsMean": 0.74,
+     "slideSecondsTotal": 11.87,
+     "slidesOverOneSecond": 6,
+     "slideAngleMean": 24.45,
+     "slidesIntoWall": 8,
+     "endFallMean": 66.75,
+     "endFallMax": 84,
+     "spins": 0,
+     "spinsFromWall": 0,
+     "driftPresses": 7,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.44,
+     "driftAlonePresses": 3,
+     "driftAloneLoss": 6.92,
+     "countdownS": 3.02,
+     "promptS": 14.18,
+     "infoS": 9.02,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 8.4,
+     "cameraCuts": 5,
+     "cameraCutsInDrive": 5,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 4.3
+    },
+    {
+     "seed": 2,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 78.3,
+     "score": 385,
+     "stars": 1,
+     "coins": 228,
+     "cleanSectors": "1 of 12",
+     "parts": {
+      "drift": 161,
+      "clean": 24,
+      "pace": 200
+     },
+     "finished": true,
+     "meanV": 21.61,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 2.22,
+     "steerShare": 0.89,
+     "vSteering": 22.08,
+     "vNotSteering": 20.69,
+     "pressesPer10s": 7.05,
+     "swapsPer10s": 4.49,
+     "wander": 0.5,
+     "contactsPerLap": 11,
+     "hardPerLap": 3.67,
+     "impactMean": 5.25,
+     "impactMax": 22.43,
+     "lossPerContact": 3.82,
+     "lossTotal": 126.16,
+     "scrapeS": 3.62,
+     "shakeMax": 0.81,
+     "yawKickMean": 43.41,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 10,
+     "slideSecondsMean": 0.82,
+     "slideSecondsTotal": 8.2,
+     "slidesOverOneSecond": 4,
+     "slideAngleMean": 22.85,
+     "slidesIntoWall": 6,
+     "endFallMean": 64.5,
+     "endFallMax": 66,
+     "spins": 2,
+     "spinsFromWall": 2,
+     "driftPresses": 4,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.6,
+     "driftAlonePresses": 6,
+     "driftAloneLoss": 9.59,
+     "countdownS": 3.02,
+     "promptS": 14.08,
+     "infoS": 9.02,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 6.5,
+     "cameraCuts": 3,
+     "cameraCutsInDrive": 3,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 4.4
+    },
+    {
+     "seed": 3,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 74.22,
+     "score": 285,
+     "stars": 0,
+     "coins": 88,
+     "cleanSectors": "1 of 12",
+     "parts": {
+      "drift": 50,
+      "clean": 24,
+      "pace": 211
+     },
+     "finished": true,
+     "meanV": 22.95,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 2.93,
+     "steerShare": 0.92,
+     "vSteering": 23.02,
+     "vNotSteering": 24.11,
+     "pressesPer10s": 6.63,
+     "swapsPer10s": 5.28,
+     "wander": 0.46,
+     "contactsPerLap": 8.33,
+     "hardPerLap": 3.33,
+     "impactMean": 6.99,
+     "impactMax": 20.42,
+     "lossPerContact": 4.58,
+     "lossTotal": 114.43,
+     "scrapeS": 2.6,
+     "shakeMax": 0.81,
+     "yawKickMean": 56.38,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 11,
+     "slideSecondsMean": 0.43,
+     "slideSecondsTotal": 4.75,
+     "slidesOverOneSecond": 1,
+     "slideAngleMean": 19.82,
+     "slidesIntoWall": 8,
+     "endFallMean": 66,
+     "endFallMax": 66,
+     "spins": 0,
+     "spinsFromWall": 0,
+     "driftPresses": 4,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.27,
+     "driftAlonePresses": 2,
+     "driftAloneLoss": 4.56,
+     "countdownS": 3.02,
+     "promptS": 5.85,
+     "infoS": 9.02,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 7.6,
+     "cameraCuts": 4,
+     "cameraCutsInDrive": 4,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 4.8
+    },
+    {
+     "seed": 4,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 84.62,
+     "score": 384,
+     "stars": 1,
+     "coins": 168,
+     "cleanSectors": "0 of 12",
+     "parts": {
+      "drift": 199,
+      "clean": 0,
+      "pace": 185
+     },
+     "finished": true,
+     "meanV": 20.64,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 4.08,
+     "steerShare": 0.92,
+     "vSteering": 20.41,
+     "vNotSteering": 22,
+     "pressesPer10s": 7.83,
+     "swapsPer10s": 4.75,
+     "wander": 0.5,
+     "contactsPerLap": 14,
+     "hardPerLap": 5.33,
+     "impactMean": 6.67,
+     "impactMax": 22.85,
+     "lossPerContact": 4.68,
+     "lossTotal": 196.63,
+     "scrapeS": 3.67,
+     "shakeMax": 0.81,
+     "yawKickMean": 102.15,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 18,
+     "slideSecondsMean": 0.73,
+     "slideSecondsTotal": 13.17,
+     "slidesOverOneSecond": 8,
+     "slideAngleMean": 25.22,
+     "slidesIntoWall": 13,
+     "endFallMean": 72,
+     "endFallMax": 96,
+     "spins": 2,
+     "spinsFromWall": 2,
+     "driftPresses": 7,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.5,
+     "driftAlonePresses": 3,
+     "driftAloneLoss": 8.19,
+     "countdownS": 3.02,
+     "promptS": 13.67,
+     "infoS": 4.52,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 8.9,
+     "cameraCuts": 10,
+     "cameraCutsInDrive": 10,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 5.2
+    },
+    {
+     "seed": 5,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 75.53,
+     "score": 641,
+     "stars": 1,
+     "coins": 254,
+     "cleanSectors": "4 of 12",
+     "parts": {
+      "drift": 337,
+      "clean": 96,
+      "pace": 208
+     },
+     "finished": true,
+     "meanV": 22.1,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 5.3,
+     "steerShare": 0.92,
+     "vSteering": 22.52,
+     "vNotSteering": 25.36,
+     "pressesPer10s": 8.38,
+     "swapsPer10s": 5.85,
+     "wander": 0.42,
+     "contactsPerLap": 8.67,
+     "hardPerLap": 3.33,
+     "impactMean": 4.74,
+     "impactMax": 17.79,
+     "lossPerContact": 6.14,
+     "lossTotal": 159.63,
+     "scrapeS": 4.33,
+     "shakeMax": 0.81,
+     "yawKickMean": 156.19,
+     "putBack": 2,
+     "offTrack": 0,
+     "slides": 11,
+     "slideSecondsMean": 0.9,
+     "slideSecondsTotal": 9.9,
+     "slidesOverOneSecond": 5,
+     "slideAngleMean": 22.57,
+     "slidesIntoWall": 9,
+     "endFallMean": 69,
+     "endFallMax": 72,
+     "spins": 0,
+     "spinsFromWall": 0,
+     "driftPresses": 7,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.36,
+     "driftAlonePresses": 3,
+     "driftAloneLoss": 6.61,
+     "countdownS": 3.02,
+     "promptS": 14.25,
+     "infoS": 4.5,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 7.9,
+     "cameraCuts": 1,
+     "cameraCutsInDrive": 1,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 4.3
+    },
+    {
+     "seed": 6,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 69.73,
+     "score": 497,
+     "stars": 1,
+     "coins": 239,
+     "cleanSectors": "3 of 12",
+     "parts": {
+      "drift": 200,
+      "clean": 72,
+      "pace": 225
+     },
+     "finished": true,
+     "meanV": 24.33,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 0,
+     "steerShare": 0.9,
+     "vSteering": 24.01,
+     "vNotSteering": 27.18,
+     "pressesPer10s": 7.06,
+     "swapsPer10s": 4.32,
+     "wander": 0.41,
+     "contactsPerLap": 5.67,
+     "hardPerLap": 3.67,
+     "impactMean": 8.43,
+     "impactMax": 20.46,
+     "lossPerContact": 5.91,
+     "lossTotal": 100.5,
+     "scrapeS": 1.47,
+     "shakeMax": 0.81,
+     "yawKickMean": 79.05,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 10,
+     "slideSecondsMean": 0.78,
+     "slideSecondsTotal": 7.75,
+     "slidesOverOneSecond": 4,
+     "slideAngleMean": 23.95,
+     "slidesIntoWall": 6,
+     "endFallMean": 66,
+     "endFallMax": 72,
+     "spins": 2,
+     "spinsFromWall": 2,
+     "driftPresses": 4,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.5,
+     "driftAlonePresses": 4,
+     "driftAloneLoss": 4.43,
+     "countdownS": 3.02,
+     "promptS": 13.15,
+     "infoS": 9.03,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 8.1,
+     "cameraCuts": 6,
+     "cameraCutsInDrive": 6,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 5
+    },
+    {
+     "seed": 7,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 65.88,
+     "score": 878,
+     "stars": 1,
+     "coins": 277,
+     "cleanSectors": "3 of 12",
+     "parts": {
+      "drift": 568,
+      "clean": 72,
+      "pace": 238
+     },
+     "finished": true,
+     "meanV": 25.39,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 2.42,
+     "steerShare": 0.87,
+     "vSteering": 25.14,
+     "vNotSteering": 29.42,
+     "pressesPer10s": 7.32,
+     "swapsPer10s": 5.95,
+     "wander": 0.34,
+     "contactsPerLap": 7.67,
+     "hardPerLap": 2.67,
+     "impactMean": 7.38,
+     "impactMax": 19.95,
+     "lossPerContact": 6.87,
+     "lossTotal": 157.9,
+     "scrapeS": 1.53,
+     "shakeMax": 0.81,
+     "yawKickMean": 122.2,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 9,
+     "slideSecondsMean": 0.91,
+     "slideSecondsTotal": 8.17,
+     "slidesOverOneSecond": 4,
+     "slideAngleMean": 23.93,
+     "slidesIntoWall": 7,
+     "endFallMean": 72,
+     "endFallMax": 72,
+     "spins": 1,
+     "spinsFromWall": 1,
+     "driftPresses": 4,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.33,
+     "driftAlonePresses": 1,
+     "driftAloneLoss": 2.67,
+     "countdownS": 3.02,
+     "promptS": 13.47,
+     "infoS": 9.02,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 7.4,
+     "cameraCuts": 4,
+     "cameraCutsInDrive": 4,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 5.6
+    },
+    {
+     "seed": 8,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 71.02,
+     "score": 732,
+     "stars": 1,
+     "coins": 263,
+     "cleanSectors": "3 of 12",
+     "parts": {
+      "drift": 439,
+      "clean": 72,
+      "pace": 221
+     },
+     "finished": true,
+     "meanV": 23.71,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 2.43,
+     "steerShare": 0.89,
+     "vSteering": 23.93,
+     "vNotSteering": 26.79,
+     "pressesPer10s": 8.49,
+     "swapsPer10s": 6.79,
+     "wander": 0.38,
+     "contactsPerLap": 10.33,
+     "hardPerLap": 3,
+     "impactMean": 6.33,
+     "impactMax": 19.08,
+     "lossPerContact": 3.27,
+     "lossTotal": 101.26,
+     "scrapeS": 1.5,
+     "shakeMax": 0.81,
+     "yawKickMean": 58.59,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 14,
+     "slideSecondsMean": 0.79,
+     "slideSecondsTotal": 11.05,
+     "slidesOverOneSecond": 5,
+     "slideAngleMean": 22.35,
+     "slidesIntoWall": 7,
+     "endFallMean": 61.71,
+     "endFallMax": 66,
+     "spins": 3,
+     "spinsFromWall": 3,
+     "driftPresses": 4,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.57,
+     "driftAlonePresses": 5,
+     "driftAloneLoss": 7.58,
+     "countdownS": 3.02,
+     "promptS": 6.07,
+     "infoS": 9,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 7.7,
+     "cameraCuts": 7,
+     "cameraCutsInDrive": 7,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 4.8
+    },
+    {
+     "seed": 9,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 68.12,
+     "score": 355,
+     "stars": 0,
+     "coins": 95,
+     "cleanSectors": "3 of 12",
+     "parts": {
+      "drift": 53,
+      "clean": 72,
+      "pace": 230
+     },
+     "finished": true,
+     "meanV": 24.52,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 1.12,
+     "steerShare": 0.83,
+     "vSteering": 23.77,
+     "vNotSteering": 28.11,
+     "pressesPer10s": 11.36,
+     "swapsPer10s": 7.67,
+     "wander": 0.33,
+     "contactsPerLap": 5,
+     "hardPerLap": 3.67,
+     "impactMean": 10.16,
+     "impactMax": 20.51,
+     "lossPerContact": 10.01,
+     "lossTotal": 150.09,
+     "scrapeS": 1.32,
+     "shakeMax": 0.81,
+     "yawKickMean": 129.4,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 13,
+     "slideSecondsMean": 0.55,
+     "slideSecondsTotal": 7.17,
+     "slidesOverOneSecond": 4,
+     "slideAngleMean": 21.09,
+     "slidesIntoWall": 8,
+     "endFallMean": 73.2,
+     "endFallMax": 102,
+     "spins": 1,
+     "spinsFromWall": 1,
+     "driftPresses": 4,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.54,
+     "driftAlonePresses": 5,
+     "driftAloneLoss": 8.06,
+     "countdownS": 3.02,
+     "promptS": 5.97,
+     "infoS": 7.75,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 8.3,
+     "cameraCuts": 4,
+     "cameraCutsInDrive": 4,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 5.2
+    },
+    {
+     "seed": 10,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 68.9,
+     "score": 438,
+     "stars": 1,
+     "coins": 233,
+     "cleanSectors": "2 of 12",
+     "parts": {
+      "drift": 162,
+      "clean": 48,
+      "pace": 228
+     },
+     "finished": true,
+     "meanV": 23.89,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 1.38,
+     "steerShare": 0.86,
+     "vSteering": 23.43,
+     "vNotSteering": 28.74,
+     "pressesPer10s": 7.44,
+     "swapsPer10s": 5.98,
+     "wander": 0.37,
+     "contactsPerLap": 4.33,
+     "hardPerLap": 3.67,
+     "impactMean": 8.56,
+     "impactMax": 20.46,
+     "lossPerContact": 8.65,
+     "lossTotal": 112.45,
+     "scrapeS": 1.85,
+     "shakeMax": 0.81,
+     "yawKickMean": 93.44,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 8,
+     "slideSecondsMean": 1.07,
+     "slideSecondsTotal": 8.58,
+     "slidesOverOneSecond": 5,
+     "slideAngleMean": 27.49,
+     "slidesIntoWall": 5,
+     "endFallMean": 80,
+     "endFallMax": 102,
+     "spins": 2,
+     "spinsFromWall": 2,
+     "driftPresses": 3,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.13,
+     "driftAlonePresses": 4,
+     "driftAloneLoss": 9.92,
+     "countdownS": 3.02,
+     "promptS": 13.7,
+     "infoS": 9,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 7.6,
+     "cameraCuts": 2,
+     "cameraCutsInDrive": 2,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 5
+    }
+   ]
+  },
+  "on": {
+   "summary": {
+    "runs": 10,
+    "withStar": 9,
+    "finished": 10,
+    "seconds": {
+     "median": 67.47,
+     "worst": 72.17
+    },
+    "score": {
+     "median": 552,
+     "worst": 363
+    },
+    "stars": {
+     "median": 1,
+     "worst": 0
+    },
+    "coins": {
+     "median": 245,
+     "worst": 96
+    },
+    "meanV": {
+     "median": 25.47,
+     "worst": 23.04
+    },
+    "toPace": {
+     "median": 1.38,
+     "worst": 1.38
+    },
+    "toPaceHigh": {
+     "median": 1.8,
+     "worst": 1.8
+    },
+    "crawlS": {
+     "median": 1.17,
+     "worst": 2.18
+    },
+    "steerShare": {
+     "median": 0.9,
+     "worst": 0.91
+    },
+    "vSteering": {
+     "median": 25.46,
+     "worst": 23.02
+    },
+    "vNotSteering": {
+     "median": 26.21,
+     "worst": 16.86
+    },
+    "pressesPer10s": {
+     "median": 8.7,
+     "worst": 12.94
+    },
+    "swapsPer10s": {
+     "median": 6.41,
+     "worst": 9.79
+    },
+    "wander": {
+     "median": 0.41,
+     "worst": 0.44
+    },
+    "contactsPerLap": {
+     "median": 4.33,
+     "worst": 8
+    },
+    "hardPerLap": {
+     "median": 1.67,
+     "worst": 3
+    },
+    "impactMean": {
+     "median": 6.2,
+     "worst": 12.55
+    },
+    "impactMax": {
+     "median": 17.14,
+     "worst": 21.98
+    },
+    "lossPerContact": {
+     "median": 4.67,
+     "worst": 13.35
+    },
+    "lossTotal": {
+     "median": 59.37,
+     "worst": 98.38
+    },
+    "scrapeS": {
+     "median": 1.42,
+     "worst": 2.52
+    },
+    "shakeMax": {
+     "median": 0.81,
+     "worst": 0.81
+    },
+    "yawKickMean": {
+     "median": 85.45,
+     "worst": 298.3
+    },
+    "putBack": {
+     "median": 0,
+     "worst": 0
+    },
+    "offTrack": {
+     "median": 0,
+     "worst": 0
+    },
+    "slides": {
+     "median": 7,
+     "worst": 5
+    },
+    "slideSecondsMean": {
+     "median": 0.99,
+     "worst": 0.63
+    },
+    "slideSecondsTotal": {
+     "median": 7.45,
+     "worst": 5.67
+    },
+    "slidesOverOneSecond": {
+     "median": 4,
+     "worst": 2
+    },
+    "slideAngleMean": {
+     "median": 24.63,
+     "worst": 21.91
+    },
+    "slidesIntoWall": {
+     "median": 2,
+     "worst": 11
+    },
+    "endFallMean": {
+     "median": 67.2,
+     "worst": 72
+    },
+    "endFallMax": {
+     "median": 72,
+     "worst": 84
+    },
+    "spins": {
+     "median": 1,
+     "worst": 2
+    },
+    "spinsFromWall": {
+     "median": 1,
+     "worst": 2
+    },
+    "driftPresses": {
+     "median": 5,
+     "worst": 8
+    },
+    "driftPressStarts": {
+     "median": 1,
+     "worst": 1
+    },
+    "slideEndsWithThumbs": {
+     "median": 0.67,
+     "worst": 0.28
+    },
+    "driftAlonePresses": {
+     "median": 3,
+     "worst": 6
+    },
+    "driftAloneLoss": {
+     "median": 6.17,
+     "worst": 14.71
+    },
+    "countdownS": {
+     "median": 3.02,
+     "worst": 3.02
+    },
+    "promptS": {
+     "median": 13.53,
+     "worst": 14.1
+    },
+    "infoS": {
+     "median": 7.77,
+     "worst": 9.02
+    },
+    "lineToResultsS": {
+     "median": 0.95,
+     "worst": 0.95
+    },
+    "cameraTurnMax": {
+     "median": 7.7,
+     "worst": 8.5
+    },
+    "cameraCuts": {
+     "median": 2,
+     "worst": 5
+    },
+    "cameraCutsInDrive": {
+     "median": 2,
+     "worst": 5
+    },
+    "cameraCutsAtPutBack": {
+     "median": 0,
+     "worst": 0
+    },
+    "cameraCutsAtFinish": {
+     "median": 0,
+     "worst": 0
+    },
+    "cameraCutsInCountdown": {
+     "median": 0,
+     "worst": 0
+    },
+    "fovStepMax": {
+     "median": 4,
+     "worst": 4.7
+    }
+   },
+   "errors": [],
+   "runs": [
+    {
+     "seed": 1,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 71.63,
+     "score": 503,
+     "stars": 1,
+     "coins": 240,
+     "cleanSectors": "5 of 12",
+     "parts": {
+      "drift": 164,
+      "clean": 120,
+      "pace": 219
+     },
+     "finished": true,
+     "meanV": 23.04,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 2.18,
+     "steerShare": 0.9,
+     "vSteering": 23.02,
+     "vNotSteering": 23.92,
+     "pressesPer10s": 8.13,
+     "swapsPer10s": 6.03,
+     "wander": 0.41,
+     "contactsPerLap": 4.67,
+     "hardPerLap": 3,
+     "impactMean": 9.32,
+     "impactMax": 17.14,
+     "lossPerContact": 6.15,
+     "lossTotal": 86.08,
+     "scrapeS": 1.42,
+     "shakeMax": 0.81,
+     "yawKickMean": 168.51,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 18,
+     "slideSecondsMean": 0.66,
+     "slideSecondsTotal": 11.93,
+     "slidesOverOneSecond": 7,
+     "slideAngleMean": 24.44,
+     "slidesIntoWall": 11,
+     "endFallMean": 67.71,
+     "endFallMax": 84,
+     "spins": 1,
+     "spinsFromWall": 1,
+     "driftPresses": 8,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.28,
+     "driftAlonePresses": 3,
+     "driftAloneLoss": 6.9,
+     "countdownS": 3.02,
+     "promptS": 14.03,
+     "infoS": 7.77,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 8.5,
+     "cameraCuts": 5,
+     "cameraCutsInDrive": 5,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 4.1
+    },
+    {
+     "seed": 2,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 71.78,
+     "score": 363,
+     "stars": 0,
+     "coins": 96,
+     "cleanSectors": "3 of 12",
+     "parts": {
+      "drift": 72,
+      "clean": 72,
+      "pace": 219
+     },
+     "finished": true,
+     "meanV": 23.44,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 1.8,
+     "steerShare": 0.87,
+     "vSteering": 24.34,
+     "vNotSteering": 16.96,
+     "pressesPer10s": 6.86,
+     "swapsPer10s": 4.9,
+     "wander": 0.41,
+     "contactsPerLap": 6.33,
+     "hardPerLap": 2.33,
+     "impactMean": 5.48,
+     "impactMax": 15.25,
+     "lossPerContact": 4.67,
+     "lossTotal": 88.72,
+     "scrapeS": 2.52,
+     "shakeMax": 0.81,
+     "yawKickMean": 33.19,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 7,
+     "slideSecondsMean": 0.81,
+     "slideSecondsTotal": 5.68,
+     "slidesOverOneSecond": 3,
+     "slideAngleMean": 21.91,
+     "slidesIntoWall": 5,
+     "endFallMean": 57,
+     "endFallMax": 66,
+     "spins": 0,
+     "spinsFromWall": 0,
+     "driftPresses": 3,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.43,
+     "driftAlonePresses": 5,
+     "driftAloneLoss": 14.71,
+     "countdownS": 3.02,
+     "promptS": 14.1,
+     "infoS": 5.52,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 6.1,
+     "cameraCuts": 1,
+     "cameraCutsInDrive": 1,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 3.4
+    },
+    {
+     "seed": 3,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 72.17,
+     "score": 381,
+     "stars": 1,
+     "coins": 228,
+     "cleanSectors": "6 of 12",
+     "parts": {
+      "drift": 20,
+      "clean": 144,
+      "pace": 217
+     },
+     "finished": true,
+     "meanV": 23.63,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 0,
+     "steerShare": 0.91,
+     "vSteering": 23.7,
+     "vNotSteering": 23.63,
+     "pressesPer10s": 7.24,
+     "swapsPer10s": 5.43,
+     "wander": 0.44,
+     "contactsPerLap": 4,
+     "hardPerLap": 3,
+     "impactMean": 7.24,
+     "impactMax": 18.28,
+     "lossPerContact": 5.98,
+     "lossTotal": 71.73,
+     "scrapeS": 1.65,
+     "shakeMax": 0.81,
+     "yawKickMean": 72.52,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 9,
+     "slideSecondsMean": 0.83,
+     "slideSecondsTotal": 7.45,
+     "slidesOverOneSecond": 5,
+     "slideAngleMean": 25.77,
+     "slidesIntoWall": 5,
+     "endFallMean": 72,
+     "endFallMax": 84,
+     "spins": 1,
+     "spinsFromWall": 1,
+     "driftPresses": 5,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.33,
+     "driftAlonePresses": 4,
+     "driftAloneLoss": 9.48,
+     "countdownS": 3.02,
+     "promptS": 5.9,
+     "infoS": 3.3,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 7.3,
+     "cameraCuts": 3,
+     "cameraCutsInDrive": 3,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 4.2
+    },
+    {
+     "seed": 4,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 69.92,
+     "score": 523,
+     "stars": 1,
+     "coins": 242,
+     "cleanSectors": "5 of 12",
+     "parts": {
+      "drift": 179,
+      "clean": 120,
+      "pace": 224
+     },
+     "finished": true,
+     "meanV": 24.27,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 2.02,
+     "steerShare": 0.89,
+     "vSteering": 24.68,
+     "vNotSteering": 18.25,
+     "pressesPer10s": 7.33,
+     "swapsPer10s": 5.89,
+     "wander": 0.43,
+     "contactsPerLap": 8,
+     "hardPerLap": 2.67,
+     "impactMean": 6.2,
+     "impactMax": 16.79,
+     "lossPerContact": 4.1,
+     "lossTotal": 98.38,
+     "scrapeS": 1.58,
+     "shakeMax": 0.81,
+     "yawKickMean": 45.18,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 9,
+     "slideSecondsMean": 0.63,
+     "slideSecondsTotal": 5.67,
+     "slidesOverOneSecond": 2,
+     "slideAngleMean": 24.53,
+     "slidesIntoWall": 6,
+     "endFallMean": 70,
+     "endFallMax": 72,
+     "spins": 1,
+     "spinsFromWall": 1,
+     "driftPresses": 3,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.56,
+     "driftAlonePresses": 3,
+     "driftAloneLoss": 13.43,
+     "countdownS": 3.02,
+     "promptS": 5.95,
+     "infoS": 7.82,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 8.4,
+     "cameraCuts": 3,
+     "cameraCutsInDrive": 3,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 4.7
+    },
+    {
+     "seed": 5,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 63.92,
+     "score": 552,
+     "stars": 1,
+     "coins": 245,
+     "cleanSectors": "8 of 12",
+     "parts": {
+      "drift": 114,
+      "clean": 192,
+      "pace": 246
+     },
+     "finished": true,
+     "meanV": 25.98,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 1.17,
+     "steerShare": 0.87,
+     "vSteering": 27.15,
+     "vNotSteering": 16.86,
+     "pressesPer10s": 7.08,
+     "swapsPer10s": 5.5,
+     "wander": 0.35,
+     "contactsPerLap": 3.67,
+     "hardPerLap": 1,
+     "impactMean": 6.67,
+     "impactMax": 18.5,
+     "lossPerContact": 3.69,
+     "lossTotal": 40.56,
+     "scrapeS": 1.1,
+     "shakeMax": 0.81,
+     "yawKickMean": 85.45,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 6,
+     "slideSecondsMean": 0.99,
+     "slideSecondsTotal": 5.93,
+     "slidesOverOneSecond": 3,
+     "slideAngleMean": 23,
+     "slidesIntoWall": 2,
+     "endFallMean": 60,
+     "endFallMax": 66,
+     "spins": 2,
+     "spinsFromWall": 2,
+     "driftPresses": 3,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.67,
+     "driftAlonePresses": 6,
+     "driftAloneLoss": 6.17,
+     "countdownS": 3.02,
+     "promptS": 14.02,
+     "infoS": 0.97,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 7.8,
+     "cameraCuts": 4,
+     "cameraCutsInDrive": 4,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 3.3
+    },
+    {
+     "seed": 6,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 67.47,
+     "score": 489,
+     "stars": 1,
+     "coins": 238,
+     "cleanSectors": "7 of 12",
+     "parts": {
+      "drift": 88,
+      "clean": 168,
+      "pace": 233
+     },
+     "finished": true,
+     "meanV": 25.09,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 0,
+     "steerShare": 0.9,
+     "vSteering": 25.2,
+     "vNotSteering": 27.08,
+     "pressesPer10s": 10.58,
+     "swapsPer10s": 6.41,
+     "wander": 0.41,
+     "contactsPerLap": 4,
+     "hardPerLap": 1.67,
+     "impactMean": 6.15,
+     "impactMax": 21.98,
+     "lossPerContact": 4.48,
+     "lossTotal": 53.76,
+     "scrapeS": 1.43,
+     "shakeMax": 0.81,
+     "yawKickMean": 41.06,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 5,
+     "slideSecondsMean": 1.18,
+     "slideSecondsTotal": 5.9,
+     "slidesOverOneSecond": 4,
+     "slideAngleMean": 26.72,
+     "slidesIntoWall": 2,
+     "endFallMean": 66,
+     "endFallMax": 72,
+     "spins": 2,
+     "spinsFromWall": 2,
+     "driftPresses": 4,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.8,
+     "driftAlonePresses": 3,
+     "driftAloneLoss": 4.86,
+     "countdownS": 3.02,
+     "promptS": 13.27,
+     "infoS": 5.93,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 7.7,
+     "cameraCuts": 2,
+     "cameraCutsInDrive": 2,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 3.4
+    },
+    {
+     "seed": 7,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 64.68,
+     "score": 861,
+     "stars": 1,
+     "coins": 276,
+     "cleanSectors": "7 of 12",
+     "parts": {
+      "drift": 450,
+      "clean": 168,
+      "pace": 243
+     },
+     "finished": true,
+     "meanV": 25.47,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 0.85,
+     "steerShare": 0.91,
+     "vSteering": 25.46,
+     "vNotSteering": 28.07,
+     "pressesPer10s": 8.7,
+     "swapsPer10s": 7.77,
+     "wander": 0.35,
+     "contactsPerLap": 5.33,
+     "hardPerLap": 1.33,
+     "impactMean": 5.22,
+     "impactMax": 17.73,
+     "lossPerContact": 2.64,
+     "lossTotal": 42.18,
+     "scrapeS": 0.4,
+     "shakeMax": 0.81,
+     "yawKickMean": 92.96,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 7,
+     "slideSecondsMean": 1.37,
+     "slideSecondsTotal": 9.58,
+     "slidesOverOneSecond": 5,
+     "slideAngleMean": 28.87,
+     "slidesIntoWall": 1,
+     "endFallMean": 64,
+     "endFallMax": 78,
+     "spins": 0,
+     "spinsFromWall": 0,
+     "driftPresses": 6,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.86,
+     "driftAlonePresses": 2,
+     "driftAloneLoss": 4.29,
+     "countdownS": 3.02,
+     "promptS": 13.53,
+     "infoS": 7.8,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 8.1,
+     "cameraCuts": 2,
+     "cameraCutsInDrive": 2,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 4
+    },
+    {
+     "seed": 8,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 59.82,
+     "score": 942,
+     "stars": 2,
+     "coins": 474,
+     "cleanSectors": "10 of 12",
+     "parts": {
+      "drift": 439,
+      "clean": 240,
+      "pace": 263
+     },
+     "finished": true,
+     "meanV": 27.15,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 0,
+     "steerShare": 0.9,
+     "vSteering": 27.57,
+     "vNotSteering": 26.21,
+     "pressesPer10s": 10.93,
+     "swapsPer10s": 9.08,
+     "wander": 0.25,
+     "contactsPerLap": 0.33,
+     "hardPerLap": 0.67,
+     "impactMean": 12.55,
+     "impactMax": 15.58,
+     "lossPerContact": 13.35,
+     "lossTotal": 13.35,
+     "scrapeS": 0.02,
+     "shakeMax": 0.81,
+     "yawKickMean": 298.3,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 6,
+     "slideSecondsMean": 1.38,
+     "slideSecondsTotal": 8.27,
+     "slidesOverOneSecond": 4,
+     "slideAngleMean": 31.79,
+     "slidesIntoWall": 1,
+     "endFallMean": 68.4,
+     "endFallMax": 72,
+     "spins": 1,
+     "spinsFromWall": 1,
+     "driftPresses": 5,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.83,
+     "driftAlonePresses": 3,
+     "driftAloneLoss": 4.97,
+     "countdownS": 3.02,
+     "promptS": 13.82,
+     "infoS": 7.82,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 6.2,
+     "cameraCuts": 1,
+     "cameraCutsInDrive": 1,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 4
+    },
+    {
+     "seed": 9,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 60.6,
+     "score": 788,
+     "stars": 1,
+     "coins": 268,
+     "cleanSectors": "9 of 12",
+     "parts": {
+      "drift": 313,
+      "clean": 216,
+      "pace": 259
+     },
+     "finished": true,
+     "meanV": 27.27,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 0,
+     "steerShare": 0.89,
+     "vSteering": 27.47,
+     "vNotSteering": 28.47,
+     "pressesPer10s": 12.94,
+     "swapsPer10s": 9.79,
+     "wander": 0.33,
+     "contactsPerLap": 4.33,
+     "hardPerLap": 0.67,
+     "impactMean": 3.95,
+     "impactMax": 12.72,
+     "lossPerContact": 2.99,
+     "lossTotal": 38.82,
+     "scrapeS": 0.73,
+     "shakeMax": 0.69,
+     "yawKickMean": 44.85,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 7,
+     "slideSecondsMean": 0.99,
+     "slideSecondsTotal": 6.9,
+     "slidesOverOneSecond": 3,
+     "slideAngleMean": 24.42,
+     "slidesIntoWall": 2,
+     "endFallMean": 67.2,
+     "endFallMax": 72,
+     "spins": 1,
+     "spinsFromWall": 1,
+     "driftPresses": 5,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.57,
+     "driftAlonePresses": 1,
+     "driftAloneLoss": 6.15,
+     "countdownS": 3.02,
+     "promptS": 12.33,
+     "infoS": 4.67,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 5.9,
+     "cameraCuts": 0,
+     "cameraCutsInDrive": 0,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 3.4
+    },
+    {
+     "seed": 10,
+     "profile": {
+      "controls": "easy"
+     },
+     "seconds": 64.52,
+     "score": 748,
+     "stars": 1,
+     "coins": 264,
+     "cleanSectors": "7 of 12",
+     "parts": {
+      "drift": 337,
+      "clean": 168,
+      "pace": 243
+     },
+     "finished": true,
+     "meanV": 25.57,
+     "toPace": 1.38,
+     "toPaceHigh": 1.8,
+     "crawlS": 1.7,
+     "steerShare": 0.89,
+     "vSteering": 25.69,
+     "vNotSteering": 26.75,
+     "pressesPer10s": 10.59,
+     "swapsPer10s": 9.5,
+     "wander": 0.35,
+     "contactsPerLap": 3.67,
+     "hardPerLap": 1.33,
+     "impactMean": 5.48,
+     "impactMax": 12.67,
+     "lossPerContact": 5.4,
+     "lossTotal": 59.37,
+     "scrapeS": 0.83,
+     "shakeMax": 0.69,
+     "yawKickMean": 144.14,
+     "putBack": 0,
+     "offTrack": 0,
+     "slides": 10,
+     "slideSecondsMean": 0.95,
+     "slideSecondsTotal": 9.5,
+     "slidesOverOneSecond": 4,
+     "slideAngleMean": 24.63,
+     "slidesIntoWall": 1,
+     "endFallMean": 56.67,
+     "endFallMax": 66,
+     "spins": 0,
+     "spinsFromWall": 0,
+     "driftPresses": 6,
+     "driftPressStarts": 1,
+     "slideEndsWithThumbs": 0.7,
+     "driftAlonePresses": 2,
+     "driftAloneLoss": 5.69,
+     "countdownS": 3.02,
+     "promptS": 5.75,
+     "infoS": 9.02,
+     "lineToResultsS": 0.95,
+     "cameraTurnMax": 5.7,
+     "cameraCuts": 0,
+     "cameraCutsInDrive": 0,
+     "cameraCutsAtPutBack": 0,
+     "cameraCutsAtFinish": 0,
+     "cameraCutsInCountdown": 0,
+     "fovStepMax": 3.4
+    }
+   ]
+  }
+ }
+}

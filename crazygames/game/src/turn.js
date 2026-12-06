@@ -2,11 +2,11 @@
    I seem to always be crashing into walls"). Off unless the address asks:
    ?turn=2 is the game with it, for a link to send one player; without
    it the game is the driving baseline to the bit (game/test/baseline/
-   handling.js, game/test/turn2/off.js). Off in Node, where there is no
+   handling.js, game/test/turn2/page.js). Off in Node, where there is no
    page to ask; the probes reach the numbers directly (TURN in tune.js,
    turnLayer in physics/profile.js, cruiseThrottle below).
 
-   Measured (game/test/turn2/why.js): since a turn bleeds no speed and a
+   Measured (game/test/turn2/walls.js): since a turn bleeds no speed and a
    thumb on the slider holds the throttle, a newcomer reaches track 1's
    corners at 33 to 38 m/s, and the tyres turn a 34 to 39 m corner at no
    more than 23 to 25. Nothing he does on the way in sheds enough: the

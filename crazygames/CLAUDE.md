@@ -2037,3 +2037,65 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   until it is merged, or the author changes the Worker's branch builds
   in Cloudflare (non-production branches to upload a version with a
   preview address, or not to build at all).
+- 6 December 2026, evening, **`?turn=2`, a switch, off unless the
+  address asks** (`src/turn.js`, `TURN` in `tune.js`), on the branch
+  `crazygames-turn` for the author to send one play tester a link:
+  "Turning is pretty bad, I seem to always be crashing into walls".
+  Without the switch the game is the baseline to the bit
+  (`baseline/handling.js` unchanged and passing, `park/same.js`,
+  `turn2/page.js`). **The cause, measured** (`game/test/turn2/walls.js`,
+  in Node, 20 scripted strangers on the slider, track 1): since a turn
+  bleeds no speed and a thumb on the slider holds the whole throttle,
+  they reach the three corners at 37, 36 and 33.5 m/s (fastest 46), and
+  the tyres turn those corners (39, 68 and 34 m) at 25, 33 and 23 m/s: a
+  held steer on grip is a 64 m circle at 32 m/s and 101 m at 40. 605 of
+  their 645 walls are in the corners. BRAKE does not save them: with the
+  slider over it starts a slide and sheds nothing, straight it needs 33
+  to 42 m and the straights are 36 to 80 m; strangers who press it for
+  0.6 to 1.2 s before every corner meet 16.7 walls a lap against 12.5.
+  The steering itself is not short of lock or late: past half way the
+  slider already asks for all the tyres give. **The switch, two things,
+  neither of which ever slows the car:** (1) the cruise: the throttle
+  the car holds by itself (the slider alone on touch, no W or Up on a
+  keyboard on Easy) is full to 30 m/s and eases to nothing by 33
+  (`TURN.CRUISE`), so the car settles at 32.7 m/s (117 km/h); in a slide
+  and through its boost it is full; GO held (W or Up on keys, which did
+  nothing before) is the whole throttle as always. (2) The held turn's
+  grip: at speed a held steer on grip asks for a circle no wider than
+  34 m and both axles get the grip for it, up to twice their own
+  (`TURN_RADIUS`, `TURN_GRIP_MAX`, in `physics/vehicle.js`; 34 m up to
+  33 m/s, 50 m at 40), never in a slide. On every car on round 2's
+  handling and the park's loan, never Pro or rivals. Ghost revisions a
+  thousand on with the switch (`carRev`: the starter 1005, paid cars
+  1105), so neither side races the other's ghosts (they share a slot: a
+  better run on one side replaces the other's ghost). **Measured, off
+  against on.** In the page, 20 strangers' first run of track 1
+  (`newplay/pads.js --nogo`, the slider alone): walls a lap 7.67 (worst
+  16.33) to 3.67 (worst 9), a star in 12 to 20 of 20, score 425 to 711,
+  hard hits a lap 3.67 to 1.33; holding GO as well (`pads.js` as it
+  was): 8.67 (worst 22.67) to 7 (worst 9.67), a star in 10 to 19 of 20;
+  no put backs on either. Keys on Easy, 10 strangers (`turn2/page.js`):
+  8.33 (worst 14) to 4.33 (worst 8), a star in 8 to 9. In Node, the
+  slider alone, three laps: the starter 9.5 (worst 21.67) to 1.33
+  (worst 5.33), the paid cars 7.3 to 8 down to 2.3 to 4.3 (worst 14.33,
+  the drift build fully upgraded), a lap 19.9 to 18.1 s; holding GO 12.5
+  to 7.83. The park, six strangers, two minutes (`park2/room.js
+  --query turn=2`): the outer wall met 80 times to 8 holding GO, 31 to 3
+  on the slider alone; every wall 119 to 65 and 71 to 41. A slide held
+  on BRAKE lasts as long to 0.01 s in 16 cases; a full turn on GO loses
+  at most 1.46 m/s (bar 1.5; `turn/speed.js --extra`). **What it does
+  not fix, and what got worse:** a player who also holds GO gets only
+  the grip (7 walls a lap, not 2); the remaining walls on the slider
+  alone are slides started at the cruise, which run wide until the
+  drift's own scrub has them at 24 m/s (strangers who slide as often as
+  after the prompt: 4.3 a lap in Node); on the slider alone the car
+  tops out at 117 km/h, so the park's speed trap and gates need GO; the
+  scripted slide player meets 6 walls in three laps against 3. **The
+  conflict with "it should only slow when I hit brake":** the old bar of
+  2 walls a lap was met only by pinning a held turn to 19 to 27 m/s
+  (1 a lap in Node); a gentle scrub of 4 to 14 m/s^2 buys little (7 to
+  11 a lap), and the grip alone needs four times the tyres' own and
+  corners entered at 55 m/s to reach 2. Probes: `turn2/walls.js`
+  (Node), `turn2/page.js` (the page, both sides), `turn2/sim.js`
+  (shared); `newplay/pads.js` and `park2/room.js` take `--nogo` and
+  `--query`. Not pushed: the reviewer merges.

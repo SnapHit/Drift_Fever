@@ -14,7 +14,7 @@
    measure (the total and the worst stranger), and the park is 1.3 times
    as wide and as deep with every place where it stood.
 
-   node game/test/park2/room.js [--runs 6] [--seconds 120]   writes review/park2/room.json */
+   node game/test/park2/room.js [--runs 6] [--seconds 120] [--query extra] [--nogo] [--out file.json]   writes review/park2/room.json */
 import fs from 'node:fs';
 import path from 'node:path';
 import * as R from '../feel/lib.js';
@@ -23,7 +23,8 @@ import { PARK2, stuntPark } from '../../src/park/layout.js';
 
 const args = process.argv.slice(2), arg = (k, d) => args.includes(k) ? args[args.indexOf(k) + 1] : d;
 const RUNS = +arg('--runs', 6), SECONDS = +arg('--seconds', 120);
-const Q = 'start=park&map=1&pads=2&park=2&first=2&cars=2&clean=2&controls=easy';
+const EXTRA = arg('--query', ''), NOGO = args.includes('--nogo');   // --query turn=2: the park with a switch; --nogo: the strangers never touch GO, the slider alone drives (game/test/turn2/)
+const Q = 'start=park&map=1&pads=2&park=2&first=2&cars=2&clean=2&controls=easy' + (EXTRA ? '&' + EXTRA : '');
 const OLD = { minX: -150, maxX: 275, minZ: -190, maxZ: 100 };
 const OUT = path.join(R.root, 'review', 'park2');
 let fails = 0;
@@ -53,6 +54,7 @@ const RUN = `(async function (seed, seconds, old) {
   if (window.__clock === undefined) window.__clock = 1000;
   for (let f = 0; f < Math.round(seconds * 60); f++) {
     const c = th.frame(world, { prompt: null });
+    if (${NOGO}) c.go = 0;
     if (c.touch) { I.slide(c.steer); onSlider = true; } else if (onSlider !== false) { I.slide(null); onSlider = false; }
     for (const k of ['go', 'hb']) { const want = c[k] ? 1 : 0; if (want !== held[k]) { held[k] = want; I.press(k, !!want); } }
     window.__clock += 1000 / 60; F.frame(window.__clock);
@@ -86,6 +88,6 @@ try {
   say(a.edge <= k.edge && a.worstEdge <= k.worstEdge, 'the outer wall is met no more often: ' + a.edge + ' against ' + k.edge + ' in all, worst stranger ' + a.worstEdge + ' against ' + k.worstEdge);
 } finally { await env.close(); }
 fs.mkdirSync(OUT, { recursive: true });
-fs.writeFileSync(path.join(OUT, 'room.json'), JSON.stringify(report, null, 1));
+fs.writeFileSync(arg('--out', path.join(OUT, 'room.json')), JSON.stringify(report, null, 1));
 console.log(fails ? fails + ' FAILED' : 'all passed');
 process.exit(fails ? 1 : 0);
