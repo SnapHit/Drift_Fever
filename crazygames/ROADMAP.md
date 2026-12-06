@@ -123,6 +123,10 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **The driving is locked as the baseline** since 6 December, by his
+  word after playing it: "plays brilliantly and feels like balanced
+  drifting now". Any later change to it is measured against it and
+  needs his word (`CLAUDE.md`, `test/baseline/handling.js`).
 - **Steering drives** since 6 December, from the first outside
   player's feedback: on touch a thumb on the slider holds the throttle,
   so the other thumb only brakes; AUTO GO on the title turns it off.

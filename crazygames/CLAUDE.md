@@ -30,6 +30,45 @@ friend of the author's found "clunky" on track 1), merged on 23
 November and the default since that afternoon (`?first=1` for the game
 before it).
 
+## The driving baseline, 6 December 2026: do not change it by accident
+
+By the author's word after he played it on his phone: "the drifting
+problem is solved - it plays brilliantly and feels like balanced
+drifting now. So let's lock that in as the new baseline for the driving
+engine and dynamics." **The driving at commit 9109cb5 is the
+baseline**, and every later change to how a car drives is measured
+against it and needs his word. What it is:
+
+- Round 2's handling (`FIRST`, revision 5) on every career car, starter
+  and paid (`CARS2`, revision 105, with each paid car's `CARS2.CAR`:
+  the held turn's clock, the pressed kick, `DRIFT_CARVE` 0.9, a kind
+  wall starting no drift for 0.4 s), at the career's pace
+  (`FIRST.PACE`: ACCEL x1.22, TOP_SPEED x1.33, DRAG x0.77); the park's
+  loan, the drift build fully upgraded on the same handling at the
+  same scaling.
+- **A turn bleeds no speed**: `HOLD_SCRUB` 0, `TURN_LIFT` 0.7, so only
+  BRAKE slows the car.
+- **The kick only while BRAKE is held** (`KICK_PRESSED` 1), and on
+  touch **BRAKE held with steering drives in a slide** (`BRAKE_DRIVES`
+  1), so a slide holds for seconds; BRAKE alone brakes and reverses a
+  stopped car (`BRAKE_REVERSE` 0.25 s).
+- On touch, the slider and pedals (`NEWPLAY.PADS`, revision 6; the
+  slider `PADS` in `input/pads.js`: dead middle 0.06, curve 1.6) with
+  **steering drives**: a thumb on the slider holds the throttle
+  (`AUTO_GO`, on by default, AUTO GO on the title turns it off).
+- Keys and gamepads on Easy, as they were.
+
+**`game/test/baseline/handling.js` is the lock**: it builds every car
+as a player drives it (touch and keys, seven cars and upgrade states,
+the loan), writes out every handling number and a fixed drive's path,
+and compares them with `test/baseline/baseline.json`. It fails on any
+difference, name by name (known answer: `--try` with this morning's
+`TURN_LIFT` 0.85 is caught). Run it after any change near the physics,
+the tunes or the input. A deliberate change, once he has played it,
+rewrites the snapshot with `--write` in the same commit, with a Status
+entry saying why. The physics' own code (`physics/vehicle.js`,
+`world.js`) changing the fixed drive is caught too.
+
 ## New direction, 29 October 2026: read DESIGN.md first
 
 The author played the stage 2 greybox and decided the live game's design
@@ -1870,3 +1909,8 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `start/boot.js`, `newplay/reverse.js`, `clean/return.js`,
   `clean/firstminute.js`, `journey/tenminutes.js`, `first15/page.js`,
   `park2/exit.js`.
+- 6 December 2026, **the driving is the baseline**, by the author's word
+  after he played steering drives ("it plays brilliantly and feels like
+  balanced drifting now"): the section near the top of this file, and
+  its lock, `game/test/baseline/handling.js` with `baseline.json` (16
+  cars and inputs, 105 numbers each and a fixed drive).
