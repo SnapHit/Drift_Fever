@@ -2157,3 +2157,6 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   never shows the help). Not measured: a real iPhone, its notch's
   safe area on its side, and the title at 290 px tall, which scrolls to
   reach its lower buttons as it did before.
+- 7 December 2026, 09:50, **every player's progress wiped a fourth time**
+  (`RESET.GEN` '2026-12-07a'), by the author's word, so the iPhone play
+  tester meets the iPhone build from a first visit.
