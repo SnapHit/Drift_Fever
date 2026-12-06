@@ -48,8 +48,10 @@ game-covers). Their portal is https://developer.crazygames.com/.
 **Controls**
 
 > Desktop
-> - A / D or Left / Right arrow: steer. The car drives itself
-> - Space, Shift, S or Down: drift while you steer; on its own it brakes
+> - W or Up arrow: drive
+> - A / D or Left / Right arrow: steer
+> - Space, Shift, S or Down: drift while you steer; on its own it
+>   brakes, and held when stopped it reverses
 > - R: restart the run
 > - L or Tab: the challenge list in the stunt park
 > - A gamepad works too: stick or d-pad to steer, A, B, X or a trigger

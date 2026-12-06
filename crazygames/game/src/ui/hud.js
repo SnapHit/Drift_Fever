@@ -205,7 +205,7 @@ export function createHud(root) {
         const g = pk.goal, key = g.n + '|' + g.text + '|' + (g.done ? 'd' : '') + '|' + (g.dist === null ? '' : Math.round(g.dist / 5) * 5);
         if (!pk.shown || pk.idleOn !== 'goal') { pk.shown = true; pk.idleOn = 'goal'; parkBox.hidden = false; }
         if (key !== pk.goalKey) { pk.goalKey = key; pk.text = ''; pk.won = ''; pk.pips = '';
-          parkT.textContent = g.done ? 'DONE' + (g.coins ? '  +' + g.coins : '') : g.n + '/' + g.of + '  ' + g.text;
+          parkT.textContent = g.done ? 'DONE' + (g.coins ? '  +' + g.coins : '') : 'GOAL ' + g.n + ' OF ' + g.of + ' \u00b7 ' + g.text;
           parkW.textContent = g.done || g.dist === null ? '' : Math.round(g.dist) + ' m';
           parkBox.className = 'goal' + (g.done ? ' done' : ''); }
         const ang = g.done || g.angle === null ? null : Math.round(g.angle * 180 / Math.PI / 3) * 3;

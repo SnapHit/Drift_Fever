@@ -3,7 +3,7 @@
    data-action and an optional data-arg, and one click handler hands them
    to the host. Big targets for thumbs: everything is reachable in
    390x844 portrait and in landscape. No images, no fonts, system text. */
-import { PADS_ON } from '../newplay.js';
+import { PADS_ON, KEYS_PEDALS } from '../newplay.js';
 import { ROSTER, PAINTS, carById, upgradeLevels, UPGRADE_STATS, UPGRADE_NAMES } from '../garage/roster.js';
 import { CAREER, CHAPTERS, careerUnlocked, careerStars, chapterStars, chapterOpen, chapterNeeds, againLine } from '../loop/modes.js';
 import { missionTally } from '../loop/missions.js';
@@ -82,7 +82,7 @@ export function createScreens(root, onAction) {
         ${info.autoGo ? `<button type="button" class="fsbtn" data-action="autogo"><span>&#9650;</span><span>AUTO GO ${info.autoGo === 'on' ? 'ON' : 'OFF'}</span></button>` : ''}
         ${info.controls && info.controls.source !== 'touch' ? `<button type="button" class="fsbtn" data-action="controls"><span>CONTROLS ${info.controls.pro ? 'PRO' : 'EASY'}</span></button>` : ''}
       </div>
-      <p class="hint">${hintLine(info.controls)}</p>${buildLine()}`);
+      <p class="hint">${hintLine(info.controls || (KEYS_PEDALS && info.hintSource === 'keys' ? { pro: false, source: 'keys' } : null))}</p>${buildLine()}`);
   }
   /* THE TITLE'S HINT (briefs/PRO-CONTROLS.md): what the player's own
      input does. Without Pro on the address, and on touch, it is the line
@@ -95,6 +95,7 @@ export function createScreens(root, onAction) {
     if (c.pro) return pad
       ? 'RT drives, LT brakes and then reverses, the stick steers and A is the handbrake. Throw the tail out, then hold the slide with the throttle and countersteer.'
       : L('W') + ' or Up drives, ' + L('S') + ' or Down brakes and then reverses, ' + L('A') + ' ' + L('D') + ' or the arrows steer and SPACE is the handbrake. Throw the tail out, then hold the slide with the throttle and countersteer.';
+    if (KEYS_PEDALS && !pad) return L('W') + ' or Up drives. The arrows or ' + L('A') + ' ' + L('D') + ' steer. SPACE with steering throws the tail out; on its own it brakes, and held when stopped it reverses.';   // the keyboard as the pedals (newplay.js KEYS_PEDALS)
     return pad
       ? 'The stick steers. A with steering throws the tail out; on its own it brakes. The car drives itself.'
       : 'The arrows or ' + L('A') + ' ' + L('D') + ' steer. SPACE with steering throws the tail out; on its own it brakes. The car drives itself.';

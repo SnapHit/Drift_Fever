@@ -56,7 +56,13 @@ against it and needs his word. What it is:
   slider `PADS` in `input/pads.js`: dead middle 0.06, curve 1.6) with
   **steering drives**: a thumb on the slider holds the throttle
   (`AUTO_GO`, on by default, AUTO GO on the title turns it off).
-- Keys and gamepads on Easy, as they were.
+- Keys on the pedals' profile since the evening of 6 December 2026, by
+  his word ("make the desktop experience consistent with the mobile
+  experience"): W or Up is GO, SPACE, Shift, S or Down is BRAKE, and the
+  steering keys never drive (`src/newplay.js` `KEYS_PEDALS`; `?keys=1`
+  the keyboard before it, driving itself). Gamepads on Easy, as they
+  were. The snapshot was rewritten for it (16 numbers: `BRAKE_DRIVES`
+  and `BRAKE_REVERSE` on every keys entry).
 
 **`game/test/baseline/handling.js` is the lock**: it builds every car
 as a player drives it (touch and keys, seven cars and upgrade states,
@@ -2099,3 +2105,29 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   (Node), `turn2/page.js` (the page, both sides), `turn2/sim.js`
   (shared); `newplay/pads.js` and `park2/room.js` take `--nogo` and
   `--query`. Not pushed: the reviewer merges.
+- 6 December 2026, evening, after the author's own play, two fixes, the
+  default.
+  (1) **The guided goals ask for what they say** ("I had done very
+  little and definitely hadn't completed 4 challenges but I got
+  something like a '4/4 go to career arch to race' message"). Steering
+  alone at speed starts a scoring slide, so the slide goal and the donut
+  goal were done for a player who had not found BRAKE, and "4/4" read as
+  four done. Now both count only a slide with BRAKE held, begun after
+  the goal showed (the donut's for 0.8 s within 30 m), and the readout
+  says GOAL 1 OF 4 · and the goal, wrapping clear of the map (on a phone
+  on its side goal 4's line had run under the map and the list button;
+  `park2/goalfit.js`, four sizes). `game/test/park2/guideintent.js`: scripted strangers
+  who never touch BRAKE reached goal 2 or 3 in 3 of 4 runs before, now
+  none past 1; those who slide with BRAKE all get the slide goal
+  (known answer: a220c22 fails both). `park2/guide.js` drives all four.
+  (2) **The keyboard is GO and BRAKE**, as on the phone (the baseline
+  section above): W or Up drives, the car rolls when it is let go, SPACE
+  brakes, slides with steering and reverses a stopped car. A new
+  keyboard player is prompted "Hold W to drive" (it waits until then),
+  and the title's hint names the keys (it had shown the phone's words on
+  a desktop). `game/test/newplay/keys.js` (known answer: `?keys=1`, a
+  steer press and the car drives off by itself). **The probes' harness
+  asks for `keys=1`** unless a probe names it. Not changed: gamepads
+  (still Easy, the car driving itself), and `?turn=2`'s cruise, which a
+  keyboard no longer reaches (it holds the throttle only when the car
+  does).

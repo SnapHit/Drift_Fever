@@ -809,9 +809,16 @@ export const LOOP = {
       STEPS: [
         { id: 'gate',  text: 'DRIVE THROUGH THE GATE',             target: 'gate-a' },
         { id: 'slide', text: 'SLIDE: HOLD {brake} AND STEER',      target: null, seconds: 1.2 },
-        { id: 'donut', text: 'SLIDE PAST THE DONUT PILLAR',        target: 'donut', near: 30 },
+        { id: 'donut', text: 'SLIDE PAST THE DONUT PILLAR',        target: 'donut', near: 30, seconds: 0.8 },
         { id: 'arch',  text: 'NOW RACE: DRIVE THROUGH THE CAREER ARCH', target: 'exit' },
       ],
+      /* 6 December 2026, evening, after the author's play ("I had done
+         very little ... but I got something like a '4/4 go to career
+         arch' message"): the slide and donut goals count only a slide
+         with BRAKE held, begun after the goal showed (the donut's for
+         SECONDS within NEAR), since steering alone at speed starts a
+         scoring slide (game/test/park2/guideintent.js); and the readout
+         says GOAL 1 OF 4, as "1/4" read as one done. */
       COINS:   50,          // each goal done, but the last (which starts the career)
       DONE_SHOWN: 1.6,      // s the readout says DONE before the next goal
       BEAM:    { width: 3.2, height: 34, colour: 0xffd34d, gain: 1.6, pulse: 1.4 },   // the beam on the target: m across and tall, its colour, light over 1 (added, so it shows by day), pulses a second

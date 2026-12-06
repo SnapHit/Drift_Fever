@@ -57,7 +57,7 @@ import { lookOf, owns, isItem, KINDS, ITEMS, priceOf } from './garage/cosmetics.
 import { FIRST_ON } from './first.js';
 import { CARS2_ON } from './cars2.js';
 import { TURN_ON, cruiseThrottle } from './turn.js';
-import { START_PARK, MAP_ON, PADS_ON, CLEAN } from './newplay.js';
+import { START_PARK, MAP_ON, PADS_ON, CLEAN, KEYS_PEDALS } from './newplay.js';
 import { createMap } from './ui/map.js';
 import { FX_ON } from './fx.js';
 import { createDirector } from './camera/director.js';
@@ -410,6 +410,7 @@ function titleInfo() {
   return { dailyDate: d.date, dailyName: d.date, dailyKind: d.kind === 'circuit' ? LOOP.LAPS + ' laps' : 'sprint', standIn: TRACK_STAND_IN, fresh: Object.keys(save.state.career).length === 0, missions: missionTally(save.state, CAREER.length), missionsOf: CAREER.length * 3, labCodes: Object.keys(save.state.lab.codes).length, storage: save.status.available, backPay: save.status.backPay || 0, sound: sound.available ? (sound.muted ? 'off' : 'on') : null, music: sound.music ? 'on' : 'off',
     /* the controls (briefs/PRO-CONTROLS.md): only when Pro is on the address; pro is what a keyboard or a gamepad drives with now */
     controls: controls.available ? { pro: controls.proFor(inputSource()), source: inputSource() } : null,
+    hintSource: inputSource(),   // the title's hint names the input in use (since 6 December 2026, evening: a desktop had read the phone's slider and GO)
     autoGo: input.touch.pads && inputSource() === 'touch' ? (input.touch.autoGo ? 'on' : 'off') : null,   // the slider drives (input/pads.js AUTO_GO): its toggle, on touch only
     /* play first (briefs/NEW-PLAYER.md): the park's loan has ended this visit and the career is not begun */
     loanOver: app.loanDone && Object.keys(save.state.career).length === 0 };
@@ -626,7 +627,7 @@ function careerNews(index, wasOpen, nextChapterWasOpen) {
    made, which reads it. */
 function chooseProfile(opts) {
   app.profile = opts && opts.bench ? EASY : controls.profileFor(inputSource());
-  if (PADS_ON && app.profile === EASY && !(opts && opts.bench) && inputSource() === 'touch') app.profile = PADS;   // the slider and the pedals (briefs/NEW-PLAYER.md, ?pads=2): a touch run on their own profile
+  if (PADS_ON && app.profile === EASY && !(opts && opts.bench) && (inputSource() === 'touch' || (KEYS_PEDALS && inputSource() === 'keys'))) app.profile = PADS;   // the slider and the pedals (briefs/NEW-PLAYER.md, ?pads=2): a touch run on their own profile; since 6 December 2026, evening, a keyboard run too, W as GO (newplay.js KEYS_PEDALS)
   input.setMode(app.profile.controls);
 }
 
@@ -890,7 +891,7 @@ function startFree(opts) {
   input.setStarted(false);
   screens.hide(); hud.setVisible(true); hud.setRun('', ''); hud.setToBeat(''); input.touch.setVisible(true);
   hud.setBattle(null);   // a race's points pill must not follow the player into the park (it did until 15 November 2026)
-  app.guidePrev = null; app.guideSlide = 0; app.guideDoneT = 0; app.guideOn = false; hud.parkGoal(null);   // the guided goals (LOOP.PARK.GUIDE, parkGuide) start afresh with each visit, from the save's next one
+  app.guidePrev = null; app.guideSlide = 0; app.guideArmed = false; app.guideDoneT = 0; app.guideOn = false; hud.parkGoal(null);   // the guided goals (LOOP.PARK.GUIDE, parkGuide) start afresh with each visit, from the save's next one
   hud.setPark(true, parkTallyText(), PARK_TWO && CLEAN && !Object.keys(save.state.career).length && (save.state.park.guide || 0) >= LOOP.PARK.GUIDE.STEPS.length ? LOOP.PARK.PURPOSE : null);   // what the park is for, while no challenge is live, until the career has a run (LOOP.PARK.PURPOSE)
   if (scene.park()) scene.park().setWon(save.state.park.won);
   resetRun();
@@ -966,7 +967,8 @@ function parkGuide(dt) {
   if (app.guideDoneT > 0) { app.guideDoneT -= dt; hud.parkGoal({ done: true, coins: GD.COINS }); if (pk) pk.setGuide(null); return; }
   const n = save.state.park.guide || 0, step = GD.STEPS[n], c = app.world.car;
   const tg = step.target === 'gate-a' ? P.gates.find(q => q.id === 'a') : step.target === 'donut' ? P.donut : step.target === 'exit' ? P.exit : null;
-  const sliding = scoring.state.drifting && scoring.state.gap === 0;
+  const sliding = scoring.state.drifting && scoring.state.gap === 0 && !!input.record.handbrake;   // a slide the player made: BRAKE held (since 6 December 2026, evening: a steered slide without it did the goals for a player who had not found BRAKE)
+  if (!sliding) app.guideArmed = true;   // a goal counts only a slide begun after it showed, never one carried over from the goal before
   let ok = false, dist = null, angle = null;
   if (tg) {
     const dx = tg.x - c.x, dz = tg.z - c.z, fx = -Math.sin(c.yaw), fz = -Math.cos(c.yaw), rx = Math.cos(c.yaw), rz = -Math.sin(c.yaw);
@@ -976,10 +978,10 @@ function parkGuide(dt) {
     const u = tg.along === 'z' ? c.z - tg.z : c.x - tg.x, v = tg.along === 'z' ? c.x - tg.x : c.z - tg.z, p = app.guidePrev;
     if (p && (p.u > 0) !== (u > 0)) { const t = p.u / (p.u - u), vc = p.v + (v - p.v) * (isFinite(t) ? t : 1); if (Math.abs(vc) < tg.gap / 2 + 0.5) ok = true; }
     app.guidePrev = { u, v };
-  } else if (step.id === 'slide') { app.guideSlide = sliding ? app.guideSlide + dt : 0; ok = app.guideSlide >= step.seconds; }
-  else if (step.id === 'donut') ok = sliding && dist <= step.near;
+  } else if (step.id === 'slide') { app.guideSlide = sliding && app.guideArmed ? app.guideSlide + dt : 0; ok = app.guideSlide >= step.seconds; }
+  else if (step.id === 'donut') { app.guideSlide = sliding && app.guideArmed && dist <= step.near ? app.guideSlide + dt : 0; ok = app.guideSlide >= step.seconds; }
   if (ok) {
-    save.setGuide(n + 1); save.addCoins(GD.COINS); app.guideDoneT = GD.DONE_SHOWN; app.guidePrev = null; app.guideSlide = 0;
+    save.setGuide(n + 1); save.addCoins(GD.COINS); app.guideDoneT = GD.DONE_SHOWN; app.guidePrev = null; app.guideSlide = 0; app.guideArmed = false;
     sound.ui('coin', 0, 0); if (FX_ON) scene.fireworks(1);
     hud.parkGoal({ done: true, coins: GD.COINS }); if (pk) pk.setGuide(null);
     return;

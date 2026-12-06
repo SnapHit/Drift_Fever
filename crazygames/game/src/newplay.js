@@ -39,3 +39,14 @@ export const PADS_ON = !!query && query.get('pads') !== '1';
      run finished, nothing bought) still lands driving in the park, as a
      first visit does (loop/save.js parkOnly). */
 export const CLEAN = !!query && query.get('clean') !== '1';
+/* THE KEYBOARD AS THE PEDALS (6 December 2026, evening), by the author's
+   word after he played on a desktop: "the car still goes by itself, i.e.
+   it doesn't have any go or brake functions - we need to make the
+   desktop experience consistent with the mobile experience". On a
+   keyboard, W or Up is GO (the car rolls when it is let go) and SPACE,
+   Shift, S or Down is BRAKE, on the pedals' own profile (NEWPLAY.PADS:
+   BRAKE with steering holds a slide, BRAKE alone brakes and, held at a
+   standstill, reverses). The steering keys never drive, as the slider
+   does with AUTO GO: a keyboard has a finger free for W. Gamepads are as
+   they were. ?keys=1 is the keyboard before it, the car driving itself. */
+export const KEYS_PEDALS = !!query && query.get('keys') !== '1';

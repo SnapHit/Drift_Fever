@@ -42,13 +42,14 @@
 import { TUNE } from '../tune.js';
 import { STEP } from '../physics/vehicle.js';
 import { createTouch } from './touch.js';
+import { KEYS_PEDALS } from '../newplay.js';
 
 export function createInput(root) {
   const keys = new Set();
   const record = { steer: 0, throttle: 0, brake: 0, handbrake: 0, restart: false, action: false, source: 'keys', auto: false };   // auto: the throttle is held by the car itself, not by a pedal or a key (read only with ?turn=2, main.js)
   let restartEdge = false, actionEdge = false, hbWas = 0;
   let lastKey = 0, lastPad = 0, lastTouch = 0, now = 0;
-  let mode = 'easy';
+  let mode = 'easy', keyPedals = false;   // keyPedals: the keys are GO and BRAKE on the pedals' profile (newplay.js KEYS_PEDALS)
   const touch = createTouch(root, () => { lastTouch = now; }, () => { restartEdge = true; lastTouch = now; });
 
   /* Letters are read by where the key sits (e.code), not by what it
@@ -148,9 +149,10 @@ export function createInput(root) {
       record.brake = 0;
       record.throttle = started && TUNE.CONTROLS.AUTO_THROTTLE ? 1 : 0;
       if (record.source === 'touch' && touch.pads) record.throttle = tv.go ? 1 : 0;   // the pedals (briefs/NEW-PLAYER.md, ?pads=2): GO holds the throttle, let go the car rolls
+      if (record.source === 'keys' && keyPedals) record.throttle = keys.has('go') ? 1 : 0;   // the keyboard as the pedals (newplay.js KEYS_PEDALS): W or Up is GO
     }
     /* the car drives itself: on the pedals the slider alone holds the throttle (steering drives), on a keyboard on Easy no go key is held */
-    record.auto = !proHands && record.throttle > 0 && (record.source === 'touch' ? !!(touch.pads && tv.auto) : record.source === 'keys' && !keys.has('go'));
+    record.auto = !proHands && record.throttle > 0 && (record.source === 'touch' ? !!(touch.pads && tv.auto) : record.source === 'keys' && !keyPedals && !keys.has('go'));
     record.restart = restartEdge;
     if (record.handbrake && !hbWas) actionEdge = true;
     hbWas = record.handbrake;
@@ -187,7 +189,7 @@ export function createInput(root) {
     resetRamp() { rampState.t = 0; rampState.b = 0; },
     /* on Pro with the keys driving, the host ramps each step */
     get ramping() { return mode === 'pro' && record.source === 'keys'; },
-    setMode(m) { mode = m === 'pro' ? 'pro' : 'easy'; }, get mode() { return mode; },
+    setMode(m) { mode = m === 'pro' ? 'pro' : 'easy'; keyPedals = KEYS_PEDALS && m === 'pads'; }, get mode() { return mode; }, get keyPedals() { return keyPedals; },
     proBindings: pro,   // for the probes: the known answer unbinds the throttle key here
     setStarted(v) { started = !!v; }, get started() { return started; }, get keyUsed() { return lastKey > 0; } };
 }

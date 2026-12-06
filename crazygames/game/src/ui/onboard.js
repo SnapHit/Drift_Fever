@@ -37,6 +37,8 @@ const TEXT = {
 };
 /* THE SLIDER AND THE PEDALS (briefs/NEW-PLAYER.md, ?pads=2): GO first, then Easy's three in their words; the arrow points at the pedal or the slider */
 const PADS_TEXT = { go: 'Hold GO to drive', steer: 'Slide your thumb to steer', drift: 'Hold BRAKE while steering to slide', brake: 'BRAKE on its own slows you, and reverses when stopped' };
+const PADS_KEYS = { go: '<span class="keys"><kbd data-code="KeyW">W</kbd><i>or</i><kbd>&#9650;</kbd></span>', brake: '<span class="keys"><kbd class="wide">SPACE</kbd></span>' };
+const PADS_KEYS_TEXT = { go: 'Hold {W} to drive', brake: 'SPACE on its own brakes, and reverses when stopped' };
 const PADS_AT = { go: ['at-right', 'go'], steer: ['at-left', ''], drift: ['at-right', 'hb'], brake: ['at-right', 'hb'] };
 /* Pro's five, in order; steer is Easy's */
 const PRO_STEPS = ['drive', 'steer', 'drift', 'hold', 'brake'];
@@ -108,7 +110,11 @@ export function createOnboarding(root, onSkip) {
   function show(step) {
     st.step = step; st.stepT = 0; st.steerT = 0; st.hbT = 0; st.shown.push(step);
     const touch = st.source === 'touch', pad = st.source === 'pad';
-    if (st.mode === 'pads' && (touch || step === 'go')) {
+    if (st.mode === 'pads' && !touch && (step === 'go' || step === 'brake')) {   // the keyboard as the pedals (newplay.js KEYS_PEDALS): W drives, SPACE brakes and reverses
+      const text = step === 'go' ? (pad ? 'Drive' : lettered(PADS_KEYS_TEXT.go)) : PADS_KEYS_TEXT.brake;
+      setPrompt('<b>' + text + '</b>' + (pad ? '' : byLayout(PADS_KEYS[step])), 'centre'); return;
+    }
+    if (st.mode === 'pads' && touch) {
       const auto = step === 'go' && autoGoStored(), at = PADS_AT[auto ? 'steer' : step];   // with STEERING DRIVES on (input/pads.js), the slider is the way to go
       setPrompt('<b>' + (auto ? 'Thumb on the slider to drive' : PADS_TEXT[step]) + '</b><span class="arrow ' + at[1] + '">&#9660;</span>', at[0]); return;
     }

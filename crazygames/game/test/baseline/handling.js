@@ -38,10 +38,10 @@ const CARS = {};
 for (const [id, up, tag] of [['starter', null, ''], ['hatch', null, ''], ['tourer', null, ''], ['fastback', null, ''], ['driftbuild', null, ''], ['driftbuild', FULL, ' full'], ['tourer', FULL, ' full']]) {
   const base = id === 'starter' ? () => pace(layer(carTune('starter', up), FIRST)) : () => paid(id, up);
   CARS[id + tag + ' touch'] = () => tried(pads(base()));
-  CARS[id + tag + ' keys'] = () => tried(base());
+  CARS[id + tag + ' keys'] = () => tried(pads(base()));   // since 6 December 2026, evening, the keyboard drives on the pedals' profile, W as GO (src/newplay.js KEYS_PEDALS)
 }
 CARS['park loan touch'] = () => tried(loanTune(pads(layer(carTune(NEWPLAY.LOAN.car, NEWPLAY.LOAN.up), FIRST)), NEWPLAY.LOAN, true));
-CARS['park loan keys'] = () => tried(loanTune(layer(carTune(NEWPLAY.LOAN.car, NEWPLAY.LOAN.up), FIRST), NEWPLAY.LOAN, true));
+CARS['park loan keys'] = () => tried(loanTune(pads(layer(carTune(NEWPLAY.LOAN.car, NEWPLAY.LOAN.up), FIRST)), NEWPLAY.LOAN, true));
 
 const flat = (o, pre, out) => { for (const k in (o || {})) { const v = o[k];   // for...in: a layered tune inherits what it does not set (physics/profile.js)
   if (v && typeof v === 'object' && !Array.isArray(v)) flat(v, pre + k + '.', out); else if (typeof v !== 'function') out[pre + k] = Array.isArray(v) ? JSON.stringify(v) : v; } return out; };

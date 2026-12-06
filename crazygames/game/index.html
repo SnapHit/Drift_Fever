@@ -134,6 +134,8 @@
   #park.goal #parkP { display: none; }
   #park.goal #parkA { display: inline-block; }
   #park.goal.done { border-color: #5dff9a; } #park.goal.done #parkT { color: #5dff9a; }
+  #park.goal { white-space: normal; max-width: calc(100vw - 540px); box-sizing: border-box; } #park.goal #parkT { min-width: 0; } #park.goal #parkA, #park.goal #parkW { flex-shrink: 0; white-space: nowrap; }   /* a goal's longest line wraps clear of the map, centred on a desktop (the map's 140 px and 122 px from the edge, each side) */
+  @media (orientation: landscape) and (max-height: 500px) { #park.goal { max-width: calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 280px); } }   /* a phone on its side: from the left edge to short of the map (96 px, 164 px from the right in the park) */
   #park.won { border-color: #ffd34d; }
   #park.won.bronze { border-color: #e0915a; } #park.won.bronze em { color: #f0a36c; }
   #park.won.silver { border-color: #d5dbea; } #park.won.silver em { color: #e6ebf7; }
