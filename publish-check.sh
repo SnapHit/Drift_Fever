@@ -82,6 +82,11 @@ if [ "$LOCAL3" = "$LIVE3" ]; then
 else
   bad "THE 3D GAME IS NOT THIS BUILD. live $LIVE3, repo $LOCAL3"
 fi
+# the build label (crazygames/game/src/build.js, written at build): the live game names this repo's commit
+HEAD7=$(git -C "$HERE" rev-parse --short=7 HEAD 2>/dev/null || echo unknown)
+LIVEB=$(curl -sS --compressed "$BASE/src/build.js" | grep -o '"id":"[0-9a-f]*"' | cut -d'"' -f4)
+printf '  repo commit %s\n  live build label %s\n' "$HEAD7" "$LIVEB"
+if [ "$LIVEB" = "$HEAD7" ]; then ok "the live build label names this commit"; else bad "THE LIVE BUILD LABEL IS $LIVEB, not this commit $HEAD7"; fi
 # the front page is the 3D game and may be indexed (the preview's noindex line is replaced at build)
 FRONT=$(curl -sS --compressed "$BASE/")
 case "$FRONT" in *'src="src/main.js"'*) ok "the front page is the 3D game" ;; *) bad "the front page is not the 3D game" ;; esac

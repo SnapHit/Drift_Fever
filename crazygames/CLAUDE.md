@@ -1983,3 +1983,12 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   process of getting playtest feedback at the same time as iterating it
   so I need to draw a line in the sand". Every play tester's next load
   of the build at 75ef56d or later starts as a first visit.
+- 6 December 2026, **the build label**, by the author's word, for play
+  testers: the title and the park's list end with a small "BUILD
+  <commit> · <day month hh:mm>" (Sydney time of the commit), so feedback
+  names the build it is about. `game/src/build.js` says `dev` in the
+  repository; `tools/build-site.js` writes the deployed commit into
+  `dist/src/build.js` (the builder's own commit variable if it gives
+  one, else git, else `local`), and the root `publish-check.sh` now
+  checks the live label names the commit it is checking. `ready/sizes.js`
+  (nothing scrolls at the ten sizes) and `start/boot.js` rerun.

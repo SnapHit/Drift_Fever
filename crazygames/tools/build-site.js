@@ -57,6 +57,21 @@ function copyGame(rel) {
   if (!rel.startsWith('later/')) gameInitial += fs.statSync(src).size;
 }
 if (fs.existsSync(gameDir)) copyGame('');
+
+/* The build label (game/src/build.js): the commit being deployed and its
+   time in Sydney, so a play tester can say which build he played. The
+   deploy's own commit where the builder names it, else git, else 'local'. */
+{
+  const { execSync } = await import('node:child_process');
+  const sh = c => { try { return execSync(c, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (e) { return ''; } };
+  const full = process.env.WORKERS_CI_COMMIT_SHA || process.env.CF_PAGES_COMMIT_SHA || sh('git rev-parse HEAD');
+  const id = full ? full.slice(0, 7) : 'local';
+  const secs = +(sh('git log -1 --format=%ct') || 0), at = secs ? new Date(secs * 1000) : new Date();
+  const when = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(at).replace(',', '');
+  const out = path.join(dist, 'src', 'build.js');
+  if (fs.existsSync(out)) fs.writeFileSync(out, fs.readFileSync(out, 'utf8').replace("export const BUILD = { id: 'dev', when: '' };", 'export const BUILD = ' + JSON.stringify({ id, when }) + ';'));
+  console.log('build label: ' + id + ' ' + when);
+}
 fs.mkdirSync(path.join(dist, 'vendor'), { recursive: true });
 fs.copyFileSync(path.join(root, 'public', 'vendor', 'three.webgpu.min.js'), path.join(dist, 'vendor', 'three.webgpu.min.js'));
 fs.copyFileSync(path.join(root, 'public', 'vendor', 'three.LICENSE'), path.join(dist, 'vendor', 'three.LICENSE'));

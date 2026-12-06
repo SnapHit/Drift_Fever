@@ -13,6 +13,8 @@ import { soundIcon } from '../audio/sound.js';
 import { FIELDS } from '../lab/code.js';
 import { crossoverOffered, format as formatCode } from '../lab/lab.js';
 import { FX_ON } from '../fx.js';
+import { BUILD } from '../build.js';
+const buildLine = () => `<p class="build">BUILD ${esc(BUILD.id)}${BUILD.when ? ' &middot; ' + esc(BUILD.when) : ''}</p>`;   // which build a play tester is on (src/build.js)
 import { HOST } from '../sdk/host.js';
 import { ITEMS, STANDARD, KINDS, lookOf, priceOf, owns } from '../garage/cosmetics.js';
 import { wheelDesign, wheelIcon, standardIcon } from '../cars/wheels.js';
@@ -80,7 +82,7 @@ export function createScreens(root, onAction) {
         ${info.autoGo ? `<button type="button" class="fsbtn" data-action="autogo"><span>&#9650;</span><span>AUTO GO ${info.autoGo === 'on' ? 'ON' : 'OFF'}</span></button>` : ''}
         ${info.controls && info.controls.source !== 'touch' ? `<button type="button" class="fsbtn" data-action="controls"><span>CONTROLS ${info.controls.pro ? 'PRO' : 'EASY'}</span></button>` : ''}
       </div>
-      <p class="hint">${hintLine(info.controls)}</p>`);
+      <p class="hint">${hintLine(info.controls)}</p>${buildLine()}`);
   }
   /* THE TITLE'S HINT (briefs/PRO-CONTROLS.md): what the player's own
      input does. Without Pro on the address, and on touch, it is the line
@@ -185,7 +187,7 @@ export function createScreens(root, onAction) {
       const levels = LEVELS.map((name, i) => `<span class="lv ${name}${i < had ? ' got' : ''}"><i>${i < had ? '&#10003;' : '&#9670;'}</i><b>${unit(c, LOOP.PARK.TARGETS[c.id][i])}</b><small><span class="coin">&#9679;</span> ${i < had ? 'won' : fmt(coinsOf(c.id, i + 1))}</small></span>`).join('');
       return `<button type="button" class="pcard${had >= 3 ? ' gold' : ''}" data-action="park-info" data-arg="${c.id}"><span class="who"><b>${esc(c.name.toUpperCase())}</b><small class="place">${esc(c.place)}</small><small class="what">${esc(c.what)}</small></span><span class="lvs">${levels}</span></button>`;
     }).join('');
-    show('park', `${coins(save)}<header><button type="button" class="back" data-action="${inPark ? 'park-back' : 'title'}">&#9664;</button><h2>STUNT PARK</h2><span class="tally">${T.won}/${T.of} won</span></header><div class="drive"><button type="button" class="big primary" data-action="${inPark ? 'park-back' : 'free'}"><b>${inPark ? 'BACK TO THE PARK' : 'DRIVE'}</b></button></div><p class="rule">No timer. Drive to a place and try it: the game counts as you go. Each level pays once.</p><div class="list">${cards}</div>`);
+    show('park', `${coins(save)}<header><button type="button" class="back" data-action="${inPark ? 'park-back' : 'title'}">&#9664;</button><h2>STUNT PARK</h2><span class="tally">${T.won}/${T.of} won</span></header><div class="drive"><button type="button" class="big primary" data-action="${inPark ? 'park-back' : 'free'}"><b>${inPark ? 'BACK TO THE PARK' : 'DRIVE'}</b></button></div><p class="rule">No timer. Drive to a place and try it: the game counts as you go. Each level pays once.</p><div class="list">${cards}</div>${buildLine()}`);
   }
   function career(save) {
     const chapters = CHAPTERS.map((ch, c) => {
