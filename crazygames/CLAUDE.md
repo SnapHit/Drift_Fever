@@ -2027,3 +2027,13 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
 - 6 December 2026, 17:13, **every player's progress wiped a third time**
   (`RESET.GEN` '2026-12-06c'), by the author's word, so every play tester
   meets the guided goals from a first visit.
+- 6 December 2026, 17:20, **measured: a push to any branch deploys
+  driftfever.com.** An empty commit (f645bbd, the same files as main)
+  pushed to `crazygames-branchprobe` was built by Workers Builds for
+  `drift-fever` and served at driftfever.com within two minutes (its
+  build label read f645bbd), until main was pushed again. So the 30
+  November sighting was real: **never push a branch to GitHub to try
+  something out**; it goes to every player. Work on a branch stays local
+  until it is merged, or the author changes the Worker's branch builds
+  in Cloudflare (non-production branches to upload a version with a
+  preview address, or not to build at all).
