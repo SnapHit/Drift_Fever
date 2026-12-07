@@ -7,12 +7,15 @@
    drive two minutes. Counted per stranger: every wall contact, and those
    on the park's outer wall (the car within 5 m of the edge as it
    touches). The same strangers then drive the park with its edges where
-   they were before (PARK2.BOUNDS put back to 425 by 290 m in the page,
-   the park started again), the known answer.
+   they were before (PARK2.BOUNDS put back in the page, the park started
+   again), the known answer: since 7 December 2026 the park of 6 December,
+   553 by 378 m (it was 425 by 290 m when this probe was written, for
+   the park that made it 553).
 
    The bar: the outer wall is met no more often than before by any
-   measure (the total and the worst stranger), and the park is 1.3 times
-   as wide and as deep with every place where it stood.
+   measure (the total and the worst stranger), the park reaches at least
+   as far as before on every side, with every place where it stood
+   (park2/runout.js judges how much room each side has).
 
    node game/test/park2/room.js [--runs 6] [--seconds 120] [--query extra] [--nogo] [--out file.json]   writes review/park2/room.json */
 import fs from 'node:fs';
@@ -25,16 +28,16 @@ const args = process.argv.slice(2), arg = (k, d) => args.includes(k) ? args[args
 const RUNS = +arg('--runs', 6), SECONDS = +arg('--seconds', 120);
 const EXTRA = arg('--query', ''), NOGO = args.includes('--nogo');   // --query turn=2: the park with a switch; --nogo: the strangers never touch GO, the slider alone drives (game/test/turn2/)
 const Q = 'start=park&map=1&pads=2&park=2&first=2&cars=2&clean=2&controls=easy' + (EXTRA ? '&' + EXTRA : '');
-const OLD = { minX: -150, maxX: 275, minZ: -190, maxZ: 100 };
+const OLD = { minX: -214, maxX: 339, minZ: -234, maxZ: 144 };   // the park of 6 December 2026
 const OUT = path.join(R.root, 'review', 'park2');
 let fails = 0;
 const say = (ok, text) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + text); return ok; };
 
 /* the shape, in Node */
 const B = PARK2.BOUNDS, w = B.maxX - B.minX, d = B.maxZ - B.minZ, ow = OLD.maxX - OLD.minX, od = OLD.maxZ - OLD.minZ;
-say(Math.abs(w / ow - 1.3) < 0.01 && Math.abs(d / od - 1.3) < 0.01, 'the park is ' + w + ' by ' + d + ' m, ' + (w / ow).toFixed(3) + ' and ' + (d / od).toFixed(3) + ' times ' + ow + ' by ' + od);
+say(B.minX <= OLD.minX && B.maxX >= OLD.maxX && B.minZ <= OLD.minZ && B.maxZ >= OLD.maxZ, 'the park is ' + w + ' by ' + d + ' m, ' + (w / ow).toFixed(3) + ' and ' + (d / od).toFixed(3) + ' times ' + ow + ' by ' + od);
 const grow = { west: OLD.minX - B.minX, east: B.maxX - OLD.maxX, north: OLD.minZ - B.minZ, south: B.maxZ - OLD.maxZ };
-say(Math.abs(grow.west - grow.east) <= 1 && Math.abs(grow.north - grow.south) <= 1, 'the space is shared round the edges: ' + JSON.stringify(grow) + ' m');
+say(Object.values(grow).every(v => v >= 0), 'it reaches further on every side: ' + JSON.stringify(grow) + ' m');
 const now = stuntPark(true), was = (() => { const keep = PARK2.BOUNDS; PARK2.BOUNDS = OLD; const g = stuntPark(true); PARK2.BOUNDS = keep; return g; })();
 const places = g => JSON.stringify(g.park.solids.map(s => [s.id, s.x, s.z])) + JSON.stringify(g.start) + JSON.stringify(g.cones);
 say(places(now) === places(was), 'every place, cone and the start where they stood (' + now.park.solids.length + ' solids, ' + now.cones.length + ' cones)');
@@ -84,7 +87,7 @@ try {
     say(runs.every(r => !r.errors.length), side.name + ': no page errors');
   }
   const a = report.sides.shipped, k = report.sides['known (the edges where they were)'];
-  say(k.width === 425 && a.width === 553, 'the known answer drives the old park (' + k.width + ' m) and the shipped the new (' + a.width + ' m)');
+  say(k.width === ow && a.width === w, 'the known answer drives the old park (' + k.width + ' m) and the shipped the new (' + a.width + ' m)');
   say(a.edge <= k.edge && a.worstEdge <= k.worstEdge, 'the outer wall is met no more often: ' + a.edge + ' against ' + k.edge + ' in all, worst stranger ' + a.worstEdge + ' against ' + k.worstEdge);
 } finally { await env.close(); }
 fs.mkdirSync(OUT, { recursive: true });

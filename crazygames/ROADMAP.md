@@ -131,6 +131,11 @@ that small changes get the same answer.
   newcomers on the slider alone meet track 1's walls 3.67 times a lap
   against 7.67, and every one earns a star. Everyone else plays the
   baseline; his play decides whether it becomes the default.
+- **The stunt park is 681 by 640 m** since 7 December, after he crashed
+  past the speed trap: 320 m of floor beyond the trap (the loan needs
+  264 m to stop from gold) and 150 m beyond everything else. Scripted
+  newcomers meet the outer wall a quarter as often as in the park of 6
+  December.
 - **Guided goals in the park** since 6 December, after three play
   testers could not tell what to do there: one plain goal at a time
   (the gate, a slide, the donut pillar, then the career arch), with an

@@ -26,7 +26,7 @@ const read = async q => {
 const shipped = await read(''), old = await read('&park=1');
 await browser.close(); server.close();
 console.log(JSON.stringify({ shipped, old }));
-P.say(shipped.two && shipped.challenges === 10 && shipped.width === 553, 'as shipped, a first visit lands in the park twice the size: ' + shipped.challenges + ' challenges, ' + shipped.width + ' m across');
+P.say(shipped.two && shipped.challenges === 10 && shipped.width === 681, 'as shipped, a first visit lands in the park twice the size: ' + shipped.challenges + ' challenges, ' + shipped.width + ' m across');
 P.say(shipped.top > old.top * 1.25, 'in the faster loan: TOP_SPEED ' + shipped.top + ' against ' + old.top + ' with ?park=1 (' + shipped.car + ')');
 P.say(!old.two && old.challenges === 8 && old.width === 300, 'known answer: ?park=1 is main\'s park, ' + old.challenges + ' challenges, ' + old.width + ' m: ' + (!old.two && old.challenges === 8 ? 'CAUGHT' : 'MISSED'));
 console.log(P.failed() ? P.failed() + ' failed' : 'all passed');

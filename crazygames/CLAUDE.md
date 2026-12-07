@@ -2160,3 +2160,24 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
 - 7 December 2026, 09:50, **every player's progress wiped a fourth time**
   (`RESET.GEN` '2026-12-07a'), by the author's word, so the iPhone play
   tester meets the iPhone build from a first visit.
+- 7 December 2026, **the stunt park 681 by 640 m** (`PARK2.BOUNDS`; was
+  553 by 378), by the author's word after he crashed at the speed trap
+  ("there's not enough runway beyond the arch ... very little downside
+  to adding plenty of space around the playground so new players can
+  really just free play"). 150 m of open floor beyond the outermost
+  thing on the west, east and south, and 320 m past the trap's line to
+  the north: the loan needs 264 m from the trap's gold (225 km/h) and
+  294 m from 250 km/h to stop on BRAKE with a second to react, and the
+  old north wall was 159 m past the line (`game/test/park2/runout.js`,
+  in Node; known answer: the bounds before fail). Every place, cone, the
+  start and the arch where they stood. Six scripted strangers, two
+  minutes each (`park2/room.js`, whose known answer is now the park of 6
+  December): the outer wall 30 times against 124, worst stranger 12
+  against 53. Cost (`park2/cost.js`, low tier, WebGL 2): draw calls as
+  before, the game's work within 10 per cent, triangles 219,000 against
+  148,000 (the floor's bay lines over twice the area; the GPU's own time
+  not measured). The corner map draws the places about a fifth smaller.
+  Rerun, passing: `park2/layout.js`, `baseline/handling.js`,
+  `park2/map.js`, `beacon.js`, `exit.js`, `guide.js`, `guideintent.js`,
+  `shipped.js` (its width moved to 681), `park/same.js`,
+  `start/boot.js`.

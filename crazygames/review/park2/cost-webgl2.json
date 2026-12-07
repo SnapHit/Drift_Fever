@@ -8,38 +8,38 @@
    "main": {
     "frames": 280,
     "drawCalls": 69,
-    "triangles": 125793,
-    "workMs": 2.2,
-    "workP90": 4.9,
+    "triangles": 125785,
+    "workMs": 9.2,
+    "workP90": 16.9,
     "physMs": 0.1,
-    "submitMs": 1.7,
+    "submitMs": 8,
     "byBrowser": [
-     2,
-     2.4
+     9.2,
+     9.3
     ]
    },
    "two": {
     "frames": 280,
-    "drawCalls": 70,
-    "triangles": 147801,
-    "workMs": 2.3,
-    "workP90": 4.8,
+    "drawCalls": 72,
+    "triangles": 218887,
+    "workMs": 8.7,
+    "workP90": 17.5,
     "physMs": 0.1,
-    "submitMs": 1.7,
+    "submitMs": 7.6,
     "byBrowser": [
-     2.1,
-     2.6
+     8.7,
+     8.7
     ]
    },
    "ratio": {
-    "drawCalls": 1.014,
-    "triangles": 1.175,
-    "work": 1.045
+    "drawCalls": 1.043,
+    "triangles": 1.74,
+    "work": 0.946
    },
    "slidDeg": [
-    50,
+    49,
     51,
-    50,
+    49,
     51
    ]
   },
@@ -47,36 +47,75 @@
    "main": {
     "frames": 280,
     "drawCalls": 70,
-    "triangles": 126579,
-    "workMs": 2.9,
-    "workP90": 5.1,
+    "triangles": 126569,
+    "workMs": 5.7,
+    "workP90": 12.5,
     "physMs": 0.1,
-    "submitMs": 2.2,
+    "submitMs": 4.4,
     "byBrowser": [
-     2.5,
-     3.2
+     4.9,
+     5.9
     ]
    },
    "two": {
     "frames": 280,
-    "drawCalls": 71,
-    "triangles": 149233,
-    "workMs": 2.5,
-    "workP90": 4.9,
+    "drawCalls": 72,
+    "triangles": 221507,
+    "workMs": 6,
+    "workP90": 15.1,
     "physMs": 0.1,
-    "submitMs": 1.9,
+    "submitMs": 4.8,
     "byBrowser": [
-     2.6,
-     2.3
+     6.4,
+     5.7
     ]
    },
    "ratio": {
-    "drawCalls": 1.014,
-    "triangles": 1.179,
-    "work": 0.862
+    "drawCalls": 1.029,
+    "triangles": 1.75,
+    "work": 1.053
    },
    "slidDeg": [
-    50,
+    49,
+    51,
+    49,
+    51
+   ]
+  },
+  "high night": {
+   "main": {
+    "frames": 280,
+    "drawCalls": 76,
+    "triangles": 381910,
+    "workMs": 6,
+    "workP90": 14,
+    "physMs": 0.1,
+    "submitMs": 4.9,
+    "byBrowser": [
+     6.1,
+     6
+    ]
+   },
+   "two": {
+    "frames": 280,
+    "drawCalls": 79,
+    "triangles": 665636,
+    "workMs": 7.8,
+    "workP90": 16.1,
+    "physMs": 0.1,
+    "submitMs": 6.6,
+    "byBrowser": [
+     7.8,
+     8
+    ]
+   },
+   "ratio": {
+    "drawCalls": 1.039,
+    "triangles": 1.743,
+    "work": 1.3
+   },
+   "slidDeg": [
+    49,
     51,
     50,
     51
@@ -85,12 +124,12 @@
  },
  "known": {
   "frames": 140,
-  "drawCalls": 571,
-  "triangles": 155225,
-  "workMs": 6.8,
-  "workP90": 13,
+  "drawCalls": 572,
+  "triangles": 227511,
+  "workMs": 12,
+  "workP90": 27.7,
   "physMs": 0.1,
-  "submitMs": 6.2
+  "submitMs": 11.5
  },
  "cores": "pinned"
 }
