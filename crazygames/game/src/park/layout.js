@@ -70,11 +70,35 @@ export const PARK2 = {
      included (game/test/park2/runout.js). Every place where it stood. Was 553 by
      378 m (-214 to 339, -234 to 144) from 6 December, 159 m north of the
      trap; before that 425 by 290 m, 2.05 times PARK's 300 by 200. */
-  BOUNDS:       { minX: -289, maxX: 392, minZ: -395, maxZ: 245 },
-  /* the big loop, dead ahead of the start beyond the cones: a ring of cones round a pillar, to slide round outside the cones, in one chain. A held slide in the loan circles at 17 to 23 m (a held steer, with or without the slide, measured on open ground), inside the cones, so it asks for a lighter thumb: a part steer on the slider, or a held button let go now and then */
-  RING:         { x: 0, z: -136, r: 30, out: 44, n: 16, h: 14 },   // the centre (a pillar, with the name on it, taller than the others so it shows over the cones from the start), the cones' radius, the lane's outer edge (painted), the cones round it, the pillar's height
+  BOUNDS:       { minX: -401, maxX: 548, minZ: -427, maxZ: 346 },
+  /* THE PLACES, SPREAD (7 December 2026, evening, by the author's word:
+     "I want all of the different activities in the stunt park spread out
+     much more and also spread out more evenly"). Until then they were
+     packed north of the start, 40 to 110 m apart, as PARK's 300 by 200 m
+     park left them. Now an even grid, 200 m between neighbours: the start
+     and the first gate at the south middle; a middle row of the narrow
+     gate, the donut pillar (dead ahead, beyond the first gate) and the
+     figure eight; a far row of the long wall, the big loop and the cone
+     line; the speed trap on its own runway out east. The park's edges
+     keep 150 m of open floor beyond the outermost thing, and 320 m past
+     the trap's line (game/test/park2/runout.js): 949 by 773 m (was 681
+     by 640, and the places where PARK put them). PARK keeps its own, for
+     the park of ?park=1. */
+  SPREAD: {
+    START:  { x: -20, z: 180, yaw: 0 },
+    GATES:  [
+      { id: 'a', x: -20, z: 120, along: 'z', gap: 9, h: 6.5 },     // dead ahead of the start, 60 m on
+      { id: 'b', x: -220, z: 0, along: 'x', gap: 7, h: 6.5 },      // the narrow one, west of the donut
+    ],
+    DONUT:  { x: -20, z: 0, rings: [12, 20, 28], reach: 30, h: 11 },
+    EIGHT:  { a: { x: 157, z: 0 }, b: { x: 203, z: 0 }, reach: 30, h: 9 },
+    WALL:   { x: -220, z: -200, r: 29, from: 100, to: 260 },
+    SLALOM: { z: -200, x0: 90, step: 30, n: 7 },
+  },
+  /* the big loop, north of the donut in the far row: a ring of cones round a pillar, to slide round outside the cones, in one chain. A held slide in the loan circles at 17 to 23 m (a held steer, with or without the slide, measured on open ground), inside the cones, so it asks for a lighter thumb: a part steer on the slider, or a held button let go now and then */
+  RING:         { x: -20, z: -200, r: 30, out: 44, n: 16, h: 14 },   // the centre (a pillar, with the name on it, taller than the others so it shows over the cones from the start), the cones' radius, the lane's outer edge (painted), the cones round it, the pillar's height
   /* the speed trap: a runway up the east side, south to north, and the trap across it between two piers, with 320 m of open floor beyond it to the north to slow down in or turn (PARK2.BOUNDS) */
-  TRAP:         { x: 225, z: -75, gap: 26, h: 7, from: 92, lane: 16 },   // the runway's middle (x), the trap's line across it (z: 167 m up the runway, about 240 m on a diagonal from the south west, 320 m short of the north wall), the gap between the piers, their height, where the runway's paint starts (z, its south end) and its width
+  TRAP:         { x: 380, z: -107, gap: 26, h: 7, from: 60, lane: 16 },   // the runway's middle (x), the trap's line across it (z: 167 m up the runway, about 240 m on a diagonal from the south west, 320 m short of the north wall), the gap between the piers, their height, where the runway's paint starts (z, its south end) and its width
   /* THE WAY OUT TO THE CAREER (5 December 2026, by the author's word:
      "there's no way to intuitively exit the stunt park ... add an exit as
      a physical thing they can drive through to begin their career"): an
@@ -86,7 +110,7 @@ export const PARK2 = {
      of its north pier), so nobody drives through it on the way to
      anything; the paint at the start points to it, and the map shows it.
      main.js parkExit judges the crossing and starts the career. */
-  EXIT:         { x: -70, z: 86, gap: 10, h: 7 },
+  EXIT:         { x: -90, z: 186, gap: 10, h: 7 },   // 70 m west of the start, as it was
 };
 /* a round solid as a closed wall, its faces looking outwards */
 function round(x, z, r, sides, kind, place) {
@@ -119,7 +143,7 @@ export function wallGap(W, x, z) {
    it belongs to), and each place by name. */
 export function stuntPark(two) {
   if (two === undefined) two = PARK_TWO;
-  const P = PARK, hw = P.W / 2, hh = P.H / 2, r = P.SOLID_R, n = P.SOLID_SIDES;
+  const P = two ? { ...PARK, ...PARK2.SPREAD } : PARK, hw = PARK.W / 2, hh = PARK.H / 2, r = P.SOLID_R, n = P.SOLID_SIDES;   // the park twice the size has its places spread (PARK2.SPREAD)
   const B = two ? PARK2.BOUNDS : { minX: -hw, maxX: hw, minZ: -hh, maxZ: hh };
   /* the outer wall, running clockwise seen from above with the park on its right */
   const ring = [{ x: B.minX, y: 0, z: B.minZ }, { x: B.maxX, y: 0, z: B.minZ }, { x: B.maxX, y: 0, z: B.maxZ }, { x: B.minX, y: 0, z: B.maxZ }, { x: B.minX, y: 0, z: B.minZ }];

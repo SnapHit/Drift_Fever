@@ -17,6 +17,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as R from '../feel/lib.js';
+import { PARK2 } from '../../src/park/layout.js';
+const AX = PARK2.EXIT.x, AZ = PARK2.EXIT.z;   // the arch; every start below is placed from it
 
 const OUT = path.join(R.root, 'review', 'park2', 'exit.json');
 const Q = 'start=park&map=1&pads=2&park=2&first=2&cars=2&clean=2';
@@ -46,12 +48,12 @@ try {
     await pg.close();
     return r;
   };
-  out.through = await run(Q, { x: -45, z: 86, yaw: Math.PI / 2, speed: 14, secs: 4 });
-  out.beside = await run(Q, { x: -45, z: 70, yaw: Math.PI / 2, speed: 14, secs: 4 });
-  out.back = await run(Q, { x: -95, z: 86, yaw: -Math.PI / 2, speed: 14, secs: 4 });
-  out.next = await run(Q, { x: -45, z: 86, yaw: Math.PI / 2, speed: 14, secs: 4, save: { star1: true } });
-  out.pier = await run(Q, { x: -70, z: 66, yaw: Math.PI, speed: 10, secs: 4 });
-  out.known = await run(Q.replace('park=2', 'park=1'), { x: -45, z: 86, yaw: Math.PI / 2, speed: 14, secs: 4 });
+  out.through = await run(Q, { x: AX + 25, z: AZ, yaw: Math.PI / 2, speed: 14, secs: 4 });
+  out.beside = await run(Q, { x: AX + 25, z: AZ - 16, yaw: Math.PI / 2, speed: 14, secs: 4 });
+  out.back = await run(Q, { x: AX - 25, z: AZ, yaw: -Math.PI / 2, speed: 14, secs: 4 });
+  out.next = await run(Q, { x: AX + 25, z: AZ, yaw: Math.PI / 2, speed: 14, secs: 4, save: { star1: true } });
+  out.pier = await run(Q, { x: AX, z: AZ - 20, yaw: Math.PI, speed: 10, secs: 4 });
+  out.known = await run(Q.replace('park=2', 'park=1'), { x: AX + 25, z: AZ, yaw: Math.PI / 2, speed: 14, secs: 4 });
 } finally { await env.close(); }
 console.log(JSON.stringify(out));
 say(out.through.state === 'countdown' && out.through.mode === 'career' && out.through.index === 0, '1. through the arch westward, career track 1 starts (' + out.through.state + ', ' + out.through.mode + ' ' + out.through.index + ', after ' + out.through.t + ' s)');

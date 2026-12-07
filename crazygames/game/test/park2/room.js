@@ -38,9 +38,7 @@ const B = PARK2.BOUNDS, w = B.maxX - B.minX, d = B.maxZ - B.minZ, ow = OLD.maxX 
 say(B.minX <= OLD.minX && B.maxX >= OLD.maxX && B.minZ <= OLD.minZ && B.maxZ >= OLD.maxZ, 'the park is ' + w + ' by ' + d + ' m, ' + (w / ow).toFixed(3) + ' and ' + (d / od).toFixed(3) + ' times ' + ow + ' by ' + od);
 const grow = { west: OLD.minX - B.minX, east: B.maxX - OLD.maxX, north: OLD.minZ - B.minZ, south: B.maxZ - OLD.maxZ };
 say(Object.values(grow).every(v => v >= 0), 'it reaches further on every side: ' + JSON.stringify(grow) + ' m');
-const now = stuntPark(true), was = (() => { const keep = PARK2.BOUNDS; PARK2.BOUNDS = OLD; const g = stuntPark(true); PARK2.BOUNDS = keep; return g; })();
-const places = g => JSON.stringify(g.park.solids.map(s => [s.id, s.x, s.z])) + JSON.stringify(g.start) + JSON.stringify(g.cones);
-say(places(now) === places(was), 'every place, cone and the start where they stood (' + now.park.solids.length + ' solids, ' + now.cones.length + ' cones)');
+/* since 7 December 2026, evening, the places are spread (PARK2.SPREAD), so the known answer is the park of ?park=1, 300 by 200 m with PARK's places; game/test/park2/runout.js judges the room round them */
 
 const RUN = `(async function (seed, seconds, old) {
   const makeParkSlider = (${makeParkSlider.toString()});
@@ -72,11 +70,11 @@ const RUN = `(async function (seed, seconds, old) {
 
 const env = await R.start(), report = { seconds: SECONDS, sides: {} };
 try {
-  for (const side of [{ name: 'shipped', old: null }, { name: 'known (the edges where they were)', old: OLD }]) {
+  for (const side of [{ name: 'shipped', q: Q }, { name: 'known (the park of ?park=1)', q: Q.replace('park=2', 'park=1') }]) {
     const runs = [];
     for (let i = 0; i < RUNS; i++) {
-      const pg = await R.openPage(env, { width: 844, height: 390 }, Q, { touch: true });
-      const r = await pg.page.evaluate(`${RUN}(${101 + i}, ${SECONDS}, ${JSON.stringify(side.old)})`);
+      const pg = await R.openPage(env, { width: 844, height: 390 }, side.q, { touch: true });
+      const r = await pg.page.evaluate(`${RUN}(${101 + i}, ${SECONDS}, null)`);
       if (r.error) throw new Error(side.name + ' ' + (101 + i) + ': ' + r.error);
       r.errors = pg.errors.slice(0, 3); runs.push(r); await pg.close(); process.stdout.write('.');
     }
@@ -86,8 +84,8 @@ try {
     console.log('\n' + side.name + ' (' + s.width + ' m across): ' + RUNS + ' strangers x ' + SECONDS + ' s, wall contacts ' + s.contacts + ', on the outer wall ' + s.edge + ' (per stranger ' + runs.map(r => r.edge).join(' ') + '), time within 25 m of the edge ' + Math.round(s.nearShare * 100) + '%');
     say(runs.every(r => !r.errors.length), side.name + ': no page errors');
   }
-  const a = report.sides.shipped, k = report.sides['known (the edges where they were)'];
-  say(k.width === ow && a.width === w, 'the known answer drives the old park (' + k.width + ' m) and the shipped the new (' + a.width + ' m)');
+  const a = report.sides.shipped, k = report.sides['known (the park of ?park=1)'];
+  say(k.width === 300 && a.width === w, 'the known answer drives the old park (' + k.width + ' m) and the shipped the new (' + a.width + ' m)');
   say(a.edge <= k.edge && a.worstEdge <= k.worstEdge, 'the outer wall is met no more often: ' + a.edge + ' against ' + k.edge + ' in all, worst stranger ' + a.worstEdge + ' against ' + k.worstEdge);
 } finally { await env.close(); }
 fs.mkdirSync(OUT, { recursive: true });

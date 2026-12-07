@@ -77,7 +77,7 @@ export const PARK_LOOK = {
      each line a plate on the ground, its letters drawn long so they read
      from the low chase camera as a road's markings do. {brake} is the
      input's own word (main.js sets ground.park.brakeWord) */
-  PRACTISE:    { lines: ['STEER + {brake} = SLIDE', 'HOLD {brake} TO KEEP SLIDING'], x: 0, z0: 74, w: 11, l: 7.5, gap: 1.5, colour: 0xe8e4d8 },   // two lines (a third, 25 m out, did not read from the start), 11 m across so the first fits a phone held upright
+  PRACTISE:    { lines: ['STEER + {brake} = SLIDE', 'HOLD {brake} TO KEEP SLIDING'], x: 0, z0: -6, w: 11, l: 7.5, gap: 1.5, colour: 0xe8e4d8 },   // z0 from the start; two lines (a third, 25 m out, did not read from the start), 11 m across so the first fits a phone held upright
   /* the way to the exit: chevrons from the start's west side to the arch, and its name on the floor in front of it */
   EXIT_GUIDE:  { every: 7, from: 8, to: 12, size: 1.6 },
   /* THE WAY OUT, LIT (6 December 2026, by the author's word: "the start
@@ -398,7 +398,7 @@ export function buildPark(THREE, ground, o) {
   }
   if (G.exit) {
     const Pr = K.PRACTISE, word = G.brakeWord || 'BRAKE';
-    Pr.lines.forEach((t, i) => plate(t.replace('{brake}', word), Pr.colour, ground.start.x + Pr.x, Pr.z0 - i * (Pr.l + Pr.gap) - Pr.l / 2, Pr.w, Pr.l, 0));
+    Pr.lines.forEach((t, i) => plate(t.replace('{brake}', word), Pr.colour, ground.start.x + Pr.x, ground.start.z + Pr.z0 - i * (Pr.l + Pr.gap) - Pr.l / 2, Pr.w, Pr.l, 0));
     /* CAREER on the floor before the arch, on the start's side, read by a car driving to it */
     const g = G.exit, s0 = ground.start, yaw = Math.atan2(-(g.x - s0.x), -(g.z - s0.z));
     const Pu = K.EXIT_PULSE, dx = g.x - s0.x, dz = g.z - s0.z, len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len;

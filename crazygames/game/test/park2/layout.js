@@ -87,9 +87,13 @@ const miss = Object.entries(c.missed).filter(([, n]) => n > 0);
 say(!miss.length, '2. every place reached from the start by a flood of where the loan fits (' + c.cells + ' of ' + c.free + ' free cells reached; points per place ' + JSON.stringify(c.points) + '): ' + (miss.length ? 'MISSED ' + JSON.stringify(miss) : 'none missed'));
 say(c.cells === c.free, '2. nothing walled off: every free cell is reached (' + c.cells + ' of ' + c.free + ')');
 say(!c.clash.length, '3. nothing solid where the new places are driven: ' + (c.clash.join('; ') || 'nothing'));
-/* 4. the old places stand where main has them */
-const keep = ['donut', 'eight', 'slalom', 'wall', 'gates'].every(k => JSON.stringify(main.park[k]) === JSON.stringify(two.park[k])) && JSON.stringify(main.start) === JSON.stringify(two.start);
-say(keep, '4. the eight places and the start stand where main has them');
+/* 4. the old places stand where PARK2.SPREAD puts them (since 7 December 2026, evening; until then where main's park has them), and no two places' centres within 150 m of each other */
+const SP = L.PARK2.SPREAD, cen = { donut: two.park.donut, eight: { x: (two.park.eight.a.x + two.park.eight.b.x) / 2, z: two.park.eight.a.z }, wall: two.park.wall, slalom: { x: (two.park.slalom.x[0] + two.park.slalom.x[two.park.slalom.n - 1]) / 2, z: two.park.slalom.z }, 'gate-b': two.park.gates[1], ring: two.park.ring, trap: two.park.trap };
+const keep = two.park.donut.x === SP.DONUT.x && two.park.donut.z === SP.DONUT.z && two.park.eight.a.x === SP.EIGHT.a.x && two.park.wall.x === SP.WALL.x && two.park.slalom.z === SP.SLALOM.z && two.park.gates[0].z === SP.GATES[0].z && JSON.stringify(two.start) === JSON.stringify(SP.START);
+say(keep, '4. the places and the start stand where PARK2.SPREAD puts them');
+const near = []; let least = Infinity;
+const ids = Object.keys(cen); for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { const d = Math.hypot(cen[ids[i]].x - cen[ids[j]].x, cen[ids[i]].z - cen[ids[j]].z); least = Math.min(least, d); if (d < 150) near.push(ids[i] + '-' + ids[j] + ' ' + Math.round(d)); }
+say(!near.length, '4. no two places within 150 m of each other (closest ' + Math.round(least) + ' m): ' + (near.join(', ') || 'none'));
 let same = null;
 try {
   const src = execSync('git show origin/main:crazygames/game/src/park/layout.js', { cwd: root }).toString(), tmp = path.join(fs.mkdtempSync('/tmp/park2-'), 'layout.mjs');
@@ -101,10 +105,10 @@ say(same === true, '4. without the switch the park is main\'s to the byte (origi
 
 /* known answers: a place moved inside a solid */
 const R0 = { ...L.PARK2.RING }, T0 = { ...L.PARK2.TRAP };
-Object.assign(L.PARK2.RING, { x: L.PARK.EIGHT.b.x + 37, z: L.PARK.EIGHT.b.z });   // the east pillar then stands in the loop's lane
+Object.assign(L.PARK2.RING, { x: L.PARK2.SPREAD.EIGHT.b.x + 37, z: L.PARK2.SPREAD.EIGHT.b.z });   // the east pillar then stands in the loop's lane
 const k1 = check(L.stuntPark(true));
 Object.assign(L.PARK2.RING, R0);
-const GB = L.PARK.GATES[1];
+const GB = L.PARK2.SPREAD.GATES[1];
 Object.assign(L.PARK2.TRAP, { x: GB.x + 2, z: GB.z - 60, from: GB.z + 50 });   // up through the narrow gate's piers
 const k2 = check(L.stuntPark(true));
 Object.assign(L.PARK2.TRAP, T0);
