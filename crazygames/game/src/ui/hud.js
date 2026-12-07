@@ -214,7 +214,8 @@ export function createHud(root) {
       if (pk.goal && !winning) {   /* a guided goal has the readout while it lasts: over a live challenge too, so the way on is always there */
         const g = pk.goal, key = (g.intro ? g.intro.join('|') : g.n + '|' + g.text) + '|' + (g.done ? 'd' : '') + '|' + (g.dist === null ? '' : Math.round(g.dist / 5) * 5);
         if (!pk.shown || pk.idleOn !== 'goal') { pk.shown = true; pk.idleOn = 'goal'; parkBox.hidden = false; }
-        if (key !== pk.goalKey) { pk.goalKey = key; pk.text = ''; pk.won = ''; pk.pips = '';
+        if (key !== pk.goalKey) { pk.goalKey = key; pk.text = ''; pk.won = ''; pk.pips = ''; pk.goalAng = undefined;   // the arrow is set again for every new text (an intro has none)
+
           parkT.textContent = g.intro ? g.intro[0] : g.done ? 'DONE' + (g.coins ? '  +' + g.coins : '') : (g.word || 'GOAL') + ' ' + g.n + ' OF ' + g.of + ' \u00b7 ' + g.text;
           parkW.textContent = g.intro ? g.intro[1] : g.done || g.dist === null ? '' : Math.round(g.dist) + ' m';
           parkBox.className = 'goal' + (g.done ? ' done' : ''); }
