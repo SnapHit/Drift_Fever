@@ -75,6 +75,18 @@ rewrites the snapshot with `--write` in the same commit, with a Status
 entry saying why. The physics' own code (`physics/vehicle.js`,
 `world.js`) changing the fixed drive is caught too.
 
+## Every update ends with a reset for everyone, 7 December 2026
+
+By the author's word: "finish any new update by resetting the
+experience for everyone". **Every push to `main` that changes what a
+player gets ends with `RESET.GEN` in `game/src/reset.js` changed** (the
+date and a letter, `'2026-12-07b'` and on), in the same push, so every
+device's next load starts as a first visit. Docs-only pushes need none.
+Each wipe is recorded in its Status entry or the commit message. The
+cost, said to him when he set it: every play tester starts from the
+park each time, so nobody keeps a save deep in the career, rivals or
+garage between updates.
+
 ## New direction, 29 October 2026: read DESIGN.md first
 
 The author played the stage 2 greybox and decided the live game's design
@@ -2258,3 +2270,6 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   **`park2/guideintent.js` is flaky**: on the same code its wandering
   stranger 206 reached the slide step in 1 run of 4 (the bar wants every
   stranger who slides with BRAKE to); its other checks pass.
+- 7 December 2026, 17:45, **every player's progress wiped a fifth time**
+  (`RESET.GEN` '2026-12-07b'), and from now on at the end of every
+  update, by the author's word (the rule near the top of this file).
