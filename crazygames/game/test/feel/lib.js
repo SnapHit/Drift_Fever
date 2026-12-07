@@ -58,7 +58,9 @@ export async function openPage(env, viewport, query, opts) {
     /* the clean first minute (src/newplay.js CLEAN, the default since 4 December 2026): asked off unless a probe names it, as the probes' prompts, park tips and the menu's park car predate it */
     + (/(^|&)clean=/.test(query || '') ? '' : '&clean=1')
     /* the keyboard as the pedals (src/newplay.js KEYS_PEDALS, the default since 6 December 2026, evening): asked off unless a probe names it, as the probes' keys were scripted for a car that drives itself */
-    + (/(^|&)keys=/.test(query || '') ? '' : '&keys=1');
+    + (/(^|&)keys=/.test(query || '') ? '' : '&keys=1')
+    /* the turn (src/turn.js, the default since 7 December 2026): asked off unless a probe names it, as the probes' bars and tapes were made on the car's full throttle and the tyres' own grip */
+    + (/(^|&)turn=/.test(query || '') ? '' : '&turn=1');
   await page.goto(env.url + '?' + q, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.__ready === true || (document.getElementById('fail') && !document.getElementById('fail').hidden), null, { timeout: 120000 });
   const failed = await page.evaluate(() => { const f = document.getElementById('fail'); return f && !f.hidden ? f.textContent : null; });

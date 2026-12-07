@@ -47,13 +47,13 @@ const out = { runs: RUNS, facts: {}, keys: {} };
 const env = await R.start();
 try {
   for (const side of ['off', 'on']) {
-    const q = SHIPPED + (side === 'on' ? '&turn=2' : '');
+    const q = SHIPPED + (side === 'on' ? '&turn=2' : '&turn=1');
     const pg = await R.openPage(env, F.PHONE, q, { touch: true });
     const f = await pg.page.evaluate(FACTS);
     if (f.error) throw new Error(side + ': ' + f.error);
     f.errors = pg.errors.slice(0, 3); out.facts[side] = f; await pg.close();
     console.log(side + ': ' + JSON.stringify(f));
-    const kp = await R.openPage(env, F.DESKTOP, 'first=2' + (side === 'on' ? '&turn=2' : ''), {});
+    const kp = await R.openPage(env, F.DESKTOP, 'first=2' + (side === 'on' ? '&turn=2' : '&turn=1'), {});
     await kp.page.evaluate(F.RUNNER);
     const runs = [];
     for (let seed = 1; seed <= RUNS; seed++) {
@@ -67,7 +67,7 @@ try {
 } finally { await env.close(); }
 const a = out.facts.off, b = out.facts.on, cruise = TURN.CRUISE.SPEED + TURN.CRUISE.BAND;
 F.say(!a.errors.length && !b.errors.length, 'no page errors on either side');
-F.say(a.on === false && b.on === true, 'the switch is off without ?turn=2 and on with it');
+F.say(a.on === false && b.on === true, 'the switch is off with ?turn=1 and on with ?turn=2');
 F.say(a.profile === 'pads' && b.profile === 'pads', 'both driven on the slider and pedals');
 F.say(a.radius === null && a.gripMax === null, 'without it the car carries no TURN_RADIUS (' + a.radius + ')');
 F.say(b.radius === TURN.VEHICLE.TURN_RADIUS && b.gripMax === TURN.VEHICLE.TURN_GRIP_MAX, 'with it the car carries TURN_RADIUS ' + b.radius + ' and TURN_GRIP_MAX ' + b.gripMax);

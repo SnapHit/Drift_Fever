@@ -621,7 +621,7 @@ export function tuneDefaults() { return JSON.parse(JSON.stringify(DEFAULTS)); }
 if (LOOK_ON) Object.assign(TUNE.CAMERA, TUNE.CAMERA.LOOK);
 const DEFAULTS = JSON.parse(JSON.stringify(TUNE));
 
-/* THE TURN (?turn=2, src/turn.js; off unless the address asks, and then
+/* THE TURN (src/turn.js; the default since 7 December 2026, ?turn=1 the game before it, and
    nothing here is read). VEHICLE is layered over the player's car on
    round 2's handling, the starter, every paid car and the park's loan,
    on Easy and on the slider and pedals (physics/profile.js handlingFor),

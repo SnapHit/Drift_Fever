@@ -22,9 +22,9 @@ const read = async q => {
   await page.goto(url + '?renderer=webgl2' + q, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.__loop && window.__loop.app && window.__loop.app.profile, null, { timeout: 180000 });
   const r = await page.evaluate(async () => {
-    const S = await import('/src/cars2.js'), P = await import('/src/physics/profile.js'), R = await import('/src/garage/roster.js'), T = await import('/src/tune.js');
+    const S = await import('/src/cars2.js'), P = await import('/src/physics/profile.js'), R = await import('/src/garage/roster.js'), T = await import('/src/tune.js'), U = await import('/src/turn.js');
     const profile = window.__loop.app.profile;
-    return { on: S.CARS2_ON, controls: profile.controls, cars: ['hatch', 'tourer', 'fastback', 'driftbuild'].map(id => ({ id, two: P.cars2Car(id, profile), rev: R.carRev(id, profile), want: T.CARS2.REV[id] })), starterTwo: P.cars2Car('starter', profile) };
+    return { on: S.CARS2_ON, controls: profile.controls, cars: ['hatch', 'tourer', 'fastback', 'driftbuild'].map(id => ({ id, two: P.cars2Car(id, profile), rev: R.carRev(id, profile), want: T.CARS2.REV[id] + (U.TURN_ON ? 1000 * T.TURN.rev : 0) }))   // the turn (src/turn.js, the default since 7 December 2026) adds a thousand of its revision, starterTwo: P.cars2Car('starter', profile) };
   });
   await ctx.close(); return { ...r, errors };
 };

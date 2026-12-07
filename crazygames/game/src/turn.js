@@ -1,10 +1,12 @@
 /* THE TURN (6 December 2026, a new play tester: "Turning is pretty bad,
-   I seem to always be crashing into walls"). Off unless the address asks:
-   ?turn=2 is the game with it, for a link to send one player; without
-   it the game is the driving baseline to the bit (game/test/baseline/
-   handling.js, game/test/turn2/page.js). Off in Node, where there is no
-   page to ask; the probes reach the numbers directly (TURN in tune.js,
-   turnLayer in physics/profile.js, cruiseThrottle below).
+   I seem to always be crashing into walls"). The default since 7 December
+   2026, by the author's word after he played it ("definitely an
+   improvement and we should make that the default driving dynamic"), and
+   part of the driving baseline since (game/test/baseline/handling.js);
+   ?turn=1 is the game before it, to the bit (game/test/turn2/page.js),
+   and ?turn=2 still means on. Off in Node, where there is no page to
+   ask; the probes reach the numbers directly (TURN in tune.js, turnLayer
+   in physics/profile.js, cruiseThrottle below).
 
    Measured (game/test/turn2/walls.js): since a turn bleeds no speed and a
    thumb on the slider holds the throttle, a newcomer reaches track 1's
@@ -30,7 +32,7 @@ import { TURN } from './tune.js';
 
 const query = (() => { try { return typeof location !== 'undefined' ? new URLSearchParams(location.search) : null; } catch (e) { return null; } })();
 
-export const TURN_ON = !!query && query.get('turn') === '2';
+export const TURN_ON = !!query && query.get('turn') !== '1';
 
 /* the throttle the car holds by itself with the switch, from the car's state alone (so a run replays: the tape keeps the throttle) */
 export function cruiseThrottle(car, C) {
