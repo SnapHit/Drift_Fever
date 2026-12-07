@@ -2160,3 +2160,60 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
 - 7 December 2026, 09:50, **every player's progress wiped a fourth time**
   (`RESET.GEN` '2026-12-07a'), by the author's word, so the iPhone play
   tester meets the iPhone build from a first visit.
+- 7 December 2026, **the iPhone in Safari** (`briefs/IPHONE.md`; numbers
+  in `review/iphone/fit.json`, pictures in `review/iphone/shots/`).
+  **The rule: on a touch screen nothing sits over the car or the road
+  ahead of it.** The clear region is derived from the game's own camera
+  at each size: the car's box, and the ground the car can reach in
+  1.5 s at 30 m/s on any line down to a 34 m circle, 2 m either side.
+  The road starts at 0.38 to 0.43 of the height on a phone on its side
+  and 0.45 upright; on an iPhone on its side in Safari the car reaches
+  the bottom edge, so nothing fits under it. Messages live in the band
+  above the road, behind `#hud.dock` (`ui/hud.js`, `pointer: coarse`;
+  a desktop is as it was): the task at the top left (the park's goal
+  and readout; a run's lap, clock and a race's place), the score in the
+  middle (the total, the next star, a race's points pill, **the live
+  number, which left the car's roof for a line under the total**), and
+  **one place for what comes and goes** (the callouts, a race's first
+  line, the best shape line), one at a time: top right on a very short
+  screen, under the score where the map has the right, beside the turn
+  icon upright. A callout's words wait while either line is up. The
+  countdown's heading and missions go at GO on a phone (were 2.5 s
+  more). The slider and pedals are 20 px from the edges (Safari's back
+  and forward swipes; a touch on them calls `preventDefault` on
+  `touchstart`), and on its side the slider ends short of the car
+  (264 to 270 px on an iPhone 15 to 17 Pro, was 300 and 25 to 31 px
+  into the car; 300 still at 844 px with no inset). No map at 374 px
+  tall or less, or 700 px wide or less (was 340: at 341 it came back
+  into the road). No text under 12 px. The results show every button
+  without scrolling, at 1280x720 too. The sizes are from web sources
+  read the same day (`game/test/iphone/sizes.js`): the iPhone 17 Pro
+  in Safari on its side with its tab bar is 874x292, insets 62 left
+  and right and 20 below. **`game/test/iphone/fit.js` is the measure**:
+  28 sizes (an iPhone from the SE to the Pro Max both ways, in Safari
+  and from the Home Screen; 1280x720, 800x450, 844x390, 390x844), 31
+  stages each, with the insets really set
+  (`Emulation.setSafeAreaInsetsOverride`, as Chromium makes no
+  `env(safe-area-inset-*)` of its own): 0 findings, against 855 in the
+  clear region, 279 overlaps, 26 outside the screen or safe area, 1,624
+  small texts, 750 controls in the edge swipes and 42 results faults on
+  the build before (known answer: 1caeaf5 at 874x292 and 852x310,
+  caught). Reported and not judged: the count and GO over the grid, and
+  a desktop's number, place and key prompts by the car.
+  `baseline/handling.js` passes unchanged; `park/same.js`,
+  `start/boot.js`, `start/iphone.js`, `start/orient.js`,
+  `newplay/runfit.js`, `park2/goalfit.js`, `park2/guide.js`,
+  `ready/sizes.js` and `journey/tenminutes.js` pass; `park2/hudfit.js`
+  fails as on main (844x390 under `?clean=1`).
+  **`clean/firstminute.js`'s callout band now starts at 0.38 of the
+  height** (was 0.2): a phone's callouts sit above the measured road,
+  not at the bottom. Not measured, as nothing here is a real iPhone:
+  the sizes themselves (Safari on its side without the tab bar is in
+  no source and is bracketed), San Francisco's letter widths (every
+  wrap depends on them, and the tightest fits have under 10 px to
+  spare), whether the edge swipes are really stopped, iOS 26's
+  floating bottom bar upright, the shorter slider under a thumb, and
+  the title at 290 px tall, which still scrolls. Open for the author:
+  the live number under the total on phones (back by the car is `dock`
+  in `ui/hud.js`, and the rule then fails), and whether a desktop
+  should follow the same rule.

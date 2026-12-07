@@ -291,6 +291,6 @@ if (!NOREF) {
     else console.log('  ' + REF + ' ' + tag + ': region ' + c('region') + ', overlaps ' + c('overlap') + ', outside ' + c('outside') + ', small ' + c('small') + ', edge ' + c('edge') + ', results ' + b.resBad.length); }
 }
 fs.mkdirSync(OUT, { recursive: true });
-fs.writeFileSync(path.join(OUT, ONLY ? 'fit-part.json' : 'fit.json'), JSON.stringify({ rule: RULE, assessed: A, ref: refOut, stages: Object.fromEntries(Object.entries(now).map(([k, r]) => [k, { size: r.size, stages: r.stages, results: r.results, seen: { park: r.drives.park.seen, run: r.drives.run.seen } }])) }, null, 1));
+fs.writeFileSync(path.join(OUT, ONLY ? 'fit-part.json' : 'fit.json'), JSON.stringify({ rule: RULE, assessed: A, ref: refOut, stages: Object.fromEntries(Object.entries(now).map(([k, r]) => [k, { size: r.size, stages: r.stages, results: r.results }])) }));   // one line: every piece's box at every stage and size
 console.log(fails ? fails + ' FAILED' : 'all passed');
 process.exit(fails ? 1 : 0);
