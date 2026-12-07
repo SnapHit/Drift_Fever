@@ -131,6 +131,13 @@ that small changes get the same answer.
   newcomers on the slider alone meet track 1's walls 3.67 times a lap
   against 7.67, and every one earns a star. Everyone else plays the
   baseline; his play decides whether it becomes the default.
+- **Nothing over the car or the road ahead on a phone** since 7
+  December (`briefs/IPHONE.md`), after Justin's iPhone: the live number
+  sits under the total, a race's place under the lap, one message at a
+  time in one place above the road, the slider and pedals clear of the
+  car and of Safari's edge swipes, and the results fit without
+  scrolling. Measured at 28 iPhone and Android sizes: 3,576 findings
+  before, none after. Not yet seen on a real iPhone.
 - **The stunt park is 681 by 640 m** since 7 December, after he crashed
   past the speed trap: 320 m of floor beyond the trap (the loan needs
   264 m to stop from gold) and 150 m beyond everything else. Scripted
