@@ -12,8 +12,9 @@
    (the live number over the car, a banked chain flying to the total) and
    the park's readout may, and are reported. The score's callouts are
    judged on their own: one at a time, none over a piece of the HUD, and
-   none in the band where the car and the road ahead are (the middle
-   three fifths of the height).
+   none in the band where the car and the road ahead are (from 0.38 of
+   the height down to 0.8; game/test/iphone/fit.js measures the road
+   itself).
    Known answer: the game before the clean pass (?clean=1), caught.
 
    node game/test/clean/firstminute.js   writes review/clean/firstminute.json
@@ -98,7 +99,7 @@ function judge(out, label, list) {
     /* #orient is the one line the author asked for on 6 December 2026 (ui/hud.js NUDGE): judged on its own below, not as clutter */
     const orient = r.seen.filter(m => m.id === 'orient');
     const msgs = r.seen.filter(m => !SCORE.test(m.id) && m.id !== 'orient' && m.cover > 0), pops = r.seen.filter(m => SCORE.test(m.id));
-    const band = b => b.y < r.vh * 0.8 && b.y + b.h > r.vh * 0.2;
+    const band = b => b.y < r.vh * 0.8 && b.y + b.h > r.vh * 0.38;   // from 0.38 of the height down (was 0.2): the road ahead starts no higher than that at any size measured (game/test/iphone/fit.js, 7 December 2026: 0.384 at 874x292, the highest), and since that round a phone's callouts sit above it, under the score, not at the bottom over the car
     const calls = r.seen.filter(m => /^callout /.test(m.id)), callBad = calls.filter(m => (m.boxes || [m.box]).some(band) || m.over);
     const stacked = Math.max(0, ...r.seen.filter(m => m.id === 'callouts').map(m => (m.text.match(/BIG ANGLE|LONG CHAIN|NEAR MISS|ORANGE WALL|CHAIN LOST|MISSION|\+\d+/g) || []).length));
     const worstPop = pops.reduce((a, b) => b.cover > a.cover ? b : a, { cover: 0 });

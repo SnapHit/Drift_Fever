@@ -59,7 +59,7 @@ const HELPERS = rule => {
   const F = window.__feel, L = window.__loop;
   window.__clock = window.__clock || 1000;
   const frames = (n, draw) => { F.draw = !!draw; for (let i = 0; i < n; i++) { window.__clock += 1000 / 60; F.frame(window.__clock); } };
-  const shown = e => { if (!e || e.hidden || e.closest('[hidden]') || e.closest('.hidden')) return false; const cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden'; };
+  const shown = e => !!e && e.checkVisibility({ visibilityProperty: true });   // what the styles really show: a [hidden] a style overrides is on screen, and is caught
   const glyphs = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
   const minFont = e => { let m = Infinity; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent.trim() || !shown(n.parentElement)) continue; const r = document.createRange(); r.selectNodeContents(n); if (!r.getBoundingClientRect().width) continue; m = Math.min(m, parseFloat(getComputedStyle(n.parentElement).fontSize)); } return m === Infinity ? null : Math.round(m * 10) / 10; };
   /* name: [selector, kind, how]; kind: message, hud (always there), control (a thumb's), start (the start lights) */
