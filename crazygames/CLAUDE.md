@@ -2296,3 +2296,38 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   fails as before (5 of 8 moments both tiers on the old barriers; 6 and
   5 with the bands). `park/same.js` passes. Every player's progress
   wiped (`RESET.GEN` '2026-12-07c').
+- 7 December 2026, evening, by the author's word after he played both:
+  (1) **the turn is the default driving** ("?turn=2 is definitely an
+  improvement and we should make that the default driving dynamic"):
+  `src/turn.js` is on unless `?turn=1`, the game before it to the bit
+  (`turn2/page.js`); **the driving baseline now includes it**
+  (`baseline/handling.js` builds every car with the turn's grip and
+  snapshots its cruise; rewritten with `--write`, 51 numbers moved, the
+  known answer still caught). Ghosts are the turn's revisions (the
+  starter 1005, paid cars 1105), so older ones are kept and not raced.
+  **The probes' harness asks for `turn=1`** unless a probe names it.
+  `cars2/shipped.js` now expects the turn's revisions. Reset
+  `'2026-12-07d'`.
+  (2) **The stunt park's places spread** ("all of the different
+  activities in the stunt park spread out much more and also spread out
+  more evenly"): an even grid 200 m between neighbours
+  (`PARK2.SPREAD`): the start and the first gate at the south middle; a
+  middle row of the narrow gate, the donut pillar (dead ahead, beyond
+  the first gate) and the figure eight; a far row of the long wall, the
+  big loop and the cone line; the speed trap on its own runway out east;
+  the arch 70 m west of the start as before. The park is 949 by 773 m
+  (was 681 by 640), 150 m of open floor beyond the outermost thing and
+  320 m past the trap's line (`park2/runout.js`). `PARK` keeps its own
+  places for `?park=1`, to the byte (`park2/layout.js`, which now also
+  checks no two places are within 150 m: the closest are 200). The
+  ground's lettering at the start now follows the start
+  (`PRACTISE.z0`). Six strangers, two minutes each (`park2/room.js`,
+  whose known answer is now `?park=1`): the outer wall 12 times against
+  84, worst 5 against 24. Cost (`park2/cost.js`, low tier): draw calls
+  x1.04 to x1.07, work within 10 per cent, triangles 272,000 (the
+  floor's bay lines). Probes moved to the new places: `park2/exit.js`
+  and `journey/tenminutes.js` read the arch from the ground,
+  `park2/shipped.js` 949 m. Rerun, passing: `park2/shipped.js`,
+  `exit.js`, `beacon.js`, `guide.js`, `goalfit.js`, `map.js`,
+  `speed.js`, `donut.js`, `journey/tenminutes.js`,
+  `clean/firstminute.js`, `park/same.js`. Reset `'2026-12-07e'`.
