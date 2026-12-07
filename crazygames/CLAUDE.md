@@ -2238,3 +2238,23 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `park2/map.js`, `beacon.js`, `exit.js`, `guide.js`, `guideintent.js`,
   `shipped.js` (its width moved to 681), `park/same.js`,
   `start/boot.js`.
+- 7 December 2026, evening, after the author's play on his phone, two
+  fixes. (1) **The full screen nudge is unmissable**: a pale yellow
+  pulse on a pale button was "almost impossible to notice" against the
+  dusk sky, so the nudged button is solid yellow with a dark icon and a
+  dark outline, beating to 1.2 times, with a yellow ring thrown out each
+  second (`#fs.nudge` in `index.html`; under reduced motion, still).
+  (2) **The park's guided steps open on what they are for**: "why is
+  there a message about a goal presented to the new player immediately
+  without any context at all?". Each visit opens for 3.5 s on LEARN TO
+  DRIFT IN 4 QUICK STEPS / THEN YOUR FIRST RACE (on a return, LEARN TO
+  DRIFT: STEP n OF 4), never before the last step, which says NOW RACE
+  itself; the steps count while it shows (`LOOP.PARK.GUIDE.INTRO`). The
+  readout says STEP n OF 4, not GOAL (`GUIDE.WORD`). `park2/guide.js`
+  reads the intro, then step 1 with its arrow. Rerun, passing:
+  `park2/goalfit.js`, `clean/firstminute.js`, `journey/tenminutes.js`,
+  `iphone/fit.js` (its 568x270 race countdown overlap came once and not
+  in two reruns), `start/orient.js`, `start/iphone.js`, `start/boot.js`.
+  **`park2/guideintent.js` is flaky**: on the same code its wandering
+  stranger 206 reached the slide step in 1 run of 4 (the bar wants every
+  stranger who slides with BRAKE to); its other checks pass.
