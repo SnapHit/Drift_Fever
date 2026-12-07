@@ -1,5 +1,5 @@
 /* THE LONGEST GUIDED GOAL FITS (6 December 2026, evening): goal 4's line,
-   GOAL 4 OF 4 · NOW RACE: DRIVE THROUGH THE CAREER ARCH, at four sizes,
+   STEP 4 OF 4 · NOW RACE: DRIVE THROUGH THE CAREER ARCH, at four sizes,
    overlaps no button, the map, the turn icon, the score or the pedals
    (on a phone on its side it ran under the map and the list button
    before it wrapped). node game/test/park2/goalfit.js */
@@ -22,7 +22,7 @@ try {
       }
       return { text: T.textContent, box: [box.left, box.top, box.right, box.bottom].map(Math.round), lines: Math.round(T.getBoundingClientRect().height), hits: [...new Set(hits)].slice(0, 6) };
     });
-    const ok = !r.hits.length && /GOAL 4 OF 4/.test(r.text); if (!ok) fails++;
+    const ok = !r.hits.length && /STEP 4 OF 4/.test(r.text); if (!ok) fails++;
     console.log((ok ? 'PASS ' : 'FAIL ') + w + 'x' + h + ': ' + JSON.stringify(r));
     await pg.close();
   }

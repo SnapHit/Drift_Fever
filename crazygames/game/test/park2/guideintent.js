@@ -71,7 +71,7 @@ try {
   say(nb.every(r => r.guide <= 1), 'a stranger who never touches BRAKE gets no slide goal done for him: reached ' + nb.map(r => r.guide).join(' '));
   say(as.every(r => r.guide >= 2), 'strangers who slide with BRAKE still get the slide goal done, wandering (they do not follow the goals; park2/guide.js drives each on purpose): ' + as.map(r => r.guide).join(' '));
   const bare = all.flatMap(r => r.texts).filter(t => /^\d\/\d/.test(t));
-  say(!bare.length && all.some(r => r.texts.some(t => /^GOAL \d OF \d/.test(t))), 'the readout says "GOAL n OF 4", never a bare n/4: ' + JSON.stringify([...new Set(all.flatMap(r => r.texts))].slice(0, 6)));
+  say(!bare.length && all.some(r => r.texts.some(t => /^STEP \d OF \d/.test(t))), 'the readout says "STEP n OF 4", never a bare n/4: ' + JSON.stringify([...new Set(all.flatMap(r => r.texts))].slice(0, 6)));
   say(all.every(r => !r.errors.length), 'no page errors');
 } finally { await env.close(); }
 console.log(fails ? fails + ' FAILED' : 'all passed');

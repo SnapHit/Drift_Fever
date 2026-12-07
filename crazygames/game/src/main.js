@@ -891,7 +891,7 @@ function startFree(opts) {
   input.setStarted(false);
   screens.hide(); hud.setVisible(true); hud.setRun('', ''); hud.setToBeat(''); input.touch.setVisible(true);
   hud.setBattle(null);   // a race's points pill must not follow the player into the park (it did until 15 November 2026)
-  app.guidePrev = null; app.guideSlide = 0; app.guideArmed = false; app.guideDoneT = 0; app.guideOn = false; hud.parkGoal(null);   // the guided goals (LOOP.PARK.GUIDE, parkGuide) start afresh with each visit, from the save's next one
+  app.guidePrev = null; app.guideSlide = 0; app.guideArmed = false; app.guideDoneT = 0; app.guideIntroT = 0; app.guideOn = false; hud.parkGoal(null);   // the guided goals (LOOP.PARK.GUIDE, parkGuide) start afresh with each visit, from the save's next one
   hud.setPark(true, parkTallyText(), PARK_TWO && CLEAN && !Object.keys(save.state.career).length && (save.state.park.guide || 0) >= LOOP.PARK.GUIDE.STEPS.length ? LOOP.PARK.PURPOSE : null);   // what the park is for, while no challenge is live, until the career has a run (LOOP.PARK.PURPOSE)
   if (scene.park()) scene.park().setWon(save.state.park.won);
   resetRun();
@@ -963,7 +963,7 @@ function guideActive() {
 function parkGuide(dt) {
   const GD = LOOP.PARK.GUIDE, P = app.track.park, pk = scene.park();
   if (!guideActive()) { if (app.guideOn) { app.guideOn = false; hud.parkGoal(null); if (pk) pk.setGuide(null); } return; }
-  app.guideOn = true;
+  if (!app.guideOn) { app.guideOn = true; const k = save.state.park.guide || 0; app.guideIntroN = k; app.guideIntroT = k < GD.STEPS.length - 1 ? GD.INTRO.seconds : 0; }   // each visit opens on what the steps are for (GD.INTRO)
   if (app.guideDoneT > 0) { app.guideDoneT -= dt; hud.parkGoal({ done: true, coins: GD.COINS }); if (pk) pk.setGuide(null); return; }
   const n = save.state.park.guide || 0, step = GD.STEPS[n], c = app.world.car;
   const tg = step.target === 'gate-a' ? P.gates.find(q => q.id === 'a') : step.target === 'donut' ? P.donut : step.target === 'exit' ? P.exit : null;
@@ -986,8 +986,14 @@ function parkGuide(dt) {
     hud.parkGoal({ done: true, coins: GD.COINS }); if (pk) pk.setGuide(null);
     return;
   }
-  hud.parkGoal({ n: n + 1, of: GD.STEPS.length, text: step.text.replace('{brake}', P.brakeWord || 'BRAKE'), angle, dist });
   if (pk) pk.setGuide(tg ? { x: tg.x, z: tg.z } : null);
+  if (app.guideIntroT > 0 && n !== app.guideIntroN) app.guideIntroT = 0;   // a step done (or set) while it showed: straight on to the next
+  if (app.guideIntroT > 0) {   /* what the steps are for, before the step itself */
+    app.guideIntroT -= dt; const I = GD.INTRO, N = String(GD.STEPS.length);
+    hud.parkGoal({ intro: [(n ? I.back : I.first).replace('{n}', N).replace('{k}', String(n + 1)), I.then] });
+    return;
+  }
+  hud.parkGoal({ n: n + 1, of: GD.STEPS.length, word: GD.WORD, text: step.text.replace('{brake}', P.brakeWord || 'BRAKE'), angle, dist });
 }
 /* the list from inside the park: the park waits as it is */
 function openParkList() { if (app.state !== 'free' || !app.park) return; app.inPark = true; showMenu('park'); }

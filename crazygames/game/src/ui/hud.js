@@ -203,7 +203,7 @@ export function createHud(root) {
     parkTip(text, seconds, cls) { parkTip.textContent = text; parkTip.hidden = false; pk.tipT = seconds || 5; parkTip.className = cls || ''; },   // cls: 'loan' for play first's line (briefs/NEW-PLAYER.md), placed under the prompts' SKIP on a phone
     /* a level just won: { id, label, level (bronze, silver or gold), coins, seconds } */
     parkWon(w) { pk.wonT = w.seconds || 2.6; pk.wonLabel = w.label; pk.wonLevel = w.level; pk.wonCoins = w.coins; pk.wonId = w.id; },
-    /* the guided goal in the readout's place (LOOP.PARK.GUIDE): { n, of, text, angle (radians, 0 ahead, + right) or null, dist (m) or null, done }, or null */
+    /* the guided goal in the readout's place (LOOP.PARK.GUIDE): { n, of, word, text, angle (radians, 0 ahead, + right) or null, dist (m) or null, done }, { intro: [line, line] }, or null */
     parkGoal(g) { pk.goal = g || null; },
     /* every frame in the park: live { id, value, level } from the judge, label and said its words, won the saved level of that challenge */
     park(live, label, said, won, dt) {
@@ -212,13 +212,13 @@ export function createHud(root) {
       if (pk.wonT > 0) pk.wonT -= dt;
       const winning = pk.wonT > 0;
       if (pk.goal && !winning) {   /* a guided goal has the readout while it lasts: over a live challenge too, so the way on is always there */
-        const g = pk.goal, key = g.n + '|' + g.text + '|' + (g.done ? 'd' : '') + '|' + (g.dist === null ? '' : Math.round(g.dist / 5) * 5);
+        const g = pk.goal, key = (g.intro ? g.intro.join('|') : g.n + '|' + g.text) + '|' + (g.done ? 'd' : '') + '|' + (g.dist === null ? '' : Math.round(g.dist / 5) * 5);
         if (!pk.shown || pk.idleOn !== 'goal') { pk.shown = true; pk.idleOn = 'goal'; parkBox.hidden = false; }
         if (key !== pk.goalKey) { pk.goalKey = key; pk.text = ''; pk.won = ''; pk.pips = '';
-          parkT.textContent = g.done ? 'DONE' + (g.coins ? '  +' + g.coins : '') : 'GOAL ' + g.n + ' OF ' + g.of + ' \u00b7 ' + g.text;
-          parkW.textContent = g.done || g.dist === null ? '' : Math.round(g.dist) + ' m';
+          parkT.textContent = g.intro ? g.intro[0] : g.done ? 'DONE' + (g.coins ? '  +' + g.coins : '') : (g.word || 'GOAL') + ' ' + g.n + ' OF ' + g.of + ' \u00b7 ' + g.text;
+          parkW.textContent = g.intro ? g.intro[1] : g.done || g.dist === null ? '' : Math.round(g.dist) + ' m';
           parkBox.className = 'goal' + (g.done ? ' done' : ''); }
-        const ang = g.done || g.angle === null ? null : Math.round(g.angle * 180 / Math.PI / 3) * 3;
+        const ang = g.done || g.intro || g.angle === null || g.angle === undefined ? null : Math.round(g.angle * 180 / Math.PI / 3) * 3;
         if (ang !== pk.goalAng) { pk.goalAng = ang; parkA.style.display = ang === null ? 'none' : ''; if (ang !== null) parkA.style.transform = 'rotate(' + ang + 'deg)'; }
         return;
       }

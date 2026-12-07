@@ -821,6 +821,9 @@ export const LOOP = {
          says GOAL 1 OF 4, as "1/4" read as one done. */
       COINS:   50,          // each goal done, but the last (which starts the career)
       DONE_SHOWN: 1.6,      // s the readout says DONE before the next goal
+      /* 7 December 2026, the author on a fresh load: "why is there a message about a goal presented to the new player immediately without any context at all?". Each visit opens on what the steps are for, in the readout's place, before the first step shows (and again on a return, before the step it reached); never before the last, which says NOW RACE itself. The steps count as before while it shows. And they are STEPS, not GOALS: a short course with an end, not a list of targets. */
+      INTRO:   { seconds: 3.5, first: 'LEARN TO DRIFT IN {n} QUICK STEPS', back: 'LEARN TO DRIFT: STEP {k} OF {n}', then: 'THEN YOUR FIRST RACE' },
+      WORD:    'STEP',
       BEAM:    { width: 3.2, height: 34, colour: 0xffd34d, gain: 1.6, pulse: 1.4 },   // the beam on the target: m across and tall, its colour, light over 1 (added, so it shows by day), pulses a second
     },
   },
