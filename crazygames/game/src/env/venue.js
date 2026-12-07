@@ -19,7 +19,19 @@ export const VENUE_DRAW = {
      well under the edge line's brightness (the readability rule) */
   PANELS:       [0x2a4a9a, 0x9a9ca4, 0xb08818, 0x9a9ca4, 0x982c28, 0x9a9ca4],
   PANEL_SEGS:   2,
-  CONCRETE:     0x7a7a84,   // the barrier colour the track mesh paints concrete (tracks/mesh.js LOOK.WALL): only this is panelled
+  CONCRETE:     0x7a7a84,   // the barrier colour the track mesh paints concrete (tracks/mesh.js LOOK.WALL)
+  /* THE BARRIERS, BANDED (7 December 2026, after a play tester on an
+     iPhone: "the walls are a bit hard to see ... they blend in"; the
+     author: "make them much more obvious"). Every barrier but a clipping
+     zone's (which stays orange, as it means something) is painted in
+     bands of red and white, one segment (2 m) each, on every kind
+     (concrete, tyres, fence), in place of the panels above: one of the
+     two stands out against whatever is behind, a dark road and night or
+     a bright sky. The white is held under the edge line (the
+     readability rule). game/test/walls/seen.js measures it. */
+  BANDS:        [0xc4261c, 0xd0d3d9],
+  BAND_SEGS:    1,
+  BANDED:       [0x7a7a84, 0x3a3f4a, 0x6d7380],   // the kinds' colours as tracks/mesh.js paints them (LOOK.WALL, WALL_TYRES, WALL_FENCE)
   /* the catch fence */
   FENCE_FROM:   0.9,        // m above the barrier's base, the fence's foot (the barrier is 1 m tall)
   FENCE_TOP:    4.0,        // m above it, the fence's top
@@ -34,18 +46,18 @@ export const VENUE_DRAW = {
 
 const SAMPLE = 2;   // m between centre samples, as the generator lays them
 
-/* The concrete barrier segments of a track mesh's `wall` geometry
-   painted in panels. The mesh builder writes each segment as three
+/* The barrier segments of a track mesh's `wall` geometry painted in
+   bands (VENUE_DRAW.BANDS; the panels before 7 December 2026). The mesh builder writes each segment as three
    quads (18 vertices) in order along each wall. */
 export function stripeWalls(THREE, geo) {
   const col = geo.attributes.color;
   if (!col) return;
-  const c = new THREE.Color(), ref = new THREE.Color().setHex(VENUE_DRAW.CONCRETE), panels = VENUE_DRAW.PANELS.map(h => new THREE.Color().setHex(h));
+  const c = new THREE.Color(), refs = VENUE_DRAW.BANDED.map(h => new THREE.Color().setHex(h)), bands = VENUE_DRAW.BANDS.map(h => new THREE.Color().setHex(h));
   const segs = Math.floor(col.count / 18);
   for (let s = 0; s < segs; s++) {
     c.fromBufferAttribute(col, s * 18);
-    if (Math.abs(c.r - ref.r) + Math.abs(c.g - ref.g) + Math.abs(c.b - ref.b) > 1e-3) continue;
-    const p = panels[Math.floor(s / VENUE_DRAW.PANEL_SEGS) % panels.length];
+    if (!refs.some(ref => Math.abs(c.r - ref.r) + Math.abs(c.g - ref.g) + Math.abs(c.b - ref.b) <= 1e-3)) continue;
+    const p = bands[Math.floor(s / VENUE_DRAW.BAND_SEGS) % bands.length];
     for (let k = 0; k < 18; k++) col.setXYZ(s * 18 + k, p.r, p.g, p.b);
   }
   col.needsUpdate = true;
