@@ -1,0 +1,50 @@
+{
+ "viewport": {
+  "width": 844,
+  "height": 390
+ },
+ "rows": [
+  {
+   "tier": "low",
+   "track": 1,
+   "preset": "twilight",
+   "pixels": 33631,
+   "median": 71.2,
+   "p25": 26.1,
+   "blends": 0.138,
+   "known": {
+    "pixels": 32591,
+    "median": 14.8,
+    "p25": 8.3,
+    "blends": 0.305
+   }
+  },
+  {
+   "tier": "low",
+   "track": 2,
+   "preset": "night",
+   "pixels": 28027,
+   "median": 31.1,
+   "p25": 25,
+   "blends": 0.089
+  },
+  {
+   "tier": "low",
+   "track": 3,
+   "preset": "dusk",
+   "pixels": 28520,
+   "median": 51.1,
+   "p25": 23.2,
+   "blends": 0.044
+  },
+  {
+   "tier": "low",
+   "track": 4,
+   "preset": "dusk",
+   "pixels": 57406,
+   "median": 26.4,
+   "p25": 8.6,
+   "blends": 0.278
+  }
+ ]
+}

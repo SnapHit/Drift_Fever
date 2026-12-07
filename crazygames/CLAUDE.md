@@ -2274,3 +2274,25 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
 - 7 December 2026, 17:45, **every player's progress wiped a fifth time**
   (`RESET.GEN` '2026-12-07b'), and from now on at the end of every
   update, by the author's word (the rule near the top of this file).
+- 7 December 2026, evening, **the barriers banded red and white**, from
+  Justin on his iPhone ("the walls are a bit hard to see ... they blend
+  in pretty easy") and the author's "make them much more obvious". Every
+  barrier but a clipping zone's (still orange, as it means something)
+  is painted in bands of red and white, one 2 m segment each, on every
+  kind (concrete, tyres and fence; the tyres had been nearly the road's
+  own grey), in place of the cover look's panels (`VENUE_DRAW.BANDS` in
+  `env/venue.js`; only with the look, so `?look=1` is as it was,
+  `look/switch.js` passes). The white is held under the edge line
+  (`visuals/probes.js readability` passes). Measured mid slide on career
+  tracks 1 to 6 at 844x390, low tier (`game/test/walls/seen.js`, each
+  frame drawn with and without the barriers; `review/walls/`): the
+  pattern inside a barrier (delta E between barrier pixels 6 px apart)
+  went from 2.1 to 18.7 to 6.1 to 28 (15.4 to 23.1 on track 1, 3.2 to
+  15.1 at dawn); against what is behind, better on three tracks and a
+  little worse on two (track 1 median 20.1 to 17.5; dawn 18.1 to 14.7,
+  the white against a pale sky). Not changed: the barriers' height (1 m;
+  taller would show from further but can hide the road past the inside
+  of a corner) and the park's outer tyre wall. `spectacle/night.js`
+  fails as before (5 of 8 moments both tiers on the old barriers; 6 and
+  5 with the bands). `park/same.js` passes. Every player's progress
+  wiped (`RESET.GEN` '2026-12-07c').
