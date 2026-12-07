@@ -78,7 +78,8 @@ entry saying why. The physics' own code (`physics/vehicle.js`,
 ## Every update ends with a reset for everyone, 7 December 2026
 
 By the author's word: "finish any new update by resetting the
-experience for everyone". **Every push to `main` that changes what a
+experience for everyone", for the testing and improvement phase, until
+he says otherwise. **Every push to `main` that changes what a
 player gets ends with `RESET.GEN` in `game/src/reset.js` changed** (the
 date and a letter, `'2026-12-07b'` and on), in the same push, so every
 device's next load starts as a first visit. Docs-only pushes need none.
