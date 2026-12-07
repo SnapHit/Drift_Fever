@@ -272,3 +272,13 @@ that small changes get the same answer.
 - CrazyGames' answer, when it comes, goes into the next brief.
 - Later: first party counts (round 2), paid sounds (round 3), a backend
   (round 4).
+- **Walls hard to see**, captured 7 December 2026, not started (his
+  word: "not for now"). Justin, on his iPhone: "I reckon the walls are a
+  bit hard to see lol dunno if that's the point, but they blend in
+  pretty easy to the walls" (most likely the ground and the scenery
+  behind them). It is the readability rule's own ground in
+  `CLAUDE.md` (the road reads against the terrain), and it may be part
+  of why turning feels like "always crashing into walls". When it is
+  started: measure the barriers' contrast against the road and the
+  backdrop on every preset and both tiers, on a phone's size, before
+  changing anything.
