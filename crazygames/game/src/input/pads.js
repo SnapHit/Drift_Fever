@@ -101,6 +101,8 @@ export function createPads(root, onActive, onRestart) {
   el.addEventListener('pointercancel', up);
   el.addEventListener('lostpointercapture', up);
   el.addEventListener('contextmenu', e => e.preventDefault());
+  /* Safari's own back and forward swipes start at the screen's left and right edges; a touch that starts on the slider or a pedal is the game's (briefs/IPHONE.md; index.html keeps both 20 px from the edges as well) */
+  el.addEventListener('touchstart', e => { if (e.target && e.target.closest && e.target.closest('.slider, button') && e.cancelable) e.preventDefault(); }, { passive: false });
 
   const restart = document.createElement('button');
   restart.id = 'restart';

@@ -75,7 +75,7 @@
   #hud > * { pointer-events: none; }
   #total { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: 0.02em; }
   #totalN { font-size: clamp(28px, 6vw, 44px); line-height: 1; display: block; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
-  #totalL { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.6; }
+  #totalL { font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.6; }
   /* on a phone held upright the total sits between the sound button and the speed (4 December 2026): centred on the screen, five figures reached under the sound button at 390 px and four at 360 (game/test/park2/hudfit.js) */
   @media (orientation: portrait) { #total { left: calc(max(12px, env(safe-area-inset-left)) + 152px); right: calc(max(12px, env(safe-area-inset-right)) + 111px); } #totalN[data-len="5"], #totalN[data-len="6"], #totalN[data-len="7"] { font-size: 24px; } }   /* right of it the speed at three figures */
   @media (orientation: portrait) and (max-width: 375px) { #totalN[data-len="6"], #totalN[data-len="7"] { font-size: 20px; } }
@@ -97,13 +97,13 @@
   @media (orientation: landscape) and (min-height: 501px) { body.clean #hud:not(.inpark):not(.battle) #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 88px); } }
   body.clean .callout { font-size: clamp(14px, 2.2vw, 18px); letter-spacing: 0.08em; animation: calm 1.5s ease-out forwards; }
   @keyframes calm { 0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }   /* in place: rising, it met the score */
-  @media (orientation: landscape) { body.clean #hud.battle #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 100px); } }
+  @media (orientation: landscape) { body.clean #hud.battle #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 112px); } }   /* clear of the points pill (was 100, which met it by a few px) */
   @media (orientation: portrait) { body.clean #hud.battle #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 134px); } }
   @media (orientation: landscape) and (min-height: 501px) { body.clean #hud.inpark #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 112px); } }   /* under the park's readout */
   @media (orientation: landscape) and (max-height: 500px) { body.clean #hud #callouts { top: auto; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 14px); } }
   @keyframes rise { 0% { opacity: 0; transform: translateY(12px) scale(0.9); } 15% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px); } }
   #readout { position: absolute; right: max(12px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; opacity: 0.85; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
-  #readout .u { font-size: 10px; opacity: 0.6; margin: 0 8px 0 3px; text-transform: uppercase; }
+  #readout .u { font-size: 12px; opacity: 0.6; margin: 0 8px 0 3px; text-transform: uppercase; }
   #toBeat { display: block; font-size: 12px; opacity: 0.7; font-weight: 700; letter-spacing: 0.05em; margin-top: 4px; }
   #runinfo { position: absolute; left: max(12px, env(safe-area-inset-left)); top: calc(max(10px, env(safe-area-inset-top)) + 52px); font-variant-numeric: tabular-nums; font-weight: 800; font-size: 15px; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
   #runinfo span { display: block; }
@@ -174,16 +174,16 @@
     #hud.inpark #map { right: calc(max(12px, env(safe-area-inset-right)) + 152px); }   /* left of the list button */
     #hud.inpark #parktip, #hud.inpark #parktip.loan { left: max(12px, env(safe-area-inset-left)); transform: none; text-align: left; top: calc(max(10px, env(safe-area-inset-top)) + 118px); max-width: calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 270px); }   /* under the readout on the left, short of the map */
   }
-  #vs .vsl { font-size: 10px; letter-spacing: 0.2em; opacity: 0.7; }
+  #vs .vsl { font-size: 12px; letter-spacing: 0.2em; opacity: 0.7; }
   #vsName { color: var(--rival); font-size: 13px; letter-spacing: 0.08em; }
   #vsN { font-size: clamp(18px, 4vw, 26px); font-variant-numeric: tabular-nums; }
-  #vsLead { font-size: 10px; letter-spacing: 0.14em; opacity: 0.85; }
+  #vsLead { font-size: 12px; letter-spacing: 0.14em; opacity: 0.85; }
   #vs.ahead #vsLead { color: var(--cyan); } #vs.behind #vsLead { color: var(--rival); }
   #meter { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; will-change: transform; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.85)); pointer-events: none; }
   #place { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; font-weight: 900; }
   #placeN { font-size: 20px; letter-spacing: 0.06em; line-height: 1; }
   #gapT { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  #place { flex-wrap: wrap; justify-content: center; } #lineT { flex-basis: 100%; text-align: center; font-size: 10px; letter-spacing: 0.12em; font-weight: 800; color: var(--cyan); opacity: 0.9; } #lineT:empty { display: none; }
+  #place { flex-wrap: wrap; justify-content: center; } #lineT { flex-basis: 100%; text-align: center; font-size: 12px; letter-spacing: 0.12em; font-weight: 800; color: var(--cyan); opacity: 0.9; } #lineT:empty { display: none; }
   #place.first #placeN, #place.first #gapT { color: var(--cyan); } #place.second #placeN, #place.second #gapT { color: var(--rival); } #place.grid #placeN { color: #c8cbd6; font-size: 14px; letter-spacing: 0.16em; }
   #close { display: grid; grid-template-columns: repeat(5, 15px); gap: 3px; justify-content: center; }
   #close[hidden] { display: none; }
@@ -219,8 +219,8 @@
   #missions[hidden] { display: none; }
   @media (orientation: landscape) and (max-height: 500px) { #missions { top: calc(max(10px, env(safe-area-inset-top)) + 92px); padding: 6px 14px; gap: 2px; } #missions strong + b { margin-top: 3px; } }   /* under the lap (was 24%, which met it by 3 px for the 2.5 s after GO; game/test/newplay/runfit.js) */   /* a phone on its side: clear of the steer pads under it (measured, game/test/chapters/probes.js) */
   @media (orientation: portrait) { #missions { left: 50%; top: 13%; transform: translateX(-50%); --tx: -50%; } }
-  #missions b { align-self: center; font-size: 11px; letter-spacing: 0.2em; opacity: 0.7; }
-  #missions i { align-self: center; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: 0.18em; color: var(--brand-line); }
+  #missions b { align-self: center; font-size: 12px; letter-spacing: 0.2em; opacity: 0.7; }
+  #missions i { align-self: center; font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; color: var(--brand-line); }
   #missions strong { align-self: center; font-size: clamp(18px, 2.6vw, 22px); font-weight: 900; letter-spacing: 0.02em; }
   #missions strong + b { margin-top: 6px; }
   #missions span.done { opacity: 0.55; text-decoration: line-through; }
@@ -371,7 +371,7 @@
     .garage .act button.big, .garage .note { min-height: 46px; padding: 4px 14px; }
   }
   .parts { display: flex; justify-content: center; gap: 18px; font-size: 13px; }
-  .parts span { display: flex; flex-direction: column; align-items: center; } .parts b { font-size: 17px; } .parts small { opacity: 0.7; }
+  .parts span { display: flex; flex-direction: column; align-items: center; } .parts b { font-size: 17px; } .parts small { opacity: 0.7; font-size: 12px; } .results .shopgo small .coin { font-size: 12px; }
   .ups { display: flex; flex-direction: column; gap: 6px; }
   .up { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border-radius: 14px; border: 2px solid rgba(255,255,255,0.18); background: rgba(10,14,28,0.6); color: #fff; font: inherit; text-align: left; }
   .up b { font-size: 15px; } .up small { font-size: 13px; opacity: 0.85; min-width: 64px; text-align: right; }
@@ -383,7 +383,7 @@
   .results .score .l { font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.7; }
   .results .stars { font-size: 34px; }
   .results .targets { display: flex; gap: 14px; font-size: 13px; font-weight: 700; } .results .targets .on { color: #ffd34d; } .results .targets .off { opacity: 0.45; }
-  .results .facts { display: flex; gap: 18px; justify-content: center; width: 100%; } .results .facts span { display: flex; flex-direction: column; align-items: center; } .results .facts b { font-size: 20px; } .results .facts small { font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.1em; }
+  .results .facts { display: flex; gap: 18px; justify-content: center; width: 100%; } .results .facts span { display: flex; flex-direction: column; align-items: center; } .results .facts b { font-size: 20px; } .results .facts small { font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.1em; }
   .results .row2 { display: flex; gap: 8px; width: 100%; } .results .row2 button { min-height: 52px; }
   /* the Track Lab */
   /* The screen itself does not scroll: the controls scroll in their own
@@ -421,7 +421,7 @@
     .lab .big { min-height: 48px; } .labctl { gap: 6px; } .seg button, .tog { min-height: 36px; font-size: 11px; } .tog small { font-size: 10px; }
   }
   .results .missions { display: flex; flex-direction: column; gap: 3px; width: 100%; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.06); }
-  .results .runlabel { margin: 0 0 -6px; font-size: 11px; font-weight: 800; letter-spacing: 0.18em; color: var(--brand-line); text-align: center; }
+  .results .runlabel { margin: 0 0 -6px; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; color: var(--brand-line); text-align: center; }
   .results .unlock { margin: 0; font-size: 14px; font-weight: 800; text-align: center; opacity: 0.85; }
   .results .unlock.done { color: var(--brand-fill); opacity: 1; font-size: 15px; }
   .results .unlock.tip { color: #ffb81c; opacity: 1; }
@@ -589,7 +589,7 @@
   /* the slider and the pedals (briefs/NEW-PLAYER.md, ?pads=2; input/pads.js): the slider bottom left, BRAKE and GO bottom right, GO outermost under the thumb's rest */
   #pads { position: absolute; inset: 0; display: none; }
   #pads.on { display: block; }
-  #pads .slider { position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); width: min(44vw, 300px); height: min(22vw, 96px); box-sizing: border-box; border-radius: 999px; border: 2px solid rgba(255,255,255,0.25); background: rgba(10, 14, 30, 0.45); touch-action: none; }
+  #pads .slider { position: absolute; left: max(20px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); width: min(44vw, 300px); height: min(22vw, 96px); box-sizing: border-box; border-radius: 999px; border: 2px solid rgba(255,255,255,0.25); background: rgba(10, 14, 30, 0.45); touch-action: none; }
   #pads .slider .rail { position: absolute; left: 14%; right: 14%; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: rgba(255,255,255,0.22); }
   #pads .slider .mark { position: absolute; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 18px; color: rgba(255,255,255,0.45); pointer-events: none; }
   #pads .slider .mark.l { left: 7%; } #pads .slider .mark.r { right: 7%; }
@@ -600,8 +600,8 @@
   #pads button span { pointer-events: none; line-height: 1.15; }
   #pads button small { font-size: 12px; font-weight: 800; }
   /* GO smaller and BRAKE bigger (6 December 2026, a play tester through the author: "make the accelerator a bit smaller so it's easier to tap the brake to initiate a drift"); with the slider driving (input/pads.js AUTO_GO) GO is the spare pedal and BRAKE the one the right thumb lives on. Were both min(20vw, 96px) by min(34vw, 150px) */
-  #pads .go { right: max(12px, env(safe-area-inset-right)); width: min(14vw, 66px); height: min(26vw, 112px, 29vh); height: min(26vw, 112px, 29dvh); border-color: rgba(93, 255, 154, 0.7); font-size: 17px; }
-  #pads .brake { right: calc(max(12px, env(safe-area-inset-right)) + min(14vw, 66px) + 10px); width: min(27vw, 128px); height: min(36vw, 160px, 38vh); height: min(36vw, 160px, 38dvh); border-color: rgba(25, 216, 255, 0.6); font-size: 20px; }
+  #pads .go { right: max(20px, env(safe-area-inset-right)); width: min(14vw, 66px); height: min(26vw, 112px, 29vh); height: min(26vw, 112px, 29dvh); border-color: rgba(93, 255, 154, 0.7); font-size: 17px; }
+  #pads .brake { right: calc(max(20px, env(safe-area-inset-right)) + min(14vw, 66px) + 10px); width: min(27vw, 128px); height: min(36vw, 160px, 38vh); height: min(36vw, 160px, 38dvh); border-color: rgba(25, 216, 255, 0.6); font-size: 20px; }
   #pads .go.down { background: rgba(93, 255, 154, 0.35); border-color: #5dff9a; }
   /* how to play full screen on an iPhone (ui/fullscreen.js homeScreenHelp), over everything, any tap closes it */
   #homehelp { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(6, 8, 18, 0.6); padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); box-sizing: border-box; touch-action: none; }
@@ -618,6 +618,94 @@
     #park.goal { max-width: calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 200px); }
     #pads .slider { height: min(22vw, 96px, 24vh); height: min(22vw, 96px, 24dvh); }
     #pads .slider .knob { width: calc(min(22vw, 96px, 24vh) - 14px); height: calc(min(22vw, 96px, 24vh) - 14px); width: calc(min(22vw, 96px, 24dvh) - 14px); height: calc(min(22vw, 96px, 24dvh) - 14px); }
+  }
+  /* THE IPHONE IN SAFARI (briefs/IPHONE.md, 7 December 2026; game/test/iphone/fit.js measures all of it at 28 sizes). THE RULE: nothing over the car or the road ahead of it. On a touch screen (#hud.dock, ui/hud.js) every message lives in the band above the road, in its corners: the task on the left under the buttons (the park's goal and readout; a run's lap, clock and place), the score in the middle (the total, the next star, a race's points pill, the live number), and ONE place for what comes and goes (the score's callouts, a race's first line, the best shape line), one at a time. Under the road only the thumbs' controls, in the bottom corners, 20 px clear of the edges where Safari's own swipes start, and never over the car. A desktop is as it was. */
+  #ui { --T: max(10px, env(safe-area-inset-top)); --L: max(12px, env(safe-area-inset-left)); --R: max(12px, env(safe-area-inset-right)); }
+  /* the live number under the total, the place under the lap */
+  #total > #live { position: static; display: none; transform: none; will-change: auto; margin: 2px -80px 0; line-height: 1; white-space: nowrap; }
+  #total > #live.on { display: block; }
+  #total > #live > span, body.fx #total > #live > #liveN, body.fx #total > #live > #liveM { position: static; display: inline-block; transform: none; top: auto; vertical-align: baseline; }
+  body.fx #total > #live > #liveN, #total > #live > #liveN { font-size: calc(20px * var(--k, 1)); }
+  body.fx #total > #live > #liveM, #total > #live > #liveM { font-size: calc(14px * (0.6 + 0.4 * var(--k, 1))); margin-left: 6px; }
+  body.fx #total > #live.pop > #liveN { animation: livePopD 0.34s cubic-bezier(0.2, 1.8, 0.35, 1); } #total > #live.bump > #liveM { animation: bumpD 0.18s ease-out; }
+  @keyframes livePopD { 0% { transform: scale(1.5); } 100% { transform: scale(1); } } @keyframes bumpD { from { transform: scale(1.4); } to { transform: scale(1); } }
+  #runinfo > #meter { position: static; transform: none; will-change: auto; align-items: flex-start; margin-top: 2px; filter: none; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
+  #runinfo > #meter #place { justify-content: flex-start; } #runinfo > #meter #placeN { font-size: 16px; } #runinfo > #meter #lineT { text-align: left; letter-spacing: 0.06em; }
+  #runinfo > #meter #close { justify-content: start; } #runinfo > #meter #meterT { text-align: left; font-size: 12px; }
+  #hud.dock.battle #toBeat { display: none; }
+  #hud.dock #park.goal:not([hidden]), #hud.dock #park.idle:not([hidden]) { display: block; line-height: 1.3; } #hud.dock #park.goal #parkT, #hud.dock #park.idle #parkT { display: inline; margin-right: 7px; } #hud.dock #park.idle #parkW { display: inline; } #hud.dock #park.goal #parkA { margin-right: 5px; } #hud.dock #park.goal #parkW { display: inline; white-space: nowrap; }   /* the goal's arrow and metres run on from its words, so a long goal is two lines, not three */
+  /* the start lights are over at GO: the countdown's heading and missions go with them */
+  #hud.dock.started #missions { display: none; }
+  /* what comes and goes, in one place: a race's first line and the best shape line look as the callouts do */
+  #hud.dock #prompt1, #hud.dock #orient { padding: 3px 9px; border-width: 1px; border-radius: 9px; font-size: 13px; line-height: 1.25; font-weight: 800; box-sizing: border-box; width: max-content; }
+  #hud.dock #orient { font-size: 12px; }
+  #hud.dock #callouts .callout, #hud.dock #callouts .callout.far, #hud.dock #callouts .callout.mission { font-size: 13px; line-height: 1.25; letter-spacing: 0.06em; }
+  /* a short frame without touch (CrazyGames' 800x450): the callouts under the score as on a bigger desktop, not at the bottom over the car and the keys' prompt; the purpose line wraps short of the map */
+  @media (orientation: landscape) and (max-height: 500px) { body.clean #hud:not(.dock) #callouts { bottom: auto; top: calc(var(--T) + 88px); } body.clean #hud.battle:not(.dock) #callouts { top: calc(var(--T) + 112px); } body.clean #hud.inpark:not(.dock) #callouts { top: calc(var(--T) + 136px); } #hud:not(.dock) #park.idle { white-space: normal; max-width: calc(100vw - var(--L) - var(--R) - 290px); box-sizing: border-box; } }
+  /* a phone on its side */
+  @media (orientation: landscape) and (max-height: 500px) {
+    #hud.dock #totalN { font-size: 28px; }
+    #hud.dock #park, #hud.dock.inpark #park { left: var(--L); top: calc(var(--T) + 48px); --ptx: 0px; transform-origin: left top; font-size: 13px; padding: 3px 10px; gap: 2px 7px; white-space: normal; flex-wrap: wrap; box-sizing: border-box; max-width: calc((50vw - var(--L) - 66px) / 1.14); letter-spacing: 0.04em; }   /* the left of the band, short of the score, even at the won pop's 1.14 */
+    #hud.dock #park.goal, #hud.dock #park.idle { max-width: calc(50vw - var(--L) - 60px); }
+    #hud.dock #runinfo { top: calc(var(--T) + 48px); font-size: 13px; }
+    #hud.dock #runinfo #lap, #hud.dock #runinfo #clock { display: inline; font-size: 13px; margin-right: 8px; }
+    #hud.dock #count, #hud.dock.battle #count { font-size: clamp(56px, 24vh, 110px); font-size: clamp(56px, 24dvh, 110px); top: 30%; }
+    #hud.dock #missions, #hud.dock #missions.battle { left: var(--L); top: calc(var(--T) + 72px); padding: 5px 10px; gap: 1px; font-size: 12px; white-space: normal; box-sizing: border-box; max-width: calc(50vw - var(--L) - 66px); align-items: flex-start; }
+    #hud.dock #missions strong, #hud.dock #missions.battle strong { font-size: 13px; align-self: flex-start; text-align: left; } #hud.dock #missions i, #hud.dock #missions b { align-self: flex-start; } #hud.dock #missions strong + b { margin-top: 1px; }
+    #hud.dock #vs, #hud.dock.battle #vs { top: calc(var(--T) + 35px); padding: 1px 10px; gap: 0 6px; flex-wrap: wrap; justify-content: center; box-sizing: border-box; max-width: calc(100vw - 2 * var(--L) - 312px); } #hud.dock #vs .vsl { letter-spacing: 0.1em; } #hud.dock #vsLead { letter-spacing: 0.06em; } #hud.dock #vsN { font-size: 16px; } #hud.dock #vsName { font-size: 12px; }
+    #hud.dock.battle #total > #live { margin-top: 29px; } #hud.dock.battle #totalL { display: none; }
+    #hud.dock #missions b { display: none; } #hud.dock #missions i { letter-spacing: 0.06em; }
+  }
+  /* A: very short, or narrow (an iPhone on its side in Safari with its bars; the SE): no map; the restart and the list in the top row with the speed beside them; what comes and goes at the right, under them */
+  @media (orientation: landscape) and (max-height: 374px), (orientation: landscape) and (max-height: 500px) and (max-width: 700px) {
+    #hud.dock #map { display: none !important; }
+    #hud.dock #totalL { display: none; }
+    #ui:has(#hud.dock) #restart { top: var(--T); }
+    #hud.dock #plist, #hud.dock.inpark #plist { top: var(--T); right: calc(var(--R) + 52px); }
+    #hud.dock #readout { top: calc(var(--T) + 13px); right: calc(var(--R) + 52px); font-size: 13px; }
+    #hud.dock.inpark #readout { right: calc(var(--R) + 152px); }
+    #hud.dock #readout #angle, #hud.dock #readout #angle + .u { display: none; } #hud.dock #readout .u { margin-right: 0; }
+    #hud.dock #callouts, #hud.dock #prompt1, #hud.dock #orient { left: auto !important; right: var(--R) !important; top: calc(var(--T) + 50px) !important; bottom: auto !important; transform: none !important; --tx: 0px; text-align: right !important; max-width: min(330px, calc(50vw - var(--R) - 142px)) !important; }
+    #hud.dock #callouts { width: min(330px, calc(50vw - var(--R) - 142px)); }
+  }
+  @media (orientation: landscape) and (max-height: 500px) and (max-width: 600px) { #hud.dock #park, #hud.dock.inpark #park { font-size: 12px; letter-spacing: 0.02em; padding: 2px 8px; } #hud.dock #prompt1, #hud.dock #orient { font-size: 12px; line-height: 1.2; padding: 2px 8px; } #hud.dock #missions, #hud.dock #missions.battle { max-width: calc(50vw - var(--L) - 40px); } }
+  /* B: a phone on its side with room for the map (from the Home Screen, an Android phone full screen): what comes and goes in the middle, under the score */
+  @media (orientation: landscape) and (min-height: 375px) and (max-height: 500px) and (min-width: 701px) {
+    #hud.dock #park, #hud.dock.inpark #park { top: calc(var(--T) + 52px); font-size: 14px; }
+    #hud.dock #runinfo { top: calc(var(--T) + 52px); }
+    #hud.dock #missions, #hud.dock #missions.battle { top: calc(var(--T) + 76px); }
+    #hud.dock #callouts, #hud.dock #prompt1, #hud.dock #orient { left: 50% !important; right: auto !important; top: calc(var(--T) + 108px) !important; bottom: auto !important; transform: translateX(-50%) !important; --tx: -50%; text-align: center !important; max-width: calc(100vw - 2 * var(--R) - 512px) !important; }
+    #hud.dock #callouts { width: calc(100vw - 2 * var(--R) - 512px); }
+  }
+  /* C: a phone held upright: the turn icon and what comes and goes share a row under the park's goal, left of the map; the map under the buttons, smaller on a short screen (Safari's bars showing) */
+  @media (orientation: portrait) {
+    #hud.dock #park, #hud.dock.inpark #park { top: calc(var(--T) + 112px); font-size: 13px; }
+    #hud.dock #map { top: calc(var(--T) + 90px); } #hud.dock.inpark #map { top: calc(var(--T) + 142px); }
+    #hud.dock #readout #angle, #hud.dock #readout #angle + .u { display: none; } #hud.dock #readout .u { margin-right: 0; }   /* the speed alone: with the angle beside it a six figure total met it */
+    #ui #rotate { left: var(--L); right: auto; top: calc(var(--T) + 178px); width: 44px; height: 44px; border-radius: 12px; } #ui #rotate svg { width: 44px; height: 44px; }
+    #hud.dock #callouts, #hud.dock #prompt1, #hud.dock #orient { left: calc(var(--L) + 52px) !important; right: auto !important; top: calc(var(--T) + 178px) !important; bottom: auto !important; transform: none !important; --tx: 0px; text-align: left !important; max-width: calc(100vw - var(--L) - var(--R) - 170px) !important; }
+    #hud.dock #callouts { width: calc(100vw - var(--L) - var(--R) - 170px); }
+    #hud.dock #missions, #hud.dock.battle #missions.battle { top: calc(var(--T) + 110px); white-space: normal; box-sizing: border-box; max-width: calc(100vw - 2 * var(--L) - 104px); } #hud.dock.battle #missions.battle { top: calc(var(--T) + 196px); }
+    #hud.dock #count { top: calc(var(--T) + 240px); } #hud.dock.battle #count { top: calc(var(--T) + 330px); }
+    #hud.dock.battle #runinfo #lap, #hud.dock.battle #runinfo #clock { display: inline; margin-right: 8px; }
+    #hud.dock #vs, #hud.dock.battle #vs { left: var(--L); transform: none; top: calc(var(--T) + 72px); padding: 2px 10px; gap: 6px; } #hud.dock #vs .vsl { letter-spacing: 0.1em; } #hud.dock #vsLead { letter-spacing: 0.06em; } #hud.dock #vsN { font-size: 18px; }
+    #hud.dock.battle #runinfo > #meter { margin-top: 34px; }
+    #hud.dock.battle #map { top: calc(var(--T) + 114px); }
+  }
+  @media (orientation: portrait) and (max-height: 620px) { #hud.dock.inpark #map { width: 80px; height: 80px; } }
+  @media (orientation: portrait) { #ui:has(#onboard:not([hidden]) #skip:not([hidden])) #hud.dock #map { top: calc(var(--T) + 132px); } #ui:has(#onboard:not([hidden]) #skip:not([hidden])) #hud.dock.inpark #map { top: calc(var(--T) + 186px); } }   /* while the prompts' SKIP is up (HOW TO PLAY), the map under it, where it was */
+  /* the thumbs' controls never over the car: on its side the slider ends short of it (an iPhone's inset pushed it 30 px into the car) */
+  @media (orientation: landscape) { #pads .slider { width: min(44vw, 300px, calc(38vw - max(20px, env(safe-area-inset-left)))); } #pads .brake { width: min(27vw, 128px, calc(38vw - max(20px, env(safe-area-inset-right)) - min(14vw, 66px) - 10px)); } }
+  /* THE RESULTS FIT (briefs/IPHONE.md): every button on screen without scrolling, on an iPhone under Safari's bars both ways and at 1280x720, where MENU was under the fold */
+  @media (max-height: 800px) { .results .card, body.fx .results .card { margin-top: 1vh; margin-top: 1dvh; gap: 7px; padding: 12px 14px; } .results .stars { font-size: 28px; } }
+  @media (orientation: portrait) and (max-height: 700px) { .results .score .n { font-size: 46px; } .results .stars { font-size: 24px; } .screen.results { padding-top: 6px; padding-bottom: 6px; gap: 6px; } .results .card, body.fx .results .card { gap: 5px; padding: 10px 12px; } .results button.big { min-height: 50px; padding: 6px 14px; } .results .row2 button { min-height: 46px; } .results .missions { padding: 4px 10px; gap: 1px; } }
+  @media (orientation: portrait) and (max-height: 600px) { .results .parts, .results .chapnote { display: none; } .results .score .n { font-size: 40px; } .results h2 { font-size: 19px; } }
+  @media (orientation: landscape) and (max-height: 374px) {
+    .screen.results { padding-top: 4px; padding-bottom: 4px; }
+    body.fx .results .card.split, .results .card { margin-top: 0; padding: 6px 12px; gap: 12px; } body.fx .results .card.split .col { gap: 3px; }
+    .results h2 { font-size: 17px; } .results .score .n { font-size: 32px; } .results .stars { font-size: 18px; } .results .parts b { font-size: 14px; } .results .facts b { font-size: 15px; } .results .parts, .results .facts { gap: 14px; }
+    .results .chapnote { display: none; } .results .missions { padding: 3px 10px; gap: 0; font-size: 12px; } .results .unlock { font-size: 13px; }
+    .results .shopgo { min-height: 40px; padding: 3px 10px; } .results button.big { min-height: 44px; padding: 4px 12px; flex-direction: row; align-items: center; gap: 10px; } .results .row2 button { min-height: 44px; }
   }
   #pads .go.auto { background: rgba(93, 255, 154, 0.2); border-color: #5dff9a; }   /* GO lit while the slider drives (input/pads.js AUTO_GO) */
   #pads .brake.down { background: rgba(25, 216, 255, 0.35); border-color: var(--cyan); }
