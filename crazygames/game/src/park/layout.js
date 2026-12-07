@@ -59,23 +59,27 @@ export const PARK = {
 /* THE PARK TWICE THE SIZE (?park=2): PARK's places where they stand, in
    a bigger wall, and the two new places. */
 export const PARK2 = {
-  /* 553 by 378 m since 6 December 2026, by the author's word ("add another
-     30% of empty space around the edges ... not hitting the wall too often
-     while they're playing and learning"): each side 1.3 times, the space
-     shared evenly round all four edges (64 m more to the west and to the
-     east, 44 m more to the north and to the south), every place where it
-     stood. Was 425 by 290 m (-150 to 275, -190 to 100), 2.05 times PARK's
-     300 by 200 with its west and south edges kept. */
-  BOUNDS:       { minX: -214, maxX: 339, minZ: -234, maxZ: 144 },
+  /* 681 by 640 m since 7 December 2026, by the author's word ("there's
+     very little downside to adding plenty of space around the playground
+     so new players can really just free play"; and the speed trap: "I
+     always crashed into walls ... there's not enough runway beyond the
+     arch"): 150 m of open floor beyond the outermost thing in the park on
+     the west, east and south, and 320 m beyond the speed trap's line to
+     the north, where the loan needs 264 m from 225 km/h (the trap's gold)
+     and 294 m from 250 km/h to a stop on BRAKE, a second to react
+     included (game/test/park2/runout.js). Every place where it stood. Was 553 by
+     378 m (-214 to 339, -234 to 144) from 6 December, 159 m north of the
+     trap; before that 425 by 290 m, 2.05 times PARK's 300 by 200. */
+  BOUNDS:       { minX: -289, maxX: 392, minZ: -395, maxZ: 245 },
   /* the big loop, dead ahead of the start beyond the cones: a ring of cones round a pillar, to slide round outside the cones, in one chain. A held slide in the loan circles at 17 to 23 m (a held steer, with or without the slide, measured on open ground), inside the cones, so it asks for a lighter thumb: a part steer on the slider, or a held button let go now and then */
   RING:         { x: 0, z: -136, r: 30, out: 44, n: 16, h: 14 },   // the centre (a pillar, with the name on it, taller than the others so it shows over the cones from the start), the cones' radius, the lane's outer edge (painted), the cones round it, the pillar's height
-  /* the speed trap: a runway up the east side, south to north, and the trap across it between two piers, with 115 m of open floor beyond it to slow down in or turn */
-  TRAP:         { x: 225, z: -75, gap: 26, h: 7, from: 92, lane: 16 },   // the runway's middle (x), the trap's line across it (z: 167 m up the runway, about 240 m on a diagonal from the south west, 115 m short of the north wall), the gap between the piers, their height, where the runway's paint starts (z, its south end) and its width
+  /* the speed trap: a runway up the east side, south to north, and the trap across it between two piers, with 320 m of open floor beyond it to the north to slow down in or turn (PARK2.BOUNDS) */
+  TRAP:         { x: 225, z: -75, gap: 26, h: 7, from: 92, lane: 16 },   // the runway's middle (x), the trap's line across it (z: 167 m up the runway, about 240 m on a diagonal from the south west, 320 m short of the north wall), the gap between the piers, their height, where the runway's paint starts (z, its south end) and its width
   /* THE WAY OUT TO THE CAREER (5 December 2026, by the author's word:
      "there's no way to intuitively exit the stunt park ... add an exit as
      a physical thing they can drive through to begin their career"): an
      arch of two piers and a lettered beam on the open floor west of the
-     start, by the south wall (58 m from it since the park grew on 6
+     start, by the south wall (159 m from it since the park grew on 7
      December 2026), driven through westward, away from the
      start (the other way it is only an arch). Off every line between the start and a place, and between the
      places (the nearest, the start to the narrow gate, passes 25 m north
