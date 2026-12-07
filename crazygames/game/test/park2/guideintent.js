@@ -46,7 +46,7 @@ const RUN = `(async function (seed, seconds, nobrake) {
     window.__clock += 1000 / 60; F.frame(window.__clock);
     const g = L.save.state.park.guide || 0;
     if (g !== last) { at.push([g, +(f / 60).toFixed(1), (f - hbSince) / 60 > 3 ? 'no brake for 3 s' : 'brake']); last = g; }
-    const t = (document.querySelector('#parkT') || {}).textContent || ''; if (t && /GOAL|\\d\\/\\d/.test(t)) texts.add(t.replace(/\\s+/g, ' '));
+    const t = (document.querySelector('#parkT') || {}).textContent || ''; if (t && /STEP|GOAL|\\d\\/\\d/.test(t)) texts.add(t.replace(/\\s+/g, ' '));
     if (A.state !== 'free') { at.push(['arch', +(f / 60).toFixed(1)]); break; }   // through the arch by chance: the run ends there
   }
   I.slide(null); for (const k of Object.keys(held)) if (held[k]) I.press(k, false);
