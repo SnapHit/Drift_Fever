@@ -16,7 +16,7 @@
                    the canonical and og:url say /classic/. CLASSIC_DELTA
                    is the bytes they add; publish-check.sh uses it.
    /music/         the tracks: the original game plays the first four, the 3D game all five
-   the rest        the seven content pages, their cabinet, the share
+   the rest        the seven content pages, their cabinet and its cover, the share
                    card, the touch icon, the sitemap and robots.txt
 
    THIS FILE IS THE ALLOWLIST NOW. Nothing reaches the web unless a line
@@ -104,7 +104,7 @@ if (Buffer.byteLength(classic) - before !== CLASSIC_DELTA) die('the original gam
 write(path.join(site, 'classic', 'index.html'), classic);
 
 /* ---- the rest of the site ---- */
-for (const f of ['cabinet.js', 'cabinet.css', 'og-card.png', 'apple-touch-icon-180.png', 'sitemap.xml', 'robots.txt', 'music',
+for (const f of ['cabinet.js', 'cabinet.css', 'cabinet-cover.webp', 'og-card.png', 'apple-touch-icon-180.png', 'sitemap.xml', 'robots.txt', 'music',
   'car-games-online', 'where-to-play-drift-hunters', 'browser-games-official-sites', 'drift-boss-one-button-games',
   'racing-games-online', 'drift-games-online', 'driving-games-online']) copy(path.join(root, f), path.join(site, f));
 

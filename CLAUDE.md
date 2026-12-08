@@ -54,7 +54,9 @@ The Worker builds from this repo automatically on every push to `main`, and the 
 
 **The share card, `og-card.png`, is the 3D game's cover** since 15 November 2026: the drift build mid slide under the wordmark, made in `crazygames/brand/` (`covers/hero-share.png`, from key art the author generated from pictures of the game's own car; `crazygames/CLAUDE.md` has the rule and its one exception). Every page of the site shares it, the original and the seven pages included. `brand/make-og-card.js` still draws the original game's card and would overwrite it: do not run it without the author's word; the old card is in the history.
 
-**The seven pages' cabinet frames `/classic/`**, not the front page: the 3D game's controls do not fit a frame that small. Its two ways out go to `/`.
+**The seven pages' cabinet shows the 3D game's cover and one PLAY**, since 9 December 2026 by the author's choice (option A, `claude/CONTENT-NEW-GAME-BRIEF.md` in the project): nothing is framed and nothing 3D loads on a content page. The cover is `cabinet-cover.webp` (from `crazygames/brand/covers/hero-portrait.png`, 728 wide), allowlisted in `build-site.js` and checked by `publish-check.sh`. PLAY, the marquee and the button under the machine all open `/` in a new tab. It framed `/classic/` until then.
+
+**The seven pages' HTML is their source of record**, not `_content/`. The pages were edited in place after `build-pages.js` last ran (the cabinet moved up; on 9 December 2026 every Drift Fever passage was rewritten for the 3D game), so `build-pages.js` now refuses to run without `--force`: it would publish the August draft over both. Edit the seven `index.html` files directly. Facts about Drift Fever on them come from the game itself; leave out figures that move week to week (park size, prices, star targets, rival scores).
 
 To see exactly what a deploy would publish, without deploying:
 

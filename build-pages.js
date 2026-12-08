@@ -26,6 +26,18 @@
    rather than silently dropping it, because a page that quietly loses a
    paragraph is worse than a build that stops. */
 
+/* STOP: THE COMMITTED HTML IS THE SOURCE OF RECORD NOW (9 December 2026).
+   The seven pages were edited in their HTML after this last ran: the
+   cabinet moved up under a "The one you can play here" heading on six
+   of them, and on 9 December 2026 every Drift Fever passage was
+   rewritten for the 3D game. _content/ still holds the August draft, so
+   running this would publish the old game's copy again and undo both.
+   Edit the HTML in the seven folders directly. --force runs it anyway. */
+if (!process.argv.includes('--force')) {
+  console.error('build-pages.js: the committed HTML is the source of record; _content/ is the August draft. Edit the pages directly (see the note at the top). --force to run anyway.');
+  process.exit(1);
+}
+
 var fs = require('fs');
 var path = require('path');
 

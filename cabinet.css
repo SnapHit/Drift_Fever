@@ -261,7 +261,6 @@ th { color: var(--gold); font-weight: 600; white-space: nowrap; }
   position:relative;width:100%;height:100%;overflow:hidden;
   border-radius:calc(var(--pw) * .118);background:#000;
 }
-.screen iframe{display:block;width:100%;height:100%;border:0}
 /* the island sits over the display, the way it does on the real thing */
 .island{
   position:absolute;z-index:4;top:calc(var(--pw) * .028);left:50%;
@@ -292,66 +291,50 @@ th { color: var(--gold); font-weight: 600; white-space: nowrap; }
   border-radius:999px;background:rgba(255,255,255,.42);pointer-events:none;
 }
 
-.attract{
-  position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:calc(var(--pw) * .05);padding:8%;
-  background:
-    radial-gradient(85% 55% at 50% 74%, rgba(255,148,36,.20), transparent 70%),
-    linear-gradient(180deg,#05070f 0%,#0a1020 55%,#07050f 100%);
-  color:var(--ink);font:inherit;text-align:center;
+/* THE COVER, since 9 December 2026: the 3D game's cover art and one big
+   PLAY, the whole screen a link to the game in a new tab (cabinet.js says
+   why there is no game in the frame now). The picture is 2:3 and the
+   screen nearer 9:20, so it is fitted to the width and stood just under
+   the island, and the screen's own ground above and below it is the
+   picture's sky and wet road, fading into each other. Nothing sits over
+   the top of it, where the wordmark is. PLAY stands on the road under
+   the car, clear of its nose, and spills into the ground below. */
+.cover{
+  position:absolute;inset:0;display:block;text-decoration:none;cursor:pointer;
+  background:linear-gradient(180deg,#070c20 0%,#070c20 40%,#1a1828 72%,#0c0b13 100%);
+  color:var(--ink);
 }
-.attract .title{
-  font:900 calc(var(--pw) * .155)/1 "Arial Black",Impact,system-ui,sans-serif;
-  letter-spacing:.02em;color:#fff;text-shadow:0 0 18px rgba(255,148,36,.75);
+.cover img{
+  position:absolute;left:0;top:calc(var(--pw) * .15);width:100%;height:auto;display:block;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 84%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 0,#000 84%,transparent 100%);
 }
-.attract .play{
-  width:calc(var(--pw) * .28);height:calc(var(--pw) * .28);border-radius:50%;
-  display:grid;place-items:center;
-  background:rgba(255,148,36,.14);box-shadow:0 0 0 1px rgba(255,148,36,.65),0 0 28px -6px rgba(255,148,36,.8);
-  transition:transform .18s ease, background .18s ease;
+.cover .go{
+  position:absolute;left:50%;top:calc(var(--pw) * 1.48);transform:translateX(-50%);
+  display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--pw) * .035);
+  padding:calc(var(--pw) * .045) calc(var(--pw) * .11);border-radius:999px;white-space:nowrap;
+  background:radial-gradient(circle at 34% 26%,#ffe2b0,#ff9424 58%,#a04d06);
+  color:#2a1402;font:900 calc(var(--pw) * .085)/1 "Arial Black",Impact,system-ui,sans-serif;
+  letter-spacing:.08em;
+  box-shadow:0 0 0 1.5px rgba(255,214,150,.75),0 0 calc(var(--pw) * .1) -2px rgba(255,148,36,.85),
+             0 8px 22px -8px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .18s ease,filter .18s ease;
 }
-.attract .play svg{width:38%;height:38%;fill:var(--amber-lit);margin-left:8%}
-.attract:hover .play,.attract:focus-visible .play{transform:scale(1.09);background:rgba(255,148,36,.24)}
-.attract .hint{font:800 calc(var(--pw) * .045)/1.5 system-ui,sans-serif;letter-spacing:.2em;color:var(--ink-dim)}
-
-/* Ten sliders at 157px wide is not a game, it is a diagram. Tap to expand
-   styles the phone in place rather than moving it, so the iframe is never
-   reloaded and the run survives. The Fullscreen API is skipped deliberately:
-   iOS Safari will not honour it on an iframe. */
-.grow{
-  position:absolute;top:calc(var(--pw) * .075);right:calc(var(--pw) * .075);
-  z-index:4;width:calc(var(--pw) * .17);height:calc(var(--pw) * .17);
-  display:none;place-items:center;border:0;border-radius:calc(var(--pw) * .05);
-  background:rgba(6,13,24,.82);
-  box-shadow:inset 0 0 0 1px rgba(255,148,36,.55);cursor:pointer;
+.cover .go svg{width:calc(var(--pw) * .07);height:calc(var(--pw) * .07);fill:currentColor}
+.cover .hint{
+  position:absolute;left:0;right:0;top:calc(var(--pw) * 1.74);text-align:center;
+  font:800 calc(var(--pw) * .036)/1.4 system-ui,sans-serif;letter-spacing:.16em;color:var(--amber-lit);
+  opacity:.85;
 }
-.phone.live .grow{display:grid}
-.grow svg{width:52%;height:52%;fill:none;stroke:var(--amber-lit);stroke-width:2.4;
-  stroke-linecap:round;stroke-linejoin:round}
-.grow:hover,.grow:focus-visible{background:rgba(255,148,36,.22)}
-
-body.zoomed{overflow:hidden}
-body.zoomed .phone.big{
-  position:fixed;inset:0;z-index:200;width:100%;height:100%;
-  padding:0;border-radius:0;box-shadow:none;background:#000;
+.cover:hover .go,.cover:focus-visible .go{transform:translateX(-50%) scale(1.07);filter:brightness(1.08)}
+.cover:focus-visible{outline:2px solid var(--amber);outline-offset:-4px}
+@media (prefers-reduced-motion:no-preference){
+  .cover .go{animation:goglow 2.4s ease-in-out infinite}
 }
-body.zoomed .phone.big .island,
-body.zoomed .phone.big .key,
-body.zoomed .phone.big .glass,
-body.zoomed .phone.big .bar,
-body.zoomed .phone.big .grow{display:none}
-body.zoomed .phone.big .screen{border-radius:0}
-.shrink{
-  display:none;position:fixed;z-index:201;
-  top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
-  width:40px;height:40px;place-items:center;border:0;border-radius:12px;cursor:pointer;
-  background:rgba(6,13,24,.86);
-  box-shadow:inset 0 0 0 1px rgba(255,148,36,.55);
+@keyframes goglow{
+  0%,100%{box-shadow:0 0 0 1.5px rgba(255,214,150,.75),0 0 calc(var(--pw) * .06) -2px rgba(255,148,36,.6),0 8px 22px -8px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.55)}
+  50%{box-shadow:0 0 0 1.5px rgba(255,214,150,.9),0 0 calc(var(--pw) * .16) 0 rgba(255,148,36,.95),0 8px 22px -8px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.55)}
 }
-body.zoomed .shrink{display:grid}
-.shrink svg{width:18px;height:18px;fill:none;stroke:var(--amber-lit);stroke-width:2.6;
-  stroke-linecap:round}
 
 /* The control panel: a printed overlay with real parts standing on it. */
 .deck{

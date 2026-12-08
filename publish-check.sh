@@ -151,11 +151,35 @@ done
 
 # ------------------------------------------------------------------
 printf '\n== THE ASSETS THE SITE NEEDS\n\n'
-for p in /cabinet.js /cabinet.css /sitemap.xml /robots.txt /og-card.png \
+for p in /cabinet.js /cabinet.css /cabinet-cover.webp /sitemap.xml /robots.txt /og-card.png \
          /apple-touch-icon-180.png \
          /music/track-1.m4a /music/track-2.m4a /music/track-3.m4a /music/track-4.m4a /music/track-5.m4a; do
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$p")
   [ "$code" = "200" ] && ok "200   $p" || bad "$code, expected 200   $p"
+done
+
+# ------------------------------------------------------------------
+printf '\n== THE CABINET SHOWS THE COVER AND PLAY\n\n'
+# SINCE 9 DECEMBER 2026 the cabinet on the seven pages is the 3D game's
+# cover with one PLAY that opens "/" (cabinet.js says why). Nothing is
+# framed, so the live script must not load /classic/ or any frame, it
+# must carry the cover, and the cover must be a small webp.
+CJS=$(curl -sS --compressed "$BASE/cabinet.js")
+LJS=$(wc -c < "$HERE/cabinet.js" | tr -d ' ')
+[ "$(curl -sS --compressed "$BASE/cabinet.js" | wc -c | tr -d ' ')" = "$LJS" ] && ok "the live cabinet.js is this build ($LJS bytes)" \
+  || bad "the live cabinet.js is not this build"
+case "$CJS" in *"/cabinet-cover.webp"*) ok "the cabinet shows the cover" ;; *) bad "the cabinet does not name /cabinet-cover.webp" ;; esac
+case "$CJS" in *"'/classic/'"*|*"createElement('iframe')"*) bad "the cabinet still frames a game" ;; *) ok "the cabinet frames nothing" ;; esac
+case "$CJS" in *"PLAY"*) ok "the cabinet carries PLAY" ;; *) bad "the cabinet has no PLAY" ;; esac
+cov=$(curl -sS -o /dev/null -w '%{http_code} %{content_type} %{size_download}' "$BASE/cabinet-cover.webp")
+set -- $cov
+if [ "$1" = "200" ] && [ "$2" = "image/webp" ] && [ "$3" -le 153600 ]; then ok "the cover is a webp of $3 bytes"
+else bad "the cover: $cov (want 200 image/webp, 150 KB or less)"; fi
+# The pages describe the 3D game: none of the old game's lines survive.
+for p in $PATHS; do
+  case "$p" in /|/classic/) continue ;; esac
+  stale=$(curl -sS --compressed "$BASE$p" | grep -o -i 'in the panel\|panel below\|halves of the screen\|built as one file\|single file\|two-minute game\|everyone in the world' | head -1)
+  [ -z "$stale" ] && ok "no old-game line on   $p" || bad "an old-game line on $p: $stale"
 done
 
 # ------------------------------------------------------------------
