@@ -123,7 +123,21 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
-- **A turning fix for one tester, behind `?turn=2`** since 6 December,
+- **New menus** since 8 December, from his GTA 6 photos
+  (`briefs/MENUS.md`): a dark panel down the left with one amber bar on
+  the chosen row, the world on the right, a detail panel for the chosen
+  row, tabs for the career's chapters and the garage's sections (Q E,
+  LB RB), and a key legend at the bottom right on a keyboard or pad.
+  Upright on a phone the panel is the bottom half with 48 px rows.
+  Measured: all nine menus at 28 sizes, 252 of 252 views clean.
+- **Desktop by keys** since 8 December: ESC to the menu, arrows and
+  W S through it, F for full screen, small key hints, and a pulsing
+  full screen nudge on load.
+- **Every car on `?turn=2`'s driving** since 7 December, by his word,
+  and the stunt park's places spread out evenly; walls banded red and
+  white so they read against the ground.
+- **A turning fix for one tester, behind `?turn=2`** since 6 December
+  (the default since 7 December),
   after Justin: "Turning is pretty bad, I seem to always be crashing into
   walls." Corners were met far faster than the tyres turn. With the
   switch, the slider's own throttle cruises at 117 km/h (GO gives the

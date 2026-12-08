@@ -2431,9 +2431,13 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `layout.js`, `controls.js` (whose Enter on a Tab-focused button had
   pressed the ring's button since the keys of 8 December), `buy.js`,
   `wearing.js`, `looks.js showroom`; not rerun, as they draw the world
-  and not the menus: `looks.js race`, `readable.js`, `adapt.js`. **Not changed:
-  `RESET.GEN`**; the session was not allowed to wipe every player, so it
-  is the reviewer's to change at the merge, by the 7 December rule.
+  and not the menus: `looks.js race`, `readable.js`, `adapt.js`. `RESET.GEN` is
+  '2026-12-08b', changed by the reviewer at the merge under the 7
+  December rule (the build session's tools refused it). At the review:
+  a screen's title keeps its whole word and the tally beside it wraps
+  (at 844x390 the career's header read "CAR..."), and GO AGAIN's
+  shortfall wraps rather than being cut ("200 more point...");
+  `menus/check.js` reran, 252 of 252.
   Known on the commit before too: `garage/saves.js`'s old save check.
   Not done: a backdrop per career track (a track takes up to 521 ms to
   build, not cheap on every highlight), so the career and the rivals
