@@ -791,6 +791,25 @@
   #tuneBody .v { text-align: right; font-variant-numeric: tabular-nums; }
   #tuneBody button { margin-top: 8px; border: 1px solid #888; background: #222; color: #fff; border-radius: 6px; padding: 6px 12px; }
   #debug { position: absolute; left: max(12px, env(safe-area-inset-left)); top: calc(max(10px, env(safe-area-inset-top)) + 26px); margin: 0; font-size: 11px; background: rgba(0,0,0,0.5); padding: 4px 6px; border-radius: 4px; pointer-events: none; }
+  /* TILES (8 December 2026, the author's word after the menus: "make sure the menu items take up the available space and look more like buttons"). Every row in a panel is its own tile, a lighter ground with a fine edge and a gap between tiles, so one option reads apart from the next; the chosen tile is still the one amber bar. The title's ways in fill the panel between the wordmark and the options, each tile its word over its value, the icon larger beside both; the options are tiles across the full width. Last in the sheet, so these win over the layouts above at equal weight. */
+  :root { --tile: rgba(255,255,255,0.065); --tileline: rgba(255,255,255,0.11); }
+  .screen .side .mi { background: var(--tile); box-shadow: inset 0 0 0 1px var(--tileline); border-radius: 8px; }
+  .screen .side .mi.primary:not(.padfocus) { box-shadow: inset 4px 0 0 var(--bar), inset 0 0 0 1px var(--tileline); }
+  .rivals .side .rcard:not(.padfocus) { box-shadow: inset 4px 0 0 var(--rp), inset 0 0 0 1px var(--tileline); }
+  .screen .side > .list { gap: 5px; }
+  .title .side > .list.menu { flex: 1 1 auto; display: grid; grid-auto-rows: minmax(44px, 1fr); align-content: stretch; gap: 8px; max-height: 600px; }
+  .title .side > .list .mi { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; column-gap: 12px; row-gap: 1px; padding: 6px 14px; }
+  .title .side > .list .mi > .ic { grid-row: 1 / span 2; align-self: center; width: 26px; height: 26px; }
+  .title .side > .list .mi > b, .title .side > .list .mi > small { grid-column: 2; }
+  .title .side > .list .mi > small { max-width: none; text-align: left; }
+  .title .side > .list .mi > b:last-child { grid-row: 1 / span 2; align-self: center; }   /* a tile with no value: its word in the middle */
+  .title .opts { gap: 6px; border-top: 0; padding-top: 8px; }
+  @media (orientation: landscape) and (max-height: 500px), (orientation: portrait) {
+    .title .opts .mi { flex: 1 1 0; width: auto; }
+  }
+  @media (orientation: landscape) and (max-height: 500px) { .title .side > .list.menu { gap: 6px; } }
+  @media (orientation: portrait) { .title .side > .list.menu { grid-auto-rows: minmax(58px, 1fr); } }
+  @media (orientation: landscape) and (max-height: 374px) { .title .side > .list.menu { gap: 4px; } }   /* an iPhone SE on its side in Safari: three 44 px tiles and their gaps in 146 px */
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three.webgpu.min.js" } }</script>
 </head>

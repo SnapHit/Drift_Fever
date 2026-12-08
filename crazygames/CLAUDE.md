@@ -2445,3 +2445,21 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   for the author: the look on his phone and desktop, the condensed face
   each draws, whether the title's two columns on a phone on its side
   read as a list, and the amber bar against a light one.
+- 8 December 2026, evening, **every menu row is a tile**, by the
+  author's word after he played the menus ("make sure the menu items
+  take up the available space and look more like buttons - there isn't
+  clear distinction between each option yet ... lots of black space,
+  especially on landscape on mobile"). Each row in a panel has a lighter
+  ground, a fine edge, rounded corners and a gap from the next; the
+  chosen row is still the one amber bar, a rival's colour stripe and the
+  primary's amber edge stay. The title's ways in fill the panel between
+  the wordmark and the options (rows of at least 44 px, 58 px upright,
+  the list at most 600 px tall on a large desktop), each tile its word
+  over its value with a larger icon, so "Starter coupe" no longer cuts;
+  the options are four tiles across the panel on a phone. Styles only,
+  last in `index.html`'s sheet (`TILES`). `menus/check.js` 252 of 252
+  (it caught the title scrolling by 2 px on an iPhone SE on its side in
+  Safari, 568x270; the gap there is 4 px); `ready/sizes.js`,
+  `desktop/keys.js`, `ready/pad.js`, `start/boot.js`, `iphone/fit.js`
+  and `baseline/handling.js` pass. Every player's progress wiped
+  (`RESET.GEN` '2026-12-08c').
