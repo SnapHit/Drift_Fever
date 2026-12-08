@@ -3,12 +3,15 @@
    fullscreen on desktop or mobile. If we nudge them indefinitely we're
    only going to annoy them").
 
-   The full screen button's pulse (in the HUD and on the title) and the
-   turn-your-phone icon share one allowance a visit: they show for
-   NUDGE_LIMIT.SECONDS, counted only while one of them is on the screen,
-   then they go still (the turn icon goes). The one line (ui/hud.js
-   NUDGE) still comes once a visit after its 20 s, as the author asked
-   on 6 December, and then nothing more is said that visit.
+   On a desktop the full screen button's pulse (in the HUD and on the
+   title) shows for NUDGE_LIMIT.SECONDS a visit, counted only while it is
+   on the screen, then goes still. On a phone the nudges come in order
+   (ui/hud.js nudge, 9 December 2026 after the author's test): held
+   upright, the turn icon until the one line ("For the best experience
+   ...", once a visit at 20 s, as he asked on 6 December) has been said
+   and has gone, then the full screen pulse for NUDGE_LIMIT.SECONDS if
+   the phone is still upright; on its side, the full screen pulse until
+   the line has gone. Then nothing more that visit.
 
    A visit whose allowance ran out without the player going full screen
    or turning the phone is one declined. After NUDGE_LIMIT.VISITS
@@ -39,6 +42,13 @@ export function nudgeTick(dt, showing) {
   if (st.over || !showing || !(dt > 0 && dt < 0.25)) return;
   st.t += dt;
   if (st.t < NUDGE_LIMIT.SECONDS) return;
+  st.over = true;
+  if (!st.took && !st.counted) { st.counted = true; st.declined++; save(); }
+  goStill();
+}
+/* a phone's nudges have run their course (ui/hud.js: the turn icon until the line has gone, then the full screen pulse): stop, and count the visit declined unless the player took them */
+export function nudgeFinish() {
+  if (st.over) return;
   st.over = true;
   if (!st.took && !st.counted) { st.counted = true; st.declined++; save(); }
   goStill();

@@ -13,7 +13,7 @@
    few elements a second at most. */
 import { FX_ON } from '../fx.js';
 import { CLEAN } from '../newplay.js';
-import { nudgeAllowed, nudgeLineAllowed, nudgeTick, nudgeTaken } from './nudge.js';
+import { nudgeAllowed, nudgeLineAllowed, nudgeTick, nudgeTaken, nudgeFinish, NUDGE_LIMIT } from './nudge.js';
 /* THE PHONE'S BEST SHAPE (6 December 2026, by the author's word): on a
    touch screen, the turn icon (#rotate) pulses while the phone is held
    upright; once it is turned, the full screen button pulses until the
@@ -175,7 +175,8 @@ export function createHud(root) {
   const parkBox = el.querySelector('#park'), parkT = el.querySelector('#parkT'), parkW = el.querySelector('#parkW'), parkPips = [...el.querySelectorAll('#parkP i')], parkTip = el.querySelector('#parktip'), plist = el.querySelector('#plist'), plistN = el.querySelector('#plistN');
   /* the phone's best shape (NUDGE above): the full screen button pulses on a phone turned on its side, and the one line once a visit */
   const orientEl = el.querySelector('#orient'), mq = q => { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
-  const nd = { t: 0, said: false, showT: 0, fsOn: false };
+  const nd = { t: 0, said: false, showT: 0, fsOn: false, rotOn: true, after: 0, upAtEnd: false };
+  const rotateEl = el.querySelector('#rotate');
   /* ONE MESSAGE AT A TIME (briefs/IPHONE.md): the best shape line, a race's first line and the score's callouts share one place on a touch screen (index.html, the events' place), so while one of the two lines is up a callout's words are not shown (its sound, its flight and the score still are), and the best shape line waits for the place to be free */
   const quiet = () => !prompt1.hidden || (dock && !orientEl.hidden);   // a race's first line and its callouts share a place on a desktop too
   /* the countdown's card (the run's heading and its missions) is on the screen: the best shape line never covers it (8 December 2026: upright it sat over "Drive a clean lap" on a race's card) */
@@ -189,17 +190,25 @@ export function createHud(root) {
       return;
     }
     if (el.classList.contains('hidden') || !mq('(pointer: coarse)')) { if (nd.fsOn) { nd.fsOn = false; fs.classList.remove('nudge'); } return; }
-    const upright = mq('(orientation: portrait)'), fsTo = !fs.hidden && !isFullscreen() && document.documentElement.dataset.homehelp !== 'seen', fsNudge = !upright && fsTo && nudgeAllowed();
-    if (fsNudge !== nd.fsOn) { nd.fsOn = fsNudge; fs.classList.toggle('nudge', fsNudge); }
+    /* A PHONE'S NUDGES, IN ORDER (9 December 2026, the author after a test: the turn icon "doesn't appear for long enough. Make it appear until the end of the 'for the best experience' message"; and a player who keeps the phone upright should still be nudged to go full screen, "immediately after the 'for the best experience' message finishes"). Held upright: the turn icon shows until the one line has been said and has gone; then, if the phone is still upright, the full screen button pulses for NUDGE_LIMIT.SECONDS. On its side: the full screen button pulses until the line has gone. Then nothing more that visit (ui/nudge.js nudgeFinish, which also counts a visit declined). */
+    const upright = mq('(orientation: portrait)'), fsTo = !fs.hidden && !isFullscreen() && document.documentElement.dataset.homehelp !== 'seen';
     if (nd.wasUp && !upright) nudgeTaken();   // the phone was turned: the player takes the nudges (ui/nudge.js)
     nd.wasUp = upright;
-    nudgeTick(dt, fsNudge || upright);   // the pulse, or the turn icon, is on the screen
     const k = dt > 0 && dt < 0.25 ? dt : 0;
-    if (nd.showT > 0) { nd.showT -= k; if (nd.showT <= 0 || (!upright && !fsTo)) { nd.showT = 0; orientEl.hidden = true; } return; }
-    if (nd.said || (!upright && !fsTo) || !nudgeLineAllowed()) return;
-    nd.t += k;
-    if (nd.t >= NUDGE.AFTER && !busy()) { nd.said = true; nd.showT = NUDGE.SHOWN; const home = (() => { try { return navigator.standalone === false; } catch (e) { return false; } })();
-      orientEl.textContent = NUDGE.WORDS[upright ? (!fs.hidden ? (home ? 'homeBoth' : 'both') : 'turn') : (home ? 'homeFull' : 'full')]; orientEl.hidden = false; }
+    if (nd.showT > 0) { nd.showT -= k; if (nd.showT <= 0 || (!upright && !fsTo)) { nd.showT = 0; orientEl.hidden = true; nd.upAtEnd = upright; } }
+    else if (!nd.said && (upright || fsTo) && nudgeLineAllowed()) {
+      nd.t += k;
+      if (nd.t >= NUDGE.AFTER && !busy()) { nd.said = true; nd.showT = NUDGE.SHOWN; const home = (() => { try { return navigator.standalone === false; } catch (e) { return false; } })();
+        orientEl.textContent = NUDGE.WORDS[upright ? (!fs.hidden ? (home ? 'homeBoth' : 'both') : 'turn') : (home ? 'homeFull' : 'full')]; orientEl.hidden = false; }
+    }
+    const lineOver = nd.said && nd.showT <= 0;
+    if (lineOver) nd.after += k;
+    const live = nudgeAllowed();
+    if (live && lineOver && (!nd.upAtEnd || nd.after >= NUDGE_LIMIT.SECONDS || !fsTo)) nudgeFinish();   // the order has run its course
+    const rotateOn = nudgeAllowed() && upright && !lineOver;
+    const fsNudge = nudgeAllowed() && fsTo && (lineOver ? nd.upAtEnd && nd.after < NUDGE_LIMIT.SECONDS : !upright);
+    if (fsNudge !== nd.fsOn) { nd.fsOn = fsNudge; fs.classList.toggle('nudge', fsNudge); }
+    if (rotateOn !== nd.rotOn) { nd.rotOn = rotateOn; rotateEl.classList.toggle('off', !rotateOn); }
   }
   const parkA = el.querySelector('#parkA');
   const pk = { goal: null, goalKey: '', goalAng: null, on: false, text: '', pips: '', won: '', wonT: 0, wonId: null, tipT: 0, tally: '', shown: false, idle: null, idleOn: false };

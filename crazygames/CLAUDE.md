@@ -2602,3 +2602,24 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `clean/firstminute.js`, `menus/check.js`, `journey/tenminutes.js`,
   `baseline/handling.js`. Every player's progress wiped (`RESET.GEN`
   '2026-12-09b').
+- 9 December 2026, morning, **a phone's nudges in order**, after the
+  author's test: the turn icon "doesn't appear for long enough. Make it
+  appear until the end of the 'for the best experience' message", and a
+  player who keeps the phone upright should still be nudged to go full
+  screen, "immediately after the 'for the best experience' message
+  finishes" (`nudge` in `ui/hud.js`, `nudgeFinish` in `ui/nudge.js`).
+  Held upright: the turn icon from the start until the one line (20 s,
+  for 6 s) has gone; then, if still upright, the full screen button
+  pulses for `NUDGE_LIMIT.SECONDS` 12. On its side: the full screen
+  button pulses until the line has gone. Then nothing more that visit,
+  and the visit counts as declined unless the player went full screen
+  or turned the phone (three declined and the device is asked nothing,
+  as before). A desktop is as it was (12 s of pulse a visit).
+  `start/nudges.js` cases 1 and 2 rewritten (known answer: 2524597
+  drops the turn icon before the line and never pulses upright).
+  Passing: `start/orient.js`, `start/iphone.js`, `clean/firstminute.js`,
+  `newplay/runfit.js`, `start/boot.js`, `desktop/keys.js`,
+  `journey/tenminutes.js`. `iphone/fit.js` fails only on a race's
+  countdown ("total over vs", at 874x352 and 852x393 this run), the
+  flaky overlap seen on the builds before. Every player's progress
+  wiped (`RESET.GEN` '2026-12-09c').

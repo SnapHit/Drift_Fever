@@ -54,7 +54,7 @@
   #rotate { display: none; position: absolute; right: max(12px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 302px); width: 64px; height: 64px; border-radius: 16px; background: rgba(10, 14, 30, 0.5); animation: rotpulse 1.1s ease-in-out infinite; pointer-events: none; }
   #rotate .ph { transform-origin: 32px 28px; animation: rottilt 2.2s ease-in-out infinite; }
   @media (orientation: portrait) and (pointer: coarse) { #rotate { display: block; } }
-  html.nudge-over #rotate { display: none !important; }   /* the nudges' allowance is spent (ui/nudge.js, 9 December 2026) */
+  html.nudge-over #rotate, #rotate.off { display: none !important; }   /* the nudges' allowance is spent (ui/nudge.js, 9 December 2026) */
   @keyframes rotpulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
   /* and once the phone is turned, the full screen button pulses until the game is full screen; one line once a visit if either is still to do after 20 s (ui/hud.js NUDGE) */
   /* the full screen nudge, unmissable on any sky (7 December 2026, the author: a pale yellow pulse on a pale button "almost impossible to notice"): a solid yellow button with a dark icon and a dark outline, so it stands out against a light sky and a dark one alike, beating, with a ring thrown out from it */
