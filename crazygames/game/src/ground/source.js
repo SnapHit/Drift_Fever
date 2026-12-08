@@ -12,6 +12,7 @@
 import { testTrack, stuntPark } from './track.js';
 import { LOOP } from '../tune.js';
 import * as generator from '../tracks/generate.js';
+import { dailyTrack } from '../tracks/daily.js';
 
 const GENERATOR = generator;
 
@@ -41,7 +42,7 @@ export function dailySeed(date) {
 let memo = null;   // the last track generated, so going again does not generate it twice
 export function trackFor(spec) {
   const s = spec || {};
-  const memoKey = [s.seed, s.kind, s.difficulty, s.length, s.options ? JSON.stringify(s.options) : '', s.theme || '', s.preset || ''].join('|');
+  const memoKey = [s.seed, s.kind, s.difficulty, s.length, s.options ? JSON.stringify(s.options) : '', s.theme || '', s.preset || '', s.pick || ''].join('|');
   if (memo && memo.key === memoKey) return memo.track;
   let t;
   if (GENERATOR) {
@@ -49,7 +50,8 @@ export function trackFor(spec) {
        them, so the generator's banked corners and crossovers are on. A
        Lab spec adds the generator options its settings mean (weights,
        bank, crossover) and names the scene's theme and time of day. */
-    t = GENERATOR.generateTrack(s.seed, { kind: s.kind, difficulty: s.difficulty, length: s.length, ...(s.options || {}) });
+    /* the daily: a drift mix, checked against a bar, the same for everyone on the day (tracks/daily.js) */
+    t = s.pick === 'daily' ? dailyTrack(s.seed, s.kind) : GENERATOR.generateTrack(s.seed, { kind: s.kind, difficulty: s.difficulty, length: s.length, ...(s.options || {}) });
     if (s.theme) t.theme = s.theme;
     if (s.preset) t.preset = s.preset;
   } else {

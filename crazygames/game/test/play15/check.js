@@ -46,7 +46,7 @@ for (const [make, name, k] of [['0', 'Rookie track 1', 1], ['7', 'Rookie track 8
 /* the wall ride's lane and targets */
 const wall = await page.evaluate(async () => { const { LOOP } = await import('/src/tune.js'); return { near: LOOP.PARK.WALL_NEAR, t: LOOP.PARK.TARGETS.wall }; });
 out.wall = wall;
-ok('the wall ride counts within 6 m of the wall and asks 15, 40 and 90 m', wall.near === 6 && wall.t.join() === '15,40,90', JSON.stringify(wall));
+ok('the wall ride counts within 9 m of the wall and asks 10, 25 and 50 m (since 8 December 2026; 6 m and 15, 40 and 90 from 15 November)', wall.near === 9 && wall.t.join() === '10,25,50', JSON.stringify(wall));
 
 /* a race's points pill does not follow the player into the stunt park (the author's screenshot, 15 November) */
 const pill = await page.evaluate(async () => { const L = window.__loop, vs = document.querySelector('#vs');

@@ -92,7 +92,8 @@ export function careerSpec(index) {
 
 export function dailySpec(date) {
   const d = localDate(date), seed = dailySeed(date);
-  return { mode: 'daily', key: 'daily:' + d, date: d, name: 'Daily drift', seed, kind: seed & 1 ? 'sprint' : 'circuit', difficulty: 0.5, length: undefined };
+  /* pick: the day's track is drawn from a drift mix and checked against a bar (tracks/daily.js, 9 December 2026), not the plain racing mix */
+  return { mode: 'daily', key: 'daily:' + d, date: d, name: 'Daily drift', seed, kind: seed & 1 ? 'sprint' : 'circuit', difficulty: 0.5, length: undefined, pick: 'daily' };
 }
 
 /* Stars won on a range of career tracks, [from, to). */

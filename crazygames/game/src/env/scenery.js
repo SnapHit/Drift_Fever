@@ -264,6 +264,11 @@ export function placeScenery(track, theme, terrain, options) {
       out[kind] = out[kind].filter(i => footprintPoints(flatten({ [kind]: [i] })[0]).every(p => clear(p.x, p.z, p.r)));
     }
   }
+  /* nothing inside the barriers (9 December 2026): the placer keeps a circle clear of the road's edge, and on a tight course folded back on itself (the daily's drift mixes, tracks/daily.js) a box's corner could still reach inside a barrier, which test/visuals/occlusion.js measures. Whatever does is dropped; a course where nothing does is unchanged. */
+  if (terrain.wallClearance) for (const kind of Object.keys(out)) {
+    const d = PROP_DIMS[kind] || { r: 1, h: 1 };
+    out[kind] = out[kind].filter(i => { const s = i.s || 1, it = { x: i.x, z: i.z, ry: i.ry || 0, r: d.r * s, box: d.box ? [d.box[0] * s, d.box[1] * s] : null }; return footprintPoints(it).every(q => terrain.wallClearance(q.x, q.z) - q.r >= 0); });
+  }
   return out;
 }
 

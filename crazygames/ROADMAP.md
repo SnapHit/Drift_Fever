@@ -123,6 +123,10 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **Daily tracks tight and varied** since 9 December: each day draws a
+  drift mix (tight, switchback or hairpins) and must have at least 3 or
+  4 drift corners, nothing wider than 60 m and no straight over 120 m.
+  Before, 40 days a year had no drift corner at all.
 - **Polish** since 8 December, night: the music 20 per cent louder and
   the engine 20 per cent quieter, the best shape line no longer covers
   the card before a race, and the stunt park's outer wall banded red and

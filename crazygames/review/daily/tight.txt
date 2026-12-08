@@ -1,0 +1,7 @@
+before {"pass":55,"driftMin":0,"driftMed":2,"zeroDrift":40,"wideDays":202,"widest":101,"straight":166,"length":[602,1200]}
+now    {"pass":365,"driftMin":3,"driftMed":5,"zeroDrift":0,"wideDays":0,"widest":60,"straight":120,"length":[604,1192]} tries median 2, worst 23 mixes {"switchback":137,"hairpins":123,"tight":105} kinds {"circuit":183,"sprint":182}
+PASS every one of 365 days passes the bar (365): at least 4 drift corners on a circuit and 3 on a sprint (worst 3, median 5), none wider than 60 m (widest 60), no straight over 120 m (longest 120)
+PASS the slowest day builds in 323 ms here (Fri Dec 25 2026), a candidate tried 23 times at most
+PASS the days vary: every mix and both kinds come up
+PASS known answer: the plain mix fails the bar on most days (310 of 365; 40 days with no drift corner, 202 with a corner wider than 60 m)
+all passed

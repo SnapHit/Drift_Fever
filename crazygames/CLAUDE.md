@@ -2539,3 +2539,45 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `newplay/runfit.js`, `iphone/fit.js`, `park2/guide.js`,
   `park2/cues.js`, `journey/tenminutes.js`. Every player's progress
   wiped (`RESET.GEN` '2026-12-08e').
+- 9 December 2026, **the daily drift's track is tight, varied and
+  checked** (`src/tracks/daily.js`), by the author's word after a test
+  on his phone: the daily's "race tracks with long wide corners are
+  virtually unplayable with a drifting car ... The daily tracks should
+  be tight and varied and fun". The daily had asked the generator for
+  its plain racing mix: over a year of days from 9 December, 40 days
+  had no drift corner at all (radius at most 42 m, turning at least 85
+  degrees, as `stars/slot.js` counts them), 202 a corner wider than
+  60 m, and 9 December itself was a 702 m circuit of sweepers. Now each
+  day draws one of three drift mixes (`DAILY.MIXES`: tight, switchback,
+  hairpins; no sweepers or long multi apex corners) and a difficulty
+  from 0.45 to 0.75, both from its seed, and its track must pass
+  `DAILY.BAR`: at least 4 drift corners on a circuit and 3 on a sprint,
+  none wider than 60 m, no straight over 120 m; a day whose track fails
+  tries the next candidate seed drawn from it, up to 30
+  (`dailyTrack`, used by `trackFor` for a spec with `pick: 'daily'`).
+  It follows from the date alone, so everyone gets the same track on
+  the same day. `test/daily/tight.js`, a year in Node: every day passes
+  (drift corners worst 3, median 5; widest 60 m; longest straight
+  120 m), a median of 2 candidates and at worst 23, the slowest day
+  306 ms to generate here; the plain mix fails 310 of 365 (known
+  answer). `test/daily/drive.js`, 30 days in Node with the chapters
+  round's scripted drivers: every new daily finished by both, one with
+  a respawn by the drifter (Dec 20) as one of the old ones had; drift
+  points a second 6.9 against 6.3; the careful driver, who never
+  slides, earns fewer stars (0.77 against 1.0), as a drift test should
+  ask. Plans: `review/daily/plans.png`.
+  **The scenery never stands inside a barrier** (`placeScenery` in
+  `env/scenery.js`): on tight courses folded back on themselves a box's
+  corner could reach inside a barrier on 7 of 60 new dailies (the
+  placer keeps a circle clear); anything whose footprint does is now
+  dropped, which changes nothing on a course where nothing does
+  (`look/switch.js` passes with the daily's pick off; with it on, its
+  title frame differs because the probes' title drives the daily under
+  `?first=1`). `play15/check.js` now reads the wall ride's numbers of 8
+  December. Passing: `baseline/handling.js`, `park/same.js`,
+  `start/boot.js`, `newplay/runfit.js`, `play15/check.js`,
+  `first15/page.js`, `journey/tenminutes.js`. `iphone/fit.js` fails at
+  956x330 in 2 of 3 runs on a race's countdown ("total over vs"), and in
+  1 of 3 on the live build before this change: the flaky countdown
+  overlap, not from it. Every player's progress wiped (`RESET.GEN`
+  '2026-12-09a').
