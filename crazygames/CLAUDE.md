@@ -2423,7 +2423,15 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   screens: `desktop/keys.js` reads the legend and moves along the
   options' row; `play13/check.js` reads Tolvo's note from his detail.
   The driving, the score and the saves are untouched
-  (`baseline/handling.js` and `park/same.js` pass). **Not changed:
+  (`baseline/handling.js` and `park/same.js` pass). Rerun, passing:
+  `start/boot.js`, `desktop/keys.js`, `ready/pad.js`, `ready/sizes.js`,
+  `journey/tenminutes.js`, `iphone/fit.js` (all 28 sizes, its results
+  stage included), `play13/check.js`, `first15/page.js`,
+  `first15/nextcar.js`, `retention/heading.js`, and of `garage/`
+  `layout.js`, `controls.js` (whose Enter on a Tab-focused button had
+  pressed the ring's button since the keys of 8 December), `buy.js`,
+  `wearing.js`, `looks.js showroom`; not rerun, as they draw the world
+  and not the menus: `looks.js race`, `readable.js`, `adapt.js`. **Not changed:
   `RESET.GEN`**; the session was not allowed to wipe every player, so it
   is the reviewer's to change at the merge, by the 7 December rule.
   Known on the commit before too: `garage/saves.js`'s old save check.
