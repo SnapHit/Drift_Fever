@@ -123,6 +123,10 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **Polish** since 8 December, night: the music 20 per cent louder and
+  the engine 20 per cent quieter, the best shape line no longer covers
+  the card before a race, and the stunt park's outer wall banded red and
+  white like the career's.
 - **From his desktop play** since 8 December, evening: ESC stays the
   game's in full screen (Chrome, Edge), a NEW CAR nudge after races and
   on the title's Garage tile, an easier wall ride (a scrape is fine,
