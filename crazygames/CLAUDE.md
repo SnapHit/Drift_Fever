@@ -2368,3 +2368,68 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `newplay/keys.js`, `ready/keys.js`, `journey/tenminutes.js`,
   `play13/check.js`, `first15/page.js`, `iphone/fit.js`,
   `start/orient.js`. Reset `'2026-12-08a'`.
+- 8 December 2026, **the menus** (`briefs/MENUS.md`, on the branch
+  `crazygames-menus`; pictures in `review/menus/before/` and `after/`),
+  after the author's desktop play: the menus were the last thing that
+  looked like a web page. Every menu (the title, the career, the
+  rivals, the garage, the stunt park's list, the Track Lab, the results
+  of a run and of a race) is one layout now, taken from the layout ideas
+  in his photographs and nothing else of that game: **a dark panel down
+  the left with plain rows**, mixed case, a line icon of this game's own
+  before each word (`ICONS` in `ui/screens.js`, in `ASSETS.md`), a short
+  value at the row's right; **one bar behind the chosen row**, whatever
+  the device (it is `ui/padnav.js`'s focus: keys, a pad, a mouse moving
+  over a row, a Tab key's focus; a touch never shows it); **the game's
+  world on the right** (the title's live car, kept clear of the panel by
+  `titleLand`; the showroom's car in the garage, now on the right with
+  the panel on the left; the Lab's plan); **a detail panel** there for
+  the chosen row (a title row's words, HOW TO PLAY's controls; a track's
+  chapter, laps, stars, best and missions; a rival's car large, how he
+  drives, track, laps, car, prize and what earns him; a challenge's
+  place, what to do and its three levels; the garage's car name, words
+  and new numbers, power, top speed and weight; the results' breakdown);
+  **tabs** for the career's three chapters and the garage's six
+  sections, stepped by Q and E or a pad's LB and RB (and tapped); and
+  **a key legend** at the bottom right naming what the screen takes
+  (SELECT ENTER, CHAPTER or SECTION Q E, BACK ESC, AGAIN R, FULL SCREEN
+  F; on a pad A, B, LB, RB), nothing on touch, by `#screens[data-dev]`
+  which padnav keeps. It replaces the title's keys line and the back
+  arrows' ESC chips of 8 December. Rivals and the park's ten challenges
+  are not tabs: six names in ladder order read as a ladder with the next
+  to earn in sight, and the park is one list. Upright on a phone the
+  panel is the bottom half (rows 48 px), the detail a short panel above
+  it, the world above that; the title's six ways in go in two columns
+  there and on a phone on its side, where the wordmark sits beside the
+  lockup. The bar is the wordmark's amber, not a light bar: ink on it
+  11 to 1, the bar on the panel 11.5 to 1, and it keeps the game's own
+  colours. Headings are tall condensed capitals from the systems' own
+  condensed faces (`--cond` in `index.html`; nothing fetched), falling
+  back to the system's bold; `game/test/menus/fonts.js` says the sandbox
+  draws DejaVu Sans Condensed, 102 per cent as wide as the rows' face,
+  so it is not narrower here; what a phone, a Mac, Windows or a
+  Chromebook draw was not measured. Locked rivals have a row
+  (`rival-info`, does nothing) so their detail is reachable; the career
+  opens on the current chapter and the next track short of three stars
+  (`careerTab`, `career-tab`). `game/test/menus/check.js` opens all nine
+  menus at all 28 sizes of `iphone/sizes.js` (insets set) and checks
+  that nothing scrolls to reach a control (the title, the rivals and the
+  results never scroll; a long list scrolls in its own box), nothing
+  overlaps, no text under 12 px, every control reached by the arrows and
+  by a pad's d-pad, rows 48 px upright and controls 44 px on touch, and
+  the legend: shown on a keyboard and a pad with the keys the screen
+  really takes (ESC, Q and E, LB and RB each tried), not on touch. All
+  252 views pass; known answer: f4721cc fails 45 of 45 views at five
+  sizes (`review/menus/check-f4721cc.json`). Probes changed for the new
+  screens: `desktop/keys.js` reads the legend and moves along the
+  options' row; `play13/check.js` reads Tolvo's note from his detail.
+  The driving, the score and the saves are untouched
+  (`baseline/handling.js` and `park/same.js` pass). **Not changed:
+  `RESET.GEN`**; the session was not allowed to wipe every player, so it
+  is the reviewer's to change at the merge, by the 7 December rule.
+  Known on the commit before too: `garage/saves.js`'s old save check.
+  Not done: a backdrop per career track (a track takes up to 521 ms to
+  build, not cheap on every highlight), so the career and the rivals
+  show the title's ground behind and a rival's car in his detail. Open
+  for the author: the look on his phone and desktop, the condensed face
+  each draws, whether the title's two columns on a phone on its side
+  read as a list, and the amber bar against a light one.
