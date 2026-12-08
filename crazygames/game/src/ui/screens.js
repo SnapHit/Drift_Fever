@@ -536,8 +536,7 @@ export function createScreens(root, onAction) {
       <div class="card split">
         <aside class="side col a">
           ${r.label ? `<p class="runlabel">${esc(r.label)}</p>` : ''}<h2>${esc(r.name)}</h2>
-          <div class="score"><span class="n">${fmt(r.score)}</span><span class="l">points${r.improved ? ' &middot; NEW BEST' : ''}</span></div>
-          ${stars(r.stars)}
+          <div class="score"><span class="n">${fmt(r.score)}</span><span class="l">points${r.improved ? ' &middot; NEW BEST' : ''}</span>${stars(r.stars)}</div>
           ${r.unlock ? `<p class="unlock${r.unlock.done ? ' done' : ''}">${r.unlock.done ? '&#128275; ' : ''}${esc(r.unlock.text)}</p>` : ''}
           ${r.shop ? shopLine(r.shop) : ''}
           <div class="acts">

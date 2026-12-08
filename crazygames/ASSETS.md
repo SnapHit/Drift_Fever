@@ -60,3 +60,10 @@ on its own. Licence: https://pixabay.com/service/license/
 |---|---|---|---|
 | SnapHit Studios lockup | `game/assets/brand/snaphit-lockup.svg` | a byte copy of the repository's `brand/snaphit-lockup.svg` | this repository |
 | Drift Fever wordmark in the live game's orange and red | `game/assets/brand/drift-fever-wordmark.svg` | built from the repository's `brand/wordmark-path-data.txt` with its stated treatment (shadow #a8300a, outline #ef5a17, fill #fbbf45) | this repository |
+
+## The menus (8 December 2026, `briefs/MENUS.md`)
+
+| Asset | Where | Source | Licence |
+|---|---|---|---|
+| The menus' line icons (career, daily, rivals, park, garage, Lab, full screen, sound, music, how to play, auto go, controls, back, lock, drive, again, menu, next, cone, new layout) | `game/src/ui/screens.js` `ICONS`, inline SVG paths | drawn for this game in this round; nothing copied or downloaded | this repository |
+| The headings' condensed face | none shipped | the device's own condensed system face (`--cond` in `game/index.html`: Bahnschrift, DIN Condensed, Avenir Next Condensed, Roboto Condensed and on), nothing fetched; `game/test/menus/fonts.js` measures which one a browser gives | the device's |

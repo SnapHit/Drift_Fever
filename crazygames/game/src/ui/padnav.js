@@ -59,6 +59,8 @@ export function createPadNav(screensEl, opts) {
     else dev('touch');
     drop();
   }, { capture: true, passive: true });
+  /* a button reached by the Tab key is the chosen one, so ENTER presses what has the browser's focus */
+  screensEl.addEventListener('focusin', e => { const b = rowAt(e); let kb = false; try { kb = !!b && b.matches(':focus-visible'); } catch (x) {} if (!kb || b === cur) return; active = true; key = keyOf(b); paint(b, true); });
   /* a mouse over a row chooses it */
   screensEl.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = rowAt(e); if (!b || b === cur) return; mouse = true; active = true; key = keyOf(b); paint(b, true); }, { passive: true });
   window.addEventListener('keydown', e => {
