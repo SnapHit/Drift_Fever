@@ -34,9 +34,9 @@
 
 export const SOUND = {
   MASTER:        0.4,      // the overall level of the sound effects (about 5 dB down after play on 8 November: too loud against the music)
-  ENGINE:        0.25,     // the engine's level at idle (the engine family about 4.5 dB down after play on 8 November)
-  ENGINE_REV:    0.13,     // and how much louder at the limiter
-  START:         0.4,      // the starter and catch at a countdown
+  ENGINE:        0.2,      // the engine's level at idle (the engine family about 4.5 dB down after play on 8 November, and 20 per cent quieter again by the author's word on 8 December: 0.25, 0.13, 0.4, 0.25 and 0.33 before)
+  ENGINE_REV:    0.104,     // and how much louder at the limiter
+  START:         0.32,      // the starter and catch at a countdown
   TYRES:         0.55,     // the drift recording's level at a full slide
   IDLE_RPM:      650,
   SHIFT_RPM:     1900,     // where a gear starts after an upshift
@@ -53,16 +53,16 @@ export const SOUND = {
   HISS_HZ:       520,
   SPEED_FULL:    18,       // m/s at which the tyres reach full voice
   FADE:          0.25,     // s to fade in or out
-  LOAD:          0.25,     // the engine under load (a loop from the supercar revs recording) at the limiter
+  LOAD:          0.2,     // the engine under load (a loop from the supercar revs recording) at the limiter
   LOAD_FROM:     [0.3, 0.75],   // share of the rev range over which the load loop takes over from the idle
   LOAD_RATE:     [0.6, 1.0],  // the load loop's playback rate across the rev range (it was recorded high)
-  LAUNCH:        0.33,     // the first rev of the supercar recording, once, at GO
+  LAUNCH:        0.264,     // the first rev of the supercar recording, once, at GO
   HIT:           [0.25, 0.9],   // a wall hit's level from a touch to a hard hit
   HIT_FULL:      14,       // m/s of speed lost at which a hit is at full level
   HIT_GAP:       0.18,     // s at least between two hit sounds
   SCRAPE:        0.16,     // the grind while the car slides along a barrier
   UI:            0.35,     // score and menu sounds
-  MUSIC:         0.32,     // the music's level
+  MUSIC:         0.384,    // the music's level (20 per cent louder by the author's word on 8 December 2026; was 0.32)
   MUSIC_FILES:   ['music/track-2.m4a', 'music/track-4.m4a', 'music/track-3.m4a', 'music/track-1.m4a', 'music/track-5.m4a'],   // the game's own tracks, beside the page, played in this order from the first and round again, by the author's word (6 December 2026): gospel, the main theme (track-2), east coast rap (track-4), west coast rap (track-3), disco (track-1), then R&B and soul, the theme's early concept, "London 1" (track-5, added the same day, last before the loop). Name them by style, not number
   MUSIC_KEY:     'driftfever.cg.music.v1',
   FILES:         { start: 'engine-start.wav', idle: 'engine-idle.wav', drift: 'drift-loop.wav', load: 'engine-load.wav', launch: 'engine-launch.wav', hitLight: 'hit-light.wav', hitHard: 'hit-hard.wav', hitHard2: 'hit-hard-2.wav' },

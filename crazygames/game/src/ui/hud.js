@@ -175,7 +175,9 @@ export function createHud(root) {
   const nd = { t: 0, said: false, showT: 0, fsOn: false };
   /* ONE MESSAGE AT A TIME (briefs/IPHONE.md): the best shape line, a race's first line and the score's callouts share one place on a touch screen (index.html, the events' place), so while one of the two lines is up a callout's words are not shown (its sound, its flight and the score still are), and the best shape line waits for the place to be free */
   const quiet = () => !prompt1.hidden || (dock && !orientEl.hidden);   // a race's first line and its callouts share a place on a desktop too
-  const busy = () => dock && (!prompt1.hidden || callouts.childElementCount > 0);
+  /* the countdown's card (the run's heading and its missions) is on the screen: the best shape line never covers it (8 December 2026: upright it sat over "Drive a clean lap" on a race's card) */
+  const cardUp = () => !missionsEl.hidden && missionsEl.getClientRects().length > 0;
+  const busy = () => cardUp() || (dock && (!prompt1.hidden || callouts.childElementCount > 0));
   function nudge(dt) {
     if (!el.classList.contains('hidden') && mq('(pointer: fine)')) {   /* a desktop: the full screen button pulses until the game is full screen, from the first frame (8 December 2026, the author: "a pulsing nudge to make the game fullscreen as soon as it loads") */
       const on = !fs.hidden && !isFullscreen();
@@ -261,6 +263,7 @@ export function createHud(root) {
       missionsEl.classList.toggle('headed', !!head);
       missionsEl.classList.toggle('battle', !!(head && head.battle));
       missionsEl.hidden = false;
+      if (!orientEl.hidden) { nd.showT = 0; orientEl.hidden = true; nd.said = false; }   // the card comes first; the best shape line waits until it has gone, and is said then
     },
     /* a one line notice that rises and fades like the score's callouts */
     notice(text, kind) {

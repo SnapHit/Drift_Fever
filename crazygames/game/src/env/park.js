@@ -21,6 +21,7 @@
    taste is in PARK_LOOK. */
 import { buildProps } from './props.js';
 import { LOOP } from '../tune.js';
+import { VENUE_DRAW } from './venue.js';
 
 /* the guided goal's beam (LOOP.PARK.GUIDE.BEAM): bright at the foot, gone at the top */
 function beamTexture(THREE) {
@@ -41,7 +42,8 @@ export const PARK_LOOK = {
   BAY_EVERY:   20,           // m between lines
   BAY_DASH:    [5, 5],       // m of line and of gap
   BAY_WIDTH:   0.16,
-  EDGE:        0x3a3f4a,     // the outer wall of tyres
+  EDGE:        0x3a3f4a,     // the outer wall of tyres (its cap's colour where it is not banded)
+  EDGE_BAND:   2,            // m of each red or white band along the outer wall, as the career's barriers are banded (VENUE_DRAW.BANDS, one 2 m segment each), since 8 December 2026: the author found the park's dark tyre wall still not clear
   EDGE_H:      1.0,
   PILLAR:      0xc9ccd6,
   PILLAR_FOOT: 0x23252e,     // a dark foot, so a pillar's base reads against the slab
@@ -285,13 +287,25 @@ export function buildPark(THREE, ground, o) {
     return m;
   }
   {
-    /* the tyres: a band half a metre through, as the car park's was */
-    const ring0 = ground.walls.find(w => w.place === 'edge').points, t = 0.5;
-    const inner = ring0.map(p => ({ x: p.x, z: p.z })), outer = ring0.map(p => ({ x: p.x + Math.sign(p.x) * t, z: p.z + Math.sign(p.z) * t }));
-    wallStrip(inner, K.EDGE_H, K.EDGE, false, 'park:edge'); wallStrip(outer, K.EDGE_H, K.EDGE, false, 'park:edge');
-    const cap = []; for (let i = 0; i + 1 < inner.length; i++) { const a = inner[i], c = inner[i + 1], d = outer[i + 1], e = outer[i]; cap.push(a.x, K.EDGE_H, a.z, c.x, K.EDGE_H, c.z, d.x, K.EDGE_H, d.z, a.x, K.EDGE_H, a.z, d.x, K.EDGE_H, d.z, e.x, K.EDGE_H, e.z); }
-    const geo = keep(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.Float32BufferAttribute(cap, 3)); geo.computeVertexNormals();
-    const m = new THREE.Mesh(geo, keep(new THREE.MeshLambertMaterial({ color: K.EDGE, side: THREE.DoubleSide }))); m.name = 'park:edge'; group.add(m);
+    /* the tyres: a band half a metre through, as the car park's was, painted in red and white bands as the career's barriers are (EDGE_BAND, VENUE_DRAW.BANDS; 8 December 2026), its two faces and its top alike, the bands running on round the corners */
+    const ring0 = ground.walls.find(w => w.place === 'edge').points, t = 0.5, H = K.EDGE_H;
+    const bands = VENUE_DRAW.BANDS.map(h => new THREE.Color().setHex(h)), pos = [], col = [];
+    const cx = (b.minX + b.maxX) / 2, cz = (b.minZ + b.maxZ) / 2;
+    let k = 0;
+    for (let i = 0; i + 1 < ring0.length; i++) {
+      const p = ring0[i], q = ring0[i + 1], len = Math.hypot(q.x - p.x, q.z - p.z), n = Math.max(1, Math.round(len / K.EDGE_BAND));
+      let nx = -(q.z - p.z) / len, nz = (q.x - p.x) / len; if (nx * ((p.x + q.x) / 2 - cx) + nz * ((p.z + q.z) / 2 - cz) < 0) { nx = -nx; nz = -nz; }   // outwards, away from the park's middle
+      const out = u => ({ x: u.x + nx * t, z: u.z + nz * t });
+      for (let j = 0; j < n; j++, k++) {
+        const f0 = j / n, f1 = (j + 1) / n, a = { x: p.x + (q.x - p.x) * f0, z: p.z + (q.z - p.z) * f0 }, c = { x: p.x + (q.x - p.x) * f1, z: p.z + (q.z - p.z) * f1 }, ao = out(a), co = out(c), C = bands[k % bands.length];
+        for (const [u, v] of [[a, c], [ao, co]]) pos.push(u.x, 0, u.z, v.x, 0, v.z, v.x, H, v.z, u.x, 0, u.z, v.x, H, v.z, u.x, H, u.z);   // the inside face, then the outside
+        pos.push(a.x, H, a.z, c.x, H, c.z, co.x, H, co.z, a.x, H, a.z, co.x, H, co.z, ao.x, H, ao.z);   // the top
+        for (let v = 0; v < 18; v++) col.push(C.r, C.g, C.b);
+      }
+    }
+    const geo = keep(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, keep(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }))); m.name = 'park:edge'; m.castShadow = true; m.receiveShadow = true; group.add(m);
+    info.edgeBands = k;
   }
   {
     const lw = ground.walls.find(w => w.place === 'wall'), W = G.wall;

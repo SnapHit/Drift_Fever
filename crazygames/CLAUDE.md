@@ -2514,3 +2514,28 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `park2/exit.js`, `journey/tenminutes.js`, `first15/nextcar.js`,
   `park2/cues.js` (a new view of the slalom). Every player's progress
   wiped (`RESET.GEN` '2026-12-08d').
+- 8 December 2026, night, three more, all the default.
+  (1) **The music 20 per cent louder and the engine 20 per cent
+  quieter**, by the author's word: `SOUND.MUSIC` 0.384 (was 0.32), and
+  the engine family `ENGINE` 0.2, `ENGINE_REV` 0.104, `LOAD` 0.2,
+  `LAUNCH` 0.264 and the starter `START` 0.32 (were 0.25, 0.13, 0.25,
+  0.33 and 0.4). Levels as gains, so each is about 1.6 dB up or 1.9 dB
+  down. Not heard here.
+  (2) **The best shape line never covers the countdown's card**, found
+  in the author's promotion work: on a phone held upright "turn your
+  phone and go full screen" sat over the first mission ("Drive a clean
+  lap") on the card before a race. The line now waits while the card
+  is on the screen (`cardUp` in `ui/hud.js`), and a line already up
+  when a card comes goes at once and is said once the card has gone.
+  `start/orient.js` case 4 (known answer: 4972fa7 covers the card for
+  65 of 180 frames and keeps the line over a new card).
+  (3) **The stunt park's outer wall is banded red and white**, in 2 m
+  bands as the career's barriers are (`EDGE_BAND`, `VENUE_DRAW.BANDS`),
+  both faces and the top, by his word: the dark tyre wall was still not
+  clear. The long wall stays orange (it means the wall ride). Pictures
+  `review/park2/cues/844x390-edge-*.png` (`park2/cues.js`, a new view
+  of the west wall). Passing: `baseline/handling.js`, `park/same.js`,
+  `start/boot.js`, `start/orient.js`, `clean/firstminute.js`,
+  `newplay/runfit.js`, `iphone/fit.js`, `park2/guide.js`,
+  `park2/cues.js`, `journey/tenminutes.js`. Every player's progress
+  wiped (`RESET.GEN` '2026-12-08e').
