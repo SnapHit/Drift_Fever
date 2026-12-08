@@ -58,6 +58,8 @@ The Worker builds from this repo automatically on every push to `main`, and the 
 
 **The seven pages' HTML is their source of record**, not `_content/`. The pages were edited in place after `build-pages.js` last ran (the cabinet moved up; on 9 December 2026 every Drift Fever passage was rewritten for the 3D game), so `build-pages.js` now refuses to run without `--force`: it would publish the August draft over both. Edit the seven `index.html` files directly. Facts about Drift Fever on them come from the game itself; leave out figures that move week to week (park size, prices, star targets, rival scores).
 
+**`/about/` is the page about the game itself** (9 December 2026, the author's ask): it exists so that anyone searching for "Drift Fever", and AI tools describing it, find the game and true facts about it. It talks about no other game except one line telling it apart from GTR Drift Fever, a different game with a similar name. It carries VideoGame, Organization and FAQPage structured data; the front page gets WebSite, VideoGame and Organization data from `build-site.js` (`SITE_LD`), because the game page has no prose of its own. `llms.txt` at the root is the same facts for AI tools. Its HTML, like the seven pages', is the source of record. Keep all three true to the game when it changes, without figures that move week to week.
+
 To see exactly what a deploy would publish, without deploying:
 
 ```

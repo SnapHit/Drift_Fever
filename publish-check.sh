@@ -48,6 +48,7 @@ ok()  { pass=$((pass+1)); printf '  ok    %s\n' "$1"; }
 bad() { fail=$((fail+1)); printf '  FAIL  %s\n' "$1"; }
 
 PATHS="/
+/about/
 /classic/
 /car-games-online/
 /where-to-play-drift-hunters/
@@ -138,7 +139,7 @@ else
 fi
 
 # ------------------------------------------------------------------
-printf '\n== THE NINE PAGES, DIRECT, NO REDIRECT FOLLOWED\n\n'
+printf '\n== THE TEN PAGES, DIRECT, NO REDIRECT FOLLOWED\n\n'
 for p in $PATHS; do
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$p")
   if [ "$code" = "200" ]; then
@@ -151,7 +152,7 @@ done
 
 # ------------------------------------------------------------------
 printf '\n== THE ASSETS THE SITE NEEDS\n\n'
-for p in /cabinet.js /cabinet.css /cabinet-cover.webp /sitemap.xml /robots.txt /og-card.png \
+for p in /cabinet.js /cabinet.css /cabinet-cover.webp /llms.txt /sitemap.xml /robots.txt /og-card.png \
          /apple-touch-icon-180.png \
          /music/track-1.m4a /music/track-2.m4a /music/track-3.m4a /music/track-4.m4a /music/track-5.m4a; do
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$p")
@@ -181,6 +182,16 @@ for p in $PATHS; do
   stale=$(curl -sS --compressed "$BASE$p" | grep -o -i 'in the panel\|panel below\|halves of the screen\|built as one file\|single file\|two-minute game\|everyone in the world' | head -1)
   [ -z "$stale" ] && ok "no old-game line on   $p" || bad "an old-game line on $p: $stale"
 done
+
+# ------------------------------------------------------------------
+printf '\n== PEOPLE AND AI TOOLS LOOKING FOR DRIFT FEVER FIND IT\n\n'
+# /about/ (9 December 2026) is the page about the game itself, and the
+# front page carries who and what it is as structured data.
+AB=$(curl -sS --compressed "$BASE/about/")
+case "$AB" in *'<h1>Drift Fever</h1>'*) ok "/about/ is headed Drift Fever" ;; *) bad "/about/ has no Drift Fever heading" ;; esac
+case "$AB" in *'"@type": "VideoGame"'*) ok "/about/ says it is a VideoGame" ;; *) bad "/about/ has no VideoGame data" ;; esac
+case "$FRONT" in *'"@type":"VideoGame"'*) ok "the front page says it is a VideoGame" ;; *) bad "the front page has no VideoGame data" ;; esac
+case "$FRONT" in *'"@type":"WebSite"'*) ok "the front page names the site" ;; *) bad "the front page has no WebSite data" ;; esac
 
 # ------------------------------------------------------------------
 printf '\n== .git IS NOT ON THE WEB\n\n'
@@ -233,8 +244,8 @@ done
 printf '\n== THE SITEMAP AND ROBOTS\n\n'
 sm=$(curl -sS "$BASE/sitemap.xml" | tr '<' '\n' | grep '^loc>' | sed 's/^loc>//')
 n=$(printf '%s\n' "$sm" | grep -c 'http')
-[ "$n" = "9" ] && ok "the sitemap lists exactly 9 URLs" \
-                || bad "the sitemap lists $n URLs, expected 9"
+[ "$n" = "10" ] && ok "the sitemap lists exactly 10 URLs" \
+                || bad "the sitemap lists $n URLs, expected 10"
 for u in $sm; do
   case "$u" in
     "$CANON"/*) ;;
@@ -242,12 +253,12 @@ for u in $sm; do
   esac
   case "$u" in */) ;; *) bad "sitemap entry has no trailing slash: $u"; continue ;; esac
   want=$(printf '%s\n' "$PATHS" | grep -c "^${u#$CANON}\$")
-  [ "$want" = "1" ] && ok "in the sitemap and in the nine   ${u#$CANON}" \
-                    || bad "sitemap lists a URL that is not one of the nine: $u"
+  [ "$want" = "1" ] && ok "in the sitemap and in the ten   ${u#$CANON}" \
+                    || bad "sitemap lists a URL that is not one of the ten: $u"
 done
 for p in $PATHS; do
   printf '%s\n' "$sm" | grep -q "^$CANON$p\$" \
-    || bad "one of the nine is missing from the sitemap: $p"
+    || bad "one of the ten is missing from the sitemap: $p"
 done
 
 # ------------------------------------------------------------------

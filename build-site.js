@@ -16,7 +16,8 @@
                    the canonical and og:url say /classic/. CLASSIC_DELTA
                    is the bytes they add; publish-check.sh uses it.
    /music/         the tracks: the original game plays the first four, the 3D game all five
-   the rest        the seven content pages, their cabinet and its cover, the share
+   /about/         the page about the game itself, for people and AI tools looking for it
+   the rest        the seven content pages, their cabinet and its cover, llms.txt, the share
                    card, the touch icon, the sitemap and robots.txt
 
    THIS FILE IS THE ALLOWLIST NOW. Nothing reaches the web unless a line
@@ -72,6 +73,7 @@ function swap(text, old, now, what) {
 const LEAVE = ['greybox', 'status', 'lab', 'index.html', 'music'];
 for (const f of fs.readdirSync(dist)) if (!LEAVE.includes(f)) copy(path.join(dist, f), path.join(site, f));
 const SHARE = 'A real 3D drift game in your browser. Career, rivals, a garage and a stunt park. No downloads, nothing to install.';
+const SITE_LD = {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://driftfever.com/#site", "name": "Drift Fever", "url": "https://driftfever.com/", "publisher": {"@id": "https://driftfever.com/#studio"}}, {"@type": "VideoGame", "@id": "https://driftfever.com/#game", "name": "Drift Fever", "url": "https://driftfever.com/", "description": "A free 3D drift racing game played in a web browser on phones, tablets and computers. No download and no account.", "image": "https://driftfever.com/og-card.png", "genre": ["Racing", "Drifting", "Arcade"], "gamePlatform": "Web browser", "playMode": "SinglePlayer", "isAccessibleForFree": true, "author": {"@id": "https://driftfever.com/#studio"}, "subjectOf": {"@id": "https://driftfever.com/about/"}}, {"@type": "Organization", "@id": "https://driftfever.com/#studio", "name": "SnapHit Studios", "url": "https://driftfever.com/", "sameAs": ["https://www.youtube.com/@SnapHitStudios", "https://www.tiktok.com/@snaphit.studios", "https://snaphit.itch.io/"]}]};
 const HEAD = [
   '<link rel="canonical" href="' + ORIGIN + '/">',
   '<link rel="apple-touch-icon" href="/apple-touch-icon-180.png">',
@@ -87,6 +89,8 @@ const HEAD = [
   '<meta name="twitter:title" content="Drift Fever">',
   '<meta name="twitter:description" content="' + SHARE + '">',
   '<meta name="twitter:image" content="' + ORIGIN + '/og-card.png">',
+  /* who and what the front page is, for search and AI tools: the game page itself has no prose to read (the game is the page). /about/ carries the full version. */
+  '<script type="application/ld+json">' + JSON.stringify(SITE_LD) + '</script>',
 ].join('\n');
 let game = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 game = swap(game, '<meta name="robots" content="noindex">', HEAD, 'the 3D game');
@@ -104,7 +108,7 @@ if (Buffer.byteLength(classic) - before !== CLASSIC_DELTA) die('the original gam
 write(path.join(site, 'classic', 'index.html'), classic);
 
 /* ---- the rest of the site ---- */
-for (const f of ['cabinet.js', 'cabinet.css', 'cabinet-cover.webp', 'og-card.png', 'apple-touch-icon-180.png', 'sitemap.xml', 'robots.txt', 'music',
+for (const f of ['cabinet.js', 'cabinet.css', 'cabinet-cover.webp', 'llms.txt', 'about', 'og-card.png', 'apple-touch-icon-180.png', 'sitemap.xml', 'robots.txt', 'music',
   'car-games-online', 'where-to-play-drift-hunters', 'browser-games-official-sites', 'drift-boss-one-button-games',
   'racing-games-online', 'drift-games-online', 'driving-games-online']) copy(path.join(root, f), path.join(site, f));
 
