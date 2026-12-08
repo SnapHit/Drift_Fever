@@ -74,6 +74,7 @@ import { runBench, BENCH } from './bench.js';
 import { createParkJudge, restandCones, challengeById, parkTally, sayValue, LEVELS } from './park/challenges.js';
 import { PARK_TWO } from './park/layout.js';
 import { loanTune } from './park/loan.js';
+import { nudgeTick, nudgeTaken } from './ui/nudge.js';
 
 const query = new URLSearchParams(location.search);
 const MAX_STEPS = 8;              // steps per frame before time is dropped
@@ -269,6 +270,7 @@ function frame(t) {
   resize();
   const raw = input.read(t);
   padnav.update(t);
+  if (app.state === 'title') nudgeTick(dt, !!document.querySelector('#screens .fsbtn.nudge'));   // the title's pulsing full screen button spends the nudges' allowance too (ui/nudge.js)
   sdk.playing(app.state === 'countdown' || app.state === 'drive' || app.state === 'free');
   if (window.__feel.inject) Object.assign(raw, window.__feel.inject);   // the probes' input
   const world = app.world;
@@ -1117,6 +1119,7 @@ onFullscreenChange(on => {
   hud.fs.innerHTML = fullscreenIcon(on); hud.fs.setAttribute('aria-label', on ? 'exit full screen' : 'full screen');
   /* ESC in full screen is the browser's own (it leaves full screen and the game never hears it), so leaving full screen in a run or the park by any way but the game's own button or F is ESC, and goes to the title as ESC does out of full screen (ui/padnav.js KEYNAV). Where the browser offers the Keyboard Lock API (Chromium), full screen locks ESC to the game (ui/fullscreen.js lockEscape), so ESC is the game's there and full screen is left by holding it; this is for the browsers without it. */
   const mine = app.fsMine; app.fsMine = false;
+  if (on) nudgeTaken();   // full screen: the nudges have done their job (ui/nudge.js)
   if (!on && !mine && (app.state === 'drive' || app.state === 'countdown' || app.state === 'free')) { hud.exit.click(); return; }
   if (app.state === 'title') showMenu('title');
 });

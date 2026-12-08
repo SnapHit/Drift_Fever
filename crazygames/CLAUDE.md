@@ -2581,3 +2581,24 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   1 of 3 on the live build before this change: the flaky countdown
   overlap, not from it. Every player's progress wiped (`RESET.GEN`
   '2026-12-09a').
+- 9 December 2026, **the nudges give up** (`src/ui/nudge.js`), by the
+  author's word: "we also need to cater to players who don't actually
+  want to rotate their phones or go fullscreen on desktop or mobile. If
+  we nudge them indefinitely we're only going to annoy them". The full
+  screen button's pulse (in the HUD and on the title) and the turn icon
+  share one allowance a visit, `NUDGE_LIMIT.SECONDS` 12, counted only
+  while one is on the screen; then the pulse stops and the turn icon
+  goes. The one line still comes once a visit at 20 s, as he asked on 6
+  December. A visit that spent its allowance without the player going
+  full screen or turning the phone counts as declined; after
+  `NUDGE_LIMIT.VISITS` 3 declined visits the device is asked nothing
+  more (no pulse, no turn icon, no line). Going full screen or turning
+  the phone clears the count (`driftfever.cg.nudge`, wiped with every
+  reset like the rest). `game/test/start/nudges.js`: a phone on its
+  side, upright, a desktop's title and the run after, a device that has
+  declined three times, and F clearing the count (known answer:
+  20ca63d fails all five). Passing: `start/orient.js`,
+  `desktop/keys.js`, `start/iphone.js`, `start/boot.js`,
+  `clean/firstminute.js`, `menus/check.js`, `journey/tenminutes.js`,
+  `baseline/handling.js`. Every player's progress wiped (`RESET.GEN`
+  '2026-12-09b').

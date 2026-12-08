@@ -13,13 +13,16 @@
    few elements a second at most. */
 import { FX_ON } from '../fx.js';
 import { CLEAN } from '../newplay.js';
+import { nudgeAllowed, nudgeLineAllowed, nudgeTick, nudgeTaken } from './nudge.js';
 /* THE PHONE'S BEST SHAPE (6 December 2026, by the author's word): on a
    touch screen, the turn icon (#rotate) pulses while the phone is held
    upright; once it is turned, the full screen button pulses until the
    game is full screen (where the browser offers it); and if either is
    still to do after NUDGE.AFTER seconds with the HUD up, one line says
    so, once a visit, for NUDGE.SHOWN seconds. Ignoring both is fine:
-   nothing else ever asks. */
+   nothing else ever asks, and since 9 December 2026 the pulses and the
+   turn icon show for a few seconds a visit and stop asking altogether
+   after a few visits declined (ui/nudge.js). */
 const isFullscreen = () => { try { return !!(document.fullscreenElement || document.webkitFullscreenElement); } catch (e) { return false; } };   // as ui/fullscreen.js says it, without loading that module where there is no page (Node)
 export const NUDGE = { AFTER: 20, SHOWN: 6,
   WORDS: { both: 'For the best experience, turn your phone and go full screen', turn: 'For the best experience, turn your phone', full: 'For the best experience, go full screen',
@@ -180,16 +183,20 @@ export function createHud(root) {
   const busy = () => cardUp() || (dock && (!prompt1.hidden || callouts.childElementCount > 0));
   function nudge(dt) {
     if (!el.classList.contains('hidden') && mq('(pointer: fine)')) {   /* a desktop: the full screen button pulses until the game is full screen, from the first frame (8 December 2026, the author: "a pulsing nudge to make the game fullscreen as soon as it loads") */
-      const on = !fs.hidden && !isFullscreen();
+      const on = !fs.hidden && !isFullscreen() && nudgeAllowed();   // and only for its allowance (ui/nudge.js, 9 December 2026)
       if (on !== nd.fsOn) { nd.fsOn = on; fs.classList.toggle('nudge', on); }
+      nudgeTick(dt, on);
       return;
     }
     if (el.classList.contains('hidden') || !mq('(pointer: coarse)')) { if (nd.fsOn) { nd.fsOn = false; fs.classList.remove('nudge'); } return; }
-    const upright = mq('(orientation: portrait)'), fsTo = !fs.hidden && !isFullscreen() && document.documentElement.dataset.homehelp !== 'seen', fsNudge = !upright && fsTo;
+    const upright = mq('(orientation: portrait)'), fsTo = !fs.hidden && !isFullscreen() && document.documentElement.dataset.homehelp !== 'seen', fsNudge = !upright && fsTo && nudgeAllowed();
     if (fsNudge !== nd.fsOn) { nd.fsOn = fsNudge; fs.classList.toggle('nudge', fsNudge); }
+    if (nd.wasUp && !upright) nudgeTaken();   // the phone was turned: the player takes the nudges (ui/nudge.js)
+    nd.wasUp = upright;
+    nudgeTick(dt, fsNudge || upright);   // the pulse, or the turn icon, is on the screen
     const k = dt > 0 && dt < 0.25 ? dt : 0;
     if (nd.showT > 0) { nd.showT -= k; if (nd.showT <= 0 || (!upright && !fsTo)) { nd.showT = 0; orientEl.hidden = true; } return; }
-    if (nd.said || (!upright && !fsTo)) return;
+    if (nd.said || (!upright && !fsTo) || !nudgeLineAllowed()) return;
     nd.t += k;
     if (nd.t >= NUDGE.AFTER && !busy()) { nd.said = true; nd.showT = NUDGE.SHOWN; const home = (() => { try { return navigator.standalone === false; } catch (e) { return false; } })();
       orientEl.textContent = NUDGE.WORDS[upright ? (!fs.hidden ? (home ? 'homeBoth' : 'both') : 'turn') : (home ? 'homeFull' : 'full')]; orientEl.hidden = false; }

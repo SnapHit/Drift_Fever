@@ -17,6 +17,7 @@
    Held upright on a phone the panel is the bottom half and the world the
    top. The chosen row is ui/padnav.js's focus, which tells this file
    (the 'menufocus' event) so the detail follows it. */
+import { nudgeAllowed } from './nudge.js';
 import { PADS_ON, KEYS_PEDALS } from '../newplay.js';
 import { ROSTER, PAINTS, carById, carTune, upgradeLevels, UPGRADE_STATS, UPGRADE_NAMES } from '../garage/roster.js';
 import { CAREER, CHAPTERS, careerUnlocked, careerStars, chapterStars, chapterOpen, chapterNeeds, againLine } from '../loop/modes.js';
@@ -178,7 +179,7 @@ export function createScreens(root, onAction) {
           ${row({ action: 'lab', d: 'lab', icon: 'lab', label: 'Track Lab', v: info.labCodes ? info.labCodes + ' saved' : '' })}
         </div>
         <div class="opts">
-          ${fs ? opt('fullscreen', 'fullscreen', fsOn ? 'Exit full screen' : 'Full screen', '', desk() && !fsOn ? ' fsbtn nudge' : ' fsbtn') : ''}
+          ${fs ? opt('fullscreen', 'fullscreen', fsOn ? 'Exit full screen' : 'Full screen', '', desk() && !fsOn && nudgeAllowed() ? ' fsbtn nudge' : ' fsbtn') : ''}
           ${info.sound ? opt('sound', info.sound === 'off' ? 'mute' : 'sound', 'Sound', info.sound === 'on' ? 'on' : 'off') : ''}
           ${info.sound ? opt('music', 'music', 'Music', info.music === 'on' ? 'on' : 'off') : ''}
           ${opt('onboard', 'help', 'How to play')}

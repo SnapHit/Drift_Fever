@@ -16,7 +16,7 @@
    saves before the page runs, unless the page sets window.__resetTest
    first (game/test/start/reset.js). Every storage call is in try/catch:
    with no storage the game plays as it always has. */
-export const RESET = { GEN: '2026-12-09a', MARK: 'driftfever.cg.reset', PREFIX: 'driftfever.cg.' };
+export const RESET = { GEN: '2026-12-09b', MARK: 'driftfever.cg.reset', PREFIX: 'driftfever.cg.' };
 
 export const resetDone = (() => {
   try {
