@@ -46,7 +46,7 @@ try {
   say(up.at.line && up.at.text === NUDGE.WORDS.both && up.gone && !up.again, '   at ' + NUDGE.AFTER + ' s "' + up.at.text + '" at ' + up.rect.join(',') + ', gone after ' + NUDGE.SHOWN + ' s, not again (' + up.gone + ', ' + !up.again + ')');
   say(!side.start.rotate && side.start.pulse && side.at.line && side.at.text === NUDGE.WORDS.full && side.gone && !side.again, '2. on its side: no turn icon, the full screen button pulses, then "' + side.at.text + '" at ' + side.rect.join(','));
   say(!bare.start.pulse && !bare.at.line, '3. on its side with no full screen: nothing pulses and no line (' + bare.start.pulse + ', ' + bare.at.line + ')');
-  say(!desk.start.rotate && !desk.start.pulse && !desk.at.line, 'known answer: a desktop gets none of it (' + [desk.start.rotate, desk.start.pulse, desk.at.line].join(', ') + ')');
+  say(!desk.start.rotate && desk.start.pulse && !desk.at.line, 'known answer: a desktop gets no turn icon and no line, and its full screen button pulses from the start, its own nudge since 8 December 2026 (' + [desk.start.rotate, desk.start.pulse, desk.at.line].join(', ') + ')');
   say(![up, side, bare, desk].some(r => r.errors.length), 'no page errors ' + [up, side, bare, desk].map(r => r.errors.join(' | ')).join(''));
 } finally { await env.close(); }
 console.log(fails ? fails + ' FAILED' : 'all passed');

@@ -140,7 +140,7 @@ const DRIVE = ({ seconds, script }) => {
   if (script === 'park') F.inject = null;
   return { fans, seen, state: window.__loop.app.state, speed: F.pose.speed };
 };
-const ARCH = () => { const F = window.__feel, L = window.__loop, c = F.world.car; c.x = -45; c.z = 86; c.yaw = Math.PI / 2; c.wvx = -14; c.wvz = 0; c.r = 0; Object.assign(c, { steerDriver: 0, steer: 0, hb: 0, hbGrip: 0, drifting: 0, driftTarget: 0, prevBeta: 0, holdT: 0, heldT: 0, wallHold: 0, slip: 0 }); L.app.exitSide = 0; F.inject = { steer: 0, throttle: 1, brake: 0, handbrake: 0 }; let n = 0; while (L.app.state === 'free' && n++ < 240) window.__fit.frames(1); F.inject = null; return L.app.state + ' ' + (L.app.spec && L.app.spec.mode); };
+const ARCH = () => { const F = window.__feel, L = window.__loop, c = F.world.car, ex = L.app.ground.park.exit; c.x = ex.x + 25; c.z = ex.z; c.yaw = Math.PI / 2; c.wvx = -14; c.wvz = 0; c.r = 0; Object.assign(c, { steerDriver: 0, steer: 0, hb: 0, hbGrip: 0, drifting: 0, driftTarget: 0, prevBeta: 0, holdT: 0, heldT: 0, wallHold: 0, slip: 0 }); L.app.exitSide = 0; F.inject = { steer: 0, throttle: 1, brake: 0, handbrake: 0 }; let n = 0; while (L.app.state === 'free' && n++ < 240) window.__fit.frames(1); F.inject = null; return L.app.state + ' ' + (L.app.spec && L.app.spec.mode); };
 const RUN = async () => {
   const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [];
   if (L.app.state !== 'countdown') { L.startRun(L.careerSpec(0)); }

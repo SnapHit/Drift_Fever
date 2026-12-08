@@ -2331,3 +2331,40 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `exit.js`, `beacon.js`, `guide.js`, `goalfit.js`, `map.js`,
   `speed.js`, `donut.js`, `journey/tenminutes.js`,
   `clean/firstminute.js`, `park/same.js`. Reset `'2026-12-07e'`.
+- 8 December 2026, **the game by keys on a desktop**, by the author's
+  word after a laptop play ("we're currently forcing the player to
+  switch from using keys to using their mouse ... make it all key-based
+  more like regular PC gaming and then make it subtly clear to the
+  players which keys do what ... a pulsing nudge to make the game
+  fullscreen as soon as it loads"). (1) **The menus by keyboard**
+  (`KEYNAV` in `ui/padnav.js`, the pad's ring and moves): the arrows or
+  W A S D move the ring, ENTER or SPACE presses, ESC or BACKSPACE goes
+  back; on a fine pointer the ring shows on each menu's main button from
+  the start, until the mouse is used, and any key brings it back; a text
+  field keeps its keys. On the results ENTER and SPACE press the ring's
+  button and R still goes again. (2) **ESC goes to the title** from a
+  run or the park, over a first run's key prompts too (a pad's back
+  button still skips those). In full screen the browser keeps ESC and
+  the game never hears it, so leaving full screen in a run or the park
+  by any way but the game's own button or F also goes to the title; the
+  Keyboard Lock API would hand ESC over, but Chrome asks the player's
+  permission for it since version 130 (developer.chrome.com, read the
+  same day), so it is not used. (3) **F toggles full screen**, anywhere.
+  (4) **Key caps** on a desktop only: the title's last line (arrows
+  choose, ENTER go, ESC menu, F full screen), F on the title's full
+  screen button, ESC on every menu's back arrow, ESC and F on the HUD's
+  exit and full screen buttons (`kbd`, `::before` chips in
+  `index.html`). (5) **The full screen button pulses on a desktop from
+  the first frame** until the game is full screen, the title's and the
+  HUD's (`#fs.nudge`, `.fsbtn.nudge`). `game/test/desktop/keys.js`:
+  the title from an empty save by keyboard.press alone at 1280x720: the
+  ring, the keys line and the pulse; the arrows and W A S D; ENTER on
+  STUNT PARK and ESC back; ENTER on CAREER into a run with its pulse and
+  key caps; F asks for full screen; ESC to the title; a mouse click
+  drops the ring and a key brings it back (known answer: a touch screen
+  gets none of it). `start/orient.js`'s known answer now expects a
+  desktop's own pulse; `iphone/fit.js` reads the arch from the ground.
+  Rerun, passing: `ready/pad.js`, `ready/sizes.js`, `start/boot.js`,
+  `newplay/keys.js`, `ready/keys.js`, `journey/tenminutes.js`,
+  `play13/check.js`, `first15/page.js`, `iphone/fit.js`,
+  `start/orient.js`. Reset `'2026-12-08a'`.
