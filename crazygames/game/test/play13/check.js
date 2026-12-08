@@ -19,7 +19,9 @@ for (const [w, h] of [[390, 844], [844, 390], [1280, 720]]) {
   await R.runFrames(page, 20);
   const cards = await page.evaluate(() => [...document.querySelectorAll('.rcard')].map(c => ({ cls: c.className, text: c.innerText.replace(/\s+/g, ' ') })));
   ok(tag + ' six rival cards, none SOON', cards.length === 6 && !cards.some(c => /SOON|off/.test(c.cls + c.text)), cards.map(c => c.cls).join(' | '));
-  ok(tag + ' Tolvo says where his track is', /Rookie track 5, not open yet/.test(cards[1].text), cards[1].text);
+  /* since the menus round (briefs/MENUS.md) a rival's row is his name and state, and what earns him is in the detail of the chosen row */
+  const tolvo = await page.evaluate(() => { const c = document.querySelectorAll('.rcard')[1]; window.__feel.padnav.focus(c.dataset.action + '|' + (c.dataset.arg || '')); const d = document.querySelector('#screens .detail'); return d ? d.innerText.replace(/\s+/g, ' ') : ''; });
+  ok(tag + ' Tolvo says where his track is', /Rookie track 5, not open yet/.test(tolvo), tolvo);
   await page.screenshot({ path: path.join(shots, tag + '-rivals.png') });
   /* a race with Varsk: the grid, then the HUD a few seconds in */
   await page.evaluate(() => { const L = window.__loop; L.startRun(L.battleSpec('r3')); window.__feel.setDriver({ drift: '*' }); });
