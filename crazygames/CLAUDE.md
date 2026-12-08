@@ -2463,3 +2463,54 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `desktop/keys.js`, `ready/pad.js`, `start/boot.js`, `iphone/fit.js`
   and `baseline/handling.js` pass. Every player's progress wiped
   (`RESET.GEN` '2026-12-08c').
+- 8 December 2026, evening, after the author's long play on a desktop
+  ("it's great"), four fixes, all the default.
+  (1) **ESC stays the game's in full screen**: ESC out of the garage
+  had also left full screen. Where the browser has the Keyboard Lock
+  API (Chrome, Edge, Opera), the game's own full screen now locks ESC
+  to the game (`lockEscape` in `ui/fullscreen.js`): ESC goes back or
+  to the title as it does out of full screen, and the player leaves
+  full screen by holding ESC for two seconds, as the browser says.
+  The 8 December note above that Chrome asks permission for it was
+  wrong: Chrome planned a prompt from version 131 and did not launch it
+  (developer.chrome.com/blog/keyboard-lock-pointer-lock-permission,
+  updated 17 March 2026, read 8 December 2026). Firefox and Safari have
+  no lock, and ESC there still leaves full screen as before.
+  `desktop/keys.js` checks the lock (known answer: c20c974, no lock).
+  (2) **The next car, after a race and on the title**: he beat Kestrow
+  with the coins for the hatch and saw no nudge. A race's results now
+  carry the way to the garage a run's do (the next car up the ladder
+  once the coins cover it, `shop` in `finishBattle`; a lost race's
+  `garageTip` says it instead), and the title's Garage tile carries a
+  pulsing NEW CAR and opens the garage on that car with BUY live
+  (`newCar` in `titleInfo`). `first15/nextcar.js` cases H to J (known
+  answer: c20c974 fails H and I).
+  (3) **The wall ride is easier** ("far too difficult"): a scrape no
+  longer ends it, only the slide ending does, and the slide may flicker
+  for 0.8 s (`WALL_GRACE`; the park's 0.35 `GRACE` before); the lane is
+  9 m from the wall (was 6) with its painted edge moved out to match;
+  bronze, silver and gold are 10, 25 and 50 m (were 15, 40 and 90).
+  (4) **The slalom is easier and marked** ("too difficult and poorly
+  marked"): the dashed line straight through the cones, which read as a
+  line to drive along, is gone; glowing arrows on the floor weave
+  through the cones, each passed on the side its ticks show, with a
+  wave running along them the way to go (`SLALOM_PATH` in
+  `env/park.js`, built as the way out's arrows are); the beam says
+  FOLLOW THE ARROWS. It is judged whether or not a drift chain is alive
+  (it had asked for a slide every 1.5 s as well as the weave); the
+  count starts again when a cone is knocked or the car is 40 m from the
+  cone line (`SLALOM_AWAY`). Levels as before, 3, 5 and 7.
+  Measured in the park before the spread (`park/challenges.js`, the
+  scripted hands, which link slides a thumb cannot, so this shows the
+  judge and the count made again agree, not what a person finds hard):
+  the wall ride 475 m against 387 under the old rule in five laps, the
+  slalom 6 in the starter both ways. `park/challenges.js known` now
+  says a scrape does not end the wall ride. `park2/challenges.js`'s
+  lines were drawn for the park before the spread of 7 December and no
+  longer reach its places (donut, eight, wall and slalom all 0 on main
+  too): out of date, not fixed. Passing: `baseline/handling.js`,
+  `park/same.js`, `desktop/keys.js`, `menus/check.js`, `iphone/fit.js`,
+  `ready/sizes.js`, `ready/pad.js`, `start/boot.js`, `park2/guide.js`,
+  `park2/exit.js`, `journey/tenminutes.js`, `first15/nextcar.js`,
+  `park2/cues.js` (a new view of the slalom). Every player's progress
+  wiped (`RESET.GEN` '2026-12-08d').

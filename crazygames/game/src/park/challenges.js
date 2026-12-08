@@ -17,11 +17,13 @@
              round the far side of the other the same way (so the two
              loops turn opposite ways and the car crossed between
              them). Two links are one whole eight.
-     slalom  cones passed in order on alternate sides in one chain. A
-             cone counts once the car is clear past it and it still
-             stands; any cone knocked starts the count again.
+     slalom  cones passed in order on alternate sides (since 8 December
+             2026 no chain is needed). A cone counts once the car is
+             clear past it and it still stands; any cone knocked, or
+             leaving the cone line, starts the count again.
      wall    metres slid with the body within WALL_NEAR of the long
-             wall, in one slide, until the wall is touched.
+             wall, in one slide (a flicker of WALL_GRACE allowed); a
+             scrape no longer ends it, since 8 December 2026.
      gate    the speed through a gate, sideways (GATE_ANGLE or more of
              slide) and clean (no wall contact just before).
      slide   metres in one unbroken slide, anywhere.
@@ -54,8 +56,8 @@ import { wallGap, PARK_TWO } from './layout.js';
 const CHALLENGES_ONE = [
   { id: 'donut',  name: 'Donuts',       place: 'The donut pad',     what: 'Slide right round the pillar without breaking the slide.', unit: 'turns',  label: 'DONUTS' },
   { id: 'eight',  name: 'Figure eight', place: 'The twin pillars',  what: 'Loop one pillar, cross over, loop the other, in one chain.', unit: 'links', label: 'EIGHT' },
-  { id: 'slalom', name: 'Slalom',       place: 'The cone line',     what: 'Weave the cones on alternate sides in one chain. Knock none.', unit: 'cones', label: 'SLALOM' },
-  { id: 'wall',   name: 'Wall ride',    place: 'The long wall',     what: 'Slide close beside the orange wall without touching it.', unit: 'm', label: 'WALL RIDE' },
+  { id: 'slalom', name: 'Slalom',       place: 'The cone line',     what: 'Follow the arrows through the cones, each on the other side from the last. Knock none.', unit: 'cones', label: 'SLALOM' },
+  { id: 'wall',   name: 'Wall ride',    place: 'The long wall',     what: 'Slide along the orange wall, inside the painted line. A scrape is fine.', unit: 'm', label: 'WALL RIDE' },
   { id: 'gate',   name: 'Gate crasher', place: 'Either gate',       what: 'Go through a gate sideways, as fast as you dare.', unit: 'km/h', label: 'GATE' },
   { id: 'slide',  name: 'Long slide',   place: 'Anywhere',          what: 'Hold one slide without letting it straighten.', unit: 'm', label: 'SLIDE' },
   { id: 'chain',  name: 'Big chain',    place: 'Anywhere',          what: 'Bank one big chain.', unit: 'points', label: 'CHAIN' },
@@ -117,15 +119,14 @@ export function createParkJudge(ground) {
     for (const id of ids) { st.value[id] = 0; st.best[id] = 0; st.level[id] = 0; }
     st.events.length = 0; st.eventCount = 0; st.live.id = null; st.live.value = 0; st.live.level = 0;
     st.sliding = false; st.alive = false; st.off = 0; st.drift = 0; st.slalomAt = null; st.slalomKnocked = 0;
-    endChain(); st.gateSide[0] = 0; st.gateSide[1] = 0; st.gateT = 0;
+    endChain(); st.slalomLast = null; st.slalomDir = 0; st.slalomPending = null; st.value.slalom = 0; st.gateSide[0] = 0; st.gateSide[1] = 0; st.gateT = 0;
     st.ringKnocked = 0; st.trapSide = 0; st.trapT = 0;
   }
   /* the chain is over (banked or lost), or never began: everything counted in one chain starts again */
   function endChain() {
     st.donutWind = 0; st.donutAng = null; st.eightLast = null; st.eightSide = 0; st.eightAt = null;
-    st.slalomLast = null; st.slalomDir = 0; st.slalomPending = null;
     st.visited = {}; st.tourT = 0;
-    st.value.donut = 0; st.value.eight = 0; st.value.slalom = 0; st.value.wall = 0; st.value.slide = 0; st.value.tour = 0;
+    st.value.donut = 0; st.value.eight = 0; st.value.wall = 0; st.value.slide = 0; st.value.tour = 0;
     if (G.ring) { st.ringSector = null; st.ringDir = 0; st.ringOff = 0; st.value.ring = 0; }
   }
   function visit(place) { if (!st.visited[place]) { st.visited[place] = true; st.value.tour++; st.tourT = K.TOUR_SHOWN; } }
@@ -180,29 +181,9 @@ export function createParkJudge(ground) {
         let near = Infinity;
         for (let k = 0; k < 6; k++) { const d = wallGap(W, pts[k * 2], pts[k * 2 + 1]); if (d < near) near = d; }
         st.wallNear = near;
-        if (broken || (world.touching && near < 1)) st.value.wall = 0;
+        if (st.off > K.WALL_GRACE) st.value.wall = 0;   // since 8 December 2026 a scrape is fine (the author found it far too hard): only the slide ending ends it, and it may flicker for WALL_GRACE
         else if (sliding && near <= K.WALL_NEAR) st.value.wall += c.speed * STEP;
         if (sliding && near <= K.TOUR_WALL) visit('wall');
-      }
-
-      /* ---- the slalom ---- */
-      {
-        const Sl = G.slalom, lat = c.z - Sl.z, at = c.x;
-        if (world.conesKnocked !== st.slalomKnocked) { st.value.slalom = 0; st.slalomLast = null; st.slalomDir = 0; st.slalomPending = null; }
-        /* a cone the car has drawn level with, inside reach: counted once the car is clear past it and it still stands */
-        if (st.slalomAt !== null && Math.abs(lat) <= K.SLALOM_REACH) {
-          for (let i = 0; i < Sl.n; i++) { const x = Sl.x[i]; if ((st.slalomAt - x) * (at - x) < 0 || (at === x && st.slalomAt !== x)) st.slalomPending = { i, side: lat > 0 ? 1 : -1, dir: at > st.slalomAt ? 1 : -1 }; }
-        }
-        const Pn = st.slalomPending;
-        if (Pn && Math.abs(at - Sl.x[Pn.i]) >= K.SLALOM_CLEAR) {
-          st.slalomPending = null;
-          if (!world.cones[Sl.first + Pn.i].knocked && (at - Sl.x[Pn.i]) * Pn.dir > 0) {
-            const L = st.slalomLast;
-            st.value.slalom = L && Pn.i === L.i + Pn.dir && Pn.dir === st.slalomDir && Pn.side === -L.side ? st.value.slalom + 1 : 1;
-            st.slalomLast = { i: Pn.i, side: Pn.side }; st.slalomDir = Pn.dir;
-          }
-        }
-        if (sliding && Math.abs(lat) <= K.TOUR_SLALOM && at >= Sl.x[0] - 5 && at <= Sl.x[Sl.n - 1] + 5) visit('slalom');
       }
 
       /* ---- the big loop (the park twice the size) ---- */
@@ -230,6 +211,26 @@ export function createParkJudge(ground) {
       }
     }
     if (G.ring && !alive) { let knocked = 0; for (let i = 0; i < G.ring.n; i++) knocked += world.cones[G.ring.first + i].knocked ? 1 : 0; st.ringKnocked = knocked; }
+    /* ---- the slalom: judged whether or not a chain is alive, since 8 December 2026 (the author: too difficult; it had asked for a slide every 1.5 s as well as the weave) ---- */
+    {
+      const Sl = G.slalom, lat = c.z - Sl.z, at = c.x;
+      if (Math.abs(lat) > K.SLALOM_AWAY || at < Sl.x[0] - K.SLALOM_AWAY || at > Sl.x[Sl.n - 1] + K.SLALOM_AWAY) { st.value.slalom = 0; st.slalomLast = null; st.slalomDir = 0; st.slalomPending = null; }   // well away from the cone line: the weave is over
+      if (world.conesKnocked !== st.slalomKnocked) { st.value.slalom = 0; st.slalomLast = null; st.slalomDir = 0; st.slalomPending = null; }
+      /* a cone the car has drawn level with, inside reach: counted once the car is clear past it and it still stands */
+      if (st.slalomAt !== null && Math.abs(lat) <= K.SLALOM_REACH) {
+        for (let i = 0; i < Sl.n; i++) { const x = Sl.x[i]; if ((st.slalomAt - x) * (at - x) < 0 || (at === x && st.slalomAt !== x)) st.slalomPending = { i, side: lat > 0 ? 1 : -1, dir: at > st.slalomAt ? 1 : -1 }; }
+      }
+      const Pn = st.slalomPending;
+      if (Pn && Math.abs(at - Sl.x[Pn.i]) >= K.SLALOM_CLEAR) {
+        st.slalomPending = null;
+        if (!world.cones[Sl.first + Pn.i].knocked && (at - Sl.x[Pn.i]) * Pn.dir > 0) {
+          const L = st.slalomLast;
+          st.value.slalom = L && Pn.i === L.i + Pn.dir && Pn.dir === st.slalomDir && Pn.side === -L.side ? st.value.slalom + 1 : 1;
+          st.slalomLast = { i: Pn.i, side: Pn.side }; st.slalomDir = Pn.dir;
+        }
+      }
+      if (alive && sliding && Math.abs(lat) <= K.TOUR_SLALOM && at >= Sl.x[0] - 5 && at <= Sl.x[Sl.n - 1] + 5) visit('slalom');
+    }
     st.slalomAt = c.x; st.slalomKnocked = world.conesKnocked;
 
     /* ---- the gates: the speed through, sideways and clean; and the tour's visit ---- */

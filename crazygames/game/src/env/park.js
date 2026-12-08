@@ -70,7 +70,7 @@ export const PARK_LOOK = {
      world, as the names on the pillars are, not pop-ups): a second line
      under each name, the challenge's own words cut to a sign's
      (park/challenges.js) */
-  HOW:         { donut: 'SLIDE ROUND IT', eight: 'SLIDE ROUND BOTH', 'gate-a': 'THROUGH SIDEWAYS', 'gate-b': 'THROUGH SIDEWAYS', wall: 'SLIDE ALONG IT', slalom: 'WEAVE THE CONES', ring: 'SLIDE ROUND OUTSIDE', trap: 'FLAT OUT THROUGH', exit: 'DRIVE THROUGH TO RACE' },
+  HOW:         { donut: 'SLIDE ROUND IT', eight: 'SLIDE ROUND BOTH', 'gate-a': 'THROUGH SIDEWAYS', 'gate-b': 'THROUGH SIDEWAYS', wall: 'SLIDE ALONG IT', slalom: 'FOLLOW THE ARROWS', ring: 'SLIDE ROUND OUTSIDE', trap: 'FLAT OUT THROUGH', exit: 'DRIVE THROUGH TO RACE' },
   BAND2_H:     3.6,          // m, a band with a second line
   BEAM2:       [2.3, 1.3],   // m tall and deep, a beam with a second line
   /* the practice lines painted at the start, read from the car there:
@@ -102,6 +102,15 @@ export const PARK_LOOK = {
     lines: [{ text: 'DRIVE THROUGH THE ARCH', at: 34 }, { text: 'TO START YOUR CAREER', at: 23 }],   // m before the arch, along the way; the far line read first, and higher on the screen
     line: [16, 5.2],   // m across and along each line's plate
     clear: 3.5,        // m of floor kept clear of arrows round a line
+  },
+  /* THE SLALOM'S WAY THROUGH (8 December 2026, the author on a desktop: "the slalom is too difficult and poorly marked, it's hard to see how to do it successfully"). A dashed line ran straight through the cones, which reads as a line to drive along, into every cone. Now glowing arrows on the floor weave through them, each cone passed on the side its ticks show, the other side from the one before, with a wave running along them the way to go, built as the way out's arrows are. */
+  SLALOM_PATH: {
+    amp: 5.5,          // m either side of the cone line the way passes each cone
+    every: 4,          // m between arrows along the line
+    lead: 26,          // m of arrows before the first cone, so the way in is seen from afar
+    tail: 10,          // m after the last
+    size: [4.6, 5.0],  // m across and along, glow included (long, so it reads from a low camera)
+    base: 0.4, peak: 2.0, speed: 14, wave: 24, sharp: 5,
   },
   /* the park twice the size's paint: the big loop's lane and the runway */
   RUNWAY:      { dash: [6, 6], bars: 5, chevrons: [40, 70, 100], run_on: 30 },   // m of edge line and gap, the start's bars, chevrons at these m before the trap, and paint carried on past it
@@ -203,10 +212,9 @@ export function buildPark(THREE, ground, o) {
   { const rgb = rgbOf(K.PAINT.donut); G.donut.rings.forEach((r, i) => ring(G.donut.x, G.donut.z, r, K.PAINT_W * (i === 0 ? 1.6 : 1), rgb, 'donut', undefined, undefined, i === 2)); }
   /* the figure eight: a loop round each pillar, meeting between them */
   { const rgb = rgbOf(K.PAINT.eight), E = G.eight, r = Math.hypot(E.b.x - E.a.x, E.b.z - E.a.z) / 2; ring(E.a.x, E.a.z, r, K.PAINT_W, rgb, 'eight'); ring(E.b.x, E.b.z, r, K.PAINT_W, rgb, 'eight'); }
-  /* the cone line: a dashed line through the cones and a tick each side of every cone, where to pass */
+  /* the cone line: ticks on the side of every cone where to pass it (no line through the cones since 8 December 2026: it read as a line to drive along; the way through is SLALOM_PATH's arrows) */
   {
-    const rgb = rgbOf(K.PAINT.slalom), S = G.slalom, x0 = S.x[0] - 14, x1 = S.x[S.n - 1] + 14;
-    for (let x = x0; x < x1; x += 6) stroke(x, S.z, Math.min(x1, x + 3), S.z, K.PAINT_W * 0.7, rgb, 'slalom');
+    const rgb = rgbOf(K.PAINT.slalom), S = G.slalom;
     S.x.forEach((x, i) => { const s = i % 2 ? 1 : -1; for (const k of [0, 1, 2]) { const z = S.z + s * (3 + k * 1.5); stroke(x - 1.6 + k * 0.4, z, x, z + s * 1.0, K.PAINT_W * 0.8, rgb, 'slalom'); stroke(x + 1.6 - k * 0.4, z, x, z + s * 1.0, K.PAINT_W * 0.8, rgb, 'slalom'); } });
   }
   /* the long wall: the edge of its riding lane, o.wallNear from its inside face */
@@ -430,6 +438,28 @@ export function buildPark(THREE, ground, o) {
     Object.assign(beacon, { n: list.length, at: list.map(p => p.a), mesh, colour: cl, pts: list });
     info.exitArrows = list.length;
   }
+  /* ---- the slalom's way through: arrows weaving the cones, a wave running along them (SLALOM_PATH) ---- */
+  const weave = { n: 0, t: 0, at: [], mesh: null };
+  {
+    const Sp = K.SLALOM_PATH, S = G.slalom, x0 = S.x[0], xn = S.x[S.n - 1], step = S.n > 1 ? (xn - x0) / (S.n - 1) : 30, k = Math.PI / step;
+    const zAt = x => S.z - Sp.amp * Math.cos(k * (x - x0));   // cone i passed at S.z - amp x (-1)^i: the side its ticks show (i odd +, even -)
+    const list = [], end = xn + Sp.tail;
+    for (let x = x0 - Sp.lead; x <= end; x += Sp.every) {
+      const tz = Sp.amp * k * Math.sin(k * (x - x0)), l = Math.hypot(1, tz);
+      list.push({ x, z: zAt(x), a: end - x, yaw: Math.atan2(-1 / l, -tz / l) });
+    }
+    const geo = keep(new THREE.PlaneGeometry(Sp.size[0], Sp.size[1]));
+    geo.rotateX(-Math.PI / 2);
+    const mat = keep(new THREE.MeshBasicMaterial({ map: keep(arrowTexture(THREE)), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+    const mesh = new THREE.InstancedMesh(geo, mat, list.length);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3(), cl = new THREE.Color(K.PAINT.slalom);
+    list.forEach((p, i) => { e.set(0, p.yaw, 0); q.setFromEuler(e); at.set(p.x, K.PAINT_Y + 0.012, p.z); m4.compose(at, q, one); mesh.setMatrixAt(i, m4); mesh.setColorAt(i, cl.clone().multiplyScalar(Sp.base)); });
+    mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+    mesh.name = 'park:slalompath'; mesh.renderOrder = 2; mesh.frustumCulled = false;
+    group.add(mesh);
+    Object.assign(weave, { n: list.length, at: list.map(p => p.a), mesh, colour: cl, pts: list });
+    info.slalomArrows = list.length;
+  }
   /* ---- the guided goal's beam (LOOP.PARK.GUIDE): a column of light standing on the goal's target, built as the plates are ---- */
   const guide = { mesh: null, mat: null, t: 0, on: false, x: 0, z: 0 };
   if (G.exit) {
@@ -449,7 +479,13 @@ export function buildPark(THREE, ground, o) {
   /* the wave's light on an arrow d m before the arch at time t: crests run towards the arch at EXIT_PULSE.speed */
   const pulseAt = (a, t) => { const Pu = K.EXIT_PULSE, ph = ((a + t * Pu.speed) / Pu.wave) % 1, c = 0.5 + 0.5 * Math.cos(ph * Math.PI * 2); return Pu.base + (Pu.peak - Pu.base) * Math.pow(c, Pu.sharp); };
   const tmpC = new THREE.Color();
+  const wavePulse = (a, t) => { const Sp = K.SLALOM_PATH, ph = ((a + t * Sp.speed) / Sp.wave) % 1, c = 0.5 + 0.5 * Math.cos(ph * Math.PI * 2); return Sp.base + (Sp.peak - Sp.base) * Math.pow(c, Sp.sharp); };
   function pulse(dt) {
+    if (weave.mesh) {
+      weave.t += dt > 0 && dt < 0.25 ? dt : 0;
+      for (let i = 0; i < weave.n; i++) { tmpC.copy(weave.colour).multiplyScalar(wavePulse(weave.at[i], weave.t)); weave.mesh.setColorAt(i, tmpC); }
+      weave.mesh.instanceColor.needsUpdate = true;
+    }
     if (!beacon.mesh) return;
     beacon.t += dt > 0 && dt < 0.25 ? dt : 0;
     for (let i = 0; i < beacon.n; i++) { tmpC.copy(beacon.colour).multiplyScalar(pulseAt(beacon.at[i], beacon.t)); beacon.mesh.setColorAt(i, tmpC); }

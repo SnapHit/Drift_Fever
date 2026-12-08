@@ -147,7 +147,7 @@ export function createScreens(root, onAction) {
       career: det('CAREER', `${total}/${CAREER.length * 3} &#9733; &middot; ${info.missions}/${info.missionsOf} missions`, '<p>Three chapters of eight tracks: Rookie, Pro and Legend. Stars open the next.</p>'),
       rivals: det('RIVALS', rivalLine, '<p>Six drivers, one ladder. Most points wins the drift race.</p>'),
       park: det('STUNT PARK', `free drift &middot; ${park.won} of ${park.of} levels won`, '<p>No timer. Drive to a place and try it: each level pays once.</p>'),
-      garage: det('GARAGE', esc(car.name), `<p>${esc(car.character)}</p><p>Buy cars, paint, wheels, glow, smoke and upgrades.</p>`),
+      garage: det('GARAGE', esc(car.name), `${info.newCar ? `<p class="buyline">Your coins buy the ${esc(info.newCar.name.toLowerCase())} now.</p>` : ''}<p>${esc(car.character)}</p><p>Buy cars, paint, wheels, glow, smoke and upgrades.</p>`),
       lab: det('TRACK LAB', info.labCodes ? info.labCodes + ' of your tracks saved' : 'make and share tracks', '<p>Pick the settings, get a code, send it to a friend.</p>'),
       onboard: det('HOW TO PLAY', '', `<p>${hintLine(info.controls || (KEYS_PEDALS && info.hintSource === 'keys' ? { pro: false, source: 'keys' } : null))}</p><p>Choose it to drive track 1 with the prompts.</p>`),
       fullscreen: det('FULL SCREEN', '', '<p>The whole screen for the game.' + (desk() ? ' F does it from anywhere.' : '') + '</p>'),
@@ -174,7 +174,7 @@ export function createScreens(root, onAction) {
           ${info.fresh ? '' : row({ action: 'career', d: 'career', icon: 'career', label: 'Career', v: total + '/' + CAREER.length * 3 + ' &#9733;' })}
           ${rivalsButton(save)}
           ${row({ action: 'park', d: 'park', cls: 'parkbtn', icon: 'park', label: 'Stunt park', v: park.won + '/' + park.of })}
-          ${row({ action: 'garage', d: 'garage', icon: 'garage', label: 'Garage', v: esc(car.name) })}
+          ${info.newCar ? row({ action: 'shop', arg: 'car:' + info.newCar.id, d: 'garage', cls: 'garagebtn', icon: 'garage', label: 'Garage<i class="mark buy" aria-label="your coins buy a new car">NEW CAR</i>', v: esc(car.name) }) : row({ action: 'garage', d: 'garage', icon: 'garage', label: 'Garage', v: esc(car.name) })}
           ${row({ action: 'lab', d: 'lab', icon: 'lab', label: 'Track Lab', v: info.labCodes ? info.labCodes + ' saved' : '' })}
         </div>
         <div class="opts">
@@ -504,6 +504,7 @@ export function createScreens(root, onAction) {
           </div>
           <p class="margin">${r.won ? (r.margin ? 'by ' + fmt(r.margin) : 'a tie is yours') : fmt(-r.margin) + ' short'}</p>
           ${T ? `<p class="unlock tip">${esc(T.text)}</p>` : nextLine}
+          ${r.shop ? shopLine(r.shop) : ''}
           <div class="acts">${main}<div class="row2">${row2}</div></div>
         </aside>
         <section class="detail col b">

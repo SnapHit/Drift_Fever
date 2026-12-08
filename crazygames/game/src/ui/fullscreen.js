@@ -54,9 +54,28 @@ export function toggleFullscreen() {
       if (p && p.catch) p.catch(() => {});
     } else {
       const p = root.requestFullscreen ? root.requestFullscreen({ navigationUI: 'hide' }) : root.webkitRequestFullscreen && root.webkitRequestFullscreen();
-      if (p && p.catch) p.catch(() => {});
+      if (p && p.then) p.then(lockEscape, () => {}); else lockEscape();
     }
   } catch (e) { /* refused: the game plays on in the page */ }
+}
+
+/* ESC STAYS THE GAME'S IN FULL SCREEN (8 December 2026, the author on a
+   desktop: ESC out of the garage also took him out of full screen, and he
+   had to choose it again). In full screen the browser keeps ESC for
+   itself and the page never hears it; the Keyboard Lock API, open only
+   while a page's own full screen is on, hands it to the page, and the
+   player leaves full screen by holding ESC for two seconds, as the
+   browser itself says. Chromium has it (Chrome, Edge, Opera); Firefox and
+   Safari do not, and there ESC still leaves full screen as before. Chrome
+   planned a permission prompt for it from version 131 and then did not
+   launch it (developer.chrome.com/blog/keyboard-lock-pointer-lock-permission,
+   updated 17 March 2026, read 8 December 2026). The lock ends with full
+   screen by itself. */
+export function lockEscape() {
+  try {
+    const k = navigator.keyboard;
+    if (k && typeof k.lock === 'function' && isFullscreen()) { const p = k.lock(['Escape']); if (p && p.catch) p.catch(() => {}); }
+  } catch (e) { /* not offered: ESC leaves full screen, as before */ }
 }
 
 /* calls fn(isFullscreen) whenever it changes */

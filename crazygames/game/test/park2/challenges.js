@@ -40,7 +40,7 @@ const box = (() => { const b = carBox('driftbuild'); return { hl: b.halfLength, 
 function again(d, g) {
   const C = N.chains(d.rec, S);
   const gates = N.gatePasses(d.rec, g, C, K.GATE_ANGLE, K.GATE_CLEAN).filter(p => p.counts), banked = N.chainPoints(d.rec, g, C, S, box), traps = N2.trapPasses(d.rec, g);
-  return { tour: N2.tour2(d.rec, g, C, K, box), donut: N.donuts(d.rec, g, C, K.GRACE), eight: N.eights(d.rec, g, C), slalom: N.slalom(d.rec, g, C, K.SLALOM_REACH), wall: N.wallRide(d.rec, g, C, K.WALL_NEAR, K.GRACE, box), gate: gates.length ? Math.max(...gates.map(p => p.kmh)) : 0, slide: N.longSlide(d.rec, C), chain: banked.length ? Math.max(...banked) : 0, ring: N2.ring(d.rec, g, C, K), trap: traps.length ? Math.max(...traps.map(p => p.kmh)) : 0 };
+  return { tour: N2.tour2(d.rec, g, C, K, box), donut: N.donuts(d.rec, g, C, K.GRACE), eight: N.eights(d.rec, g, C), slalom: N.slalom(d.rec, g, C, K.SLALOM_REACH, K.SLALOM_AWAY), wall: N.wallRide(d.rec, g, C, K.WALL_NEAR, K.WALL_GRACE, box), gate: gates.length ? Math.max(...gates.map(p => p.kmh)) : 0, slide: N.longSlide(d.rec, C), chain: banked.length ? Math.max(...banked) : 0, ring: N2.ring(d.rec, g, C, K), trap: traps.length ? Math.max(...traps.map(p => p.kmh)) : 0 };
 }
 const close = (id, a, b) => ['donut', 'eight', 'slalom', 'ring', 'tour'].includes(id) ? a === b : ['gate', 'trap'].includes(id) ? Math.abs(a - b) <= 1.5 : Math.abs(a - b) <= Math.max(1.5, 0.03 * Math.max(a, b));
 let ground = null;

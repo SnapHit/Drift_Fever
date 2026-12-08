@@ -732,7 +732,7 @@ export const LOOP = {
       donut:  [1, 4, 10],         // full turns round the donut pillar in one slide
       eight:  [2, 4, 8],          // links of the figure eight in one chain (two links are one whole eight)
       slalom: [3, 5, 7],          // cones passed on alternate sides in one chain, none knocked
-      wall:   [15, 40, 90],       // m slid close beside the long wall without a touch (round the inside of its curve is about 65 m a lap). Were 20, 60 and 140 with a 2.5 m lane: after play on 15 November the author, in the best car fully upgraded, never passed 20 m in many tries
+      wall:   [10, 25, 50],       // m slid close beside the long wall, a scrape allowed (8 December 2026, the author on a desktop: "far too difficult"; were 15, 40 and 90 with no touch allowed and a 6 m lane). Before that: (round the inside of its curve is about 65 m a lap). Were 20, 60 and 140 with a 2.5 m lane: after play on 15 November the author, in the best car fully upgraded, never passed 20 m in many tries
       gate:   [55, 85, 110],      // km/h through a gate, sideways
       slide:  [100, 400, 1200],   // m in one unbroken slide
       chain:  [400, 2500, 10000], // points of one banked chain
@@ -755,7 +755,9 @@ export const LOOP = {
     },
     GRACE:          0.35,    // s a slide may drop under the scoring angle and still be the same slide, for the donut and the wall ride (a flicker, not a break)
     DONUT_SHOWN:    0.25,    // turns round the pillar before the readout says DONUTS
-    WALL_NEAR:      6,       // m between the car's body and the long wall that counts as beside it (was 2.5, a lane too thin for thumbs)
+    WALL_NEAR:      9,       // m between the car's body and the long wall that counts as beside it (9 since 8 December 2026; was 6, and 2.5 before, a lane too thin for thumbs)
+    WALL_GRACE:     0.8,     // s the wall ride's slide may flicker under the scoring angle and still be the same slide (GRACE's 0.35 ended it on every wobble)
+    SLALOM_AWAY:    40,      // m from the cone line (either side, or past either end) at which a weave is over and its count starts again
     WALL_SHOWN:     3,       // m of wall ride before the readout says so
     GATE_ANGLE:     25,      // degrees of slide through a gate for it to count as sideways
     GATE_CLEAN:     0.25,    // s since the last wall contact for a gate to count

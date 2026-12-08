@@ -123,6 +123,13 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **From his desktop play** since 8 December, evening: ESC stays the
+  game's in full screen (Chrome, Edge), a NEW CAR nudge after races and
+  on the title's Garage tile, an easier wall ride (a scrape is fine,
+  10, 25 and 50 m), and the slalom marked with weaving arrows and no
+  longer needing a drift chain.
+- **Every menu row a tile** since 8 December, by his word: options
+  read as buttons and the title's fill the panel.
 - **New menus** since 8 December, from his GTA 6 photos
   (`briefs/MENUS.md`): a dark panel down the left with one amber bar on
   the chosen row, the world on the right, a detail panel for the chosen

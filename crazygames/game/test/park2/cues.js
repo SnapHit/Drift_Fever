@@ -21,7 +21,7 @@ const OUT = path.join(R.root, 'review', 'park2', 'cues');
 fs.mkdirSync(OUT, { recursive: true });
 const Q = 'start=park&map=1&pads=2&park=2&first=2&cars=2&clean=2&preset=' + PRESET;
 /* poses: where the car stands for each picture (yaw 0 faces -z, north; pi/2 faces -x, west) */
-const POSES = { start: null, exit: { x: -38, z: 86, yaw: Math.PI / 2 }, donut: { x: -32, z: 26, yaw: 0 } };
+const POSES = { start: null, exit: { x: -38, z: 86, yaw: Math.PI / 2 }, donut: { x: -32, z: 26, yaw: 0 }, slalom: { x: 66, z: -203, yaw: -Math.PI / 2 } };   // slalom (8 December 2026): coming up to the cone line from the west, its arrows weaving ahead
 
 let fails = 0;
 const say = (ok, text) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + text); };

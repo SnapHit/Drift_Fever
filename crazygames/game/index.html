@@ -359,6 +359,9 @@
   .title .opts { flex: none; display: flex; flex-wrap: wrap; gap: 2px 4px; padding-top: 6px; border-top: 1px solid var(--line); margin-top: auto; }
   .title .opts .mi { flex: 1 1 calc(50% - 4px); width: auto; min-height: 40px; font-size: 14px; padding: 4px 10px; gap: 10px; }
   .title .opts .mi .ic { width: 18px; height: 18px; }
+  .title .garagebtn .mark { display: inline-block; margin-left: 8px; padding: 1px 6px; border-radius: 4px; background: var(--bar); color: var(--ink); font-style: normal; font-family: var(--cond); font-stretch: condensed; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; vertical-align: 2px; animation: markPulse 1.4s ease-in-out infinite alternate; }   /* NEW CAR: the coins buy the next car (8 December 2026) */
+  .detail .buyline { color: var(--bar); font-weight: 700; }
+  #screens .mi.padfocus .mark.buy { background: var(--ink); color: var(--bar); }
   .title .rivalsbtn .mark { display: inline-block; margin-left: 8px; padding: 1px 6px; border-radius: 4px; background: var(--rival); color: #fff; font-style: normal; font-family: var(--cond); font-stretch: condensed; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; vertical-align: 2px; animation: markPulse 1.4s ease-in-out infinite alternate; }
   @keyframes markPulse { from { opacity: 1; } to { opacity: 0.55; } }
   /* the full screen row on a desktop beats until the game is full screen, as the HUD's button does (#fs.nudge) */

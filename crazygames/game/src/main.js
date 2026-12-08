@@ -415,7 +415,9 @@ function titleInfo() {
     hintSource: inputSource(),   // the title's hint names the input in use (since 6 December 2026, evening: a desktop had read the phone's slider and GO)
     autoGo: input.touch.pads && inputSource() === 'touch' ? (input.touch.autoGo ? 'on' : 'off') : null,   // the slider drives (input/pads.js AUTO_GO): its toggle, on touch only
     /* play first (briefs/NEW-PLAYER.md): the park's loan has ended this visit and the career is not begun */
-    loanOver: app.loanDone && Object.keys(save.state.career).length === 0 };
+    loanOver: app.loanDone && Object.keys(save.state.career).length === 0,
+    /* the next car up the ladder once the coins cover it (8 December 2026, the author: after beating the first rival he had the coins and saw no clear nudge to the garage): the title's Garage tile carries NEW CAR and opens on that car */
+    newCar: (() => { const c = nextCar(save.state); return c && c.price <= save.state.coins ? { id: c.id, name: c.name } : null; })() };
 }
 function showMenu(name) {
   app.state = name; app.driver = null;
@@ -804,8 +806,10 @@ function finishBattle() {
   save.setOnboarded();
   if (!won) app.lostTo[def.id] = (app.lostTo[def.id] || 0) + 1;
   const tip = won || (save.state.rivals[def.id] || {}).won ? null : garageTip(def, app.lostTo[def.id]);
+  /* a race's results name the next car when the coins cover it, as a run's do (shopPick; 8 December 2026: he beat Kestrow with the coins for the hatch and saw no way to it); a lost race's garageTip says it instead */
+  const pick = FIRST_ON && !tip ? shopPick() : null, shop = pick && pick.kind === 'car' ? pick : null;
   const s = scoring.state, rs = R.scoring.state;
-  app.results = { finished: true, battle: true, tip, mode: 'battle', score, best: s.best, rival: { id: def.id, name: def.name, total: them, seconds: R.state.finishTime }, won, margin, first, prize: first ? def.prize : 0,
+  app.results = { finished: true, battle: true, tip, shop, mode: 'battle', score, best: s.best, rival: { id: def.id, name: def.name, total: them, seconds: R.state.finishTime }, won, margin, first, prize: first ? def.prize : 0,
     tandem: s.tandem, parts: { drift: s.drift - s.tandem, clean: s.clean, pace: s.pace, leads: L.player.lead, line: L.player.line, close: s.tandem, clear: clearPts, clearS: clear },
     rivalParts: { drift: R.driftPoints(), clean: rs.clean, pace: rs.pace, leads: L.rival.lead, line: L.rival.line, close: 0 },
     gates: L.gates, leadGates: L.player.gates, rivalGates: L.rival.gates, lineTo: L.owner[L.gates - 1] || null, changes: L.changes,
@@ -1111,7 +1115,7 @@ if (sound.available) { hud.snd.hidden = false; soundButton(); }
 hud.snd.addEventListener('click', e => { e.stopPropagation(); sound.setMuted(!sound.muted); soundButton(); });
 onFullscreenChange(on => {
   hud.fs.innerHTML = fullscreenIcon(on); hud.fs.setAttribute('aria-label', on ? 'exit full screen' : 'full screen');
-  /* ESC in full screen is the browser's own (it leaves full screen and the game never hears it), so leaving full screen in a run or the park by any way but the game's own button or F is ESC, and goes to the title as ESC does out of full screen (ui/padnav.js KEYNAV). The Keyboard Lock API would hand the game ESC, but Chrome asks the player's permission for it since version 130. */
+  /* ESC in full screen is the browser's own (it leaves full screen and the game never hears it), so leaving full screen in a run or the park by any way but the game's own button or F is ESC, and goes to the title as ESC does out of full screen (ui/padnav.js KEYNAV). Where the browser offers the Keyboard Lock API (Chromium), full screen locks ESC to the game (ui/fullscreen.js lockEscape), so ESC is the game's there and full screen is left by holding it; this is for the browsers without it. */
   const mine = app.fsMine; app.fsMine = false;
   if (!on && !mine && (app.state === 'drive' || app.state === 'countdown' || app.state === 'free')) { hud.exit.click(); return; }
   if (app.state === 'title') showMenu('title');

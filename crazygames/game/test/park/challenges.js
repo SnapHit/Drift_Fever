@@ -44,7 +44,7 @@ function again(d, g) {
   const C = N.chains(d.rec, S), b = carBox(d.car), box = { hl: b.halfLength, hw: b.halfWidth };
   const gates = N.gatePasses(d.rec, g, C, K.GATE_ANGLE, K.GATE_CLEAN).filter(p => p.counts);
   const banked = N.chainPoints(d.rec, g, C, S, box);
-  return { donut: N.donuts(d.rec, g, C, K.GRACE), eight: N.eights(d.rec, g, C), slalom: N.slalom(d.rec, g, C, K.SLALOM_REACH), wall: N.wallRide(d.rec, g, C, K.WALL_NEAR, K.GRACE, box), gate: gates.length ? Math.max(...gates.map(p => p.kmh)) : 0, slide: N.longSlide(d.rec, C), chain: banked.length ? Math.max(...banked) : 0, tour: N.tour(d.rec, g, C, K, box) };
+  return { donut: N.donuts(d.rec, g, C, K.GRACE), eight: N.eights(d.rec, g, C), slalom: N.slalom(d.rec, g, C, K.SLALOM_REACH, K.SLALOM_AWAY), wall: N.wallRide(d.rec, g, C, K.WALL_NEAR, K.WALL_GRACE, box), gate: gates.length ? Math.max(...gates.map(p => p.kmh)) : 0, slide: N.longSlide(d.rec, C), chain: banked.length ? Math.max(...banked) : 0, tour: N.tour(d.rec, g, C, K, box) };
 }
 const close = (id, a, b) => ['donut', 'eight', 'slalom', 'tour'].includes(id) ? a === b : id === 'gate' ? Math.abs(a - b) <= 1.5 : Math.abs(a - b) <= Math.max(1.5, 0.03 * Math.max(a, b));
 let ground = null;
@@ -113,11 +113,12 @@ if (part === 'donut') {
   const series = broken.rec.map(r => r[N.JUDGE]), drop = series.findIndex((v, i) => i > 0 && v < series[i - 1]), before = drop > 0 ? series[drop - 1] : null;
   out.known = { donut: { whole: whole.best.donut, broken: broken.best.donut, again: reB.donut, wholeAgain: reW.donut, before, dropsTo: drop > 0 ? series[drop] : null } };
   P.say(whole.best.donut >= 4 && broken.best.donut < whole.best.donut && before === 1 && series[drop] === 0 && reB.donut === broken.best.donut, 'known answer: a slide broken in the middle of a donut does not count on: unbroken the same line counts ' + whole.best.donut + ' turns; let go for a second after a turn and a half, the count falls from ' + before + ' to ' + (drop > 0 ? series[drop] : '?') + ' and its best is ' + broken.best.donut + ' (made again: ' + reB.donut + ')');
-  /* 2. a wall touched ends the wall ride: the line drawn a metre from the wall, and the hands told not to mind touching it */
+  /* 2. a wall touched no longer ends the wall ride (8 December 2026): the line drawn a metre from the wall, and the hands told not to mind touching it */
   const ride = await P.drive(page, { line: 'wall', args: [1.2, 1.0], seconds: 40, hands: { SAFE: 0, SAFE_COST: 0, CRASH: 0 } });
   const ws = ride.rec.map(r => r[N.JUDGE + 3]), touchAt = ride.rec.findIndex((r, i) => i > 0 && r[N.TOUCH] && ws[i - 1] >= 3), reR = again(ride, ground);
   out.known.wall = { best: +ride.best.wall.toFixed(1), touchAt, before: touchAt > 0 ? +ws[touchAt - 1].toFixed(1) : null, after: touchAt > 0 ? +ws[Math.min(ws.length - 1, touchAt + 1)].toFixed(1) : null, again: +reR.wall.toFixed(1), hits: ride.hits };
-  P.say(touchAt > 0 && ws[Math.min(ws.length - 1, touchAt + 1)] === 0 && ride.hits > 0 && close('wall', ride.best.wall, reR.wall), 'known answer: a wall touched ends the wall ride: riding a metre from the wall the car touches it after ' + (touchAt > 0 ? ws[touchAt - 1].toFixed(1) : '?') + ' m, and the count is ' + (touchAt > 0 ? ws[Math.min(ws.length - 1, touchAt + 1)] : '?') + ' on the step after the touch (' + ride.hits + ' contacts in the drive; its best ' + ride.best.wall.toFixed(0) + ' m, made again ' + reR.wall.toFixed(0) + ')');
+  /* since 8 December 2026 a scrape is fine (the author found the wall ride far too hard): the count carries on over a touch */
+  P.say(touchAt > 0 && ws[Math.min(ws.length - 1, touchAt + 1)] > 0 && ride.hits > 0 && close('wall', ride.best.wall, reR.wall), 'known answer: a scrape does not end the wall ride: riding a metre from the wall the car touches it after ' + (touchAt > 0 ? ws[touchAt - 1].toFixed(1) : '?') + ' m, and the count is ' + (touchAt > 0 ? ws[Math.min(ws.length - 1, touchAt + 1)] : '?') + ' on the step after the touch (' + ride.hits + ' contacts in the drive; its best ' + ride.best.wall.toFixed(0) + ' m, made again ' + reR.wall.toFixed(0) + ')');
   /* 3. a cone hit is not a cone passed: the weave drawn with no width runs down the cone line itself */
   const through = await P.drive(page, { line: 'slalom', args: [0.01, 0], seconds: 45 });
   const reT = again(through, ground);

@@ -31,12 +31,12 @@ const READ = () => {
   const lg = s.querySelector('.legend .k'), legend = lg && lg.checkVisibility() ? lg.innerText.replace(/\s+/g, ' ').trim() : '';
   return { state: window.__loop.app.state, open: s.classList.contains('on'), focus: f ? f.dataset.action : null, keys: /SELECT ENTER/.test(legend), legend,
     fsbNudge: !!(fsb && fsb.classList.contains('nudge')), fsbKey: /FULL SCREEN F/.test(legend), hudNudge: !!(fs && fs.classList.contains('nudge')),
-    exitCap: cap(ex, '::before'), fsCap: cap(fs, '::before'), fsCalls: window.__fsCalls || 0 };
+    exitCap: cap(ex, '::before'), fsCap: cap(fs, '::before'), fsCalls: window.__fsCalls || 0, locked: window.__lock ? window.__lock.join(',') : '', fsOn: !!document.fullscreenElement };
 };
 const env = await R.start();
 const out = {};
 try {
-  const init = () => { window.__fsCalls = 0; const o = Element.prototype.requestFullscreen; Element.prototype.requestFullscreen = function () { window.__fsCalls++; return o ? o.apply(this, arguments).catch(() => {}) : Promise.resolve(); }; };
+  const init = () => { window.__fsCalls = 0; const o = Element.prototype.requestFullscreen; Element.prototype.requestFullscreen = function () { window.__fsCalls++; return o ? o.apply(this, arguments).catch(() => {}) : Promise.resolve(); }; try { const K = navigator.keyboard || (Object.defineProperty(navigator, 'keyboard', { value: {}, configurable: true }), navigator.keyboard); K.lock = function (keys) { window.__lock = keys || []; return Promise.resolve(); }; } catch (e) {} };
   const pg = await R.openPage(env, { width: 1280, height: 720 }, 'start=title', { init });
   const page = pg.page, read = () => page.evaluate(READ), wait = ms => page.waitForTimeout(ms);
   const frames = n => page.evaluate(k => { const F = window.__feel; if (window.__clock === undefined) window.__clock = performance.now(); for (let i = 0; i < k; i++) { window.__clock += 1000 / 60; F.frame(window.__clock); } }, n);
@@ -70,6 +70,7 @@ try {
   await page.keyboard.press('KeyF'); await wait(300);
   out.f = await read();
   say(out.f.fsCalls >= 1, '4. F asks for full screen (' + out.f.fsCalls + ' call)');
+  say(out.f.fsOn && out.f.locked === 'Escape', '4. in full screen ESC is locked to the game, so ESC goes back and never drops full screen (full screen ' + out.f.fsOn + ', locked "' + out.f.locked + '")');
   await page.evaluate(() => document.exitFullscreen && document.fullscreenElement && document.exitFullscreen().catch(() => {})); await wait(300);
   await page.keyboard.press('Escape'); await wait(600);
   out.esc = await read();

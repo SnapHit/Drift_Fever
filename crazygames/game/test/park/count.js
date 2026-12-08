@@ -74,13 +74,13 @@ export function eights(rec, g, C) {
   }
   return best;
 }
-/* the slalom: side changes. For every cone the car draws level with inside reach, which side it was on; the count is the longest run of cones in order, each on the other side from the one before, in one chain, with no cone knocked on the way */
-export function slalom(rec, g, C, reach) {
+/* the slalom: side changes. For every cone the car draws level with inside reach, which side it was on; the count is the longest run of cones in order, each on the other side from the one before, with no cone knocked on the way and the car never `away` from the cone line (since 8 December 2026 no chain is needed) */
+export function slalom(rec, g, C, reach, away = 40) {
   const S = g.park.slalom;
   let best = 0, run = 0, last = null, knocked = rec.length ? rec[0][CONES] : 0;
   for (let i = 1; i < rec.length; i++) {
     if (rec[i][CONES] !== knocked) { knocked = rec[i][CONES]; run = 0; last = null; }
-    if (!C.chain[i] || C.chain[i] !== C.chain[i - 1]) { run = 0; last = null; continue; }
+    if (Math.abs(rec[i][Z] - S.z) > away || rec[i][X] < S.x[0] - away || rec[i][X] > S.x[S.n - 1] + away) { run = 0; last = null; continue; }   // since 8 December 2026 no chain is needed; well away from the line the weave is over
     for (let k = 0; k < S.n; k++) {
       const x = S.x[k];
       if ((rec[i - 1][X] - x) * (rec[i][X] - x) >= 0) continue;
@@ -109,14 +109,13 @@ export function bodyGap(P, r, hl, hw) {
   for (const [f, l] of [[hl, hw], [hl, -hw], [-hl, hw], [-hl, -hw], [0, hw], [0, -hw]]) best = Math.min(best, toOutline(P, r[X] + fx * f + lx * l, r[Z] + fz * f + lz * l));
   return best;
 }
-/* the wall ride: metres of path on sliding steps with the body within near of the outline, in one slide (gaps up to grace), ended by a touch near the wall */
+/* the wall ride: metres of path on sliding steps with the body within near of the outline, in one slide (gaps up to grace); a scrape no longer ends it (8 December 2026) */
 export function wallRide(rec, g, C, near, grace, box) {
   const P = wallOutline(g), gap = rec.map(r => Math.hypot(r[X] - g.park.wall.x, r[Z] - g.park.wall.z) < g.park.wall.r + 12 ? bodyGap(P, r, box.hl, box.hw) : Infinity);
   let best = 0;
   for (const [a, b] of runs(rec.length, i => C.sliding[i] && C.chain[i], grace)) {
     let m = 0;
     for (let i = Math.max(1, a); i <= b; i++) {
-      if (rec[i][TOUCH] && gap[i] < 1.3) { m = 0; continue; }
       if (C.sliding[i] && gap[i] <= near) m += Math.hypot(rec[i][X] - rec[i - 1][X], rec[i][Z] - rec[i - 1][Z]);
       if (m > best) best = m;
     }

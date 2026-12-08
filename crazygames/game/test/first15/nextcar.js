@@ -11,6 +11,9 @@
    garage opens on Cars with that car picked and its BUY live.
    Known answer: on 13693e6 (main.js and screens.js before this), cases A, B, D and G fail; A
    names the tri-blade wheels, as the author met it.
+   Cases H to J (8 December 2026): a race's results name the next car too,
+   and the title's Garage tile says NEW CAR and opens on it; on c20c974 H
+   and I fail.
 
    node game/test/first15/nextcar.js */
 import * as R from '../feel/lib.js';
@@ -59,6 +62,27 @@ try {
       say(g.state === 'garage' && g.tab === 'cars' && g.picked === id && !!g.button && g.button.action === 'buy-car' && g.button.arg === id && g.button.enabled, '   pressed: the garage on ' + g.tab + ' with ' + g.picked + ' picked, its button ' + JSON.stringify(g.button));
     }
   }
+  /* 8 December 2026 (the author: he beat Kestrow with the coins for the hatch and saw no clear nudge): a race's results name the next car too, and the title's Garage tile says NEW CAR and opens on it. Known answer: c20c974, where neither does. */
+  const more = await page.evaluate(() => {
+    const L = window.__loop, S = L.save.state, base = JSON.parse(JSON.stringify(S.cars.starter));
+    for (const id of Object.keys(S.cars)) if (id !== 'starter') delete S.cars[id];
+    S.car = 'starter'; S.coins = 2600; S.career['0'] = S.career['0'] || { stars: 1, best: 500 };
+    L.startRun(L.battleSpec('r1')); L.skipCountdown(); window.__clock = (window.__clock || 1000) + 20; window.__feel.frame(window.__clock);
+    const res = L.finishNow();
+    for (let i = 0; i < 3; i++) { window.__clock += 1000 / 60; window.__feel.frame(window.__clock); }
+    const b = document.querySelector('#screens.on .shopgo');
+    const race = { battle: !!(res && res.battle), tip: !!(res && res.tip), shop: res && res.shop ? res.shop.kind + ':' + res.shop.item : null, line: b ? b.innerText.replace(/\s+/g, ' ').trim() : null };
+    L.action('title');
+    const tile = () => { const g = document.querySelector('#screens.on [data-d="garage"]'); return g ? { action: g.dataset.action, arg: g.dataset.arg || null, text: g.innerText.replace(/\s+/g, ' ').trim(), mark: !!g.querySelector('.mark.buy') } : null; };
+    S.coins = Math.max(S.coins, 2600); L.action('title'); const rich = tile();
+    if (rich && rich.action === 'shop') L.action('shop', rich.arg);
+    const g = L.garage(); const opened = { state: L.app.state, picked: g && g.picked, tab: g && g.tab };
+    L.action('title'); S.coins = 100; L.action('title'); const poor = tile();
+    return { race, rich, opened, poor };
+  });
+  say(more.race.battle && !more.race.tip && more.race.shop === 'car:hatch' && !!more.race.line, 'H a race with Kestrow, starter only, 2,600 coins: the results name ' + (more.race.shop || 'nothing') + (more.race.line ? ' ("' + more.race.line + '")' : ''));
+  say(!!more.rich && more.rich.mark && more.rich.action === 'shop' && more.opened.state === 'garage' && more.opened.tab === 'cars' && more.opened.picked === 'hatch', 'I the title with the coins for the hatch: the Garage tile reads "' + (more.rich && more.rich.text) + '" and opens the garage on ' + more.opened.tab + ' with ' + more.opened.picked + ' picked');
+  say(!!more.poor && !more.poor.mark && more.poor.action === 'garage', 'J the title with 100 coins: no NEW CAR ("' + (more.poor && more.poor.text) + '")');
   say(!pg.errors.length, 'no page errors ' + pg.errors.slice(0, 2).join(' | '));
   await pg.close();
 } finally { await env.close(); }
