@@ -21,13 +21,50 @@ export const PADNAV = {
   ACROSS: 2.2,        // how much dearer a pixel off the axis is than one along it, choosing the next button
 };
 
+/* THE MENUS BY KEYBOARD (8 December 2026, the author after a desktop
+   play: "we're currently forcing the player to switch from using keys to
+   using their mouse ... we need to make it all key-based more like
+   regular PC gaming"). The same ring and the same moves as a pad: the
+   arrows or W A S D move it, ENTER or SPACE presses, ESC or BACKSPACE
+   goes back. Out of the menus ESC goes to the title (o.onEscape), even
+   over a first run's key prompts, which a pad's back button skips. On a
+   desktop (a fine pointer) the ring shows on each menu
+   from the start, on its main button, until the mouse is used; a key
+   brings it back. A text field keeps its keys. */
+export const KEYNAV = {
+  dir: { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' },
+  press: { Enter: 1, NumpadEnter: 1, Space: 1 },
+  back: { Escape: 1, Backspace: 1 },
+};
+
 export function createPadNav(screensEl, opts) {
   const o = opts || {};
-  let active = false, key = null, cur = null, dir = null, dirT = 0, repeats = 0;
+  let active = false, key = null, cur = null, dir = null, dirT = 0, repeats = 0, mouse = false;
   const was = { a: true, b: true, back: true };   // held at the start counts as already pressed
   const drop = () => { if (active) { active = false; paint(null); } };
-  window.addEventListener('pointerdown', drop, { capture: true, passive: true });
-  window.addEventListener('keydown', drop, { capture: true, passive: true });
+  const desk = () => { try { return matchMedia('(pointer: fine)').matches; } catch (e) { return false; } };
+  window.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') mouse = true; drop(); }, { capture: true, passive: true });
+  window.addEventListener('keydown', e => {
+    const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT');
+    if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+    const d = KEYNAV.dir[e.code], press = KEYNAV.press[e.code], back = KEYNAV.back[e.code];
+    if (!open()) {
+      if (e.code === 'Escape' && !e.repeat && (o.onEscape || o.onBack)) { e.preventDefault(); (o.onEscape || o.onBack)(); }
+      return;
+    }
+    if (!d && !press && !back) return;
+    /* the menus own these keys: nothing below (the car's keys, "go again") sees them */
+    e.preventDefault(); e.stopPropagation(); mouse = false;
+    if (!active || !cur || !cur.isConnected) { active = true; paint(resolve(buttons())); if (d) return; }   // the first key on a menu shows the ring where it is
+    if (d) { move(d); return; }
+    if (e.repeat) return;
+    if (press) { if (!o.canPress || o.canPress()) { const b = resolve(buttons()); if (b) b.click(); } return; }
+    if (back) goBack();
+  }, { capture: true });
+  function goBack() {
+    const b = screensEl.querySelector('button.back') || screensEl.querySelector('.results button[data-action="title"]');
+    if (b && !b.disabled) { key = null; b.click(); }
+  }
 
   const keyOf = b => b.dataset.action + '|' + (b.dataset.arg || '');
   const open = () => screensEl.classList.contains('on');
@@ -88,6 +125,7 @@ export function createPadNav(screensEl, opts) {
     const p = read(list);
     const edge = { a: p.a && !was.a, b: p.b && !was.b, back: p.back && !was.back };
     was.a = p.a; was.b = p.b; was.back = p.back;
+    if (open() && !active && !mouse && desk()) { active = true; paint(resolve(buttons())); }   // a desktop's menus show the ring from the start (KEYNAV above)
     if (!open()) {
       dir = null; if (cur) paint(null);
       if (edge.back && o.onBack) { active = true; o.onBack(); }
@@ -104,10 +142,7 @@ export function createPadNav(screensEl, opts) {
     if (p.dir !== dir) { dir = p.dir; dirT = t; repeats = 0; if (dir) move(dir); }
     else if (dir && t - dirT >= (repeats ? PADNAV.REPEAT : PADNAV.REPEAT_FIRST)) { dirT = t; repeats++; move(dir); }
     if (edge.a && (!o.canPress || o.canPress())) { const b = resolve(buttons()); if (b) b.click(); }
-    else if (edge.b) {
-      const b = screensEl.querySelector('button.back') || screensEl.querySelector('.results button[data-action="title"]');
-      if (b && !b.disabled) { key = null; b.click(); }
-    }
+    else if (edge.b) goBack();
   }
 
   return { update, owns: () => active && open(), get active() { return active; }, get key() { return key; },

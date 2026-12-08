@@ -177,6 +177,11 @@ export function createHud(root) {
   const quiet = () => !prompt1.hidden || (dock && !orientEl.hidden);   // a race's first line and its callouts share a place on a desktop too
   const busy = () => dock && (!prompt1.hidden || callouts.childElementCount > 0);
   function nudge(dt) {
+    if (!el.classList.contains('hidden') && mq('(pointer: fine)')) {   /* a desktop: the full screen button pulses until the game is full screen, from the first frame (8 December 2026, the author: "a pulsing nudge to make the game fullscreen as soon as it loads") */
+      const on = !fs.hidden && !isFullscreen();
+      if (on !== nd.fsOn) { nd.fsOn = on; fs.classList.toggle('nudge', on); }
+      return;
+    }
     if (el.classList.contains('hidden') || !mq('(pointer: coarse)')) { if (nd.fsOn) { nd.fsOn = false; fs.classList.remove('nudge'); } return; }
     const upright = mq('(orientation: portrait)'), fsTo = !fs.hidden && !isFullscreen() && document.documentElement.dataset.homehelp !== 'seen', fsNudge = !upright && fsTo;
     if (fsNudge !== nd.fsOn) { nd.fsOn = fsNudge; fs.classList.toggle('nudge', fsNudge); }

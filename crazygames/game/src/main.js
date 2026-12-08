@@ -95,6 +95,7 @@ const screens = createScreens(root, onAction);
 /* the menus by gamepad; in a run its back button leaves for the title, or skips the first run's prompts */
 const padnav = createPadNav(screens.el, {
   canPress: () => app.state !== 'results' || app.lockout <= 0,
+  onEscape: () => { if (app.state === 'drive' || app.state === 'countdown' || app.state === 'free') hud.exit.click(); },   // ESC on a keyboard: the title, always
   onBack: () => { const sk = document.querySelector('#skip'); if (onboard.active && sk && !sk.hidden) sk.click(); else if (app.state === 'drive' || app.state === 'countdown' || app.state === 'free') hud.exit.click(); },
 });
 const onboard = createOnboarding(root, () => { save.setOnboarded(); sound.ui('tap'); });
@@ -307,7 +308,7 @@ function frame(t) {
     acc = Math.max(0, acc - steps * STEP);
     physMs = performance.now() - p0; lastSteps = steps;
     if (S === 'drive' && app.settle > 0) { app.settle -= dt * ts; if (app.settle <= 0) finishRun(); }
-    if (S === 'results') { app.lockout -= dt; if (app.lockout <= 0 && raw.action && !padnav.owns()) onAction('again'); }
+    if (S === 'results') { app.lockout -= dt; if (app.lockout <= 0 && (raw.action && !padnav.owns() || raw.restart)) onAction('again'); }   // R always goes again; ENTER and SPACE press the ring's button once the keys own the menu (ui/padnav.js KEYNAV)
   }
   /* THE LIVE TITLE (briefs/FIRST-MINUTE.md priority 4, ?first=2): the
      title's car drives track 1 by the look-ahead driver, in steps as a
@@ -1011,7 +1012,7 @@ function onAction(action, arg) {
     case 'music': sound.setMusic(!sound.music); showMenu('title'); break;
     case 'autogo': if (input.touch.pads) input.touch.setAutoGo(!input.touch.autoGo); showMenu('title'); break;   // the slider drives, or only GO does (input/pads.js AUTO_GO), a preference of the device
     case 'controls': controls.toggle(inputSource()); showMenu('title'); break;   // Pro or Easy for the input in use, a preference of the device (input/mode.js)
-    case 'fullscreen': toggleFullscreen(); break;
+    case 'fullscreen': app.fsMine = true; toggleFullscreen(); break;
     case 'sound': sound.setMuted(!sound.muted); soundButton(); showMenu('title'); break;
     case 'title': menuGround(); showMenu('title'); break;
     case 'career': showMenu('career'); break;
@@ -1084,21 +1085,34 @@ function onAction(action, arg) {
   }
 }
 hud.exit.addEventListener('click', () => { if (app.state !== 'dev') { menuGround(); showMenu('title'); } });
-/* the park's list: its button in the HUD, or L or Tab on a keyboard (Escape or the same key comes back) */
+/* the park's list: its button in the HUD, or L or Tab on a keyboard (the same key, or ESC by the menus' keys, comes back) */
 hud.plist.addEventListener('click', e => { e.stopPropagation(); sound.ui('tap'); openParkList(); });
 window.addEventListener('keydown', e => {
-  if (e.code !== 'KeyL' && e.code !== 'Tab' && e.code !== 'Escape') return;
-  if (app.state === 'free' && app.park && e.code !== 'Escape') { e.preventDefault(); openParkList(); }
+  if (e.code !== 'KeyL' && e.code !== 'Tab') return;
+  if (app.state === 'free' && app.park) { e.preventDefault(); openParkList(); }
   else if (app.state === 'park' && app.inPark) { e.preventDefault(); closeParkList(); }
+});
+/* F: full screen, anywhere, on and off (8 December 2026, the author: "a key they could press to make it fullscreen"). A key press is a user's gesture, which the browser asks for. */
+window.addEventListener('keydown', e => {
+  const t = e.target;
+  if (e.code !== 'KeyF' || e.repeat || e.altKey || e.ctrlKey || e.metaKey || (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA'))) return;
+  if (!fullscreenAvailable()) return;
+  e.preventDefault(); app.fsMine = true; toggleFullscreen();
 });
 /* full screen: a button in the HUD beside the exit, and one on the title */
 if (fullscreenAvailable()) { hud.fs.hidden = false; hud.fs.innerHTML = fullscreenIcon(false); }   // on an iPhone's Safari it shows how to add the game to the Home Screen (ui/fullscreen.js)
-hud.fs.addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
+hud.fs.addEventListener('click', e => { e.stopPropagation(); app.fsMine = true; toggleFullscreen(); });
 /* sound on or off: a button in the HUD and one on the title */
 function soundButton() { hud.snd.innerHTML = soundIcon(sound.muted); hud.snd.setAttribute('aria-label', sound.muted ? 'sound off' : 'sound on'); }
 if (sound.available) { hud.snd.hidden = false; soundButton(); }
 hud.snd.addEventListener('click', e => { e.stopPropagation(); sound.setMuted(!sound.muted); soundButton(); });
-onFullscreenChange(on => { hud.fs.innerHTML = fullscreenIcon(on); hud.fs.setAttribute('aria-label', on ? 'exit full screen' : 'full screen'); if (app.state === 'title') showMenu('title'); });
+onFullscreenChange(on => {
+  hud.fs.innerHTML = fullscreenIcon(on); hud.fs.setAttribute('aria-label', on ? 'exit full screen' : 'full screen');
+  /* ESC in full screen is the browser's own (it leaves full screen and the game never hears it), so leaving full screen in a run or the park by any way but the game's own button or F is ESC, and goes to the title as ESC does out of full screen (ui/padnav.js KEYNAV). The Keyboard Lock API would hand the game ESC, but Chrome asks the player's permission for it since version 130. */
+  const mine = app.fsMine; app.fsMine = false;
+  if (!on && !mine && (app.state === 'drive' || app.state === 'countdown' || app.state === 'free')) { hud.exit.click(); return; }
+  if (app.state === 'title') showMenu('title');
+});
 
 /* ---- go ---- */
 let running = false;

@@ -9,6 +9,7 @@ import { CAREER, CHAPTERS, careerUnlocked, careerStars, chapterStars, chapterOpe
 import { missionTally } from '../loop/missions.js';
 import { LOOP, TANDEM } from '../tune.js';
 import { fullscreenAvailable, isFullscreen, fullscreenIcon } from './fullscreen.js';
+const desk = () => { try { return matchMedia('(pointer: fine)').matches; } catch (e) { return false; } };   // a desktop or laptop: a mouse, and so a keyboard
 import { soundIcon } from '../audio/sound.js';
 import { FIELDS } from '../lab/code.js';
 import { crossoverOffered, format as formatCode } from '../lab/lab.js';
@@ -75,15 +76,17 @@ export function createScreens(root, onAction) {
         <button type="button" class="big" data-action="lab"><b>TRACK LAB</b><small>${info.labCodes ? info.labCodes + ' of your tracks saved' : 'make and share tracks'}</small></button>
       </div>
       <div class="opts">
-        ${fullscreenAvailable() ? `<button type="button" class="fsbtn" data-action="fullscreen">${fullscreenIcon(isFullscreen())}<span>${isFullscreen() ? 'EXIT FULL SCREEN' : 'FULL SCREEN'}</span></button>` : ''}
+        ${fullscreenAvailable() ? `<button type="button" class="fsbtn${desk() && !isFullscreen() ? ' nudge' : ''}" data-action="fullscreen">${fullscreenIcon(isFullscreen())}<span>${isFullscreen() ? 'EXIT FULL SCREEN' : 'FULL SCREEN'}</span>${desk() ? '<kbd>F</kbd>' : ''}</button>` : ''}
         ${info.sound ? `<button type="button" class="fsbtn" data-action="sound">${soundIcon(info.sound === 'off')}<span>SOUND ${info.sound === 'on' ? 'ON' : 'OFF'}</span></button>` : ''}
         ${info.sound ? `<button type="button" class="fsbtn" data-action="music"><span>&#9835;</span><span>MUSIC ${info.music === 'on' ? 'ON' : 'OFF'}</span></button>` : ''}
         <button type="button" class="fsbtn" data-action="onboard"><span>?</span><span>HOW TO PLAY</span></button>
         ${info.autoGo ? `<button type="button" class="fsbtn" data-action="autogo"><span>&#9650;</span><span>AUTO GO ${info.autoGo === 'on' ? 'ON' : 'OFF'}</span></button>` : ''}
         ${info.controls && info.controls.source !== 'touch' ? `<button type="button" class="fsbtn" data-action="controls"><span>CONTROLS ${info.controls.pro ? 'PRO' : 'EASY'}</span></button>` : ''}
       </div>
-      <p class="hint">${hintLine(info.controls || (KEYS_PEDALS && info.hintSource === 'keys' ? { pro: false, source: 'keys' } : null))}</p>${buildLine()}`);
+      <p class="hint">${hintLine(info.controls || (KEYS_PEDALS && info.hintSource === 'keys' ? { pro: false, source: 'keys' } : null))}</p>${desk() ? KEYS_LINE : ''}${buildLine()}`);
   }
+  /* THE KEYS, said quietly (8 December 2026, the author: "make it subtly clear to the players which keys do what"): on a desktop (a fine pointer) the title's last line names the menus' keys (ui/padnav.js KEYNAV), the full screen button carries its F and pulses until the game is full screen, and every menu's back arrow and the HUD's exit and full screen buttons carry their keys (index.html, kbd and the ::before chips) */
+  const KEYS_LINE = '<p class="keys"><kbd>&uarr;</kbd><kbd>&darr;</kbd> choose &middot; <kbd>ENTER</kbd> go &middot; <kbd>ESC</kbd> menu &middot; <kbd>F</kbd> full screen</p>';
   /* THE TITLE'S HINT (briefs/PRO-CONTROLS.md): what the player's own
      input does. Without Pro on the address, and on touch, it is the line
      it always was; with it, the keys or the pad as they drive now, the

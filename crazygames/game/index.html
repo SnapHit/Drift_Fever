@@ -113,6 +113,25 @@
   #runinfo #clock { font-size: 13px; opacity: 0.75; font-weight: 700; }
   #fs { position: absolute; left: calc(max(12px, env(safe-area-inset-left)) + 52px); top: max(10px, env(safe-area-inset-top)); width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,0.14); color: #fff; padding: 0; pointer-events: auto; display: flex; align-items: center; justify-content: center; }
   #fs[hidden], #snd[hidden] { display: none; }
+  /* the keys, on a desktop (8 December 2026; ui/screens.js KEYS_LINE, ui/padnav.js KEYNAV): small key caps, never on a touch screen */
+  kbd { display: inline-block; font: 800 12px/1 inherit; letter-spacing: 0.04em; padding: 3px 6px 2px; margin: 0 2px; border: 1px solid rgba(255,255,255,0.45); border-bottom-width: 2px; border-radius: 5px; background: rgba(10,14,30,0.55); color: #fff; vertical-align: 1px; }
+  .screen .keys { font-size: 12px; opacity: 0.75; text-align: center; margin: 8px 0 0; }
+  .fsbtn kbd { margin-left: 2px; }
+  @media (pointer: fine) {
+    #exit::before, #fs::before, .screen header .back::after { position: absolute; right: -6px; bottom: -6px; font: 800 12px/1 inherit; padding: 2px 4px; border: 1px solid rgba(255,255,255,0.5); border-radius: 4px; background: #0b0f1e; color: #fff; pointer-events: none; }
+    #exit::before { content: 'ESC'; }
+    #fs::before { content: 'F'; }
+    .screen header .back { position: relative; }
+    .screen header .back::after { content: 'ESC'; }
+    #fs.nudge::before { background: #14101e; border-color: #ffd400; color: #ffd400; }
+  }
+  /* the title's full screen button on a desktop pulses until the game is full screen, as the HUD's does (#fs.nudge) */
+  .fsbtn.nudge { position: relative; background: #ffd400; color: #14101e; border-color: #14101e; box-shadow: 0 0 0 2px #ffd400, 0 3px 12px rgba(0,0,0,0.55); animation: fsbtnbeat 1s ease-in-out infinite; }
+  .fsbtn.nudge kbd { color: #14101e; border-color: rgba(20,16,30,0.6); background: rgba(255,255,255,0.35); }
+  .fsbtn.nudge::after { content: ''; position: absolute; inset: -4px; border-radius: 26px; border: 3px solid #ffd400; animation: fsbtnring 1s ease-out infinite; pointer-events: none; }
+  @keyframes fsbtnbeat { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.08); } }
+  @keyframes fsbtnring { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.35, 1.9); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fsbtn.nudge, .fsbtn.nudge::after { animation: none; } }
   #snd { position: absolute; left: calc(max(12px, env(safe-area-inset-left)) + 104px); top: max(10px, env(safe-area-inset-top)); width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,0.14); color: #fff; padding: 0; pointer-events: auto; display: flex; align-items: center; justify-content: center; }
   .opts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .fsbtn { align-self: center; display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 18px; min-height: 44px; border-radius: 22px; border: 2px solid rgba(255,255,255,0.22); background: rgba(10,14,30,0.55); color: #fff; font: inherit; font-weight: 800; font-size: 13px; letter-spacing: 0.08em; }
