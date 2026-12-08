@@ -7,7 +7,7 @@
 const LAYOUT = {};
 try {
   if (navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(m => {
-    for (const c of ['KeyW', 'KeyA', 'KeyS', 'KeyD']) { const v = m.get(c); if (v && v.length === 1) LAYOUT[c] = v.toUpperCase(); }
+    for (const c of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE']) { const v = m.get(c); if (v && v.length === 1) LAYOUT[c] = v.toUpperCase(); }
   }).catch(() => {});
 } catch (e) {}
 

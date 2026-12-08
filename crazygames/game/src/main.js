@@ -121,6 +121,7 @@ const app = {
   lostTo: {},   // races lost to each rival this visit, for the garage tip
   results: null, picked: null,
   tab: 'cars', preview: {},   // the garage: its section, and what is shown on the car but not bought ({ paint, wheels, glow, smoke }); never saved, never raced
+  careerTab: null,   // the career's chapter tab, or null for the current chapter (briefs/MENUS.md)
   lab: null,     // the Track Lab's state: { settings, seed, code, spec, track, message, error }
   rival: null,   // in a drift race (the code says battle): the rival (rivals/rival.js), else null
   tandem: createTandem(),   // the close bonus, stepped only in a race (scoring/tandem.js)
@@ -422,7 +423,7 @@ function showMenu(name) {
   if (onboard.active) onboard.stop(false);
   hud.setVisible(false); hud.setCount('', false); input.touch.setVisible(false);
   if (name === 'title') { screens.title(save.state, titleInfo()); if (titleCam) { app.titleLand = titleLand(); app.titleLook = 0; } }
-  else if (name === 'career') screens.career(save.state);
+  else if (name === 'career') screens.career(save.state, app.careerTab);
   else if (name === 'rivals') showRivals();
   else if (name === 'park') screens.park(save.state, { inPark: app.inPark });
   else if (name === 'garage') showGarage();
@@ -538,12 +539,12 @@ function titleShade(land) {
   el.classList.toggle('liveland', !!land);
   if (land) for (const [k, v] of [['--land-x', land.x + land.w / 2], ['--land-y', land.y + land.h / 2], ['--land-rx', land.w * TITLE.SHADE[0]], ['--land-ry', land.h * TITLE.SHADE[1]]]) el.style.setProperty(k, Math.round(v) + 'px');
 }
-/* the clear place on the title for the car (camera/title.js freeLand): every button, text and logo of it kept clear; a logo not loaded yet keeps its whole row */
+/* the clear place on the title for the car (camera/title.js freeLand): every button, text and logo of it kept clear, and the menus' panel, detail and key legend (briefs/MENUS.md); a logo not loaded yet keeps its whole row */
 function titleLand() {
   const el = screens.el.querySelector('.screen.title');
   if (!el || !screens.el.classList.contains('on')) return null;
   const rects = [];
-  for (const e of el.querySelectorAll('button, img, h1, p, .coins')) { const r = e.getBoundingClientRect(); if (r.height <= 0) continue; rects.push(r.width > 0 ? r : { left: 0, right: view.w, top: r.top, bottom: r.bottom }); }
+  for (const e of el.querySelectorAll('button, img, h1, p, .coins, .side, .detail:not([hidden]), .legend')) { const r = e.getBoundingClientRect(); if (r.height <= 0) continue; rects.push(r.width > 0 ? r : { left: 0, right: view.w, top: r.top, bottom: r.bottom }); }
   return freeLand(rects, view.w, view.h);
 }
 
@@ -1015,7 +1016,9 @@ function onAction(action, arg) {
     case 'fullscreen': app.fsMine = true; toggleFullscreen(); break;
     case 'sound': sound.setMuted(!sound.muted); soundButton(); showMenu('title'); break;
     case 'title': menuGround(); showMenu('title'); break;
-    case 'career': showMenu('career'); break;
+    case 'career': app.careerTab = null; showMenu('career'); break;
+    case 'career-tab': app.careerTab = arg; showMenu('career'); break;   // the career's chapters are tabs (briefs/MENUS.md): Q and E, a pad's shoulders, or a touch
+    case 'rival-info': break;   // a rival not yet earned: his row shows his detail (ui/screens.js), and choosing him does nothing
     case 'rivals': menuGround(); showMenu('rivals'); break;
     case 'garage': app.picked = null; app.tab = 'cars'; app.preview = {}; showMenu('garage'); break;
     case 'garage-tab': app.tab = arg; showGarage(); break;

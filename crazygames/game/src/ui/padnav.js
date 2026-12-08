@@ -35,15 +35,32 @@ export const KEYNAV = {
   dir: { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' },
   press: { Enter: 1, NumpadEnter: 1, Space: 1 },
   back: { Escape: 1, Backspace: 1 },
+  tab: { KeyQ: -1, KeyE: 1 },   // the tabs (briefs/MENUS.md): the career's chapters, the garage's sections; a pad's shoulders do the same (PADNAV_TAB)
 };
+const PADNAV_TAB = { 4: -1, 5: 1 };   // LB and RB on a standard pad
+
+/* THE MENUS (briefs/MENUS.md, 8 December 2026): the ring is the chosen
+   row's bar, one look whatever the device; a mouse moving over a row
+   chooses it (as a pointer does in a game's menus), a touch never shows
+   it. Which device last spoke is kept on the screens' element
+   (data-dev: keys, pad or touch) for the key legend, and the chosen row
+   is announced ('menufocus', the button or null) so its detail follows. */
 
 export function createPadNav(screensEl, opts) {
   const o = opts || {};
   let active = false, key = null, cur = null, dir = null, dirT = 0, repeats = 0, mouse = false;
-  const was = { a: true, b: true, back: true };   // held at the start counts as already pressed
+  const was = { a: true, b: true, back: true, tab: 0 };   // held at the start counts as already pressed
   const drop = () => { if (active) { active = false; paint(null); } };
   const desk = () => { try { return matchMedia('(pointer: fine)').matches; } catch (e) { return false; } };
-  window.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') mouse = true; drop(); }, { capture: true, passive: true });
+  const dev = d => { if (screensEl.dataset.dev !== d) screensEl.dataset.dev = d; };
+  const rowAt = e => { const b = e.target && e.target.closest ? e.target.closest('button[data-action]') : null; return b && screensEl.contains(b) && !b.disabled ? b : null; };
+  window.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') { mouse = true; dev(desk() ? 'keys' : 'touch'); const b = rowAt(e); if (b && open()) { active = true; key = keyOf(b); paint(b); return; } }
+    else dev('touch');
+    drop();
+  }, { capture: true, passive: true });
+  /* a mouse over a row chooses it */
+  screensEl.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = rowAt(e); if (!b || b === cur) return; mouse = true; active = true; key = keyOf(b); paint(b, true); }, { passive: true });
   window.addEventListener('keydown', e => {
     const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT');
     if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -52,6 +69,9 @@ export function createPadNav(screensEl, opts) {
       if (e.code === 'Escape' && !e.repeat && (o.onEscape || o.onBack)) { e.preventDefault(); (o.onEscape || o.onBack)(); }
       return;
     }
+    const tab = KEYNAV.tab[e.code];
+    if (d || press || back || tab) dev('keys');
+    if (tab && !e.repeat && stepTab(tab)) { e.preventDefault(); e.stopPropagation(); return; }
     if (!d && !press && !back) return;
     /* the menus own these keys: nothing below (the car's keys, "go again") sees them */
     e.preventDefault(); e.stopPropagation(); mouse = false;
@@ -61,6 +81,16 @@ export function createPadNav(screensEl, opts) {
     if (press) { if (!o.canPress || o.canPress()) { const b = resolve(buttons()); if (b) b.click(); } return; }
     if (back) goBack();
   }, { capture: true });
+  /* the next or the previous tab, round the end */
+  function stepTab(step) {
+    const tabs = [...screensEl.querySelectorAll('.tabs .tab[data-action]')].filter(b => !b.disabled && b.offsetParent !== null);
+    if (tabs.length < 2) return false;
+    const i = Math.max(0, tabs.findIndex(b => b.classList.contains('on')));
+    const was = key && cur && cur.isConnected && cur.classList.contains('tab');
+    tabs[(i + step + tabs.length) % tabs.length].click();
+    if (active) { if (was) key = null; paint(resolve(buttons())); }
+    return true;
+  }
   function goBack() {
     const b = screensEl.querySelector('button.back') || screensEl.querySelector('.results button[data-action="title"]');
     if (b && !b.disabled) { key = null; b.click(); }
@@ -71,17 +101,19 @@ export function createPadNav(screensEl, opts) {
   function buttons() {
     return [...screensEl.querySelectorAll('button[data-action]')].filter(b => !b.disabled && b.offsetParent !== null);
   }
-  function paint(b) {
+  function paint(b, hover) {
     if (cur && cur !== b) cur.classList.remove('padfocus');
+    const was = cur;
     cur = b;
-    if (b) { b.classList.add('padfocus'); if (b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    if (b) { b.classList.add('padfocus'); if (!hover && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    if (b !== was || !b) screensEl.dispatchEvent(new CustomEvent('menufocus', { detail: b }));
   }
   /* the focused button on this screen as it stands: the one with the kept
      key, else the screen's main button, else its first that is not the
      back arrow */
   function resolve(list) {
     let b = key && list.find(x => keyOf(x) === key);
-    if (!b) b = list.find(x => x.classList.contains('primary')) || list.find(x => !x.classList.contains('back')) || list[0] || null;
+    if (!b) b = list.find(x => x.classList.contains('primary')) || list.find(x => x.classList.contains('def')) || list.find(x => x.closest('.list')) || list.find(x => !x.classList.contains('back') && !x.classList.contains('tab')) || list[0] || null;
     key = b ? keyOf(b) : null;
     return b;
   }
@@ -114,8 +146,9 @@ export function createPadNav(screensEl, opts) {
       if (!d && (Math.abs(x) > T || Math.abs(y) > T)) d = Math.abs(x) > Math.abs(y) ? (x < 0 ? 'left' : 'right') : (y < 0 ? 'up' : 'down');
       if (d && !out.dir) out.dir = d;
       out.a = out.a || btn(0); out.b = out.b || btn(1); out.back = out.back || btn(8);
+      for (const k in PADNAV_TAB) if (btn(+k)) out.tab = PADNAV_TAB[k];
     }
-    out.any = !!out.dir || out.a || out.b || out.back;
+    out.any = !!out.dir || out.a || out.b || out.back || !!out.tab;
     return out;
   }
 
@@ -123,8 +156,9 @@ export function createPadNav(screensEl, opts) {
     let list;
     try { list = pads || (navigator.getGamepads ? navigator.getGamepads() : []); } catch (e) { list = []; }
     const p = read(list);
-    const edge = { a: p.a && !was.a, b: p.b && !was.b, back: p.back && !was.back };
-    was.a = p.a; was.b = p.b; was.back = p.back;
+    const edge = { a: p.a && !was.a, b: p.b && !was.b, back: p.back && !was.back, tab: p.tab && p.tab !== was.tab ? p.tab : 0 };
+    was.a = p.a; was.b = p.b; was.back = p.back; was.tab = p.tab || 0;
+    if (p.any) dev('pad');
     if (open() && !active && !mouse && desk()) { active = true; paint(resolve(buttons())); }   // a desktop's menus show the ring from the start (KEYNAV above)
     if (!open()) {
       dir = null; if (cur) paint(null);
@@ -133,15 +167,17 @@ export function createPadNav(screensEl, opts) {
     }
     if (p.any && !active) {
       /* the first touch of the pad on a screen only shows the ring, on the
-         main button; it presses nothing */
+         main button; it presses nothing but a shoulder's tab */
       active = true; dir = p.dir; dirT = t; repeats = 0; paint(resolve(buttons()));
+      if (edge.tab) stepTab(edge.tab);
       return;
     }
     if (!active) return;
     if (!cur || !cur.isConnected) paint(resolve(buttons()));   // the screen was rebuilt
     if (p.dir !== dir) { dir = p.dir; dirT = t; repeats = 0; if (dir) move(dir); }
     else if (dir && t - dirT >= (repeats ? PADNAV.REPEAT : PADNAV.REPEAT_FIRST)) { dirT = t; repeats++; move(dir); }
-    if (edge.a && (!o.canPress || o.canPress())) { const b = resolve(buttons()); if (b) b.click(); }
+    if (edge.tab) stepTab(edge.tab);
+    else if (edge.a && (!o.canPress || o.canPress())) { const b = resolve(buttons()); if (b) b.click(); }
     else if (edge.b) goBack();
   }
 

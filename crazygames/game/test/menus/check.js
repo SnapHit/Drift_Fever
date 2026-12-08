@@ -24,7 +24,7 @@
    Known answer: the commit before the round (f4721cc) fails it: it has no
    legend and its career scrolls the page's lists to reach controls.
 
-   node game/test/menus/check.js [--only 1280x720d,844x390t] [--shots <dir>] [--root <checkout>]
+   node game/test/menus/check.js [--only 1280x720d,844x390t] [--shots <dir>] [--shot-sizes 1280x720d,844x390t] [--root <checkout>]
      --shots writes a picture of every menu at 1280x720 and 844x390 into
      review/menus/<dir>/ (the 3D backdrop drawn); --root measures another
      checkout of the repository (the known answer).
@@ -41,7 +41,7 @@ const repo = path.resolve(mine, '..'), ONLY = arg('--only', null), SHOTS = arg('
 const OUT = path.join(mine, 'review', 'menus');
 const SAFARI = standalone => `Object.defineProperty(Document.prototype, 'fullscreenEnabled', { get: () => false }); Object.defineProperty(Document.prototype, 'webkitFullscreenEnabled', { get: () => false }); Object.defineProperty(Navigator.prototype, 'standalone', { get: () => ${standalone} });`;
 const MIN = { text: 12, upright: 48, touch: 44, mouse: 36 };
-const SHOT_SIZES = new Set(['1280x720d', '844x390t']);
+const SHOT_SIZES = new Set(arg('--shot-sizes', '1280x720d,844x390t').split(','));
 
 /* in the page: the save set up, and the helpers */
 const SETUP = () => {
@@ -85,6 +85,8 @@ const MEASURE = ({ min, touch, upright }) => {
   /* the box a control is seen through: its scrolling ancestors' boxes, and the screen */
   const clipOf = b => { let r = { left: 0, top: 0, right: W, bottom: H }, list = null; for (let p = b.parentElement; p && p !== document.body; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.overflowY !== 'visible' || cs.overflowX !== 'visible') { const q = p.getBoundingClientRect(); r = { left: Math.max(r.left, q.left), top: Math.max(r.top, q.top), right: Math.min(r.right, q.right), bottom: Math.min(r.bottom, q.bottom) }; if (!list && scrolls(p) && p !== scr && p !== s) list = p; } } return { r, list }; };
   const name = b => (b.dataset.action || '') + (b.dataset.arg ? ':' + b.dataset.arg : '') + ' "' + (b.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 24) + '"';
+  /* the title's ways in, the six rivals and the results are not lists to scroll: every one on screen at once */
+  for (const q of ['.title .list', '.rivals .list', '.results .list']) { const e = scr.parentElement.querySelector(q); if (e && shown(e) && e.scrollHeight > e.clientHeight + 1) bad.scroll.push(q + ' scrolls (' + e.scrollHeight + ' in ' + e.clientHeight + ')'); }
   const ctl = [...scr.querySelectorAll('button, input')].filter(b => !b.disabled && shown(b));
   const seen = [];
   for (const b of ctl) {
@@ -100,8 +102,8 @@ const MEASURE = ({ min, touch, upright }) => {
   }
   const over = (a, c) => Math.max(0, Math.min(a.right, c.right) - Math.max(a.left, c.left)) * Math.max(0, Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top));
   for (let i = 0; i < seen.length; i++) for (let j = i + 1; j < seen.length; j++) { if (seen[i].b.contains(seen[j].b) || seen[j].b.contains(seen[i].b)) continue; const a = over(seen[i].v, seen[j].v); if (a > 4) bad.overlap.push(name(seen[i].b) + ' over ' + name(seen[j].b) + ' ' + Math.round(a) + ' px2'); }
-  const blocks = ['.side', '.detail', '.legend', '.coins', '.title .brand'].map(q => [q, scr.querySelector(q)]).filter(([, e]) => shown(e)).map(([q, e]) => [q, e.getBoundingClientRect()]);
-  for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) { const a = over(blocks[i][1], blocks[j][1]); if (a > 4) bad.overlap.push(blocks[i][0] + ' over ' + blocks[j][0] + ' ' + Math.round(a) + ' px2'); }
+  const blocks = ['.side', '.detail', '.legend', '.coins', '.title .brand'].map(q => [q, scr.querySelector(q)]).filter(([, e]) => shown(e));
+  for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) { const [qa, ea] = blocks[i], [qb, eb] = blocks[j]; if (ea.contains(eb) || eb.contains(ea)) continue; const a = over(ea.getBoundingClientRect(), eb.getBoundingClientRect()); if (a > 4) bad.overlap.push(qa + ' over ' + qb + ' ' + Math.round(a) + ' px2'); }
   /* text: every shown letter or figure that is on screen through its clip */
   let minText = 99;
   const walk = document.createTreeWalker(scr, NodeFilter.SHOW_TEXT);
