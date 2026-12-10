@@ -107,12 +107,13 @@ export const PARK_LOOK = {
   },
   /* THE SLALOM'S WAY THROUGH (8 December 2026, the author on a desktop: "the slalom is too difficult and poorly marked, it's hard to see how to do it successfully"). A dashed line ran straight through the cones, which reads as a line to drive along, into every cone. Now glowing arrows on the floor weave through them, each cone passed on the side its ticks show, the other side from the one before, with a wave running along them the way to go, built as the way out's arrows are. */
   SLALOM_PATH: {
-    amp: 5.5,          // m either side of the cone line the way passes each cone
+    amp: 4,            // m either side of the cone line the way passes each cone (5.5 with the cones 30 m apart; 4 with 50 m, a gentler weave: a 63 m radius at its tightest)
     every: 4,          // m between arrows along the line
     lead: 26,          // m of arrows before the first cone, so the way in is seen from afar
     tail: 10,          // m after the last
     size: [4.6, 5.0],  // m across and along, glow included (long, so it reads from a low camera)
     base: 0.4, peak: 2.0, speed: 14, wave: 24, sharp: 5,
+    ease: 'EASE OFF: 100 KM/H', easeAt: 14,   // painted on the cone line, m before the first arrow (the park twice the size only)
   },
   /* the park twice the size's paint: the big loop's lane and the runway */
   RUNWAY:      { dash: [6, 6], bars: 5, chevrons: [40, 70, 100], run_on: 30 },   // m of edge line and gap, the start's bars, chevrons at these m before the trap, and paint carried on past it
@@ -425,6 +426,9 @@ export function buildPark(THREE, ground, o) {
     const g = G.exit, s0 = ground.start, yaw = Math.atan2(-(g.x - s0.x), -(g.z - s0.z));
     const Pu = K.EXIT_PULSE, dx = g.x - s0.x, dz = g.z - s0.z, len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len;
     for (const ln of Pu.lines) plate(ln.text, K.PAINT.exit, g.x - ux * ln.at, g.z - uz * ln.at, Pu.line[0], Pu.line[1], yaw, true);
+    /* the speed the slalom allows, on the floor before its arrows, read by a car coming up the cone line from the west (10 December 2026: a steady hand weaves the loan through the cones up to about 108 km/h, a hand a fifth of a second late up to about 94, game/test/park2/slalom.js) */
+    const Sl = G.slalom, Sp = K.SLALOM_PATH;
+    plate(Sp.ease, K.PAINT.slalom, Sl.x[0] - Sp.lead - Sp.easeAt, Sl.z, Pu.line[0], Pu.line[1], -Math.PI / 2, true);
   }
   /* ---- the way out, lit: arrows on the floor with a wave running to the arch (EXIT_PULSE) ---- */
   const beacon = { n: 0, t: 0, at: [], mesh: null };

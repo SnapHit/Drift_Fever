@@ -93,7 +93,7 @@ export const PARK2 = {
     DONUT:  { x: -20, z: 0, rings: [12, 20, 28], reach: 30, h: 11 },
     EIGHT:  { a: { x: 157, z: 0 }, b: { x: 203, z: 0 }, reach: 30, h: 9 },
     WALL:   { x: -220, z: -200, r: 29, from: 100, to: 260 },
-    SLALOM: { z: -200, x0: 90, step: 30, n: 7 },
+    SLALOM: { z: -200, x0: 90, step: 50, n: 6 },   // 50 m apart and six cones since 10 December 2026 (the author still could not complete it by hand): at 30 m a steady hand could weave the loan through only up to about 80 km/h, and the loan runs faster (game/test/park2/slalom.js)
   },
   /* the big loop, north of the donut in the far row: a ring of cones round a pillar, to slide round outside the cones, in one chain. A held slide in the loan circles at 17 to 23 m (a held steer, with or without the slide, measured on open ground), inside the cones, so it asks for a lighter thumb: a part steer on the slider, or a held button let go now and then */
   RING:         { x: -20, z: -200, r: 30, out: 44, n: 16, h: 14 },   // the centre (a pillar, with the name on it, taller than the others so it shows over the cones from the start), the cones' radius, the lane's outer edge (painted), the cones round it, the pillar's height

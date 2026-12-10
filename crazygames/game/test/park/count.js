@@ -75,20 +75,17 @@ export function eights(rec, g, C) {
   return best;
 }
 /* the slalom: side changes. For every cone the car draws level with inside reach, which side it was on; the count is the longest run of cones in order, each on the other side from the one before, with no cone knocked on the way and the car never `away` from the cone line (since 8 December 2026 no chain is needed) */
-export function slalom(rec, g, C, reach, away = 40) {
+export function slalom(rec, g, C, reach, away = 40, beside = 1.5) {
   const S = g.park.slalom;
-  let best = 0, run = 0, last = null, knocked = rec.length ? rec[0][CONES] : 0;
+  let best = 0, run = 0, last = null;
   for (let i = 1; i < rec.length; i++) {
-    if (rec[i][CONES] !== knocked) { knocked = rec[i][CONES]; run = 0; last = null; }
     if (Math.abs(rec[i][Z] - S.z) > away || rec[i][X] < S.x[0] - away || rec[i][X] > S.x[S.n - 1] + away) { run = 0; last = null; continue; }   // since 8 December 2026 no chain is needed; well away from the line the weave is over
     for (let k = 0; k < S.n; k++) {
       const x = S.x[k];
       if ((rec[i - 1][X] - x) * (rec[i][X] - x) >= 0) continue;
-      const lat = rec[i][Z] - S.z; if (Math.abs(lat) > reach) continue;
+      const lat = rec[i][Z] - S.z; if (Math.abs(lat) > reach || Math.abs(lat) < beside) continue;   // beside the cone, not through it (10 December 2026)
       const side = lat > 0 ? 1 : -1, dir = rec[i][X] > rec[i - 1][X] ? 1 : -1;
-      /* knocked within the next half second: not passed */
-      let hit = false; for (let j = i; j < Math.min(rec.length, i + 60); j++) if (rec[j][CONES] !== knocked) hit = true;
-      if (hit) continue;
+      /* a cone knocked no longer matters (10 December 2026): passed on its side, it counts */
       run = last && k === last.k + dir && dir === last.dir && side === -last.side ? run + 1 : 1;
       last = { k, side, dir }; best = Math.max(best, run);
     }

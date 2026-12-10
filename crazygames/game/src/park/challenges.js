@@ -19,8 +19,9 @@
              them). Two links are one whole eight.
      slalom  cones passed in order on alternate sides (since 8 December
              2026 no chain is needed). A cone counts once the car is
-             clear past it and it still stands; any cone knocked, or
-             leaving the cone line, starts the count again.
+             clear past it, standing or knocked (since 10 December
+             2026); a cone passed on the wrong side, or leaving the cone
+             line, starts the count again.
      wall    metres slid with the body within WALL_NEAR of the long
              wall, in one slide (a flicker of WALL_GRACE allowed); a
              scrape no longer ends it, since 8 December 2026.
@@ -56,7 +57,7 @@ import { wallGap, PARK_TWO } from './layout.js';
 const CHALLENGES_ONE = [
   { id: 'donut',  name: 'Donuts',       place: 'The donut pad',     what: 'Slide right round the pillar without breaking the slide.', unit: 'turns',  label: 'DONUTS' },
   { id: 'eight',  name: 'Figure eight', place: 'The twin pillars',  what: 'Loop one pillar, cross over, loop the other, in one chain.', unit: 'links', label: 'EIGHT' },
-  { id: 'slalom', name: 'Slalom',       place: 'The cone line',     what: 'Follow the arrows through the cones, each on the other side from the last. Knock none.', unit: 'cones', label: 'SLALOM' },
+  { id: 'slalom', name: 'Slalom',       place: 'The cone line',     what: 'Follow the arrows through the cones, each on the other side from the last. Ease off to about 100 km/h.', unit: 'cones', label: 'SLALOM' },
   { id: 'wall',   name: 'Wall ride',    place: 'The long wall',     what: 'Slide along the orange wall, inside the painted line. A scrape is fine.', unit: 'm', label: 'WALL RIDE' },
   { id: 'gate',   name: 'Gate crasher', place: 'Either gate',       what: 'Go through a gate sideways, as fast as you dare.', unit: 'km/h', label: 'GATE' },
   { id: 'slide',  name: 'Long slide',   place: 'Anywhere',          what: 'Hold one slide without letting it straighten.', unit: 'm', label: 'SLIDE' },
@@ -215,15 +216,15 @@ export function createParkJudge(ground) {
     {
       const Sl = G.slalom, lat = c.z - Sl.z, at = c.x;
       if (Math.abs(lat) > K.SLALOM_AWAY || at < Sl.x[0] - K.SLALOM_AWAY || at > Sl.x[Sl.n - 1] + K.SLALOM_AWAY) { st.value.slalom = 0; st.slalomLast = null; st.slalomDir = 0; st.slalomPending = null; }   // well away from the cone line: the weave is over
-      if (world.conesKnocked !== st.slalomKnocked) { st.value.slalom = 0; st.slalomLast = null; st.slalomDir = 0; st.slalomPending = null; }
+      /* a cone knocked no longer starts the count again (10 December 2026): at speed the weave clips cones, and every clip had sent a player back to the start */
       /* a cone the car has drawn level with, inside reach: counted once the car is clear past it and it still stands */
-      if (st.slalomAt !== null && Math.abs(lat) <= K.SLALOM_REACH) {
+      if (st.slalomAt !== null && Math.abs(lat) <= K.SLALOM_REACH && Math.abs(lat) >= K.SLALOM_BESIDE) {   // beside the cone, not through it (SLALOM_BESIDE, 10 December 2026: with knocks forgiven, a car driven straight down the line counted by chance)
         for (let i = 0; i < Sl.n; i++) { const x = Sl.x[i]; if ((st.slalomAt - x) * (at - x) < 0 || (at === x && st.slalomAt !== x)) st.slalomPending = { i, side: lat > 0 ? 1 : -1, dir: at > st.slalomAt ? 1 : -1 }; }
       }
       const Pn = st.slalomPending;
       if (Pn && Math.abs(at - Sl.x[Pn.i]) >= K.SLALOM_CLEAR) {
         st.slalomPending = null;
-        if (!world.cones[Sl.first + Pn.i].knocked && (at - Sl.x[Pn.i]) * Pn.dir > 0) {
+        if ((at - Sl.x[Pn.i]) * Pn.dir > 0) {   // passed on its side, standing or knocked (since 10 December 2026)
           const L = st.slalomLast;
           st.value.slalom = L && Pn.i === L.i + Pn.dir && Pn.dir === st.slalomDir && Pn.side === -L.side ? st.value.slalom + 1 : 1;
           st.slalomLast = { i: Pn.i, side: Pn.side }; st.slalomDir = Pn.dir;

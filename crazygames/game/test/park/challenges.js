@@ -18,7 +18,7 @@
    Known answers, each of which can fail:
      - a slide broken in the middle of a donut does not count on;
      - a wall touched ends the wall ride;
-     - a cone hit is not a cone passed;
+     - a knocked cone does not set the slalom's count back (10 December 2026);
      - the hands held to a player's controls: an input that is not one
        of a phone's is counted by the guard (a known answer feeds one);
      - the counts made again can disagree: a recording with a stretch
@@ -44,7 +44,7 @@ function again(d, g) {
   const C = N.chains(d.rec, S), b = carBox(d.car), box = { hl: b.halfLength, hw: b.halfWidth };
   const gates = N.gatePasses(d.rec, g, C, K.GATE_ANGLE, K.GATE_CLEAN).filter(p => p.counts);
   const banked = N.chainPoints(d.rec, g, C, S, box);
-  return { donut: N.donuts(d.rec, g, C, K.GRACE), eight: N.eights(d.rec, g, C), slalom: N.slalom(d.rec, g, C, K.SLALOM_REACH, K.SLALOM_AWAY), wall: N.wallRide(d.rec, g, C, K.WALL_NEAR, K.WALL_GRACE, box), gate: gates.length ? Math.max(...gates.map(p => p.kmh)) : 0, slide: N.longSlide(d.rec, C), chain: banked.length ? Math.max(...banked) : 0, tour: N.tour(d.rec, g, C, K, box) };
+  return { donut: N.donuts(d.rec, g, C, K.GRACE), eight: N.eights(d.rec, g, C), slalom: N.slalom(d.rec, g, C, K.SLALOM_REACH, K.SLALOM_AWAY, K.SLALOM_BESIDE), wall: N.wallRide(d.rec, g, C, K.WALL_NEAR, K.WALL_GRACE, box), gate: gates.length ? Math.max(...gates.map(p => p.kmh)) : 0, slide: N.longSlide(d.rec, C), chain: banked.length ? Math.max(...banked) : 0, tour: N.tour(d.rec, g, C, K, box) };
 }
 const close = (id, a, b) => ['donut', 'eight', 'slalom', 'tour'].includes(id) ? a === b : id === 'gate' ? Math.abs(a - b) <= 1.5 : Math.abs(a - b) <= Math.max(1.5, 0.03 * Math.max(a, b));
 let ground = null;
@@ -119,13 +119,14 @@ if (part === 'donut') {
   out.known.wall = { best: +ride.best.wall.toFixed(1), touchAt, before: touchAt > 0 ? +ws[touchAt - 1].toFixed(1) : null, after: touchAt > 0 ? +ws[Math.min(ws.length - 1, touchAt + 1)].toFixed(1) : null, again: +reR.wall.toFixed(1), hits: ride.hits };
   /* since 8 December 2026 a scrape is fine (the author found the wall ride far too hard): the count carries on over a touch */
   P.say(touchAt > 0 && ws[Math.min(ws.length - 1, touchAt + 1)] > 0 && ride.hits > 0 && close('wall', ride.best.wall, reR.wall), 'known answer: a scrape does not end the wall ride: riding a metre from the wall the car touches it after ' + (touchAt > 0 ? ws[touchAt - 1].toFixed(1) : '?') + ' m, and the count is ' + (touchAt > 0 ? ws[Math.min(ws.length - 1, touchAt + 1)] : '?') + ' on the step after the touch (' + ride.hits + ' contacts in the drive; its best ' + ride.best.wall.toFixed(0) + ' m, made again ' + reR.wall.toFixed(0) + ')');
-  /* 3. a cone hit is not a cone passed: the weave drawn with no width runs down the cone line itself */
+  /* 3. a knocked cone does not set the count back: the weave drawn with no width runs down the cone line itself, into cones */
   const through = await P.drive(page, { line: 'slalom', args: [0.01, 0], seconds: 45 });
   const reT = again(through, ground);
   const sl = through.rec.map(r => r[N.JUDGE + 2]), knocks = through.rec.map((r, i) => i > 0 && r[N.CONES] > through.rec[i - 1][N.CONES] ? i : -1).filter(i => i > 0);
-  const zeroAfter = knocks.every(i => sl[Math.min(sl.length - 1, i + 1)] === 0), neverUp = knocks.every(i => { for (let j = i; j < Math.min(sl.length, i + 40); j++) if (sl[j] > sl[i]) return false; return true; });
-  out.known.slalom = { cones: through.cones, judge: through.best.slalom, again: reT.slalom, knocks: knocks.length, zeroAfter, neverUp };
-  P.say(knocks.length >= 2 && zeroAfter && neverUp && through.best.slalom + through.cones <= ground.park.slalom.n && reT.slalom === through.best.slalom, 'known answer: a cone hit is not a cone passed: down the cone line the car knocks ' + through.cones + ' cones; on the step after each knock the count is nothing, it does not rise for a third of a second after, and its best is ' + through.best.slalom + ' (made again: ' + reT.slalom + ')');
+  /* since 10 December 2026 a knocked cone no longer starts the count again: the known answer is that the count is not set back at a knock */
+  const kept = knocks.filter(i => i > 0 && sl[Math.min(sl.length - 1, i + 1)] >= sl[i - 1]).length;
+  out.known.slalom = { cones: through.cones, judge: through.best.slalom, again: reT.slalom, knocks: knocks.length, kept };
+  P.say(knocks.length >= 1 && kept === knocks.length && reT.slalom === through.best.slalom, 'known answer: a knocked cone does not set the count back: down the cone line the car knocks ' + through.cones + ' cones, and at each of ' + knocks.length + ' knocks the count is kept (' + kept + '); its best is ' + through.best.slalom + ' (made again: ' + reT.slalom + ')');
   /* 4. the guard can count: hands asked to hold half steering */
   const guard = await page.evaluate(() => { const R = window.__hands, g = window.__loop.app.ground, w = window.__feel.world, clean = R.H.createHands(R.deps, g, R.lines.donut(1), {}), fed = R.H.createHands(R.deps, g, R.lines.donut(1), { flick: { at: 0, dir: 0.5, hb: 0.1, hold: 0.1 } }); for (let i = 0; i < 12; i++) { clean.input(w); fed.input(w); } return { clean: clean.guard, fed: fed.guard }; });
   out.known.guard = guard;

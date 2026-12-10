@@ -731,7 +731,7 @@ export const LOOP = {
     TARGETS: {
       donut:  [1, 4, 10],         // full turns round the donut pillar in one slide
       eight:  [2, 4, 8],          // links of the figure eight in one chain (two links are one whole eight)
-      slalom: [3, 5, 7],          // cones passed on alternate sides in one chain, none knocked
+      slalom: [2, 4, 6],          // cones passed on alternate sides (six cones 50 m apart since 10 December 2026; were 3, 5 and 7 of seven 30 m apart in the park twice the size, as they still are in the park before it, where all seven stand); a cone knocked no longer starts the count again
       wall:   [10, 25, 50],       // m slid close beside the long wall, a scrape allowed (8 December 2026, the author on a desktop: "far too difficult"; were 15, 40 and 90 with no touch allowed and a 6 m lane). Before that: (round the inside of its curve is about 65 m a lap). Were 20, 60 and 140 with a 2.5 m lane: after play on 15 November the author, in the best car fully upgraded, never passed 20 m in many tries
       gate:   [55, 85, 110],      // km/h through a gate, sideways
       slide:  [100, 400, 1200],   // m in one unbroken slide
@@ -763,6 +763,7 @@ export const LOOP = {
     GATE_CLEAN:     0.25,    // s since the last wall contact for a gate to count
     GATE_SHOWN:     2.2,     // s a gate's speed stays in the readout
     SLALOM_REACH:   12,      // m to the side of a cone within which it is passed
+    SLALOM_BESIDE:  1.5,     // m to the side of a cone the car's middle must be at least, for the cone to be passed beside and not run through (10 December 2026: with a knocked cone forgiven, straight down the line counted 5 by chance)
     SLALOM_CLEAR:   3,       // m past a cone before it is counted, still standing
     SLIDE_SHOWN:    25,      // m of slide before the readout says SLIDE (nothing else being counted)
     TOUR_SHOWN:     2.2,     // s the tour's count stays in the readout when a place is added

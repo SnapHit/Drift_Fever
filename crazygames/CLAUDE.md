@@ -2623,3 +2623,29 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   countdown ("total over vs", at 874x352 and 852x393 this run), the
   flaky overlap seen on the builds before. Every player's progress
   wiped (`RESET.GEN` '2026-12-09c').
+- 10 December 2026, **the slalom made easier again**, after the author
+  still could not complete it by hand. Measured first, in Node, with a
+  steady follower driving the park's loan through the cones at held
+  speeds (`game/test/park2/slalom.js`): with seven cones 30 m apart and
+  a knocked cone starting the count again, gold was possible only up
+  to 22 m/s (79 km/h), and the loan runs far faster; above that every
+  weave clipped cones and went back to the start. Now, in the park twice
+  the size: six cones 50 m apart (`PARK2.SPREAD.SLALOM`), levels 2, 4
+  and 6 (`LOOP.PARK.TARGETS.slalom`); a knocked cone no longer sets the
+  count back, but the car's middle must pass at least 1.5 m beside a
+  cone for it to count (`SLALOM_BESIDE`, so driving straight down the
+  line counts nothing); the arrows weave 4 m either side (a 63 m radius
+  at their tightest); and EASE OFF: 100 KM/H is painted on the cone line
+  before the arrows, with the challenge's text saying the same. The
+  steady hand now reaches gold up to 30 m/s (108 km/h), a hand a fifth
+  of a second late up to 26 m/s (94 km/h), and straight down the line
+  counts 0 (the probe's bar; known answer: the slalom of 9 December
+  reaches gold only to 22 m/s). The old park (`?park=1`) keeps its
+  seven cones 30 m apart, with the new levels and rules.
+  `park/challenges.js known` now says a knocked cone does not set the
+  count back; the probes' own counter (`park/count.js`) follows the new
+  rules. Passing: `park2/layout.js`, `park2/map.js`, `park2/guide.js`,
+  `park2/shipped.js`, `park2/cues.js`, `park/same.js`,
+  `baseline/handling.js`, `play15/check.js`, `menus/check.js`,
+  `journey/tenminutes.js`. Every player's progress wiped (`RESET.GEN`
+  '2026-12-10a').
