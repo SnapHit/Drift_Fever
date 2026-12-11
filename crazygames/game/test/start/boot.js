@@ -95,7 +95,8 @@ async function side(dir, name, opts) {
       await page.addInitScript(FAKE);
       if (opts.press && size === 'phone') await page.addInitScript('window.__pressEarly = true;');
       await page.addInitScript(WATCH);
-      await page.goto(url + (opts.q || ''), { waitUntil: 'commit', timeout: 120000 });
+      const q0 = opts.q || '', lq = process.env.LIVE_QUERY ? (q0.includes('?') ? '&' : '?') + process.env.LIVE_QUERY : '';   // LIVE_QUERY=live=on: the boot with the live park on, meeting the rooms shut (feel/lib.js, feel/serve.js)
+      await page.goto(url + q0 + lq, { waitUntil: 'commit', timeout: 120000 });
       const press = opts.press && size === 'phone';
       /* in software a WebGPU page now and then never gets its device: given up after 90 s and opened again, three times at most */
       const came = await until(page, () => window.__ready === true || (document.getElementById('fail') && !document.getElementById('fail').hidden), 90000);

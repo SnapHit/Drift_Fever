@@ -1,0 +1,70 @@
+{
+ "probe": "invite",
+ "when": "2026-12-11T10:15:44.518Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "setup: the first player live in room 0",
+   "ok": true,
+   "detail": {
+    "app": "free",
+    "live": "live",
+    "code": "BTGH",
+    "count": 1
+   }
+  },
+  {
+   "what": "1 the invite link names this origin and the room code",
+   "ok": true,
+   "detail": "http://127.0.0.1:8881/?live=BTGH"
+  },
+  {
+   "what": "1 the list says it was copied, or shows it",
+   "ok": true,
+   "detail": "Link copied"
+  },
+  {
+   "what": "2 the friend lands driving in the park, in the same room",
+   "ok": true,
+   "detail": {
+    "app": "free",
+    "live": "live",
+    "code": "BTGH",
+    "count": 2
+   }
+  },
+  {
+   "what": "3 known answer: another room's code lands in that room, though room 0 has space",
+   "ok": true,
+   "detail": {
+    "app": "free",
+    "live": "live",
+    "code": "HQXR",
+    "count": 1
+   }
+  },
+  {
+   "what": "4 room 0 full (eleven): the friend lands live in another room",
+   "ok": true,
+   "detail": {
+    "full": {
+     "app": "free",
+     "live": "live",
+     "code": "BTGH",
+     "count": 11
+    },
+    "sd": {
+     "app": "free",
+     "live": "live",
+     "code": "SQCJ",
+     "count": 1
+    }
+   }
+  },
+  {
+   "what": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}

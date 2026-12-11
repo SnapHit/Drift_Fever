@@ -150,7 +150,7 @@ export function createOthers(kit) {
     }
     for (const s of [...slots.values()]) if (!seen.has(s.id)) drop(s);
     /* the kits to the nearest candidates; a kit keeps its car while it is still one */
-    ensureKits();
+    if (cands.length || kits.length) ensureKits();   // made the first time a car needs one, not for a player alone
     cands.sort((a, b) => a.dist - b.dist);
     const keep = new Set(cands.filter(s => s.kit && s.dist <= OTHERS.FX_NEAR * OTHERS.FX_KEEP).slice(0, kits.length));
     for (const k of kits) if (k.owner && !keep.has(k.owner)) { k.owner.kit = null; freeKit(k); }
