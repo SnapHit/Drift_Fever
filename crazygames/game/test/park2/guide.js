@@ -45,7 +45,7 @@ try {
   })()`);
   say(r.land.shown && /^LEARN TO DRIFT IN 4 QUICK STEPS$/.test(r.land.text) && /^THEN YOUR FIRST RACE$/.test(r.land.dist) && r.land.arrow === null && r.land.beam && r.land.beam.on, '1. landing: what the steps are for first: "' + r.land.text + '" / "' + r.land.dist + '", beam on the gate');
   const G = r.step1;
-  say(G.shown && /goal/.test(G.cls) && /^STEP 1 OF 4 · DRIVE THROUGH THE GATE$/.test(G.text) && /\d+ m/.test(G.dist) && G.arrow !== null && G.beam && G.beam.on, '   then, 3.5 s on: "' + G.text + '" ' + G.dist + ', arrow ' + G.arrow + ', beam ' + JSON.stringify(G.beam));
+  say(G.shown && /goal/.test(G.cls) && /^STEP 1 OF 4 · DRIVE THROUGH THE GATE$/.test(G.text) && /\d+\s+m/.test(G.dist) && G.arrow !== null && G.beam && G.beam.on, '   then, 3.5 s on: "' + G.text + '" ' + G.dist + ', arrow ' + G.arrow + ', beam ' + JSON.stringify(G.beam));
   say(/DONE\s+\+50/.test(r.done1.text) && r.done1.guide === 1 && r.done1.coins >= 50, '2. through the gate after ' + r.gateAt + ' frames: "' + r.done1.text + '", ' + r.done1.coins + ' coins, ' + r.done1.guide + ' done');
   say(/^STEP 2 OF 4 · SLIDE: HOLD BRAKE AND STEER$/.test(r.goal2.text) && r.goal2.arrow === null && !r.goal2.beam.on, '   then "' + r.goal2.text + '", no arrow, no beam');
   say(r.goal3.guide === 2 && /^STEP 3 OF 4 · SLIDE PAST THE DONUT PILLAR$/.test(r.goal3.text) && r.goal3.beam.on, '3. a held slide: "' + r.goal3.text + '" ' + r.goal3.dist + ', beam at ' + r.goal3.beam.x + ',' + r.goal3.beam.z);
