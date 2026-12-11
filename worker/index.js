@@ -29,7 +29,7 @@
    closes its socket; anything malformed is dropped; horns, reactions
    and look changes are spaced in the room as well as on the phone. */
 import { DurableObject } from 'cloudflare:workers';
-import { LIVE, MSG, POSE_BYTES, decodeLook, parseLook, roomCode, roomIndex } from '../crazygames/game/src/live/protocol.js';
+import { LIVE, MSG, POSE_BYTES, REACTIONS, decodeLook, parseLook, roomCode, roomIndex } from '../crazygames/game/src/live/protocol.js';
 import { nameFor } from '../crazygames/game/src/live/names.js';
 
 const ROOMS = true;   // the one line: false shuts every room, whatever the dashboard says
@@ -158,7 +158,7 @@ export class LiveRoom extends DurableObject {
       if (b.length !== 1 || now - r.horn < LIVE.HORN_GAP_ROOM) return;
       r.horn = now;
       this.broadcast(new Uint8Array([MSG.HORN, a.id]), ws);
-    } else if (type >= MSG.REACT && type < MSG.REACT + 6) {
+    } else if (type >= MSG.REACT && type < MSG.REACT + REACTIONS.length) {   // ten since the taunts (12 December 2026); it read six until then
       if (b.length !== 1 || now - r.react < LIVE.REACT_GAP_ROOM) return;
       r.react = now;
       this.broadcast(new Uint8Array([type, a.id]), ws);

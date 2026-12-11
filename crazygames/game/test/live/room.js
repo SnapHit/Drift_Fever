@@ -23,7 +23,7 @@
 
    node game/test/live/room.js     (from crazygames/) */
 import { startDev, connect, until, sleep, joinUrl, checker, rawGet } from './lib.js';
-import { MSG, encodePose, encodeLook, roomCode } from '../../src/live/protocol.js';
+import { MSG, encodePose, encodeLook, roomCode, REACTIONS } from '../../src/live/protocol.js';
 import { generatedName, NAMES } from '../../src/live/names.js';
 
 const C = checker('room');
@@ -81,10 +81,10 @@ async function open() {
     await sleep(300);
     const reacts = b.msgs.filter(m => m.data instanceof Uint8Array && m.data[0] >= MSG.REACT && m.data[0] < MSG.REACT + 6);
     C.check('C four reactions 0.2 s apart: one relayed, the fourth reaction', reacts.length === 1 && reacts[0].data[0] === MSG.REACT + 3, reacts.length);
-    a.send(new Uint8Array([MSG.REACT + 6]));
-    await sleep(1600); a.send(new Uint8Array([MSG.REACT + 9]));
+    a.send(new Uint8Array([MSG.REACT + REACTIONS.length]));
+    await sleep(1600); a.send(new Uint8Array([MSG.REACT + 15]));
     await sleep(300);
-    C.check('C a reaction byte past the six: dropped', b.msgs.filter(m => m.data instanceof Uint8Array && m.data[0] >= MSG.REACT).length === 1);
+    C.check('C a reaction byte past the list (' + REACTIONS.length + '): dropped', b.msgs.filter(m => m.data instanceof Uint8Array && m.data[0] >= MSG.REACT).length === 1);
 
     console.log('\nD  oversized, too frequent, malformed');
     const big = await connect(joinUrl(d.origin, { name: 'Big' }));

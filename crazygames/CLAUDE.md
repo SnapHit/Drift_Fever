@@ -2853,3 +2853,18 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `live/buttons.js` 24 checks (the horns in turn; no ring; the ten at
   the button), `live/together.js` turned round for the ring and key 0,
   `live/room.js` 32. `RESET.GEN` '2026-12-12e'.
+- 12 December 2026, the taunts' review: **the Worker relayed only the
+  first six reactions** (`type < MSG.REACT + 6` in `worker/index.js`),
+  so a taunt reached nobody; it now reads `REACTIONS.length`, caught by
+  `live/together.js`'s new key 0 check (a Node pair confirmed it).
+  `live/room.js`'s out of range byte is now past the list (32 of 32).
+  The ten's layout, fitted by `iphone/fit.js` with live on at 13 sizes
+  (every short phone on its side, upright from 375x547 to 440x956, and
+  800x450): on a short phone on its side one row of ten across the band
+  under the top row, the readout and the next star's line stepping
+  aside while it shows (two rows met HORN); upright two columns of 52 px
+  (58 met the car's side at 390 wide); on a taller screen on its side
+  and with a mouse three columns above the buttons (five met the car).
+  Also from that run: the purpose line's wider room (this morning's
+  wrap fix) is upright only, as on its side with a mouse it met the map
+  at 800x450; `readoutfit.js` passes at 800x450 to 1920x1080.

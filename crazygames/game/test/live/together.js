@@ -151,7 +151,7 @@ try {
   const ringSeen = await frames(p, 700, "const sc = F.scene.others(); let n = 0; F.scene.scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'RingGeometry' && o.visible) n++; }); return n;");
   C.check('D a horn from her throws no ring in the page (none since 12 December 2026, by the author\'s word)', Math.max(...ringSeen) === 0 && rings0 === 0, Math.max(...ringSeen));
   const kr1 = kira.got('react').length;
-  await frames(p, 2300); await page.keyboard.press('Digit0'); await frames(p, 600);
+  await frames(p, 2300); await page.keyboard.press('Digit0'); await frames(p, 1500);
   C.check('D key 0 sends the tenth, a taunt (yawn)', kira.got('react').length === kr1 + 1 && kira.got('react').slice(-1)[0].n === 9, kira.got('react').slice(kr1).map(e => e.n));
 
   console.log('\nE  tandem and pass through');
