@@ -867,6 +867,13 @@
   .screen .live .lmsg { margin: 0; font-size: 13px; color: #9fe8ff; } .screen .live .lmsg.bad { color: #ffb38a; }
   .screen .live .lhead { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-top: 4px; }
   .screen .live .lperson.muted b { text-decoration: line-through; opacity: 0.7; }
+  /* THE PARK'S PURPOSE WRAPS (12 December 2026, after the author met it running off his phone held upright): its two
+     lines may break anywhere they must, inside the readout's own width, whatever the screen (game/test/park2/readoutfit.js) */
+  #park.idle { white-space: normal; }
+  #park.idle #parkT, #park.idle #parkW { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+  /* and so may a guided step's second line (its opening "THEN YOUR FIRST RACE"), which ran out of its box at 320 px wide */
+  #hud #park.goal #parkW, #hud.dock #park.goal #parkW { white-space: normal; flex-shrink: 1; min-width: 0; overflow-wrap: anywhere; }
+  #hud:not(.dock) #park.idle { flex-wrap: wrap; row-gap: 2px; max-width: calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 96px); box-sizing: border-box; }
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three.webgpu.min.js" } }</script>
 </head>

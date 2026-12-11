@@ -240,7 +240,7 @@ export function createHud(root) {
         if (key !== pk.goalKey) { pk.goalKey = key; pk.text = ''; pk.won = ''; pk.pips = ''; pk.goalAng = undefined;   // the arrow is set again for every new text (an intro has none)
 
           parkT.textContent = g.intro ? g.intro[0] : g.done ? 'DONE' + (g.coins ? '  +' + g.coins : '') : (g.word || 'GOAL') + ' ' + g.n + ' OF ' + g.of + ' \u00b7 ' + g.text;
-          parkW.textContent = g.intro ? g.intro[1] : g.done || g.dist === null ? '' : Math.round(g.dist) + ' m';
+          parkW.textContent = g.intro ? g.intro[1] : g.done || g.dist === null ? '' : Math.round(g.dist) + '\u00a0m';   // the metres never split from their unit when the line wraps
           parkBox.className = 'goal' + (g.done ? ' done' : ''); }
         const ang = g.done || g.intro || g.angle === null || g.angle === undefined ? null : Math.round(g.angle * 180 / Math.PI / 3) * 3;
         if (ang !== pk.goalAng) { pk.goalAng = ang; parkA.style.display = ang === null ? 'none' : ''; if (ang !== null) parkA.style.transform = 'rotate(' + ang + 'deg)'; }

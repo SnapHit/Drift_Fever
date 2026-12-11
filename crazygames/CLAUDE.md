@@ -2780,3 +2780,17 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   and colour. `game/test/live/colours.js`, 12 checks (known answer: the
   bots send flame in their look, which the old drawing showed);
   `live/room.js` 32 of 32; `RESET.GEN` '2026-12-11b'.
+- 12 December 2026, after the author's play on his phone held upright:
+  **the park's readout never runs past the screen.** The purpose line
+  ("WIN STUNTS FOR COINS / THE CAREER ARCH STARTS THE RACING") kept
+  `#park`'s `white-space: nowrap` upright, so its second line ran off
+  the right edge (at 412x915, letters to 481 px). Now the purpose's two
+  lines wrap inside the readout's width, and so does a guided step's
+  opening second line ("THEN YOUR FIRST RACE", which left its box at
+  320 px wide); a step's metres keep their unit with a no-break space
+  (`ui/hud.js`), CSS at the end of `index.html`'s style.
+  `game/test/park2/readoutfit.js`: the shipped park at 26 sizes, 320 to
+  1920 wide, both ways round, touch and not, every letter of the
+  readout's every state (four steps, the purpose, a level won) inside
+  the screen and its box (known answer: the build before, 44fe85a,
+  fails 412x915's purpose, as he saw it). `RESET.GEN` '2026-12-12a'.
