@@ -4,9 +4,21 @@
   // crazygames/ at the root, the original one file game at /classic/, the
   // seven pages and what they need. build-site.js is the allowlist: nothing
   // reaches the web unless it copies it. See CLAUDE.md.
+  //
+  // Since 11 December 2026 a Worker script answers /live/* (the stunt park,
+  // live). Rules learnt on the author's other game, on the same account:
+  // the name stays drift-fever or a deploy goes to another Worker; only the
+  // room paths run the Worker first, so every asset stays free and never
+  // runs it; keep_vars, so the dashboard's ROOMS_OPEN is never overwritten
+  // (it is not defined here: unset means rooms shut); no workers.dev or
+  // preview addresses. wrangler is pinned in package.json.
   "name": "drift-fever",
+  "main": "worker/index.js",
   "compatibility_date": "2026-08-11",
   "compatibility_flags": ["nodejs_compat"],
   "build": { "command": "node build-site.js" },
-  "assets": { "directory": "./site" }
+  "assets": { "directory": "./site", "run_worker_first": ["/live/*"] },
+  "keep_vars": true,
+  "workers_dev": false,
+  "preview_urls": false
 }

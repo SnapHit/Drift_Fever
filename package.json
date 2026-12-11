@@ -1,0 +1,8 @@
+{
+  "name": "drift-fever",
+  "private": true,
+  "description": "driftfever.com: the Worker and its build. wrangler is pinned here so a deploy never takes a new version by surprise.",
+  "devDependencies": {
+    "wrangler": "4.149.0"
+  }
+}

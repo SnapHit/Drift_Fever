@@ -139,6 +139,26 @@ else
 fi
 
 # ------------------------------------------------------------------
+printf '\n== THE WORKER ANSWERS /live/ AND ONLY /live/\n\n'
+# SINCE 11 DECEMBER 2026 a Worker script runs for /live/* (the stunt
+# park, live; wrangler.jsonc run_worker_first). /live/health says
+# whether rooms are open: open is true only when the dashboard's
+# ROOMS_OPEN variable says so. Printed, not judged: shut is a valid
+# state. What is judged is that it answers at all, as JSON, uncached.
+PCH=$(mktemp)
+HL=$(curl -sS --compressed -D "$PCH" "$BASE/live/health" 2>/dev/null)
+HLC=$(head -1 "$PCH" 2>/dev/null | awk '{print $2}')
+case "$HL" in
+  '{"ok":true,"open":true}'*) ok "/live/health answers: rooms OPEN" ;;
+  '{"ok":true,"open":false}'*) ok "/live/health answers: rooms shut (ROOMS_OPEN unset or false)" ;;
+  *) bad "/live/health did not answer as the Worker ($HLC): $(printf '%s' "$HL" | head -c 80)" ;;
+esac
+grep -qi '^cache-control: no-store' "$PCH" 2>/dev/null && ok "/live/health is not cached" || bad "/live/health has no cache-control: no-store"
+rm -f "$PCH"
+code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/no-such-room-path")
+[ "$code" = "404" ] && ok "404   /live/no-such-room-path" || bad "$code, NOT 404   /live/no-such-room-path"
+
+# ------------------------------------------------------------------
 printf '\n== THE TEN PAGES, DIRECT, NO REDIRECT FOLLOWED\n\n'
 for p in $PATHS; do
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$p")
@@ -234,7 +254,8 @@ done
 # ------------------------------------------------------------------
 printf '\n== THE REST OF WHAT MUST NOT BE PUBLISHED\n\n'
 for p in /brand/ /brand/make-og-card.js /build-pages.js /build-site.js /publish-check.sh \
-         /wrangler.jsonc /_config.yml /CNAME /package.json /node_modules/ \
+         /wrangler.jsonc /_config.yml /CNAME /package.json /package-lock.json /node_modules/ \
+         /worker/ /worker/index.js \
          /crazygames/ /crazygames/CLAUDE.md /site/ /greybox/ /status/ /lab/; do
   code=$(curl -sSL -o /dev/null -w '%{http_code}' "$BASE$p")
   [ "$code" = "404" ] && ok "404   $p" || bad "$code, NOT 404   $p"
