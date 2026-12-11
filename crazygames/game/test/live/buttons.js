@@ -7,7 +7,7 @@
 
    Known answers: 51b2591 fails every button check (the slider and
    pedals' layer lay over both buttons and took the taps); 44ec7bb fails
-   the reactions' nearness upright (they sat across the top).
+   the reactions' nearness upright (they sat across the top, far from it).
 
    node game/test/live/buttons.js   (from crazygames/, PLAYWRIGHT_BROWSERS_PATH set) */
 import { startDev, checker } from './lib.js';
@@ -46,9 +46,11 @@ try {
       const meet = (a, b) => a && b && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
       const far = Math.max(...six.map(r => Math.hypot(r.left + r.width / 2 - (btn.left + btn.width / 2), r.top + r.height / 2 - (btn.top + btn.height / 2))));
       const others = ['#park', '#plist', '#map', '#pads .slider', '#pads .brake', '#pads .go', '#lhorn', '#restart', '#exit', '#fs'].map(q => [q, R(document.querySelector(q))]);
-      return { count: six.length, far: Math.round(far), inside: six.every(r => r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight), over: others.filter(([q, r]) => six.some(x => meet(x, r))).map(([q]) => q) };
+      const L = Math.min(...six.map(r => r.left)), Rr = Math.max(...six.map(r => r.right)), T = Math.min(...six.map(r => r.top)), B = Math.max(...six.map(r => r.bottom));
+      const gap = Math.round(Math.max(0, btn.top - B, T - btn.bottom, btn.left - Rr, L - btn.right));   /* from the picker's block to the button, 0 if they touch */
+      return { count: six.length, far: Math.round(far), gap, inside: six.every(r => r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight), over: others.filter(([q, r]) => six.some(x => meet(x, r))).map(([q]) => q) };
     });
-    C.check(`${tag} the six reactions sit by the button: all on screen, the farthest within 200 px of it, over nothing else`, near.count === 6 && near.inside && near.far <= 200 && near.over.length === 0, near);
+    C.check(`${tag} the six reactions open at the button: all on screen, within 16 px of it, over nothing else`, near.count === 6 && near.inside && near.gap <= 16 && near.over.length === 0, near);
     const q = await at('#lpick button[data-r="0"]');
     C.check(`${tag} the first reaction shows and is the top thing at its centre`, q && q.shown && q.inside, q);
     if (q && q.shown) { await page.touchscreen.tap(q.x, q.y); await runFor(page, 400, null, true); }

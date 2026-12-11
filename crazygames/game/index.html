@@ -859,10 +859,14 @@
   /* a phone held upright: the six just over the reactions button, two by three, where the thumb already is (12 December 2026, the
      author: they sat across the top of the screen, too far from the button); the map steps aside while they show */
   @media (orientation: portrait) {
-    #lpick { position: absolute; left: auto; top: auto; right: 0; bottom: calc(100% + 8px); width: auto; grid-template-columns: repeat(2, 64px); }
+    #lpick { position: absolute; left: auto; top: auto; right: 0; bottom: calc(100% + 8px); width: auto; grid-template-columns: 64px; }
     #lpick button { height: 44px; width: 64px; }
     #hud:has(#lpick:not([hidden])) #map { visibility: hidden; }
   }
+  /* one column, straight up from the button, never over the car (game/test/iphone/fit.js: a control may stand beside the car,
+     never on it); a shorter screen takes them a little tighter, and a short one (Safari's bars on a small iPhone) has no room for six in a column, so two, kept clear of the car's roof */
+  @media (orientation: portrait) and (max-height: 699px) { #lpick { gap: 2px; } #lpick button { height: 40px; } }
+  @media (orientation: portrait) and (max-height: 599px) { #lpick { grid-template-columns: repeat(2, 64px); gap: 4px; bottom: calc(100% + 12px); } #lpick button { height: 44px; } }
   @media (pointer: fine) {
     #livebar { bottom: max(16px, env(safe-area-inset-bottom)); flex-direction: row; align-items: center; }
     #livebar kbd, #lpick kbd { display: inline-block; position: absolute; right: -6px; top: -8px; font: 800 12px/1 system-ui, sans-serif; padding: 2px 4px; border: 1px solid rgba(255,255,255,0.5); border-radius: 4px; background: #0b0f1e; color: #fff; }

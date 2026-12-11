@@ -2823,3 +2823,15 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   412x915). `live/buttons.js` checks the farthest within 200 px, all on
   screen and over nothing else (known answer: 44ec7bb, 664 px).
   `RESET.GEN` '2026-12-12c'.
+- 12 December 2026, later the same morning: **the upright reactions
+  are one column straight up from their button**, not two by three,
+  because `iphone/fit.js` with `LIVE_QUERY=live=on` found the two by
+  three over the car's roof at seven upright sizes (a control may stand
+  beside the car, never on it). Six of 44 px under 700 px tall would
+  reach the list button, so there they are 40 px with 2 px gaps, and
+  under 600 px tall (Safari's bars on a small iPhone) there is no room
+  for a column and they are two by three, 12 px clear of the car. Fit
+  rerun at 375x547, 393x659, 375x667, 402x714, 390x844 and 440x956: no
+  finding but the race countdown's known "total" flake. `live/buttons.js`
+  now judges the picker by its gap to the button (within 16 px; the
+  build before put it 664 px away). `RESET.GEN` '2026-12-12d'.
