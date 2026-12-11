@@ -2755,3 +2755,12 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   the same amber car and only the tags tell them apart; the count reads
   "3 here" rather than "3 in the park". `RESET.GEN` is for the reviewer at
   the merge.
+- 11 December 2026, 22:30 Sydney, by the author in Cloudflare's
+  dashboard: **the rooms are open** (`ROOMS_OPEN` `true`, Production
+  only; still the free plan, Workers Paid to come before the game is
+  shared widely) and **builds for non-production branches are off**, so
+  the 6 December entry's "a push to any branch deploys driftfever.com"
+  no longer holds; briefs still keep their branches local. Checked on
+  driftfever.com the same minute: `/live/health` reads `open:true`, and
+  two WebSocket clients joined room BTGH, the second seeing the first
+  and the first told of the second.
