@@ -123,6 +123,13 @@ that small changes get the same answer.
 
 ## Where it stands (30 November 2026)
 
+- **The stunt park, live, is deployed and shut** since 11 December
+  (`briefs/PARK-LIVE.md`): up to 11 players a room, other cars in their
+  own looks with name tags, horn, six quick reactions, TANDEM! when two
+  slide close, invite links, typed or generated names with a word list,
+  mute, and solo whenever rooms are off. It opens when the author sets
+  `ROOMS_OPEN` in Cloudflare (and switches the account to Workers Paid).
+  Next: real people, on real phones.
 - **Daily tracks tight and varied** since 9 December: each day draws a
   drift mix (tight, switchback or hairpins) and must have at least 3 or
   4 drift corners, nothing wider than 60 m and no straight over 120 m.
