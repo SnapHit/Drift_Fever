@@ -70,6 +70,8 @@ const HELPERS = rule => {
     vs: ['#vs', 'message', 'box'], meter: ['#meter', 'message', 'box'], callout: ['#callouts > .callout', 'message', 'glyphs'], live: ['#live', 'message', 'kids'], boost: ['#boost.on', 'message', 'glyphs'],
     count: ['#count.on', 'start', 'glyphs'], prompt: ['#onboard .prompt', 'message', 'box'], info: ['#onboard .info', 'message', 'box'],
     slider: ['#pads .slider', 'control', 'box'], brake: ['#pads .brake', 'control', 'box'], go: ['#pads .go', 'control', 'box'],
+    /* the park, live (briefs/PARK-LIVE.md): only there with live on (LIVE_QUERY=live=on), else never shown; the count is a line inside the list button, measured as the list */
+    horn: ['#lhorn', 'control', 'box'], react: ['#lreact', 'control', 'box'], picker: ['#lpick', 'control', 'box'],
   };
   const pieces = () => {
     const out = {};
@@ -121,6 +123,15 @@ const PARK = async () => {
   }
   H.parkWon({ id: 'x', label: '', level: 'gold', coins: 0, seconds: 0.001 }); H.park(still, '', '', 0, 1);
   if (K.PURPOSE) { H.setPark(true, undefined, K.PURPOSE); H.park(still, '', '', 0, 1 / 60); out.push({ stage: 'park: the purpose line', p: T.pieces() }); H.setPark(true, undefined, null); H.park(still, '', '', 0, 1 / 60); }
+  /* the park, live, at its fullest (with live on, LIVE_QUERY=live=on): the count under the list button, the horn and the reactions with the picker open, and a joined callout at a name's longest */
+  const lb = document.querySelector('#livebar');
+  if (lb) {
+    const lc = document.querySelector('#plistL'), pk = document.querySelector('#lpick');
+    lc.hidden = false; lc.textContent = '11 here'; document.querySelector('#plist').classList.add('live'); lb.hidden = false; pk.hidden = false;
+    H.notice('Velvet Wombat 27 joined', 'live');
+    out.push({ stage: 'park, live: the count, horn, reactions open, a joined callout', p: T.pieces() });
+    document.querySelector('#callouts').textContent = ''; lc.hidden = true; document.querySelector('#plist').classList.remove('live'); lb.hidden = true; pk.hidden = true;
+  }
   /* the best shape line: 21 s standing still with the HUD up (ui/hud.js NUDGE), then a callout with it and the goal */
   T.frames(60 * 21); const o = document.querySelector('#orient');
   H.notice('ORANGE WALL x2', 'good');

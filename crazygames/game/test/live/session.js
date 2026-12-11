@@ -65,19 +65,26 @@ function stats(v) {
 }
 
 async function rate() {
-  console.log('\nrate: ten players for ' + RATE_S + ' s, then one alone for 60 s');
+  console.log('\nrate: ten players driving and one standing for ' + RATE_S + ' s, then one alone for 60 s');
   const dev = await startDev(8811, { ROOMS_OPEN: 'true' });
   try {
     const ps = [];
     for (let i = 0; i < 10; i++) { const p = player(dev.origin, LINES[i % 6], 'Bot ' + (i + 10)); ps.push(p); p.start(); await sleep(150); }
-    await until(() => ps.every(p => p.live.count === 10), 15000);
-    C.check('rate: all ten live in one room', ps.every(p => p.live.count === 10 && p.live.code === ps[0].live.code), ps.map(p => p.live.count));
+    /* and an eleventh who stands still the whole time: fewer when still */
+    const still = createLive({ origin: dev.origin, name: 'Still 99', look: [0, 0, 0, 0, 0], WebSocket, fetch });
+    still.start();
+    const stillTimer = setInterval(() => still.tick({ x: 400, z: 400, yaw: 0, speed: 0, slip: 0, steer: 0, flags: 0 }), 1000 / 60);
+    await until(() => ps.every(p => p.live.count === 11), 15000);
+    C.check('rate: all eleven live in one room', ps.every(p => p.live.count === 11 && p.live.code === ps[0].live.code), ps.map(p => p.live.count));
+    const stillBase = still.S.sent.msgs;
     const base = ps.map(p => Object.assign({}, p.live.S.sent)), gotBase = ps.map(p => p.live.S.got.msgs), t0 = performance.now();
     await sleep(RATE_S * 1000);
     const secs = (performance.now() - t0) / 1000;
     const sent = ps.map((p, i) => ({ msgs: p.live.S.sent.msgs - base[i].msgs, poses: p.live.S.sent.poses - base[i].poses, bytes: p.live.S.sent.bytes - base[i].bytes, got: p.live.S.got.msgs - gotBase[i] }));
     const perPlayer = sent.map(s => s.msgs / secs), mean = perPlayer.reduce((a, b) => a + b, 0) / perPlayer.length;
     const bytesPer = sent.reduce((a, s) => a + s.bytes, 0) / sent.length / secs, gotPer = sent.reduce((a, s) => a + s.got, 0) / sent.length / secs;
+    const stillRate = (still.S.sent.msgs - stillBase) / secs;
+    clearInterval(stillTimer); still.stop();
     for (const p of ps.slice(1)) p.stop();
     await sleep(1500);
     const lone = ps[0], lb = lone.live.S.sent.msgs, lt = performance.now();
@@ -89,7 +96,7 @@ async function rate() {
     const roomGBs = 3600 * 0.128;                    // GB-s for a room awake an hour
     const cost = {
       msgsPerSecondPerPlayer: +mean.toFixed(2), worstPlayer: +Math.max(...perPlayer).toFixed(2), bytesSentPerSecondPerPlayer: +bytesPer.toFixed(0), msgsReceivedPerSecondPerPlayer: +gotPer.toFixed(1),
-      loneMsgsPerSecond: +loneRate.toFixed(3),
+      loneMsgsPerSecond: +loneRate.toFixed(3), stillAmongOthersMsgsPerSecond: +stillRate.toFixed(3),
       requestsPerPlayerHour: Math.round(reqPerPlayerHour),
       durationGBsPerRoomHour: +roomGBs.toFixed(1),
       durationGBsPerPlayerHour: { alone: 0, two: +(roomGBs / 2).toFixed(1), five: +(roomGBs / 5).toFixed(1), ten: +(roomGBs / 10).toFixed(1), eleven: +(roomGBs / 11).toFixed(1) },
@@ -103,6 +110,7 @@ async function rate() {
     C.check('rate: about ten a second while moving (8 to 11)', mean >= 8 && mean <= 11, mean.toFixed(2));
     C.check('rate: never near the room limit of 30 a second', Math.max(...perPlayer) < 15, Math.max(...perPlayer).toFixed(2));
     C.check('rate: alone, only a ping every 20 s', loneRate <= 0.06, loneRate.toFixed(3));
+    C.check('rate: standing still among others, a pose every 2 s (0.4 to 0.6 a second)', stillRate >= 0.4 && stillRate <= 0.6, stillRate.toFixed(3));
   } finally { await dev.stop(); }
 }
 

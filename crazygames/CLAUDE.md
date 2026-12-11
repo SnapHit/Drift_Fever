@@ -12,7 +12,15 @@ Canvas 2D, served by the root Worker). **A crazygames session changes
 nothing outside `crazygames/`.** Gameplay changes happen in the root
 `index.html` first, in their own session under the root `CLAUDE.md`, and
 are re-vendored here by commit. If the renderer appears to need a gameplay
-change, stop and say so.
+change, stop and say so. **One recorded exception, by the author's
+decision of 11 December 2026: the stunt park, live
+(`briefs/PARK-LIVE.md`) touched the root**: `wrangler.jsonc`, the Worker
+script `worker/index.js`, the root `package.json` that pins wrangler,
+`publish-check.sh` and the root `CLAUDE.md`'s Deploy section, which says
+how that Worker is run and deployed. The Worker imports
+`game/src/live/protocol.js` and `names.js` from here, so a change to
+either changes the Worker: run `game/test/live/room.js` (it starts the
+real Worker under `wrangler dev`) and a dry run after one.
 
 ## The road to outstanding, 22 November 2026: read ROADMAP.md first
 

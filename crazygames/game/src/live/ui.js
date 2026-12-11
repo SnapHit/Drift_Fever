@@ -120,7 +120,8 @@ export function createLiveUi(o) {
   function say(text) { if (U.inPark) hud.notice(text, 'live'); }
   function showCount() {
     const n = client.state === 'live' ? client.count : 0;
-    countEl.hidden = !n; countEl.textContent = n ? n + ' in the park' : '';
+    countEl.hidden = !n; countEl.textContent = n ? n + ' here' : '';   // short: it is a second line inside the list button, whose width the top row cannot spare (iphone/fit.js); the button says it in full
+    hud.plist.setAttribute('aria-label', n ? "the park's challenges; " + n + ' in the park' : "the park's challenges"); hud.plist.title = n ? 'Challenges (L) \u00b7 ' + n + ' in the park' : 'Challenges (L)';
     hud.plist.classList.toggle('live', !!n);
   }
   function horn() {
