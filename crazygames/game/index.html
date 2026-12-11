@@ -847,30 +847,32 @@
   #hud:has(#lpick:not([hidden])) #callouts, #hud:has(#lpick:not([hidden])) #live, #hud:has(#lpick:not([hidden])) #map { visibility: hidden; }   /* the map too, since the ten (12 December 2026) */
   @media (orientation: landscape) and (max-height: 500px) {
     #livebar { flex-direction: row; align-items: center; }
-    #lpick { left: auto; right: max(20px, var(--R, 12px)); top: calc(var(--T, 10px) + 46px); width: auto; grid-template-columns: repeat(5, auto); }
+    #lpick { left: auto; right: max(20px, var(--R, 12px)); top: calc(var(--T, 10px) + 46px); width: auto; grid-template-columns: repeat(10, auto); }
     #lpick button { height: 40px; width: auto; min-width: 44px; max-width: 64px; padding: 0 4px; }
   }
   @media (orientation: landscape) and (max-height: 500px) and (max-width: 700px) { #lpick button { max-width: 48px; } }
+  /* a short phone on its side: the ten in one row across the band under the top row, where the readout and the next star's line step aside while it shows (12 December 2026: two rows met HORN) */
+  @media (orientation: landscape) and (max-height: 374px), (orientation: landscape) and (max-height: 500px) and (max-width: 700px) { #hud:has(#lpick:not([hidden])) #park, #hud:has(#lpick:not([hidden])) #toBeat { visibility: hidden; } }
   @media (orientation: landscape) and (min-height: 375px) and (max-height: 500px) and (min-width: 701px) {
-    #lpick { position: absolute; top: auto; right: 0; bottom: calc(100% + 8px); grid-template-columns: repeat(5, 64px); }
+    #lpick { position: absolute; top: auto; right: 0; bottom: calc(100% + 8px); grid-template-columns: repeat(3, 64px); }
     #lpick button { height: 36px; max-width: none; width: 64px; }
     #hud:has(#lpick:not([hidden])) #map { visibility: hidden; }
   }
   /* a phone held upright: the six just over the reactions button, two by three, where the thumb already is (12 December 2026, the
      author: they sat across the top of the screen, too far from the button); the map steps aside while they show */
   @media (orientation: portrait) {
-    #lpick { position: absolute; left: auto; top: auto; right: 0; bottom: calc(100% + 8px); width: auto; grid-template-columns: repeat(2, 58px); }
-    #lpick button { height: 44px; width: 58px; }
+    #lpick { position: absolute; left: auto; top: auto; right: 0; bottom: calc(100% + 8px); width: auto; grid-template-columns: repeat(2, 52px); }
+    #lpick button { height: 44px; width: 52px; }
     #hud:has(#lpick:not([hidden])) #map { visibility: hidden; }
   }
-  /* ten since the taunts (12 December 2026): two narrow columns of five, straight up from the button, clear of the car's right side; earlier, one column, never over the car (game/test/iphone/fit.js: a control may stand beside the car,
+  /* ten since the taunts (12 December 2026): two narrow columns of five (52 px), straight up from the button, clear of the car's right side; earlier, one column, never over the car (game/test/iphone/fit.js: a control may stand beside the car,
      never on it); a shorter screen takes them a little tighter, and a short one (Safari's bars on a small iPhone) has no room for six in a column, so a row of five, two deep, kept clear of the car's roof */
   @media (orientation: portrait) and (max-height: 699px) { #lpick { gap: 2px; } #lpick button { height: 40px; } }
-  @media (orientation: portrait) and (max-height: 599px) { #lpick { grid-template-columns: repeat(5, 58px); gap: 4px; bottom: calc(100% + 12px); } #lpick button { height: 44px; } }
+  @media (orientation: portrait) and (max-height: 599px) { #lpick { grid-template-columns: repeat(5, 52px); gap: 4px; bottom: calc(100% + 12px); } #lpick button { height: 44px; } }
   @media (pointer: fine) {
     #livebar { bottom: max(16px, env(safe-area-inset-bottom)); flex-direction: row; align-items: center; }
     #livebar kbd, #lpick kbd { display: inline-block; position: absolute; right: -6px; top: -8px; font: 800 12px/1 system-ui, sans-serif; padding: 2px 4px; border: 1px solid rgba(255,255,255,0.5); border-radius: 4px; background: #0b0f1e; color: #fff; }
-    #lpick { position: absolute; left: auto; top: auto; right: 0; bottom: calc(100% + 10px); width: auto; grid-template-columns: repeat(5, 64px); }
+    #lpick { position: absolute; left: auto; top: auto; right: 0; bottom: calc(100% + 10px); width: auto; grid-template-columns: repeat(3, 64px); }
     #lpick button { height: 40px; }
   }
   .callout.live { color: #ffd34d; font-size: clamp(16px, 3.4vw, 24px); }
@@ -885,7 +887,7 @@
   #park.idle #parkT, #park.idle #parkW { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
   /* and so may a guided step's second line (its opening "THEN YOUR FIRST RACE"), which ran out of its box at 320 px wide */
   #hud #park.goal #parkW, #hud.dock #park.goal #parkW { white-space: normal; flex-shrink: 1; min-width: 0; overflow-wrap: anywhere; }
-  #hud:not(.dock) #park.idle { flex-wrap: wrap; row-gap: 2px; max-width: calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 96px); box-sizing: border-box; }
+  @media (orientation: portrait) { #hud:not(.dock) #park.idle { flex-wrap: wrap; row-gap: 2px; max-width: calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 96px); box-sizing: border-box; } }   /* upright only: on its side a mouse's purpose keeps the room it had clear of the map (iphone/fit.js at 800x450) */
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three.webgpu.min.js" } }</script>
 </head>
