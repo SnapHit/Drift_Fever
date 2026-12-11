@@ -23,6 +23,7 @@ export const OTHERS = {
   FX_KEEP:     1.25,     // a kit stays on its car until it is this much further than FX_NEAR, so kits do not flit
   MARK_NEAR:   90,       // m: a car further than this lays no tyre marks
   FAR:         260,      // m: a car further than this is not drawn at all (the fog has it)
+  LOD:         45,       // m: a car further than this is drawn plain: no wheels, no underglow, no shadow (each is draw calls, twice over for a shadow; a wheel there is a few pixels)
   WHEEL_R:     0.33,     // m, for turning the wheels from the speed
   SLIDE_PEAK:  12,       // degrees of slide that read as a full slide for the marks and the smoke
   RING:        { n: 6, from: 1.5, to: 16, time: 0.9, opacity: 0.85, colour: 0xffd34d, width: 0.09 },   // the horn's ring: m out, s, its colour
@@ -77,9 +78,18 @@ export function createOthers(kit) {
     if (slot.model) { slot.root.remove(slot.model.group); slot.model.dispose(); slot.model = null; }
     const look = lookOf(o.look);
     const r = kit.mount(slot.root, o.car, paintById(o.paint || carById(o.car).paint).hex, look);
-    slot.model = r.model; slot.rig.bRear = r.bRear; slot.rig.half = r.half; slot.look = look; slot.lookKey = o.key;
+    slot.model = r.model; slot.rig.bRear = r.bRear; slot.rig.half = r.half; slot.look = look; slot.lookKey = o.key; slot.plain = null;
     kit.light(r.model);
     if (r.model.setUnderglow) r.model.setUnderglow(glowHex(look.glow), kit.glowK());
+  }
+  /* near, the whole car; past OTHERS.LOD, its body alone, casting no shadow */
+  function plain(slot, on) {
+    if (slot.plain === on || !slot.model) return;
+    slot.plain = on;
+    const m = slot.model;
+    for (const k of ['fl', 'fr', 'rl', 'rr']) if (m.wheels && m.wheels[k]) m.wheels[k].pivot.visible = !on;
+    if (m.underglow) m.underglow.visible = !on && glowHex(slot.look.glow) != null;
+    m.group.traverse(o => { if (o.isMesh && o !== m.underglow) o.castShadow = !on; });
   }
   function slotFor(o) {
     let s = slots.get(o.id);
@@ -123,6 +133,7 @@ export function createOthers(kit) {
       s.dist = d;
       if (d > OTHERS.FAR) { s.root.visible = false; continue; }
       s.root.visible = true; drawn++;
+      plain(s, d > OTHERS.LOD);
       const c = s.car, p = s.pose;
       p.x = o.x; p.z = o.z; p.y = 0; p.yaw = o.yaw;
       c.x = o.x; c.z = o.z; c.yaw = o.yaw; c.speed = Math.abs(o.speed); c.wvx = o.vx || 0; c.wvz = o.vz || 0; c.slip = o.slip; c.steer = o.steer;
@@ -159,10 +170,10 @@ export function createOthers(kit) {
       kit.updateFx(k, dt, s.pose, s.world, s.rig, s);
     }
     tickPools(dt);
-    stats = { drawn, kitted, marking, slots: slots.size, kits: kits.length };
+    stats = { drawn, kitted, marking, plain: [...slots.values()].filter(q => q.plain && q.root.visible).length, slots: slots.size, kits: kits.length };
     return stats;
   }
   function clear() { for (const s of [...slots.values()]) drop(s); for (const m of rings.concat(puffs)) { m.userData.t = -1; m.visible = false; } }
-  function restyle() { for (const s of slots.values()) { kit.light(s.model); if (s.model && s.model.setUnderglow) s.model.setUnderglow(glowHex(s.look.glow), kit.glowK()); } for (const k of kits.splice(0)) { if (k.owner) k.owner.kit = null; kit.disposeEffects(k); } }
+  function restyle() { for (const s of slots.values()) { kit.light(s.model); if (s.model && s.model.setUnderglow) s.model.setUnderglow(glowHex(s.look.glow), kit.glowK()); s.plain = null; } for (const k of kits.splice(0)) { if (k.owner) k.owner.kit = null; kit.disposeEffects(k); } }
   return { update, clear, ring, puff, restyle, slots, get stats() { return stats; }, root: id => { const s = slots.get(id); return s ? s.root : null; } };
 }

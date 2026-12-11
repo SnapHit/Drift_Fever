@@ -29,7 +29,7 @@ async function open(origin, query) {
   const context = await env.browser.newContext({ viewport: VP, deviceScaleFactor: 1, hasTouch: true });
   const page = await context.newPage();
   const reqs = [], errors = [];
-  page.on('request', r => { if (/\/live\//.test(r.url())) reqs.push(new URL(r.url()).pathname); });
+  page.on('request', r => { const u = new URL(r.url()); if (u.pathname.startsWith('/live/')) reqs.push(u.pathname); });   // the room's paths, not the game's own src/live/ modules
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   await page.addInitScript(() => { window.requestAnimationFrame = () => 0; window.cancelAnimationFrame = () => {}; });

@@ -1,0 +1,130 @@
+{
+ "probe": "frame",
+ "when": "2026-12-11T09:50:23.971Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "the low tier",
+   "ok": true,
+   "detail": "low"
+  },
+  {
+   "what": "known answer: ten near cars are drawn (more draw calls than none)",
+   "ok": true,
+   "detail": {
+    "none": 102,
+    "near": 268,
+    "drawn": 10
+   }
+  },
+  {
+   "what": "near: effect kits lent to no more than the low tier's one",
+   "ok": true,
+   "detail": {
+    "drawn": 10,
+    "kitted": 1,
+    "marking": 10,
+    "plain": 2,
+    "slots": 10,
+    "kits": 1
+   }
+  },
+  {
+   "what": "far: drawn plain, no kit and no marks",
+   "ok": true,
+   "detail": {
+    "drawn": 10,
+    "kitted": 0,
+    "marking": 0,
+    "plain": 10,
+    "slots": 10,
+    "kits": 1
+   }
+  },
+  {
+   "what": "far: fewer draw calls than near",
+   "ok": true,
+   "detail": {
+    "near": 268,
+    "far": 154
+   }
+  },
+  {
+   "what": "ten near cars add under 2 ms of the game's own work a frame (median)",
+   "ok": true,
+   "detail": {
+    "jsMsP50": 0,
+    "jsMsP95": 0.1,
+    "drawCalls": 166,
+    "triangles": 60608,
+    "farDrawCalls": 52
+   }
+  },
+  {
+   "what": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "none": {
+  "jsMs": {
+   "p50": 0.1,
+   "p95": 0.3,
+   "mean": 0.105
+  },
+  "drawCalls": 102,
+  "triangles": 292701,
+  "frameMsSoftware": 1.8,
+  "others": {
+   "drawn": 0,
+   "kitted": 0,
+   "marking": 0,
+   "plain": 0,
+   "slots": 0,
+   "kits": 1
+  }
+ },
+ "near": {
+  "jsMs": {
+   "p50": 0.1,
+   "p95": 0.4,
+   "mean": 0.186
+  },
+  "drawCalls": 268,
+  "triangles": 353309,
+  "frameMsSoftware": 8.8,
+  "others": {
+   "drawn": 10,
+   "kitted": 1,
+   "marking": 10,
+   "plain": 2,
+   "slots": 10,
+   "kits": 1
+  }
+ },
+ "far": {
+  "jsMs": {
+   "p50": 0.1,
+   "p95": 0.2,
+   "mean": 0.101
+  },
+  "drawCalls": 154,
+  "triangles": 313625,
+  "frameMsSoftware": 2,
+  "others": {
+   "drawn": 10,
+   "kitted": 0,
+   "marking": 0,
+   "plain": 10,
+   "slots": 10,
+   "kits": 1
+  }
+ },
+ "added": {
+  "jsMsP50": 0,
+  "jsMsP95": 0.1,
+  "drawCalls": 166,
+  "triangles": 60608,
+  "farDrawCalls": 52
+ }
+}

@@ -16,21 +16,32 @@ export function startProxy(listen, target, o) {
   let seed = o.seed || 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const socks = new Set();
+  /* one direction: each chunk held, in order (one queue and one timer, so nothing can overtake); the far side is ended or dropped only once everything before it has been written */
   function pipe(from, to) {
-    let last = 0;
+    const q = [];
+    let last = 0, timer = null, ending = null;
+    function drain() {
+      timer = null;
+      const now = Date.now();
+      while (q.length && q[0].at <= now) { const c = q.shift(); if (!to.destroyed) to.write(c.chunk); }
+      if (q.length) timer = setTimeout(drain, Math.max(1, q[0].at - now));
+      else if (ending) { const f = ending; ending = null; f(); }
+    }
     from.on('data', chunk => {
       const at = Math.max(last, Date.now() + oneWay + rnd() * jit);
-      last = at;
-      setTimeout(() => { if (!to.destroyed) to.write(chunk); }, Math.max(0, at - Date.now()));
+      last = at; q.push({ at, chunk });
+      if (!timer) timer = setTimeout(drain, Math.max(1, q[0].at - Date.now()));
     });
-    from.on('end', () => setTimeout(() => to.end(), Math.max(0, last - Date.now()) + 1));
-    from.on('error', () => to.destroy());
+    const finish = fn => { if (!q.length && !timer) fn(); else ending = fn; };
+    from.on('end', () => finish(() => { if (!to.destroyed) to.end(); }));
+    from.on('close', () => finish(() => { if (!to.destroyed) to.end(); setTimeout(() => to.destroy(), 2000); }));
+    from.on('error', () => { /* close follows */ });
   }
   const server = net.createServer(client => {
     const up = net.connect(target, '127.0.0.1');
     socks.add(client); socks.add(up);
-    client.on('close', () => { socks.delete(client); up.destroy(); });
-    up.on('close', () => { socks.delete(up); client.destroy(); });
+    client.on('close', () => socks.delete(client));
+    up.on('close', () => socks.delete(up));
     pipe(client, up); pipe(up, client);
   });
   return new Promise(resolve => server.listen(listen, '127.0.0.1', () => resolve({

@@ -1,0 +1,193 @@
+{
+ "probe": "drawn",
+ "when": "2026-12-11T09:48:01.045Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "20 ms: measured over 2380 frames",
+   "ok": true,
+   "detail": {
+    "n": 2380,
+    "p50": 0.009,
+    "p95": 0.031,
+    "p99": 0.038,
+    "worst": 0.047,
+    "over1m": 0
+   }
+  },
+  {
+   "what": "20 ms known answer: against another player's path the same frames are far off (median over 1 m)",
+   "ok": true,
+   "detail": {
+    "n": 2380,
+    "p50": 72.204,
+    "p95": 106.143,
+    "p99": 108.32,
+    "worst": 108.479,
+    "over1m": 2380
+   }
+  },
+  {
+   "what": "150 ms: drawn within a metre of the true path (99th percentile)",
+   "ok": true,
+   "detail": {
+    "n": 2376,
+    "p50": 0.009,
+    "p95": 0.029,
+    "p99": 0.039,
+    "worst": 0.049,
+    "over1m": 0
+   }
+  },
+  {
+   "what": "150 ms known answer: against another player's path the same frames are far off (median over 1 m)",
+   "ok": true,
+   "detail": {
+    "n": 2376,
+    "p50": 67.947,
+    "p95": 106.248,
+    "p99": 108.391,
+    "worst": 108.487,
+    "over1m": 2376
+   }
+  },
+  {
+   "what": "300 ms: measured over 2376 frames",
+   "ok": true,
+   "detail": {
+    "n": 2376,
+    "p50": 0.009,
+    "p95": 0.027,
+    "p99": 0.036,
+    "worst": 0.1,
+    "over1m": 0
+   }
+  },
+  {
+   "what": "300 ms known answer: against another player's path the same frames are far off (median over 1 m)",
+   "ok": true,
+   "detail": {
+    "n": 2376,
+    "p50": 79.269,
+    "p95": 105.991,
+    "p99": 108.736,
+    "worst": 108.841,
+    "over1m": 2376
+   }
+  }
+ ],
+ "results": {
+  "20": {
+   "rtt": 20,
+   "frames": 2380,
+   "path": {
+    "n": 2380,
+    "p50": 0.009,
+    "p95": 0.031,
+    "p99": 0.038,
+    "worst": 0.047,
+    "over1m": 0
+   },
+   "lag": {
+    "n": 2380,
+    "p50": 2.986,
+    "p95": 3.483,
+    "p99": 3.593,
+    "worst": 3.721,
+    "over1m": 2380
+   },
+   "wrongCar": {
+    "n": 2380,
+    "p50": 72.204,
+    "p95": 106.143,
+    "p99": 108.32,
+    "worst": 108.479,
+    "over1m": 2380
+   },
+   "extrapolatedShare": 0.013,
+   "interpDelayMs": {
+    "n": 2380,
+    "p50": 118.046,
+    "p95": 124.111,
+    "p99": 126.291,
+    "worst": 127.905,
+    "over1m": 2380
+   }
+  },
+  "150": {
+   "rtt": 150,
+   "frames": 2376,
+   "path": {
+    "n": 2376,
+    "p50": 0.009,
+    "p95": 0.029,
+    "p99": 0.039,
+    "worst": 0.049,
+    "over1m": 0
+   },
+   "lag": {
+    "n": 2376,
+    "p50": 6.238,
+    "p95": 7.492,
+    "p99": 7.818,
+    "worst": 8.016,
+    "over1m": 2376
+   },
+   "wrongCar": {
+    "n": 2376,
+    "p50": 67.947,
+    "p95": 106.248,
+    "p99": 108.391,
+    "worst": 108.487,
+    "over1m": 2376
+   },
+   "extrapolatedShare": 0.005,
+   "interpDelayMs": {
+    "n": 2376,
+    "p50": 142.403,
+    "p95": 150.596,
+    "p99": 151.809,
+    "worst": 153.179,
+    "over1m": 2376
+   }
+  },
+  "300": {
+   "rtt": 300,
+   "frames": 2376,
+   "path": {
+    "n": 2376,
+    "p50": 0.009,
+    "p95": 0.027,
+    "p99": 0.036,
+    "worst": 0.1,
+    "over1m": 0
+   },
+   "lag": {
+    "n": 2376,
+    "p50": 10.067,
+    "p95": 13.711,
+    "p99": 135.56,
+    "worst": 139.328,
+    "over1m": 2376
+   },
+   "wrongCar": {
+    "n": 2376,
+    "p50": 79.269,
+    "p95": 105.991,
+    "p99": 108.736,
+    "worst": 108.841,
+    "over1m": 2376
+   },
+   "extrapolatedShare": 0.002,
+   "interpDelayMs": {
+    "n": 2376,
+    "p50": 173.803,
+    "p95": 187.26,
+    "p99": 189.887,
+    "worst": 191.045,
+    "over1m": 2376
+   }
+  }
+ },
+ "seconds": 30
+}

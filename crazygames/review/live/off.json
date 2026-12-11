@@ -1,0 +1,158 @@
+{
+ "probe": "off",
+ "when": "2026-12-11T09:41:46.820Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "1 rooms shut: solo, nothing of live shown, the guided step there",
+   "ok": true,
+   "detail": {
+    "app": "free",
+    "live": "solo",
+    "count": false,
+    "bar": false,
+    "tags": 0,
+    "calls": 0,
+    "step": "STEP 1 OF 4 · DRIVE THROUGH THE GATE"
+   }
+  },
+  {
+   "what": "1 one health request, no join",
+   "ok": true,
+   "detail": [
+    "/live/health"
+   ]
+  },
+  {
+   "what": "1 no page error",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "2 full: solo, nothing of live shown",
+   "ok": true,
+   "detail": {
+    "app": "free",
+    "live": "solo",
+    "count": false,
+    "bar": false,
+    "tags": 0,
+    "calls": 0,
+    "step": "STEP 1 OF 4 · DRIVE THROUGH THE GATE"
+   }
+  },
+  {
+   "what": "2 full: no page error but the refused join the console reports",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "2 full: not asked again within the next 20 s",
+   "ok": true,
+   "detail": [
+    "/live/health"
+   ]
+  },
+  {
+   "what": "known answer: rooms open, live, \"1 in the park\" shown",
+   "ok": true,
+   "detail": {
+    "app": "free",
+    "live": "live",
+    "count": true,
+    "bar": false,
+    "tags": 0,
+    "calls": 0,
+    "step": "STEP 1 OF 4 · DRIVE THROUGH THE GATE"
+   }
+  },
+  {
+   "what": "known answer: and its label reads 1 in the park",
+   "ok": true
+  },
+  {
+   "what": "3 the static server (health answered shut, no join): solo",
+   "ok": true,
+   "detail": {
+    "app": "free",
+    "live": "solo",
+    "count": false,
+    "bar": false,
+    "tags": 0,
+    "calls": 0,
+    "step": "STEP 1 OF 4 · DRIVE THROUGH THE GATE"
+   }
+  },
+  {
+   "what": "3 no page error",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "3 a server that drops /live/ requests: solo, nothing shown",
+   "ok": true,
+   "detail": {
+    "app": "free",
+    "live": "solo",
+    "count": false,
+    "bar": false,
+    "tags": 0,
+    "calls": 0,
+    "step": "STEP 1 OF 4 · DRIVE THROUGH THE GATE"
+   }
+  },
+  {
+   "what": "3 no page error but the dropped request the console reports",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "4 offline as the park is entered: solo, no request to /live/",
+   "ok": true,
+   "detail": {
+    "s4": {
+     "app": "free",
+     "live": "solo",
+     "count": false,
+     "bar": false,
+     "tags": 0,
+     "calls": 0,
+     "step": "LEARN TO DRIFT IN 4 QUICK STEPS"
+    },
+    "reqs": []
+   }
+  },
+  {
+   "what": "5 live=off: live not even made, no request",
+   "ok": true,
+   "detail": {
+    "s5": {
+     "app": "free",
+     "live": "disabled",
+     "count": false,
+     "bar": false,
+     "tags": 0,
+     "calls": 0,
+     "step": "LEARN TO DRIFT IN 4 QUICK STEPS"
+    },
+    "rr": []
+   }
+  },
+  {
+   "what": "5 no ?live=: live not even made, no request",
+   "ok": true,
+   "detail": {
+    "s5": {
+     "app": "free",
+     "live": "disabled",
+     "count": false,
+     "bar": false,
+     "tags": 0,
+     "calls": 0,
+     "step": "LEARN TO DRIFT IN 4 QUICK STEPS"
+    },
+    "rr": []
+   }
+  }
+ ]
+}
