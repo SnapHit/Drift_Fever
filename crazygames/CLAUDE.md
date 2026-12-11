@@ -2794,3 +2794,15 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   readout's every state (four steps, the purpose, a level won) inside
   the screen and its box (known answer: the build before, 44fe85a,
   fails 412x915's purpose, as he saw it). `RESET.GEN` '2026-12-12a'.
+- 12 December 2026, 05:40 Sydney, after the author's test with two
+  tabs on his phone ("the emoji and horn buttons don't work"): **HORN
+  and the reactions take a thumb.** The slider and pedals' layer
+  (`#pads`, the whole screen, so a thumb can slide onto a pedal) lay
+  over the live bar and took every tap; the bar now stands above it
+  (`#livebar` z-index 3), taking touches only on its buttons, so the
+  pedals and slider keep theirs. `game/test/live/buttons.js`: real
+  touches at 412x915 and 915x412 with a player in the room, 18 checks
+  (known answer: 51b2591 fails all 12 of the buttons' checks).
+  `live/colours.js` now expects the seat actually let go (two joining at
+  once may take 2 and 3 either way round). `live/together.js` 34,
+  `live/colours.js` 12. `RESET.GEN` '2026-12-12b'.

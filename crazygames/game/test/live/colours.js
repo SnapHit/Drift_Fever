@@ -74,13 +74,14 @@ try {
   C.check('3 and the first draws the second in the second\'s own colour', bSeen && bSeen.drawn === b.me, { bSeen, bMe: hex(b.me) });
 
   console.log('\n4  a seat let go');
+  const freed = bots[0].live.id;   /* whichever seat she had: two joining at once may take 2 and 3 either way round */
   bots[0].kill();
   await frames(A, 1500);
   add(bot(dev.origin, { name: 'Late 3', page: A.page, look: [4, 3, 2, 1, 0], offset: { fwd: 20, side: -5 } }));
   await frames(A, 3000);
   a = await read(A.page);
   const late = a.cars.find(c => c.name === 'Late 3');
-  C.check('4 the next to join takes the seat let go (2) and its colour', late && late.id === 2 && late.drawn === liveColour(2), late);
+  C.check('4 the next to join takes the seat let go and its colour', late && late.id === freed && late.drawn === liveColour(freed), { freed, late });
   const colours = [a.me, ...a.cars.map(c => c.drawn)];
   C.check('4 still no two cars share a colour', new Set(colours).size === colours.length, colours.map(hex));
 } finally {

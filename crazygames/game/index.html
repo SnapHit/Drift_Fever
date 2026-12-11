@@ -832,6 +832,7 @@
   @keyframes lbub { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
   #livebar { position: absolute; right: max(20px, env(safe-area-inset-right)); bottom: calc(max(14px, env(safe-area-inset-bottom)) + min(36vw, 160px, 38vh) + 12px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + min(36vw, 160px, 38dvh) + 12px); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
   #livebar[hidden] { display: none; }
+  #livebar { z-index: 3; pointer-events: none; } #livebar > button, #livebar #lpick button { pointer-events: auto; }   /* above the slider and pedals' layer (#pads, the whole screen, so a thumb can slide onto a pedal), which took every tap on HORN and the reactions (12 December 2026; game/test/live/buttons.js) */
   #livebar > button { width: 64px; height: 44px; border-radius: 22px; border: 2px solid rgba(255,211,77,0.7); background: rgba(10,14,30,0.55); color: #ffd34d; font: 900 13px/1 system-ui, sans-serif; letter-spacing: 0.06em; padding: 0; position: relative; touch-action: none; }
   #livebar > #lreact { font-size: 24px; }
   #livebar > #lreact.on { background: rgba(255,211,77,0.3); }
