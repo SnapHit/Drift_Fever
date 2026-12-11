@@ -1,0 +1,329 @@
+{
+ "probe": "room",
+ "when": "2026-12-11T09:19:47.135Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "A health says shut",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "open": false
+   }
+  },
+  {
+   "what": "A join refused 503",
+   "ok": true,
+   "detail": 503
+  },
+  {
+   "what": "A no socket opens",
+   "ok": true,
+   "detail": {
+    "code": 0,
+    "reason": "refused",
+    "at": 1796980774720
+   }
+  },
+  {
+   "what": "A another /live/ path is 404",
+   "ok": true,
+   "detail": 404
+  },
+  {
+   "what": "B health says open",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "open": true
+   }
+  },
+  {
+   "what": "B first in: hi with id 1, nobody else, room 0",
+   "ok": true,
+   "detail": {
+    "t": "hi",
+    "id": 1,
+    "name": "Kira",
+    "look": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "code": "BTGH",
+    "max": 11,
+    "players": []
+   }
+  },
+  {
+   "what": "B second in: hi lists the first, with look",
+   "ok": true,
+   "detail": {
+    "t": "hi",
+    "id": 2,
+    "name": "Juss",
+    "look": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "code": "BTGH",
+    "max": 11,
+    "players": [
+     {
+      "id": 1,
+      "name": "Kira",
+      "look": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "what": "B the first hears the join",
+   "ok": true,
+   "detail": {
+    "t": "join",
+    "id": 2,
+    "name": "Juss",
+    "look": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "what": "B a pose reaches the other: 18 bytes with the sender id",
+   "ok": true,
+   "detail": [
+    1,
+    1,
+    210,
+    4
+   ]
+  },
+  {
+   "what": "B never back to the sender",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "what": "B ping answered pong",
+   "ok": true
+  },
+  {
+   "what": "C three horns 0.1 s apart: one relayed",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "what": "C a horn after the gap: relayed, with the id",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "what": "C four reactions 0.2 s apart: one relayed, the fourth reaction",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "what": "C a reaction byte past the six: dropped",
+   "ok": true
+  },
+  {
+   "what": "D 65 bytes: closed 4009",
+   "ok": true,
+   "detail": {
+    "code": 4009,
+    "reason": "too big",
+    "at": 1796980781253
+   }
+  },
+  {
+   "what": "D 31 messages in a second: closed 4008",
+   "ok": true,
+   "detail": {
+    "code": 4008,
+    "reason": "too fast",
+    "at": 1796980781317
+   }
+  },
+  {
+   "what": "D 30 in a second: still open",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "what": "D malformed (unknown type, short pose, text, look out of range): nothing relayed, socket open",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "D the others heard both closed sockets leave (ids are reused once free)",
+   "ok": true,
+   "detail": [
+    {
+     "t": "left",
+     "id": 3
+    },
+    {
+     "t": "left",
+     "id": 3
+    }
+   ]
+  },
+  {
+   "what": "E a blocked name in the address: generated in the room",
+   "ok": true,
+   "detail": "Neon Lizard 15"
+  },
+  {
+   "what": "E a name with other characters: generated",
+   "ok": true,
+   "detail": "Jolly Hare 93"
+  },
+  {
+   "what": "E a blocked name in a look: generated, sent to all",
+   "ok": true,
+   "detail": {
+    "t": "look",
+    "id": 3,
+    "name": "Amber Wolf 83",
+    "look": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "what": "E a good name in a look: kept",
+   "ok": true,
+   "detail": {
+    "t": "look",
+    "id": 3,
+    "name": "Nice Guy",
+    "look": [
+     2,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "what": "F eleven share room 0",
+   "ok": true,
+   "detail": [
+    "BTGH",
+    "BTGH",
+    "BTGH",
+    "BTGH",
+    "BTGH",
+    "BTGH",
+    "BTGH",
+    "BTGH",
+    "BTGH",
+    "BTGH",
+    "BTGH",
+    "SQCJ"
+   ]
+  },
+  {
+   "what": "F the 12th lands in another room (room 1)",
+   "ok": true,
+   "detail": "SQCJ"
+  },
+  {
+   "what": "F a friend with room 1 code lands in room 1, with the 12th",
+   "ok": true,
+   "detail": {
+    "t": "hi",
+    "id": 2,
+    "name": "Friend",
+    "look": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "code": "SQCJ",
+    "max": 11,
+    "players": [
+     {
+      "id": 1,
+      "name": "Car 11",
+      "look": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "what": "F an invented code starts nothing: room 0 with space",
+   "ok": true,
+   "detail": "BTGH"
+  },
+  {
+   "what": "F a friend code for a full room: another room with space",
+   "ok": true,
+   "detail": "SQCJ"
+  },
+  {
+   "what": "F one room allowed: eleven in",
+   "ok": true,
+   "detail": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "what": "F one room allowed: the 12th refused",
+   "ok": true,
+   "detail": {
+    "code": 0,
+    "reason": "refused",
+    "at": 1796980786977
+   }
+  },
+  {
+   "what": "F refused as full, 503",
+   "ok": true,
+   "detail": {
+    "status": 503,
+    "body": "{\"ok\":false,\"full\":true}"
+   }
+  }
+ ]
+}

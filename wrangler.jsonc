@@ -19,6 +19,11 @@
   "build": { "command": "node build-site.js" },
   "assets": { "directory": "./site", "run_worker_first": ["/live/*"] },
   "keep_vars": true,
+  // The room: ONE Durable Object class, SQLite backed. A deployed class
+  // cannot be removed by a revert, so migration tags are only ever
+  // appended, never edited or removed.
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "LiveRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveRoom"] }],
   "workers_dev": false,
   "preview_urls": false
 }
