@@ -60,7 +60,9 @@ export async function openPage(env, viewport, query, opts) {
     /* the keyboard as the pedals (src/newplay.js KEYS_PEDALS, the default since 6 December 2026, evening): asked off unless a probe names it, as the probes' keys were scripted for a car that drives itself */
     + (/(^|&)keys=/.test(query || '') ? '' : '&keys=1')
     /* the turn (src/turn.js, the default since 7 December 2026): asked off unless a probe names it, as the probes' bars and tapes were made on the car's full throttle and the tyres' own grip */
-    + (/(^|&)turn=/.test(query || '') ? '' : '&turn=1');
+    + (/(^|&)turn=/.test(query || '') ? '' : '&turn=1')
+    /* the live park (briefs/PARK-LIVE.md): off here unless a probe names it; LIVE_QUERY=live=on runs any probe with live on, meeting the rooms shut (serve.js answers /live/health as the Worker does then) */
+    + (process.env.LIVE_QUERY && !/(^|&)live=/.test(query || '') ? '&' + process.env.LIVE_QUERY : '');
   await page.goto(env.url + '?' + q, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.__ready === true || (document.getElementById('fail') && !document.getElementById('fail').hidden), null, { timeout: 120000 });
   const failed = await page.evaluate(() => { const f = document.getElementById('fail'); return f && !f.hidden ? f.textContent : null; });

@@ -26,6 +26,8 @@ export function resolveGame(url) {
 
 export function handler() {
   return (req, res) => {
+    /* the live park's health, answered as the Worker answers it with rooms shut (worker/index.js at the repository root), so a probe that turns live on (?live=on, LIVE_QUERY in lib.js) meets the off switch here; nothing else of /live/ exists here */
+    if (req.url.split('?')[0] === '/live/health') { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end('{"ok":true,"open":false}'); return; }
     const p = resolveGame(req.url);
     if (!p || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end('not found'); return; }
     res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' });

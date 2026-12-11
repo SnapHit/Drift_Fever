@@ -75,6 +75,7 @@ import { createParkJudge, restandCones, challengeById, parkTally, sayValue, LEVE
 import { PARK_TWO } from './park/layout.js';
 import { loanTune } from './park/loan.js';
 import { nudgeTick, nudgeTaken } from './ui/nudge.js';
+import { createLiveUi, liveConfig, lookIndexes } from './live/ui.js';
 
 const query = new URLSearchParams(location.search);
 const MAX_STEPS = 8;              // steps per frame before time is dropped
@@ -111,6 +112,11 @@ const director = FX_ON ? createDirector(THREE) : null;   // the spectacle round'
 const titleCam = FIRST_ON ? createTitleCamera() : null;   // the live title's camera (briefs/FIRST-MINUTE.md, ?first=2)
 const titleGuard = FIRST_ON ? createTitleGuard() : null;   // and whether the device can afford its car
 const autoDrive = query.get('auto') === '1';
+/* THE STUNT PARK, LIVE (briefs/PARK-LIVE.md, live/ui.js): only on the web build, at driftfever.com or where ?live= asks; else nothing of it runs */
+const liveCfg = liveConfig(query, location);
+const livePark = createLiveUi({ hud, sound, cfg: liveCfg, others: () => scene.others(), onRoster: () => { if (app.state === 'park' && document.activeElement && document.activeElement.id !== 'liveNameIn') showMenu('park'); } });
+/* the tandem's other car in the park: the nearest other that is sliding, as scoring/tandem.js reads a rival */
+const mate = { solid: () => true, world: { car: { x: 0, y: 0, z: 0, yaw: 0, wvx: 0, wvz: 0 } }, runDistance: () => 0, state: { sliding: true }, box: { halfWidth: 0.95 } };
 const devGround = query.get('ground');
 
 /* ---- the run: what the loop is doing now ---- */
@@ -237,6 +243,12 @@ function stepOnce(rec) {
     const S = TUNE.SCORING, c = world.car, ang = Math.abs(c.slip) * 180 / Math.PI;
     app.tandem.step(world, app.rival, app.dist, ang >= S.MIN_ANGLE && c.speed >= S.MIN_SPEED && c.vx > 0);
     scoring.step(world, STEP, app.tandem.state);
+  } else if (app.liveMate && app.park) {
+    /* the live park's tandem (briefs/PARK-LIVE.md 5): the race's close drift, read from the other car's drawn pose; nothing is checked across phones */
+    const m = app.liveMate, mc = mate.world.car, S = TUNE.SCORING, c = world.car, ang = Math.abs(c.slip) * 180 / Math.PI;
+    mc.x = m.x; mc.z = m.z; mc.yaw = m.yaw; mc.wvx = m.vx || 0; mc.wvz = m.vz || 0;
+    app.tandem.step(world, mate, 0, ang >= S.MIN_ANGLE && c.speed >= S.MIN_SPEED && c.vx > 0);
+    scoring.step(world, STEP, app.tandem.state);
   } else scoring.step(world, STEP);
   if (app.park) app.park.step(world, scoring.state);   // the park's challenges read the world and the score, and change neither
   if (app.progress) app.progress.step(world);
@@ -289,6 +301,7 @@ function frame(t) {
     if (app.countdown <= 0) { app.state = 'drive'; input.setStarted(true); app.goShown = LOOP.GO_SHOWN; hud.setCount('GO', true); acc = 0; sound.ui('go'); sound.launch(); }
   }
   const stepping = S === 'drive' || S === 'results' || S === 'free' || S === 'dev';
+  app.liveMate = livePark.enabled && livePark.U.active && S === 'free' && app.park ? livePark.tandem(world.car) : null;
   /* after the line, time slows (the director's beat): the same physics steps, drawn over more frames */
   const finishing = !!director && ((S === 'drive' && app.settle > 0) || (S === 'results' && app.results && app.results.finished));
   if (finishing && director.state.finishT < 0) director.finish(world.lateral > 0 ? -1 : 1);
@@ -352,6 +365,19 @@ function frame(t) {
     rv = { pose: app.rival.pose(alpha, rivalPose), world: app.rival.world, mult: rs.chain > 0 ? rs.mult : 1, fade: S === 'results' && app.rivalRanOn ? 1 : app.rival.state.fade };
   }
   if (S !== 'garage') scene.update(pose, world, dt * ts, g, { mult: scoring.state.chain > 0 ? scoring.state.mult : 1, rival: rv });   // the garage draws its showroom, not the world: nothing to move there
+  /* THE PARK, LIVE: joined while in the park (driving it or its list), left anywhere else; the other cars drawn, tagged and on the map */
+  let lv = null;
+  if (livePark.enabled) {
+    const parkNow = (S === 'free' && !!app.park) || (S === 'park' && app.inPark);
+    if (parkNow && !livePark.U.active) livePark.start(lookIndexes(app.carShown.id, app.carShown.paint, app.carShown.look));
+    else if (!parkNow && livePark.U.active) livePark.stop();
+    if (livePark.U.active) {
+      lv = livePark.frame({ dt, pose, car: world.car, camera: scene.camera, THREE, view, inPark: S === 'free' });
+      const cp = scene.camera.position;
+      scene.others().update(lv || [], dt * ts, { x: cp.x, z: cp.z });
+      if (S === 'free') livePark.tandemFrame(app.tandem.state.mult, dt);
+    }
+  }
   sound.update(world.car, S === 'drive' || S === 'countdown' || S === 'free' || S === 'dev', world.touching);
   if (app.frameHit) { sound.hit(app.frameHit.speed, app.frameHit.hard); if (director && app.frameHit.hard) director.hardHit(); app.frameHit = null; }
   /* the score's sounds, from the callouts it queued this frame */
@@ -381,7 +407,7 @@ function frame(t) {
     app.starsHeard = got;
   }
   hud.update(scoring, pose, scene.camera, THREE, view, dt, app.lead ? app.lead.state.player.total : 0);
-  if (map && (S === 'drive' || S === 'countdown' || S === 'free')) map.update(pose, app.progress ? app.progress.state : null, g, rv ? rv.pose : null);
+  if (map && (S === 'drive' || S === 'countdown' || S === 'free')) map.update(pose, app.progress ? app.progress.state : null, g, rv ? rv.pose : null, lv);
   if (app.rival && (S === 'drive' || S === 'countdown')) {
     hud.battle(app.tandem.state, app.rival, scoring.state, rv, scene.camera, THREE, view, dt, S === 'countdown', app.lead.state, app.lead.margin);
     /* the first battle ever: one prompt, as he starts his first slide */
@@ -429,7 +455,7 @@ function showMenu(name) {
   if (name === 'title') { screens.title(save.state, titleInfo()); if (titleCam) { app.titleLand = titleLand(); app.titleLook = 0; } }
   else if (name === 'career') screens.career(save.state, app.careerTab);
   else if (name === 'rivals') showRivals();
-  else if (name === 'park') screens.park(save.state, { inPark: app.inPark });
+  else if (name === 'park') screens.park(save.state, { inPark: app.inPark, live: livePark.enabled ? { name: livePark.name, live: livePark.state === 'live' && app.inPark, code: livePark.code, count: livePark.count, roster: livePark.roster(), msg: app.liveMsg || '', msgBad: !!app.liveMsgBad } : null });
   else if (name === 'garage') showGarage();
   else if (name === 'lab') showLab();
 }
@@ -1035,6 +1061,21 @@ function onAction(action, arg) {
     case 'park-back': closeParkList(); break;
     case 'park-exit': { if (guideActive()) save.setGuide(LOOP.PARK.GUIDE.STEPS.length); const n = careerNext(); if (n) startRun(careerSpec(n.index)); else { menuGround(); showMenu('career'); } break; }   // the park's way out: the career's next track, or the career's list once every track is done
     case 'park-info': break;   // a card: nothing to do, it is a button so a gamepad can walk the list
+    /* THE PARK, LIVE: the name typed in the list, the invite link copied, a player muted for the visit */
+    case 'live-name': {
+      const field = document.getElementById('liveNameIn');
+      const r = livePark.setName(arg !== undefined && arg !== null ? arg : field ? field.value : '');
+      app.liveMsg = !r.ok ? r.error : r.blocked ? 'That name is not allowed here. You are ' + r.name + '.' : 'You are ' + r.name + '.'; app.liveMsgBad = !r.ok || !!r.blocked;
+      if (field) field.blur();
+      showMenu('park'); break;
+    }
+    case 'live-invite': {
+      const link = livePark.invite();
+      if (!link) break;
+      copyText(link, 'Link').then(msg => { app.liveMsg = msg.replace(/^https?:\/\//, ''); app.liveMsgBad = false; if (app.state === 'park') showMenu('park'); });
+      break;
+    }
+    case 'live-mute': livePark.mute(arg); showMenu('park'); break;
     case 'daily': startRun(dailySpec()); break;
     case 'onboard': startRun(careerSpec(0), { onboard: true }); break;
     case 'first': startRun(careerSpec(0)); break;   // a new player's main button: career track 1 in one click
@@ -1098,6 +1139,7 @@ hud.exit.addEventListener('click', () => { if (app.state !== 'dev') { menuGround
 hud.plist.addEventListener('click', e => { e.stopPropagation(); sound.ui('tap'); openParkList(); });
 window.addEventListener('keydown', e => {
   if (e.code !== 'KeyL' && e.code !== 'Tab') return;
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;   // typing a name in the park's list (live/ui.js)
   if (app.state === 'free' && app.park) { e.preventDefault(); openParkList(); }
   else if (app.state === 'park' && app.inPark) { e.preventDefault(); closeParkList(); }
 });
@@ -1134,7 +1176,7 @@ let running = false;
 let pendingAction = null;
 if (CLEAN) document.body.classList.add('clean');   // the clean first minute's placements (index.html body.clean)
 /* PLAY FIRST (briefs/NEW-PLAYER.md, ?start=park): a visitor with nothing in the save lands driving in the stunt park, no click, in the car lent for it; anyone else opens on the title */
-const playFirst = START_PARK && !devGround && query.get('bench') !== '1' && !query.has('track') && (untouched(save.state) || (CLEAN && parkOnly(save.state)));
+const playFirst = !devGround && query.get('bench') !== '1' && !query.has('track') && ((START_PARK && (untouched(save.state) || (CLEAN && parkOnly(save.state)))) || !!(liveCfg.on && liveCfg.code));   // an invite (?live=CODE, live/ui.js) lands in the park too
 if (!devGround && query.get('bench') !== '1' && !query.has('track') && !playFirst) {
   try { screens.title(save.state, titleInfo()); } catch (e) { screens.hide(); }   // the title comes with the game if it cannot come sooner
 }
@@ -1240,6 +1282,7 @@ window.__loop = {
   portraits,
   carShown: () => app.carShown, loan: () => app.loan, map, startFree: o => startFree(o),   // briefs/NEW-PLAYER.md: the car on the ground, and the park's loan while it lasts
   park: () => app.park, parkList: { open: openParkList, close: closeParkList },
+  live: livePark,   // the park, live (live/ui.js): its client, its state and its events, for the probes
   rival: () => app.rival, tandem: () => app.tandem.state, lead: () => app.lead && app.lead.state,
   /* the probes: the next battle's rival with a start offset, a grip share or a driving number changed (rivals/rival.js opts); null for none */
   setRivalProbe(o) { app.rivalProbe = o || null; },

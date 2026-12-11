@@ -62,6 +62,7 @@ export const SOUND = {
   HIT_GAP:       0.18,     // s at least between two hit sounds
   SCRAPE:        0.16,     // the grind while the car slides along a barrier
   UI:            0.35,     // score and menu sounds
+  LIVE:          { HORN: 0.9, WHOOSH: 0.8 },   // the live park's horn (at its nearest) and pass through whoosh, as shares of UI (briefs/PARK-LIVE.md)
   MUSIC:         0.384,    // the music's level (20 per cent louder by the author's word on 8 December 2026; was 0.32)
   MUSIC_FILES:   ['music/track-2.m4a', 'music/track-4.m4a', 'music/track-3.m4a', 'music/track-1.m4a', 'music/track-5.m4a'],   // the game's own tracks, beside the page, played in this order from the first and round again, by the author's word (6 December 2026): gospel, the main theme (track-2), east coast rap (track-4), west coast rap (track-3), disco (track-1), then R&B and soul, the theme's early concept, "London 1" (track-5, added the same day, last before the loop). Name them by style, not number
   MUSIC_KEY:     'driftfever.cg.music.v1',
@@ -200,6 +201,24 @@ export function buildVoices(ctx, out, buffers) {
     else if (kind === 'star') { const base = [784, 988, 1175][Math.max(0, Math.min(2, (n || 1) - 1))]; tone(t, base, 0.3, 'triangle', U); tone(t + 0.06, base * 1.5, 0.35, 'sine', U * 0.5); }
     else if (kind === 'coin') { tone(t, 1976, 0.08, 'square', U * 0.25); tone(t + 0.07, 2637, 0.2, 'square', U * 0.25); }
     else if (kind === 'tap') tone(t, 1200, 0.045, 'sine', U * 0.5);
+    else if (kind === 'horn') horn(t, U * SOUND.LIVE.HORN * (n === undefined ? 1 : n));
+    else if (kind === 'whoosh') whoosh(t, U * SOUND.LIVE.WHOOSH * (n === undefined ? 1 : n));
+  }
+  /* THE LIVE PARK (briefs/PARK-LIVE.md): another car's horn, at a level by how near it is (live/ui.js), and the whoosh of two cars passing through each other. Synthesised: a two note horn through a soft filter, and a sweep of filtered noise */
+  function horn(t, level) {
+    if (!(level > 0.002)) return;
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1700; f.connect(master);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level, t + 0.02); g.gain.setValueAtTime(level, t + 0.26); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.36); g.connect(f);
+    for (const hz of [392, 494]) { const o = ctx.createOscillator(); o.type = 'square'; o.frequency.setValueAtTime(hz, t); o.connect(g); o.start(t); o.stop(t + 0.4); }
+  }
+  let whooshBuf = null;
+  function whoosh(t, level) {
+    if (!(level > 0.002)) return;
+    if (!whooshBuf) { whooshBuf = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.6), ctx.sampleRate); const d = whooshBuf.getChannelData(0); let r = 12345; for (let i = 0; i < d.length; i++) { r = (r * 16807) % 2147483647; d[i] = r / 1073741823.5 - 1; } }
+    const src = ctx.createBufferSource(); src.buffer = whooshBuf;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(280, t + 0.5);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level, t + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+    src.connect(f); f.connect(g); g.connect(master); src.start(t); src.stop(t + 0.6);
   }
   return { update, start, hit, launch, ui, master, rpm: () => rpm };
 }

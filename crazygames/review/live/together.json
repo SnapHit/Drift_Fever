@@ -1,0 +1,259 @@
+{
+ "probe": "together",
+ "when": "2026-12-11T09:38:32.512Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "setup: the shipped game lands in the park, live, alone",
+   "ok": true,
+   "detail": {
+    "state": "live",
+    "count": 1,
+    "name": "Golden Numbat 43",
+    "stored": "Golden Numbat 43",
+    "label": "1 in the park",
+    "app": "free"
+   }
+  },
+  {
+   "what": "A \"Kira 1 joined\" said through the callouts",
+   "ok": true,
+   "detail": [
+    "Kira 1 joined"
+   ]
+  },
+  {
+   "what": "A the count follows: 2 in the park",
+   "ok": true
+  },
+  {
+   "what": "A known answer: a player in another room is never announced",
+   "ok": true,
+   "detail": [
+    "Kira 1 joined"
+   ]
+  },
+  {
+   "what": "A her car carries her name tag",
+   "ok": true,
+   "detail": {
+    "hidden": false,
+    "op": 1
+   }
+  },
+  {
+   "what": "A her car is on the map, in her paint",
+   "ok": true
+  },
+  {
+   "what": "A \"Juss 2 left\" said when he leaves",
+   "ok": true,
+   "detail": [
+    "Kira 1 joined",
+    "Juss 2 joined",
+    "Juss 2 left"
+   ]
+  },
+  {
+   "what": "B a generated default on an empty device, kept on the device, as the room has it",
+   "ok": true,
+   "detail": {
+    "st0": {
+     "state": "live",
+     "count": 1,
+     "name": "Golden Numbat 43",
+     "stored": "Golden Numbat 43",
+     "label": "1 in the park",
+     "app": "free"
+    },
+    "hiNames": [
+     "Golden Numbat 43"
+    ]
+   }
+  },
+  {
+   "what": "B a typed name reaches the others (known answer for the blocked one)",
+   "ok": true,
+   "detail": [
+    "Road Runner"
+   ]
+  },
+  {
+   "what": "B and is kept on the device",
+   "ok": true
+  },
+  {
+   "what": "B a blocked name becomes a generated one on the phone, and says so",
+   "ok": true,
+   "detail": {
+    "name": "Misty Koala 23",
+    "msg": "That name is not allowed here. You are Misty Koala 23."
+   }
+  },
+  {
+   "what": "B the others never see the blocked name",
+   "ok": true,
+   "detail": [
+    "Misty Koala 23"
+   ]
+  },
+  {
+   "what": "B a one letter name is refused with a reason, the name kept",
+   "ok": true,
+   "detail": {
+    "name": "Misty Koala 23",
+    "msg": "Use 2 to 16 letters, numbers and spaces"
+   }
+  },
+  {
+   "what": "B the list shows who is in the park",
+   "ok": true,
+   "detail": [
+    "Kira 1"
+   ]
+  },
+  {
+   "what": "C known answer: before the mute her reaction shows on her tag",
+   "ok": true,
+   "detail": [
+    null,
+    "Follow me!"
+   ]
+  },
+  {
+   "what": "C known answer: before the mute her horn reaches the page",
+   "ok": true,
+   "detail": {
+    "h0": 0,
+    "h1": 1
+   }
+  },
+  {
+   "what": "C muted: her reaction hidden",
+   "ok": true,
+   "detail": [
+    null
+   ]
+  },
+  {
+   "what": "C muted: her horn hidden",
+   "ok": true,
+   "detail": {
+    "h1": 1,
+    "h2": 1
+   }
+  },
+  {
+   "what": "C muted: her tag dimmed",
+   "ok": true,
+   "detail": {
+    "b": null,
+    "muted": true,
+    "op": 0.45
+   }
+  },
+  {
+   "what": "C the list row shows her muted, and a press there brings her back",
+   "ok": true,
+   "detail": {
+    "rowMuted": "mi lperson muted",
+    "back": [
+     null,
+     "GG"
+    ]
+   }
+  },
+  {
+   "what": "D three HORN presses in 0.3 s: one horn reaches her",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "what": "D H a second later: another",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "what": "D keys 3 then 4 at once: one reaction, the third (\"Race you!\")",
+   "ok": true,
+   "detail": [
+    2
+   ]
+  },
+  {
+   "what": "D the page shows its own bubble over its car",
+   "ok": true,
+   "detail": "Race you!"
+  },
+  {
+   "what": "D the picker opens and sends the sixth (fire)",
+   "ok": true,
+   "detail": [
+    2,
+    5
+   ]
+  },
+  {
+   "what": "D a horn from her throws a ring in the page",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "what": "E known answer: beside a car that is not sliding, the bonus stays at one",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "what": "E sliding beside her sliding: the drift counts more",
+   "ok": true,
+   "detail": {
+    "max": 1.6,
+    "share": 0.98
+   }
+  },
+  {
+   "what": "E and TANDEM! is said",
+   "ok": true,
+   "detail": [
+    "TANDEM!"
+   ]
+  },
+  {
+   "what": "E known answer: ten metres off, no pass",
+   "ok": true,
+   "detail": {
+    "p0": 0,
+    "p1": 0
+   }
+  },
+  {
+   "what": "E through her: a pass, with a puff",
+   "ok": true,
+   "detail": {
+    "passes": 1,
+    "puffs": 1
+   }
+  },
+  {
+   "what": "F the page is live again by itself",
+   "ok": true,
+   "detail": {
+    "down": "retry",
+    "end": "live"
+   }
+  },
+  {
+   "what": "F nothing said about it (the bots that went with the room are said to have left only after the quiet time)",
+   "ok": true,
+   "detail": [
+    "BIG ANGLE",
+    "Kira 1 left"
+   ]
+  },
+  {
+   "what": "F no page errors (the outage's own refused requests aside: 1)",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}

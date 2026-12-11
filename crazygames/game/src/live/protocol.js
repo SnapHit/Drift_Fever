@@ -49,7 +49,8 @@ export const LIVE = {
   EXTRAP_MS:       300,      // past the newest pose, a car carries on along its speed and heading this long, then stands
   DROP_MS:         15000,    // a car with no pose for this long is not drawn until it sends again
   RETRY_MS:        [1000, 2000, 4000, 8000, 15000, 30000],   // waits before each reconnect after a connection that had been open
-  RETRY_SHUT_MS:   60000,    // and before asking again when the rooms were shut, full or unreachable
+  RETRY_SHUT_MS:   60000,
+  QUIET_MS:        12000,    // after a drop, how long someone who was here may take to come back without being said to have left (or to have joined on return)    // and before asking again when the rooms were shut, full or unreachable
 };
 
 export const MSG = { POSE: 1, HORN: 2, LOOK: 4, REACT: 0x10 };

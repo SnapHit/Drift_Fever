@@ -1,0 +1,84 @@
+{
+ "probe": "session-reconnect",
+ "when": "2026-12-11T09:24:08.961Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "reconnect: four live in one room",
+   "ok": true,
+   "detail": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "what": "reconnect: the three live again by themselves",
+   "ok": true,
+   "detail": {
+    "seconds": 3.4,
+    "states": [
+     "live",
+     "live",
+     "live"
+    ]
+   }
+  },
+  {
+   "what": "reconnect: in the same room",
+   "ok": true,
+   "detail": [
+    "BTGH",
+    "BTGH",
+    "BTGH"
+   ]
+  },
+  {
+   "what": "reconnect: the others stay drawn while the room is down",
+   "ok": true,
+   "detail": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "what": "reconnect: nobody who came back said to have left or joined",
+   "ok": true,
+   "detail": [
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "what": "reconnect: poses flow again (two fresh cars each)",
+   "ok": true,
+   "detail": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "what": "reconnect: the one who did not come back is said to have left, once, after the quiet time",
+   "ok": true,
+   "detail": [
+    [
+     "left Car 23"
+    ],
+    [
+     "left Car 23"
+    ],
+    [
+     "left Car 23"
+    ]
+   ]
+  }
+ ],
+ "reconnect": {
+  "secondsBackFromStop": 3.4
+ }
+}

@@ -814,6 +814,42 @@
   @media (orientation: landscape) and (max-height: 500px) { .title .side > .list.menu { gap: 6px; } }
   @media (orientation: portrait) { .title .side > .list.menu { grid-auto-rows: minmax(58px, 1fr); } }
   @media (orientation: landscape) and (max-height: 374px) { .title .side > .list.menu { gap: 4px; } }   /* an iPhone SE on its side in Safari: three 44 px tiles and their gaps in 146 px */
+
+  /* THE STUNT PARK, LIVE (briefs/PARK-LIVE.md, src/live/ui.js): the count under the park's list button, the name tags and reaction bubbles over the cars, the horn and the reactions above the pedals (on a desktop at the bottom right, with their keys), and the live rows in the park's list */
+  #plistL { position: absolute; right: 0; top: calc(100% + 4px); font: 800 12px/1 system-ui, sans-serif; font-style: normal; letter-spacing: 0.04em; white-space: nowrap; color: #ffd34d; background: rgba(10,14,30,0.6); padding: 4px 8px; border-radius: 10px; pointer-events: none; }
+  #plistL[hidden] { display: none; }
+  #livetags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .ltag { position: absolute; left: 0; top: 0; pointer-events: auto; border: 0; padding: 3px 8px; border-radius: 9px; background: rgba(10,14,30,0.55); color: #fff; font: 800 12px/1.2 system-ui, sans-serif; letter-spacing: 0.03em; white-space: nowrap; cursor: pointer; will-change: transform; }
+  .ltag[hidden] { display: none; }
+  .ltag.muted b { text-decoration: line-through; color: rgba(255,255,255,0.6); }
+  .lbubble { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 5px 10px; border-radius: 12px; background: #fff; color: #10131f; font: 900 14px/1.1 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.4); animation: lbub 0.25s ease-out; }
+  .lbubble::after { content: ''; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; }
+  .lbubble[hidden] { display: none; }
+  .lbubble.own { left: 0; top: 0; bottom: auto; transform: none; will-change: transform; }
+  @keyframes lbub { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+  #livebar { position: absolute; right: max(20px, env(safe-area-inset-right)); bottom: calc(max(14px, env(safe-area-inset-bottom)) + min(36vw, 160px, 38vh) + 12px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + min(36vw, 160px, 38dvh) + 12px); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  #livebar[hidden] { display: none; }
+  #livebar > button { width: 64px; height: 44px; border-radius: 22px; border: 2px solid rgba(255,211,77,0.7); background: rgba(10,14,30,0.55); color: #ffd34d; font: 900 13px/1 system-ui, sans-serif; letter-spacing: 0.06em; padding: 0; position: relative; touch-action: none; }
+  #livebar > #lreact { font-size: 24px; }
+  #livebar > #lreact.on { background: rgba(255,211,77,0.3); }
+  #livebar > #lhorn.pulse { animation: lhorn 0.4s ease-out; }
+  @keyframes lhorn { 0% { box-shadow: 0 0 0 0 rgba(255,211,77,0.8); } 100% { box-shadow: 0 0 0 16px rgba(255,211,77,0); } }
+  #lpick { position: absolute; right: calc(100% + 8px); bottom: 0; display: grid; grid-template-columns: repeat(3, auto); gap: 6px; }
+  #lpick[hidden] { display: none; }
+  #lpick button { min-width: 44px; height: 44px; padding: 0 10px; border-radius: 12px; border: 0; background: #fff; color: #10131f; font: 900 14px/1 system-ui, sans-serif; white-space: nowrap; touch-action: none; }
+  #livebar kbd, #lpick kbd { display: none; }
+  @media (pointer: fine) {
+    #livebar { bottom: max(16px, env(safe-area-inset-bottom)); flex-direction: row; align-items: center; }
+    #livebar kbd, #lpick kbd { display: inline-block; position: absolute; right: -6px; top: -8px; font: 800 11px/1 system-ui, sans-serif; padding: 2px 4px; border: 1px solid rgba(255,255,255,0.5); border-radius: 4px; background: #0b0f1e; color: #fff; }
+    #lpick { bottom: calc(100% + 8px); right: 0; }
+    #lpick button { position: relative; }
+  }
+  .callout.live { color: #ffd34d; font-size: clamp(16px, 3.4vw, 24px); }
+  .callout.tandem { color: #ff8ad8; }
+  .screen .live { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+  .screen .live .lmsg { margin: 0; font-size: 13px; color: #9fe8ff; } .screen .live .lmsg.bad { color: #ffb38a; }
+  .screen .live .lhead { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-top: 4px; }
+  .screen .live .lperson.muted b { text-decoration: line-through; opacity: 0.7; }
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three.webgpu.min.js" } }</script>
 </head>

@@ -289,7 +289,19 @@ export function createScreens(root, onAction) {
       const marks = LEVELS.map((name, i) => `<i class="${name}${i < had ? ' got' : ''}"></i>`).join('');
       return `<button type="button" class="mi pcard${had >= 3 ? ' gold' : ''}" data-action="park-info" data-arg="${c.id}" data-d="p${c.id}">${ic('cone')}<b>${esc(c.name)}</b><small class="marks" aria-label="${had} of 3 won">${marks}</small><span class="lvs" hidden>${levels}</span></button>`;
     }).join('');
-    show('park', `${coins(save)}<aside class="side">${head(inPark ? 'park-back' : 'title', 'STUNT PARK', `${T.won}/${T.of} won`)}<div class="drive">${row({ action: inPark ? 'park-back' : 'free', d: 'drive', cls: 'primary', icon: 'drive', label: inPark ? 'Back to the park' : 'Drive' })}</div><div class="list">${cards}</div>${buildLine()}</aside><section class="detail"></section>${legend([L_SELECT, L_BACK])}`, D, 'drive');
+    /* THE PARK, LIVE (briefs/PARK-LIVE.md 3, 4 and 6): the player's name to type, the invite link, and who else is here, each a row that mutes them for the visit; only where live runs (live/ui.js), and the invite and the people only while the room is live */
+    const lv = info && info.live;
+    let liveHtml = '';
+    if (lv) {
+      D.lname = det('YOUR NAME', 'what the others in the park see over your car', '<p>2 to 16 letters, numbers and spaces. Kept on this device.</p>');
+      D.linvite = det('INVITE A FRIEND', lv.code ? 'room ' + esc(lv.code) : '', '<p>Copies a link that brings a friend into this park, if it has space.</p>');
+      liveHtml = `<div class="live"><form class="coderow entry lname" data-action="live-name" data-d="lname"><input id="liveNameIn" type="text" inputmode="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="16" value="${esc(lv.name)}" aria-label="your name"><button type="submit" class="mini" data-action="live-name">NAME</button></form>`
+        + (lv.msg ? `<p class="lmsg${lv.msgBad ? ' bad' : ''}">${esc(lv.msg)}</p>` : '')
+        + (lv.live ? row({ action: 'live-invite', d: 'linvite', cls: 'linvite', icon: 'next', label: 'Invite a friend', v: esc(lv.code || '') }) : '')
+        + (lv.live && lv.roster.length ? `<b class="lhead">In the park: ${lv.count}</b>` + lv.roster.map(p => { D['lp' + p.id] = det(esc(p.name), p.muted ? 'muted for this visit' : 'in the park now', `<p>${p.muted ? 'Press to hear their horn and see their reactions again.' : 'Press to hide their horn and reactions for this visit.'}</p>`); return row({ action: 'live-mute', arg: p.name, d: 'lp' + p.id, cls: 'lperson' + (p.muted ? ' muted' : ''), icon: p.muted ? 'mute' : 'sound', label: esc(p.name), v: p.muted ? 'muted' : 'mute' }); }).join('') : '')
+        + '</div>';
+    }
+    show('park', `${coins(save)}<aside class="side">${head(inPark ? 'park-back' : 'title', 'STUNT PARK', `${T.won}/${T.of} won`)}<div class="drive">${row({ action: inPark ? 'park-back' : 'free', d: 'drive', cls: 'primary', icon: 'drive', label: inPark ? 'Back to the park' : 'Drive' })}</div><div class="list">${liveHtml}${cards}</div>${buildLine()}</aside><section class="detail"></section>${legend([L_SELECT, L_BACK])}`, D, 'drive');
   }
 
   /* THE CAREER: three chapters of eight, each a tab (Q and E, a pad's

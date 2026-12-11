@@ -124,7 +124,7 @@ export function createMap(root) {
     /* a new ground: the outline is drawn the next frame it is shown */
     setGround(g) { ground = g && g.centre && (g.centre.length || g.kind === 'park') ? g : null; drawnFor = null; sized = false; el.hidden = !ground; },   // shown with the HUD it sits in
     /* every frame it shows: pose (the player's car, drawn), progress (a run's), ghost and rival poses or null */
-    update(pose, progress, ghost, rival) {
+    update(pose, progress, ghost, rival, others) {
       if (el.hidden || !ground) return;
       const t0 = performance.now();
       if (sizeTo() || drawnFor !== ground) drawBase();
@@ -140,6 +140,8 @@ export function createMap(root) {
       }
       if (ghost) dot(ghost.x, ghost.z, MAP.GHOST_PX, MAP.GHOST);
       if (rival) { dot(rival.x, rival.z, MAP.RIVAL_PX + 1.2, MAP.PLAYER_LINE); dot(rival.x, rival.z, MAP.RIVAL_PX, MAP.RIVAL); }
+      /* the live park's other cars (briefs/PARK-LIVE.md): a dot each in its own paint, a muted one dim */
+      if (others) for (const o of others) { dot(o.x, o.z, MAP.RIVAL_PX + 1.2, MAP.PLAYER_LINE); dot(o.x, o.z, MAP.RIVAL_PX, o.muted ? 'rgba(160,160,170,0.7)' : o.colour || MAP.RIVAL); }
       /* the player: an arrow the way the car points (forward is -sin yaw, -cos yaw in x and z; z is down the map) */
       const x = fit.x(pose.x), z = fit.z(pose.z), fx = -Math.sin(pose.yaw), fz = -Math.cos(pose.yaw), r = MAP.PLAYER_PX;
       mctx.beginPath();

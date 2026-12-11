@@ -35,6 +35,7 @@ import { buildEnvMap, ENVMAP } from './envmap.js';
 import { presetLook } from '../env/presets.js';
 import { buildVenue } from '../env/venue.js';
 import { fxaa } from './fxaa.js';
+import { createOthers } from './others.js';
 
 export const LOOK = {
   EDGE:         0xf6e7a1,     // the brightest, most saturated thing on screen (the mesh builder paints it)
@@ -608,7 +609,7 @@ export function createScene(canvas, opts) {
   scene.add(marks);
   let markHead = 0, markCount = 0;
   const lastMark = { rl: null, rr: null };
-  function clearMarks() { markPos.fill(0); markAlpha.fill(0); markHead = 0; markCount = 0; lastMark.rl = null; lastMark.rr = null; lastMark.rl2 = null; lastMark.rr2 = null; markGeo.attributes.position.needsUpdate = true; markGeo.attributes.alpha.needsUpdate = true; markGeo.setDrawRange(0, 0); }
+  function clearMarks() { markPos.fill(0); markAlpha.fill(0); markHead = 0; markCount = 0; for (const k of Object.keys(lastMark)) lastMark[k] = null; markGeo.attributes.position.needsUpdate = true; markGeo.attributes.alpha.needsUpdate = true; markGeo.setDrawRange(0, 0); }
   function layMark(name, x, y, z, hx, hz, strength) {
     // hx, hz: the half width vector across the mark
     const prev = lastMark[name];
@@ -642,6 +643,7 @@ export function createScene(canvas, opts) {
     }
     if (rivalModel) rebuildRivalFx();
     else if (LOOK_ON) applyGlows();   // the new pools take the underglow's colour (the cover look)
+    if (others) others.restyle();   // the live park's cars: their kits are made again for the new preset and tier, their lights set again
   }
   function rebuildRivalFx() {
     if (rivalFx) { scene.remove(rivalFx.group); rivalFx.dispose(); rivalFx = null; }
@@ -653,6 +655,43 @@ export function createScene(canvas, opts) {
     if (FX_ON) { rivalShow = createShow(THREE, { tier: T(), tierName: tier, preset, glows: SHOW.RIVAL.GLOWS[tier] || SHOW.RIVAL.GLOWS.low, look: LOOK_ON }); scene.add(rivalShow.group); }
     if (LOOK_ON) applyGlows();   // the new pools take the underglow's colour (the cover look)
   }
+  /* THE LIVE PARK'S OTHER CARS (briefs/PARK-LIVE.md, render/others.js): mounted, lit and given effects exactly as the player's car and the rival are */
+  let others = null;
+  const otherCtx = new Map();
+  others = createOthers({
+    THREE, scene,
+    mount(root, id, paintHex, look) { const r = mount(root, id, paintHex, false, look); r.lamps = carLamps(r.model); root.userData.lamps = r.lamps; return r; },
+    light(m) {
+      if (!m) return;
+      carLights(m);
+      keyLights(m, LOOK.COVER.CAR_HEMI ? [hemi, sun, carKey] : [sun, carKey]);
+      paintEnv(m);
+      if (m.lights && m.lights.set) m.lights.set(preset.headlights ? 1 : 0.35, 1);
+    },
+    glowK: () => underglowStrength(preset.name, tier === 'high') * (LOOK_ON ? LOOK.COVER.UNDERGLOW : 1),
+    poseWheels: (m, c) => poseWheels(m, c),
+    skids: (p, c, rig, a, b) => skids(p, c, rig, a, b),
+    clearMarkNames(names) { for (const n of names) lastMark[n] = null; },
+    effects() {
+      const fx = createEffects(THREE, { tier: T(), tierName: tier, preset, show: FX_ON, share: FX_ON ? SHOW.RIVAL.SHARE[tier] || SHOW.RIVAL.SHARE.low : 0.5, noRain: true, smoke: null, look: LOOK_ON });
+      if (FX_ON) fx.setDensity(density());
+      scene.add(fx.group);
+      const sh = FX_ON ? createShow(THREE, { tier: T(), tierName: tier, preset, glows: SHOW.RIVAL.GLOWS[tier] || SHOW.RIVAL.GLOWS.low, look: LOOK_ON }) : null;
+      if (sh) scene.add(sh.group);
+      return { fx, show: sh, ctx: { mult: 1, car: null, tails: null, exhaust: null, lights: null, pools: null, density: 1, extraGlows: null } };
+    },
+    disposeEffects(k) { scene.remove(k.fx.group); k.fx.dispose(); if (k.show) { scene.remove(k.show.group); k.show.dispose(); } },
+    updateFx(k, dt, p, world, rig, slot) {
+      if (FX_ON && k.show) {
+        k.fx.update(dt, camera, p, world, rig, k.show.state.heat, clearOf);
+        const lamps = slot.root.userData.lamps || { tails: [], exhaust: null }, c = k.ctx;
+        c.mult = 1; c.car = slot.root; c.tails = lamps.tails; c.exhaust = lamps.exhaust; c.lights = slot.model && slot.model.lights; c.pools = k.fx.pools; c.density = density();
+        k.show.update(dt, camera, p, world, rig, c);
+      } else if (FX_PARTICLES) k.fx.update(dt, camera, p, world, rig);
+    },
+    tier: () => tier,
+    ground: () => currentGround,
+  });
   rebuildEffects();
 
   /* the grade's uniforms, set by the preset */
@@ -883,6 +922,7 @@ export function createScene(canvas, opts) {
   return {
     THREE, renderer, scene, camera, car, ready, show: () => show, effects: () => effects, setGround, setCar, setGhost, setRival, rivalRoot, rivalShow: () => rivalShow, rivalEffects: () => rivalFx, update, resize, render, clearMarks, setLook,
     carModel: () => model, ghostModel: () => ghostModel, rivalModel: () => rivalModel, looks,
+    others: () => others,   // the live park's other cars (render/others.js)
     frameTime, adaptState: () => ({ level: adapt.level, steps: adapt.steps.slice(), on: adaptOn, done: adapt.done, gaveBack: adapt.gaveBack, pixelRatio: renderer.getPixelRatio(), bloom: !!post, density: density() }),
     info: () => ({ backend, tier, adapt: adapt.level, submitMs: lastSubmit, preset: preset.name, theme: theme.name, drawCalls: lastStats.drawCalls, triangles: lastStats.triangles, env: env ? env.info : null, bloom: !!post }),
     environment: () => env, dressing: () => dressing, park: () => park,
