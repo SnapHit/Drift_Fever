@@ -36,6 +36,29 @@ export const LIVE_UI = {
   HIDDEN_MS:  30000,    // a page hidden this long leaves the room (a phone put away); back in view, it joins again
 };
 
+/* EACH PLAYER'S OWN COLOUR (11 December 2026, by the author's word): in
+   the park everyone drives the same loaned car, so each car is painted by
+   its seat in the room. The room gives every player the lowest number not
+   in use (1 to 11), so no two cars in a room share a colour at any moment,
+   and every phone paints the same player the same colour, the player's own
+   car included. Seat 1 is the loan's amber, so a player alone looks as he
+   always did. A reconnect may move a player to another seat, and colour. */
+export const LIVE_COLOURS = [
+  0xffb81c,   // 1 amber, the loan's own
+  0x19d8ff,   // 2 cyan
+  0xff2d8a,   // 3 magenta
+  0x9be31c,   // 4 lime
+  0xe8452c,   // 5 flame
+  0xeef1f7,   // 6 white
+  0x8f5bff,   // 7 violet
+  0x2b5cff,   // 8 blue
+  0x3df2b0,   // 9 mint
+  0xff9ad5,   // 10 pink
+  0xff7a1a,   // 11 tangerine
+];
+export function liveColour(id) { const n = LIVE_COLOURS.length; return LIVE_COLOURS[(((Math.round(id) || 1) - 1) % n + n) % n]; }
+export const cssColour = hex => '#' + hex.toString(16).padStart(6, '0');
+
 /* where live may run: { on, code, origin } */
 export function liveConfig(query, loc) {
   const q = query ? query.get('live') : null;
@@ -69,7 +92,7 @@ export function createLiveUi(o) {
   let name = cleanName(store.get(LIVE_UI.NAME_KEY));
   if (!name || isBlocked(name)) { name = generatedName(); store.set(LIVE_UI.NAME_KEY, name); }
   const U = { active: false, count: 0, list: [], tags: new Map(), pass: new Map(), tandemT: 0, tandemOff: 9, said: 0, hiddenTimer: null, lastLook: null, events: [], pickOpen: false };
-  if (!cfg.on) return { enabled: false, get name() { return name; }, setName: n => setNameOnly(n), start() {}, stop() {}, frame: () => null, tandem: () => null, roster: () => [], invite: () => null, count: 0, state: 'off', mute() {}, U };
+  if (!cfg.on) return { enabled: false, get name() { return name; }, setName: n => setNameOnly(n), start() {}, stop() {}, frame: () => null, tandem: () => null, roster: () => [], invite: () => null, count: 0, state: 'off', ownHex: null, mute() {}, U };
 
   /* ---- the HUD's pieces ---- */
   const tagsEl = document.createElement('div'); tagsEl.id = 'livetags';
@@ -184,7 +207,9 @@ export function createLiveUi(o) {
     setName(raw) { const r = setNameOnly(raw); if (r.ok) client.setIdentity(name, U.lastLook); return r; },
     setLook(lookIdx) { U.lastLook = lookIdx; client.setIdentity(name, lookIdx); },
     mute(nm, on) { client.mute(nm, on === undefined ? !client.muted(nm) : on); },
-    roster() { return client.roster(); },
+    roster() { return client.roster().map(p => Object.assign(p, { colour: cssColour(liveColour(p.id)) })); },
+    /* the player's own colour while in a room (his seat's), else null: the car keeps the colour it has */
+    get ownHex() { return U.active && client.state === 'live' && client.id ? liveColour(client.id) : null; },
     invite() { return client.state === 'live' && client.code ? cfg.origin + '/?live=' + client.code : null; },
     /* every frame while live is active. f: { dt, pose, car (world.car), camera, THREE, view, inPark (driving the park, not its list) };
        returns the cars for the scene and the map, or null when there is nothing to draw */
@@ -195,7 +220,7 @@ export function createLiveUi(o) {
       client.tick({ x: f.pose.x, z: f.pose.z, yaw: f.pose.yaw, speed: c.speed, slip: c.slip, steer: c.steer, flags: poseFlags(c) });
       const others = client.state === 'off' ? [] : client.others();
       const now = performance.now();
-      U.list = others.map(x => { const L = lookFromIndexes(x.look); return Object.assign(x, { car: L.car, paint: L.paint, look: L.look, key: x.look.join('.') + '|' + x.lookN, colour: '#' + paintById(L.paint).hex.toString(16).padStart(6, '0'), lookIdx: x.look }); });
+      U.list = others.map(x => { const L = lookFromIndexes(x.look), hex = liveColour(x.id); return Object.assign(x, { car: L.car, paint: L.paint, hex, look: L.look, key: x.look.join('.') + '|' + x.lookN + '|' + hex, colour: cssColour(hex), lookIdx: x.look }); });
       /* pass through: a puff and a whoosh as two cars' middles meet */
       const sc = o.others && o.others();
       for (const x of U.list) {
@@ -209,6 +234,7 @@ export function createLiveUi(o) {
         seen.add(x.id);
         const t = tagFor(x), d = Math.hypot(x.x - f.camera.position.x, x.z - f.camera.position.z);
         if (t.name !== x.name) { t.name = x.name; t.nameEl.textContent = x.name; }
+        if (t.colour !== x.colour) { t.colour = x.colour; t.el.style.setProperty('--lc', x.colour); }
         if (t.muted !== x.muted) { t.muted = x.muted; t.el.classList.toggle('muted', x.muted); t.el.setAttribute('aria-label', x.name + (x.muted ? ', muted: press to hear again' : ': press to mute')); }
         const k = d <= LIVE_UI.TAG_NEAR ? 1 : Math.max(0, 1 - (d - LIVE_UI.TAG_NEAR) / (LIVE_UI.TAG_FAR - LIVE_UI.TAG_NEAR));
         const on = k > 0.02 && place(t.el, x.x, LIVE_UI.TAG_UP, x.z, f.camera, f.THREE, f.view);

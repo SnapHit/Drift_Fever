@@ -656,6 +656,7 @@ export function buildCar(THREE, S, options) {
   const car = {
     id: S.id, group, body, wheels, lights, dims, underglow: glow,
     setPaint(colour) { paint.color.setHex(colour); },
+    get paintHex() { return paint.color.getHex(); },   // for the probes: the paint as drawn
     setUnderglow, setWheels,
     get wheelsId() { return wheelsId; },
     dispose() { group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); for (const m of [paint, glass, trim, wheelMat, headMat, tailMat, glow.material]) m.dispose(); },

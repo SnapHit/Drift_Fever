@@ -2764,3 +2764,19 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   driftfever.com the same minute: `/live/health` reads `open:true`, and
   two WebSocket clients joined room BTGH, the second seeing the first
   and the first told of the second.
+- 11 December 2026, evening, by the author's word: **each player in the
+  park, live, has their own colour.** Everyone drives the same loaned
+  car, so each car is painted by its seat in the room
+  (`LIVE_COLOURS`, `liveColour` in `live/ui.js`): the room gives each
+  joiner the lowest number not in use, 1 to 11, so no two cars in a room
+  share a colour at any moment and every phone paints a player the same
+  colour, the player's own car too (`scene.setCarPaint`, from
+  `livePark.ownHex` in `main.js`). Seat 1 is the loan's amber, so a
+  player alone looks as before; then cyan, magenta, lime, flame, white,
+  violet, blue, mint, pink and tangerine. The colour also marks the map
+  dot, a stripe under the name tag and a dot in the park's list. The
+  look's own paint is no longer drawn in the park. No Worker or protocol
+  change. A reconnect (every push) can move a player to another seat
+  and colour. `game/test/live/colours.js`, 12 checks (known answer: the
+  bots send flame in their look, which the old drawing showed);
+  `live/room.js` 32 of 32; `RESET.GEN` '2026-12-11b'.

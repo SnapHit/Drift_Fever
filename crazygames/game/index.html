@@ -822,6 +822,8 @@
   #livetags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .ltag { position: absolute; left: 0; top: 0; pointer-events: auto; border: 0; padding: 3px 8px; border-radius: 9px; background: rgba(10,14,30,0.55); color: #fff; font: 800 12px/1.2 system-ui, sans-serif; letter-spacing: 0.03em; white-space: nowrap; cursor: pointer; will-change: transform; }
   .ltag[hidden] { display: none; }
+  .ltag { box-shadow: inset 0 -3px 0 var(--lc, transparent); }
+  .ldot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--lc, #fff); margin-right: 0.45em; vertical-align: 0.05em; box-shadow: 0 0 0 1px rgba(0,0,0,0.5); }
   .ltag.muted b { text-decoration: line-through; color: rgba(255,255,255,0.6); }
   .lbubble { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 5px 10px; border-radius: 12px; background: #fff; color: #10131f; font: 900 14px/1.1 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.4); animation: lbub 0.25s ease-out; }
   .lbubble::after { content: ''; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; }

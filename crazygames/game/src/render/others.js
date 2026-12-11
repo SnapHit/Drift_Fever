@@ -77,7 +77,7 @@ export function createOthers(kit) {
   function dress(slot, o) {
     if (slot.model) { slot.root.remove(slot.model.group); slot.model.dispose(); slot.model = null; }
     const look = lookOf(o.look);
-    const r = kit.mount(slot.root, o.car, paintById(o.paint || carById(o.car).paint).hex, look);
+    const r = kit.mount(slot.root, o.car, o.hex != null ? o.hex : paintById(o.paint || carById(o.car).paint).hex, look);   // o.hex: the player's colour in the room (live/ui.js liveColour)
     slot.model = r.model; slot.rig.bRear = r.bRear; slot.rig.half = r.half; slot.look = look; slot.lookKey = o.key; slot.plain = null;
     kit.light(r.model);
     if (r.model.setUnderglow) r.model.setUnderglow(glowHex(look.glow), kit.glowK());

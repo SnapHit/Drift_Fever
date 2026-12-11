@@ -1,0 +1,133 @@
+{
+ "probe": "colours",
+ "when": "2026-12-11T11:43:14.798Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "1 live, seat 1, own car amber (the loan's own)",
+   "ok": true,
+   "detail": {
+    "id": 1,
+    "me": "#ffb81c"
+   }
+  },
+  {
+   "what": "2 two other cars, seats 2 and 3",
+   "ok": true,
+   "detail": [
+    2,
+    3
+   ]
+  },
+  {
+   "what": "2 Kira 1: drawn, map dot and tag all its seat's colour (#19d8ff)",
+   "ok": true,
+   "detail": {
+    "id": 2,
+    "name": "Kira 1",
+    "drawn": 1693951,
+    "map": "#19d8ff",
+    "tag": "#19d8ff"
+   }
+  },
+  {
+   "what": "2 Juss 2: drawn, map dot and tag all its seat's colour (#ff2d8a)",
+   "ok": true,
+   "detail": {
+    "id": 3,
+    "name": "Juss 2",
+    "drawn": 16723338,
+    "map": "#ff2d8a",
+    "tag": "#ff2d8a"
+   }
+  },
+  {
+   "what": "2 the three cars are three colours",
+   "ok": true,
+   "detail": [
+    "#ffb81c",
+    "#19d8ff",
+    "#ff2d8a"
+   ]
+  },
+  {
+   "what": "2 known answer: no car is drawn in the look's paint (flame, 0xe8452c), as before this change",
+   "ok": true,
+   "detail": [
+    "#19d8ff",
+    "#ff2d8a"
+   ]
+  },
+  {
+   "what": "2 the park's list shows each player with a dot of their colour",
+   "ok": true,
+   "detail": [
+    {
+     "text": "Kira 1mute",
+     "dot": "#19d8ff"
+    },
+    {
+     "text": "Juss 2mute",
+     "dot": "#ff2d8a"
+    }
+   ]
+  },
+  {
+   "what": "3 the second page takes seat 4 and paints itself lime",
+   "ok": true,
+   "detail": {
+    "id": 4,
+    "me": "#9be31c"
+   }
+  },
+  {
+   "what": "3 the second page draws the first in the first's own colour",
+   "ok": true,
+   "detail": {
+    "aSeen": {
+     "id": 1,
+     "name": "Lucky Owl 54",
+     "drawn": 16758812,
+     "map": "#ffb81c",
+     "tag": "#ffb81c"
+    },
+    "aMe": "#ffb81c"
+   }
+  },
+  {
+   "what": "3 and the first draws the second in the second's own colour",
+   "ok": true,
+   "detail": {
+    "bSeen": {
+     "id": 4,
+     "name": "Frosty Owl 65",
+     "drawn": 10216220,
+     "map": "#9be31c",
+     "tag": "#9be31c"
+    },
+    "bMe": "#9be31c"
+   }
+  },
+  {
+   "what": "4 the next to join takes the seat let go (2) and its colour",
+   "ok": true,
+   "detail": {
+    "id": 2,
+    "name": "Late 3",
+    "drawn": 1693951,
+    "map": "#19d8ff",
+    "tag": "#19d8ff"
+   }
+  },
+  {
+   "what": "4 still no two cars share a colour",
+   "ok": true,
+   "detail": [
+    "#ffb81c",
+    "#ff2d8a",
+    "#9be31c",
+    "#19d8ff"
+   ]
+  }
+ ]
+}

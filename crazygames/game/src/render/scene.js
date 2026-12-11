@@ -517,6 +517,8 @@ export function createScene(canvas, opts) {
     root.add(m.group);
     return { model: m, bRear: V.WHEELBASE - V.CG_TO_FRONT, half: V.TRACK / 2 };
   }
+  /* the player's car repainted where it stands (the park, live: his colour in the room) */
+  function setCarPaint(hex) { if (model && model.setPaint) model.setPaint(hex); }
   function setCar(id, paintId, look) {
     if (model) { car.remove(model.group); model.dispose(); }
     looks.car = lookOf(look);
@@ -920,7 +922,7 @@ export function createScene(canvas, opts) {
     if (currentGround) setGround(currentGround);
   }
   return {
-    THREE, renderer, scene, camera, car, ready, show: () => show, effects: () => effects, setGround, setCar, setGhost, setRival, rivalRoot, rivalShow: () => rivalShow, rivalEffects: () => rivalFx, update, resize, render, clearMarks, setLook,
+    THREE, renderer, scene, camera, car, ready, show: () => show, effects: () => effects, setGround, setCar, setCarPaint, carPaint: () => model ? model.paintHex : null, setGhost, setRival, rivalRoot, rivalShow: () => rivalShow, rivalEffects: () => rivalFx, update, resize, render, clearMarks, setLook,
     carModel: () => model, ghostModel: () => ghostModel, rivalModel: () => rivalModel, looks,
     others: () => others,   // the live park's other cars (render/others.js)
     frameTime, adaptState: () => ({ level: adapt.level, steps: adapt.steps.slice(), on: adaptOn, done: adapt.done, gaveBack: adapt.gaveBack, pixelRatio: renderer.getPixelRatio(), bloom: !!post, density: density() }),

@@ -172,6 +172,7 @@ function setGround(ground, carId, paintId, start, mine) {
   /* the car as it races: the cosmetics the save says it wears, never a garage preview (the dev drive has none) */
   const look = app.state === 'dev' ? null : lookOf(mine ? mine.look : save.state.cars[carId]);
   scene.setCar(carId, paintId, look);
+  app.liveHex = null;   // a fresh car in its saved paint: the park, live, paints it again
   app.carShown = { id: carId, paint: paintId, look, up: own ? upgradeLevels(own.up) : null };   // for the probes: the car on the ground now
   chase.setCeiling(deckCeiling(ground));
 }
@@ -376,7 +377,10 @@ function frame(t) {
       const cp = scene.camera.position;
       scene.others().update(lv || [], dt * ts, { x: cp.x, z: cp.z });
       if (S === 'free') livePark.tandemFrame(app.tandem.state.mult, dt);
-    }
+      /* his own car in his colour in the room; kept through a reconnect, and the next ground's car is built in its saved paint */
+      const hex = livePark.ownHex;
+      if (hex != null && hex !== app.liveHex && app.carShown) { scene.setCarPaint(hex); app.liveHex = hex; }
+    } else app.liveHex = null;
   }
   sound.update(world.car, S === 'drive' || S === 'countdown' || S === 'free' || S === 'dev', world.touching);
   if (app.frameHit) { sound.hit(app.frameHit.speed, app.frameHit.hard); if (director && app.frameHit.hard) director.hardHit(); app.frameHit = null; }
