@@ -1,6 +1,6 @@
 {
  "probe": "buttons",
- "when": "2026-12-11T19:08:37.134Z",
+ "when": "2026-12-11T20:05:58.747Z",
  "pass": true,
  "rows": [
   {
@@ -25,6 +25,25 @@
    }
   },
   {
+   "what": "412x915 the horns go in turn: his next two presses, then two of hers as they reach him, each one on from the last",
+   "ok": true,
+   "detail": {
+    "seats": [
+     2,
+     3,
+     2,
+     3
+    ],
+    "me": 1,
+    "her": 2
+   }
+  },
+  {
+   "what": "412x915 no ring round either car after a horn",
+   "ok": true,
+   "detail": 0
+  },
+  {
    "what": "412x915 the reactions button shows and is the top thing at its centre",
    "ok": true,
    "detail": {
@@ -42,11 +61,11 @@
    "ok": true
   },
   {
-   "what": "412x915 the six reactions open at the button: all on screen, within 16 px of it, over nothing else",
+   "what": "412x915 the ten reactions open at the button: all on screen, within 16 px of it, over nothing else",
    "ok": true,
    "detail": {
-    "count": 6,
-    "far": 292,
+    "count": 10,
+    "far": 251,
     "gap": 8,
     "inside": true,
     "over": []
@@ -56,9 +75,9 @@
    "what": "412x915 the first reaction shows and is the top thing at its centre",
    "ok": true,
    "detail": {
-    "x": 360,
-    "y": 374.6875,
-    "w": 64,
+    "x": 301,
+    "y": 422.6875,
+    "w": 58,
     "h": 44,
     "shown": true,
     "top": "SPAN",
@@ -134,6 +153,25 @@
    }
   },
   {
+   "what": "915x412 the horns go in turn: his next two presses, then two of hers as they reach him, each one on from the last",
+   "ok": true,
+   "detail": {
+    "seats": [
+     4,
+     5,
+     4,
+     5
+    ],
+    "me": 3,
+    "her": 4
+   }
+  },
+  {
+   "what": "915x412 no ring round either car after a horn",
+   "ok": true,
+   "detail": 0
+  },
+  {
    "what": "915x412 the reactions button shows and is the top thing at its centre",
    "ok": true,
    "detail": {
@@ -151,11 +189,11 @@
    "ok": true
   },
   {
-   "what": "915x412 the six reactions open at the button: all on screen, within 16 px of it, over nothing else",
+   "what": "915x412 the ten reactions open at the button: all on screen, within 16 px of it, over nothing else",
    "ok": true,
    "detail": {
-    "count": 6,
-    "far": 114,
+    "count": 10,
+    "far": 219,
     "gap": 8,
     "inside": true,
     "over": []
@@ -165,7 +203,7 @@
    "what": "915x412 the first reaction shows and is the top thing at its centre",
    "ok": true,
    "detail": {
-    "x": 727,
+    "x": 591,
     "y": 119.453125,
     "w": 64,
     "h": 36,

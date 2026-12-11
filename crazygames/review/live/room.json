@@ -1,6 +1,6 @@
 {
  "probe": "room",
- "when": "2026-12-11T11:43:37.289Z",
+ "when": "2026-12-11T20:06:19.559Z",
  "pass": true,
  "rows": [
   {
@@ -22,7 +22,7 @@
    "detail": {
     "code": 0,
     "reason": "refused",
-    "at": 1796989404413
+    "at": 1797019566518
    }
   },
   {
@@ -148,7 +148,7 @@
    "detail": {
     "code": 4009,
     "reason": "too big",
-    "at": 1796989410992
+    "at": 1797019573436
    }
   },
   {
@@ -157,7 +157,7 @@
    "detail": {
     "code": 4008,
     "reason": "too fast",
-    "at": 1796989411038
+    "at": 1797019573498
    }
   },
   {
@@ -187,12 +187,12 @@
   {
    "what": "E a blocked name in the address: generated in the room",
    "ok": true,
-   "detail": "Swift Wolf 30"
+   "detail": "Swift Hawk 55"
   },
   {
    "what": "E a name with other characters: generated",
    "ok": true,
-   "detail": "Frosty Crab 64"
+   "detail": "Turbo Wolf 68"
   },
   {
    "what": "E a blocked name in a look: generated, sent to all",
@@ -200,7 +200,7 @@
    "detail": {
     "t": "look",
     "id": 3,
-    "name": "Solar Falcon 84",
+    "name": "Coral Koala 47",
     "look": [
      1,
      1,
@@ -314,7 +314,7 @@
    "detail": {
     "code": 0,
     "reason": "refused",
-    "at": 1796989417129
+    "at": 1797019579399
    }
   },
   {
