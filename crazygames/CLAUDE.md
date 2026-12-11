@@ -2657,3 +2657,101 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `baseline/handling.js`, `play15/check.js`, `menus/check.js`,
   `journey/tenminutes.js`. Every player's progress wiped (`RESET.GEN`
   '2026-12-10a').
+- 11 December 2026, **the stunt park, live** (`briefs/PARK-LIVE.md`, on
+  the branch `crazygames-live`, never pushed; probes in
+  `game/test/live/`, results in `review/live/`). Built to the brief, not
+  yet deployed. With rooms open, entering the park (first visit, the
+  menu, a return, or a friend's `?live=CODE` link, which lands in the park
+  from any save) joins a room with space; every phone still drives its own
+  car exactly as before. **The room** (the root's `worker/index.js`,
+  `LiveRoom`, one SQLite-backed Durable Object class, WebSocket
+  Hibernation) relays and never simulates: 11 a room, 20 rooms at most,
+  each with a fixed four letter code (`live/protocol.js` `roomCode`), an
+  incoming message over 64 bytes or over 30 in a second closes its socket,
+  malformed input is dropped, horns, reactions and name changes are
+  spaced, blocked names are made generated again there. **The phone**
+  (`live/client.js`, shared with the probes' Node players): a 17 byte
+  pose (centimetres, 1/256 of a turn, speed, slide angle, steer, flags,
+  its own clock) about ten a second while moving and someone else is
+  here, one every 2 s standing still, nothing but a ping every 20 s alone;
+  others drawn about 120 ms in the past (100 plus what their jitter asks,
+  at most 250), carried on for 0.3 s past their newest pose; after a drop
+  (every push restarts every room) it reconnects by itself to the same
+  room within seconds, the cars standing meanwhile, and nobody is said to
+  have left or joined for it unless they are not back within 12 s.
+  **What a player sees** (`live/ui.js`, `render/others.js`): the count as
+  a second line inside the park's list button ("3 here"; the button's
+  label says "3 in the park": under it there was no room, measured);
+  "Kira joined" and "Kira left" through the callouts' one place; each other
+  car in its own model, paint, wheels and glow, with marks while it
+  slides, smoke and tail-light trails from effect kits lent to the nearest
+  sliding cars (one on the low tier, two on the high), drawn plain past
+  45 m (no wheels, underglow or shadow) and not at all past 260 m; a name
+  tag over it, faded from 35 m to gone at 110 m, that mutes the player for
+  the visit when pressed (horn and reactions hidden, tag dimmed and
+  struck through), as the list's row does; a dot on the corner map in its
+  paint; a puff and a whoosh when two cars pass through each other. HORN
+  (H) and six reactions (keys 1 to 6: Nice drift!, Follow me!, Race you!,
+  LOL, GG and a fire) show only with someone else here, above the pedals;
+  the horn throws a ring from the car and is heard louder the closer (to
+  140 m); a reaction is a bubble over the car for 2 s. Sliding within a
+  few metres of a sliding car counts the drift up to 1.6 times (the race's
+  own `scoring/tandem.js` on the other car's drawn pose) and says TANDEM!.
+  The park's list has the name to type (2 to 16 letters, numbers and
+  spaces; a generated "Amber Fox 27" the first time; blocked words,
+  `live/blocked.js`, give a generated one on the phone and in the room;
+  kept on the device in `driftfever.cg.live.name`), INVITE A FRIEND (copies
+  `?live=CODE`) and who is in the park. **Live runs only on the web build
+  at driftfever.com or where `?live=` asks** (`?live=on` for a local
+  server, `?live=off` to stop it); CrazyGames' package never makes it.
+  Solo is always the fallback and says nothing: rooms shut, full,
+  unreachable or the device offline. **The probes' own server answers
+  `/live/health` as the Worker does with rooms shut, and
+  `LIVE_QUERY=live=on` runs any probe on the shared harness (and
+  `start/boot.js`) with live on.**
+  Measured (all passing): `live/room.js` 32 checks under `wrangler dev`
+  (the 12th connection goes to the next room, or is refused with one room
+  allowed; 65 bytes closes 4009, 31 in a second 4008, 30 does not; spaced
+  horns and reactions; blocked names); `live/together.js` 34 in the page
+  (joined and left, names, mute, horn and reactions both ways and spaced,
+  tandem, pass through, a room restart); `live/off.js` 15 (shut, full,
+  unreachable, offline, `?live=off`: one health request at most, nothing
+  shown, no error); `live/invite.js` 7; `live/drawn.js`, the drawn car
+  against the sender's true path through a delay proxy (`live/proxy.js`)
+  at 20, 150 and 300 ms round trip each way with jitter: 99th percentile
+  0.038, 0.039 and 0.036 m, worst 0.047, 0.049 and 0.10 m, so within the
+  metre at every link; how far behind the true car it is drawn, median
+  3.0, 6.2 and 10.1 m (the cost of drawing in the past over two links);
+  `live/session.js`: ten scripted players 8.8 messages a second each (the
+  scripted loan never stops, so an upper bound), 150 bytes a second, 80
+  received; still among others 0.5; alone 0.05; a room restart back in
+  3.4 s of its process being stopped, with nothing said. **Cost** (Cloudflare's Durable Objects pricing,
+  read 11 December 2026: incoming messages bill 20 to a request, outgoing
+  free, duration on 128 MB while a room is awake): about 1,600 requests a
+  player-hour, and at worst 461 GB-s for every hour a room holds two or
+  more (a room with poses arriving never sleeps; alone it does). Free plan:
+  100,000 requests and 13,000 GB-s a day, so about 63 player-hours a day
+  or 28 room-hours a day, whichever comes first, shared with Raywake on
+  the same account. Workers Paid: 1 million requests and 400,000 GB-s a
+  month included, about 628 player-hours and 868 room-hours, then about
+  US$0.24 a thousand player-hours and US$5.76 a thousand room-hours.
+  `live/frame.js` on the low tier: ten near cars add 166 to 186 draw calls
+  over three runs (on 102 alone), about 61,000 to 65,000 triangles and
+  under 0.25 ms of the game's own work a frame; ten far cars add 52. `iphone/fit.js` with live on, a new stage showing the
+  count, horn, reactions open and a joined callout: 223 of 224 at all 28
+  sizes, the one the race countdown's flaky "total over vs" at 667x325.
+  `menus/check.js` with live on: 252 of 252. The regressions the brief
+  names pass both plain and with live on: `park/same.js`,
+  `park2/guide.js`, `start/boot.js`, `journey/tenminutes.js`,
+  `clean/firstminute.js`; and `baseline/handling.js` unchanged.
+  Not measured here: real phones (the GPU's cost of the extra draw calls,
+  the tags and bubbles under a thumb, the horn and whoosh by ear, the fire
+  emoji's font), real networks (mobile carriers, Wi-Fi to 4G, a phone put
+  away), Cloudflare itself (where room-0 is placed: the first visitor
+  decides, and a room placed far away adds its distance to everyone's
+  round trip; whether the billed duration matches the worst case), and
+  real people. **Open for the author:** in the shipped park everyone
+  drives the loaned drift build (newplay.js CLEAN), so every other car is
+  the same amber car and only the tags tell them apart; the count reads
+  "3 here" rather than "3 in the park". `RESET.GEN` is for the reviewer at
+  the merge.

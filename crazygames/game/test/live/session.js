@@ -29,6 +29,24 @@ const C = checker('session' + (which === 'all' ? '' : '-' + which));
 const out = {};
 const RATE_S = +(process.env.RATE_S || 120);
 
+/* the poses of a driven run, made ahead (the hands are too dear to step ten of them in real time in one Node process): every physics step's pose for so many seconds */
+const tapes = {};
+function tapeFor(line, seconds) {
+  if (tapes[line] && tapes[line].length * (1 / 120) >= seconds) return tapes[line];
+  const d = createDriver(line), out = [];
+  for (let i = 0; i < seconds * 120; i++) { d.step(); out.push(d.pose()); }
+  return (tapes[line] = out);
+}
+/* a player replaying a driven tape in real time, its live client ticked at 60 Hz */
+function replayer(origin, tape, name) {
+  const live = createLive({ origin, name, look: [5, 4, 2, 1, 0], WebSocket, fetch, now: () => performance.now() });
+  let timer = null, t0 = 0;
+  return {
+    live,
+    start() { live.start(); t0 = performance.now(); timer = setInterval(() => { const i = Math.min(tape.length - 1, Math.floor((performance.now() - t0) / 1000 * 120)); live.tick(tape[i]); }, 1000 / 60); },
+    stop() { clearInterval(timer); live.stop(); },
+  };
+}
 /* a player: a driver stepped in real time, its live client ticked at 60 Hz, its true path kept */
 function player(origin, line, name, keepPath) {
   const d = createDriver(line);
@@ -66,16 +84,19 @@ function stats(v) {
 
 async function rate() {
   console.log('\nrate: ten players driving and one standing for ' + RATE_S + ' s, then one alone for 60 s');
+  const T0 = performance.now();
+  for (let i = 0; i < 6; i++) tapeFor(LINES[i], RATE_S + 20);   // before the room starts: making them holds this process for a minute
+  console.log('   driven tapes made in ' + ((performance.now() - T0) / 1000).toFixed(1) + ' s');
   const dev = await startDev(8811, { ROOMS_OPEN: 'true' });
   try {
     const ps = [];
-    for (let i = 0; i < 10; i++) { const p = player(dev.origin, LINES[i % 6], 'Bot ' + (i + 10)); ps.push(p); p.start(); await sleep(150); }
+    for (let i = 0; i < 10; i++) { const p = replayer(dev.origin, tapeFor(LINES[i % 6], RATE_S + 20).slice((i >> 1) * 600), 'Bot ' + (i + 10)); ps.push(p); p.start(); await sleep(150); }
     /* and an eleventh who stands still the whole time: fewer when still */
     const still = createLive({ origin: dev.origin, name: 'Still 99', look: [0, 0, 0, 0, 0], WebSocket, fetch });
     still.start();
     const stillTimer = setInterval(() => still.tick({ x: 400, z: 400, yaw: 0, speed: 0, slip: 0, steer: 0, flags: 0 }), 1000 / 60);
     await until(() => ps.every(p => p.live.count === 11), 15000);
-    C.check('rate: all eleven live in one room', ps.every(p => p.live.count === 11 && p.live.code === ps[0].live.code), ps.map(p => p.live.count));
+    C.check('rate: all eleven live in one room', ps.every(p => p.live.count === 11 && p.live.code === ps[0].live.code), ps.map(p => p.live.count + ' ' + p.live.state + ' ' + p.live.code));
     const stillBase = still.S.sent.msgs;
     const base = ps.map(p => Object.assign({}, p.live.S.sent)), gotBase = ps.map(p => p.live.S.got.msgs), t0 = performance.now();
     await sleep(RATE_S * 1000);

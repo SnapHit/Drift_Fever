@@ -14,7 +14,7 @@
       /live/ at all): solo
    4  the device offline as the park is entered: no request at all
    5  ?live=off, and no ?live= away from driftfever.com: no request at all
-   Known answer: the same page with rooms open is live, with "1 in the park". */
+   Known answer: the same page with rooms open is live, its count shown ("1 here"). */
 import { startDev, sleep, checker } from './lib.js';
 import { browser, runFor, SHIPPED } from './page.js';
 import { bot } from './bots.js';
@@ -82,8 +82,8 @@ try {
     const q = await open(dev.origin, SHIPPED + '&live=on');
     await runFor(q.page, 4000);
     const k = await look(q);
-    C.check('known answer: rooms open, live, "1 in the park" shown', k.live === 'live' && k.count, k);
-    C.check('known answer: and its label reads 1 in the park', await q.page.evaluate(() => document.querySelector('#plistL').textContent) === '1 in the park');
+    C.check('known answer: rooms open, live, the count shown', k.live === 'live' && k.count, k);
+    C.check('known answer: and its label reads 1 here', await q.page.evaluate(() => document.querySelector('#plistL').textContent) === '1 here');
     await q.close();
   } finally { for (const b of fill) b.stop(); await dev.stop(); }
 

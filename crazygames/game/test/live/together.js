@@ -47,8 +47,8 @@ try {
   const page = p.page;
   await page.evaluate(callWatch);
   await frames(p, 2500);
-  const st0 = await page.evaluate(() => ({ state: window.__loop.live.state, count: window.__loop.live.count, name: window.__loop.live.name, stored: localStorage.getItem('driftfever.cg.live.name'), label: document.querySelector('#plistL').textContent, app: window.__loop.app.state }));
-  C.check('setup: the shipped game lands in the park, live, alone', st0.app === 'free' && st0.state === 'live' && st0.count === 1 && st0.label === '1 in the park', st0);
+  const st0 = await page.evaluate(() => ({ state: window.__loop.live.state, count: window.__loop.live.count, name: window.__loop.live.name, stored: localStorage.getItem('driftfever.cg.live.name'), label: document.querySelector('#plistL').textContent, aria: document.querySelector('#plist').getAttribute('aria-label'), app: window.__loop.app.state }));
+  C.check('setup: the shipped game lands in the park, live, alone: "1 here" in the list button, which says "1 in the park"', st0.app === 'free' && st0.state === 'live' && st0.count === 1 && st0.label === '1 here' && /1 in the park/.test(st0.aria), st0);
 
   console.log('\nA  joining and leaving');
   const kira = add(bot(dev.origin, { name: 'Kira 1', page, offset: { fwd: 14, side: 0 } }));
@@ -58,7 +58,7 @@ try {
   await frames(p, 2500);
   let calls = await page.evaluate(() => window.__calls.map(c => c.text));
   C.check('A "Kira 1 joined" said through the callouts', calls.includes('Kira 1 joined'), calls);
-  C.check('A the count follows: 2 in the park', await page.evaluate(() => document.querySelector('#plistL').textContent) === '2 in the park');
+  C.check('A the count follows: 2 here', await page.evaluate(() => document.querySelector('#plistL').textContent) === '2 here');
   C.check('A known answer: a player in another room is never announced', !calls.some(c => /Elsewhere/.test(c)) && elsewhere.live.code === roomCode(1), calls);
   const tag = await page.evaluate(() => { const t = [...document.querySelectorAll('.ltag')].find(e => e.textContent.startsWith('Kira 1')); return t ? { hidden: t.hidden, op: +t.style.opacity } : null; });
   C.check('A her car carries her name tag', tag && !tag.hidden && tag.op > 0.9, tag);

@@ -3,7 +3,11 @@
    dev` (the pinned wrangler, from the repository root, which runs the
    site's own build first), scripted Node clients speak to it with Node's
    own WebSocket, and a delay proxy (proxy.js) adds round trip and jitter.
-   Nothing here reaches beyond this machine. */
+   Nothing here reaches beyond this machine.
+   ONE AT A TIME: every wrangler dev (and every wrangler deploy --dry-run)
+   runs the site's build, which deletes and rebuilds site/ at the
+   repository root, so a second one started while a probe runs pulls the
+   files out from under the first (seen: 500s for the game's own files). */
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import fs from 'node:fs';

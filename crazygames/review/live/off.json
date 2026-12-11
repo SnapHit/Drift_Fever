@@ -1,6 +1,6 @@
 {
  "probe": "off",
- "when": "2026-12-11T09:41:46.820Z",
+ "when": "2026-12-11T10:55:32.381Z",
  "pass": true,
  "rows": [
   {
@@ -54,7 +54,7 @@
    ]
   },
   {
-   "what": "known answer: rooms open, live, \"1 in the park\" shown",
+   "what": "known answer: rooms open, live, the count shown",
    "ok": true,
    "detail": {
     "app": "free",
@@ -67,7 +67,7 @@
    }
   },
   {
-   "what": "known answer: and its label reads 1 in the park",
+   "what": "known answer: and its label reads 1 here",
    "ok": true
   },
   {

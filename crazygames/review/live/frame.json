@@ -1,6 +1,6 @@
 {
  "probe": "frame",
- "when": "2026-12-11T09:50:23.971Z",
+ "when": "2026-12-11T10:56:23.938Z",
  "pass": true,
  "rows": [
   {
@@ -13,7 +13,7 @@
    "ok": true,
    "detail": {
     "none": 102,
-    "near": 268,
+    "near": 288,
     "drawn": 10
    }
   },
@@ -24,7 +24,7 @@
     "drawn": 10,
     "kitted": 1,
     "marking": 10,
-    "plain": 2,
+    "plain": 1,
     "slots": 10,
     "kits": 1
    }
@@ -45,7 +45,7 @@
    "what": "far: fewer draw calls than near",
    "ok": true,
    "detail": {
-    "near": 268,
+    "near": 288,
     "far": 154
    }
   },
@@ -53,10 +53,10 @@
    "what": "ten near cars add under 2 ms of the game's own work a frame (median)",
    "ok": true,
    "detail": {
-    "jsMsP50": 0,
+    "jsMsP50": 0.1,
     "jsMsP95": 0.1,
-    "drawCalls": 166,
-    "triangles": 60608,
+    "drawCalls": 186,
+    "triangles": 65214,
     "farDrawCalls": 52
    }
   },
@@ -69,35 +69,35 @@
  "none": {
   "jsMs": {
    "p50": 0.1,
-   "p95": 0.3,
-   "mean": 0.105
+   "p95": 0.4,
+   "mean": 0.146
   },
   "drawCalls": 102,
   "triangles": 292701,
-  "frameMsSoftware": 1.8,
+  "frameMsSoftware": 3.7,
   "others": {
    "drawn": 0,
    "kitted": 0,
    "marking": 0,
    "plain": 0,
    "slots": 0,
-   "kits": 1
+   "kits": 0
   }
  },
  "near": {
   "jsMs": {
-   "p50": 0.1,
-   "p95": 0.4,
-   "mean": 0.186
+   "p50": 0.2,
+   "p95": 0.5,
+   "mean": 0.231
   },
-  "drawCalls": 268,
-  "triangles": 353309,
-  "frameMsSoftware": 8.8,
+  "drawCalls": 288,
+  "triangles": 357915,
+  "frameMsSoftware": 7.4,
   "others": {
    "drawn": 10,
    "kitted": 1,
    "marking": 10,
-   "plain": 2,
+   "plain": 1,
    "slots": 10,
    "kits": 1
   }
@@ -105,12 +105,12 @@
  "far": {
   "jsMs": {
    "p50": 0.1,
-   "p95": 0.2,
-   "mean": 0.101
+   "p95": 0.4,
+   "mean": 0.201
   },
   "drawCalls": 154,
-  "triangles": 313625,
-  "frameMsSoftware": 2,
+  "triangles": 313297,
+  "frameMsSoftware": 3.2,
   "others": {
    "drawn": 10,
    "kitted": 0,
@@ -121,10 +121,10 @@
   }
  },
  "added": {
-  "jsMsP50": 0,
+  "jsMsP50": 0.1,
   "jsMsP95": 0.1,
-  "drawCalls": 166,
-  "triangles": 60608,
+  "drawCalls": 186,
+  "triangles": 65214,
   "farDrawCalls": 52
  }
 }

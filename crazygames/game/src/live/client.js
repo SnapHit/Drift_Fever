@@ -47,7 +47,10 @@ export function createLive(o) {
     if (o.online && !o.online()) { setState('solo'); retry(LIVE.RETRY_SHUT_MS); return; }
     setState(S.opened ? 'retry' : 'connecting');
     let open = false;
-    try { const r = await get(o.origin + '/live/health', { cache: 'no-store' }); const j = r.ok ? await r.json() : null; open = !!(j && j.open); } catch (e) { open = false; }
+    for (let k = 0; k < 2; k++) {   // a request that fails outright (not an answer) is asked once more a second later: a stale connection, not the rooms
+      try { const r = await get(o.origin + '/live/health', { cache: 'no-store' }); const j = r.ok ? await r.json() : null; open = !!(j && j.open); break; }
+      catch (e) { open = false; if (k === 0) { await new Promise(res => later(res, 1000)); if (!S.want) return; } }
+    }
     if (!S.want) return;
     if (!open && S.opened) { setState('retry'); retry(backoff()); return; }   // had been live: the room is restarting (a deploy), so ask again soon
     if (!open) { setState('solo'); retry(LIVE.RETRY_SHUT_MS); return; }

@@ -1,0 +1,75 @@
+{
+ "probe": "session-rate",
+ "when": "2026-12-11T10:50:49.345Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "rate: all eleven live in one room",
+   "ok": true,
+   "detail": [
+    "11 live BTGH",
+    "11 live BTGH",
+    "11 live BTGH",
+    "11 live BTGH",
+    "11 live BTGH",
+    "11 live BTGH",
+    "11 live BTGH",
+    "11 live BTGH",
+    "11 live BTGH",
+    "11 live BTGH"
+   ]
+  },
+  {
+   "what": "rate: about ten a second while moving (8 to 11)",
+   "ok": true,
+   "detail": "8.83"
+  },
+  {
+   "what": "rate: never near the room limit of 30 a second",
+   "ok": true,
+   "detail": "8.83"
+  },
+  {
+   "what": "rate: alone, only a ping every 20 s",
+   "ok": true,
+   "detail": "0.050"
+  },
+  {
+   "what": "rate: standing still among others, a pose every 2 s (0.4 to 0.6 a second)",
+   "ok": true,
+   "detail": "0.500"
+  }
+ ],
+ "rate": {
+  "msgsPerSecondPerPlayer": 8.83,
+  "worstPlayer": 8.83,
+  "bytesSentPerSecondPerPlayer": 150,
+  "msgsReceivedPerSecondPerPlayer": 79.9,
+  "loneMsgsPerSecond": 0.05,
+  "stillAmongOthersMsgsPerSecond": 0.5,
+  "requestsPerPlayerHour": 1592,
+  "durationGBsPerRoomHour": 460.8,
+  "durationGBsPerPlayerHour": {
+   "alone": 0,
+   "two": 230.4,
+   "five": 92.2,
+   "ten": 46.1,
+   "eleven": 41.9
+  },
+  "free": {
+   "requestsPerDay": 100000,
+   "gbsPerDay": 13000,
+   "playerHoursPerDayByRequests": 63,
+   "roomHoursPerDayByDuration": 28.2
+  },
+  "paid": {
+   "requestsPerMonth": 1000000,
+   "gbsPerMonth": 400000,
+   "playerHoursPerMonthIncludedByRequests": 628,
+   "roomHoursPerMonthIncludedByDuration": 868,
+   "overUsdPerThousandPlayerHoursRequests": 0.239,
+   "overUsdPerThousandRoomHoursDuration": 5.76
+  },
+  "seconds": 120
+ }
+}
