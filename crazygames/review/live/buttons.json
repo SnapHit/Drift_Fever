@@ -1,0 +1,115 @@
+{
+ "probe": "buttons",
+ "when": "2026-12-11T18:57:39.469Z",
+ "pass": false,
+ "rows": [
+  {
+   "what": "412x915 the horn button shows and is the top thing at its centre",
+   "ok": true,
+   "detail": {
+    "x": 360,
+    "y": 718.6875,
+    "w": 64,
+    "h": 44,
+    "shown": true,
+    "top": "SPAN",
+    "inside": true
+   }
+  },
+  {
+   "what": "412x915 a tap on HORN sends a horn",
+   "ok": true,
+   "detail": {
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "what": "412x915 the reactions button shows and is the top thing at its centre",
+   "ok": true,
+   "detail": {
+    "x": 360,
+    "y": 666.6875,
+    "w": 64,
+    "h": 44,
+    "shown": true,
+    "top": "SPAN",
+    "inside": true
+   }
+  },
+  {
+   "what": "412x915 a tap on the reactions button opens the picker",
+   "ok": true
+  },
+  {
+   "what": "412x915 the six reactions sit by the button: all on screen, the farthest within 200 px of it, over nothing else",
+   "ok": false,
+   "detail": {
+    "count": 6,
+    "far": 664,
+    "inside": true,
+    "over": []
+   }
+  },
+  {
+   "what": "412x915 the first reaction shows and is the top thing at its centre",
+   "ok": true,
+   "detail": {
+    "x": 42,
+    "y": 84,
+    "w": 44,
+    "h": 44,
+    "shown": true,
+    "top": "SPAN",
+    "inside": true
+   }
+  },
+  {
+   "what": "412x915 a tap on a reaction sends it and shows it over the car",
+   "ok": true,
+   "detail": {
+    "reacts": 1,
+    "own": "Nice drift!"
+   }
+  },
+  {
+   "what": "412x915 .brake is still the top thing at its centre (the bar takes no touch meant for the controls)",
+   "ok": true,
+   "detail": {
+    "x": 268.7109375,
+    "y": 826.84375,
+    "w": 111.234375,
+    "h": 148.3125,
+    "shown": true,
+    "top": "brake",
+    "inside": true
+   }
+  },
+  {
+   "what": "412x915 .go is still the top thing at its centre (the bar takes no touch meant for the controls)",
+   "ok": true,
+   "detail": {
+    "x": 363.1640625,
+    "y": 847.4453125,
+    "w": 57.671875,
+    "h": 107.109375,
+    "shown": true,
+    "top": "go",
+    "inside": true
+   }
+  },
+  {
+   "what": "412x915 .slider is still the top thing at its centre (the bar takes no touch meant for the controls)",
+   "ok": true,
+   "detail": {
+    "x": 110.6328125,
+    "y": 855.6875,
+    "w": 181.265625,
+    "h": 90.625,
+    "shown": true,
+    "top": "rail",
+    "inside": true
+   }
+  }
+ ]
+}

@@ -2806,3 +2806,20 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `live/colours.js` now expects the seat actually let go (two joining at
   once may take 2 and 3 either way round). `live/together.js` 34,
   `live/colours.js` 12. `RESET.GEN` '2026-12-12b'.
+- 12 December 2026, morning, by the author's word after his two tab
+  test: (1) **each seat has a real horn.** The synthesised horn "doesn't
+  sound real"; he chose five Pixabay recordings (ASSETS.md), cut to
+  0.8 to 1.8 s, faded and loudness matched, 24 kHz mono WAV, 284 KB in
+  all (`game/assets/audio/horn-1.wav` to `horn-5.wav`, `SOUND.HORNS`).
+  A player's horn is his seat's (seat 1 horn-1, round again after five),
+  his own press and others hearing it alike (`sound.horn(seat, level)`,
+  `live/ui.js`), so a horn says who it is as the colour does. They are
+  fetched after the other recordings; until they arrive, or if one
+  fails, that seat keeps the synthesised horn. `game/test/live/horns.js`
+  (11 checks; known answer: before they arrive no recording starts).
+  (2) **On a phone held upright the six reactions open just above the
+  reactions button**, two by three, the map stepping aside while they
+  show (they sat across the top, 664 px from the button; now 163 at
+  412x915). `live/buttons.js` checks the farthest within 200 px, all on
+  screen and over nothing else (known answer: 44ec7bb, 664 px).
+  `RESET.GEN` '2026-12-12c'.

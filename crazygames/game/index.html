@@ -856,6 +856,13 @@
     #lpick button { height: 36px; max-width: none; width: 64px; }
     #hud:has(#lpick:not([hidden])) #map { visibility: hidden; }
   }
+  /* a phone held upright: the six just over the reactions button, two by three, where the thumb already is (12 December 2026, the
+     author: they sat across the top of the screen, too far from the button); the map steps aside while they show */
+  @media (orientation: portrait) {
+    #lpick { position: absolute; left: auto; top: auto; right: 0; bottom: calc(100% + 8px); width: auto; grid-template-columns: repeat(2, 64px); }
+    #lpick button { height: 44px; width: 64px; }
+    #hud:has(#lpick:not([hidden])) #map { visibility: hidden; }
+  }
   @media (pointer: fine) {
     #livebar { bottom: max(16px, env(safe-area-inset-bottom)); flex-direction: row; align-items: center; }
     #livebar kbd, #lpick kbd { display: inline-block; position: absolute; right: -6px; top: -8px; font: 800 12px/1 system-ui, sans-serif; padding: 2px 4px; border: 1px solid rgba(255,255,255,0.5); border-radius: 4px; background: #0b0f1e; color: #fff; }

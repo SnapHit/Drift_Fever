@@ -62,7 +62,8 @@ export const SOUND = {
   HIT_GAP:       0.18,     // s at least between two hit sounds
   SCRAPE:        0.16,     // the grind while the car slides along a barrier
   UI:            0.35,     // score and menu sounds
-  LIVE:          { HORN: 0.9, WHOOSH: 0.8 },   // the live park's horn (at its nearest) and pass through whoosh, as shares of UI (briefs/PARK-LIVE.md)
+  LIVE:          { HORN: 0.9, WHOOSH: 0.8 },
+  HORNS:         ['horn-1.wav', 'horn-2.wav', 'horn-3.wav', 'horn-4.wav', 'horn-5.wav'],   // the live park's horns, real recordings the author chose from Pixabay (12 December 2026; ASSETS.md): one a seat, so a horn says who it is (seat 1 the first, round again after five). Fetched after the other recordings; until then, the synthesised two notes   // the live park's horn (at its nearest) and pass through whoosh, as shares of UI (briefs/PARK-LIVE.md)
   MUSIC:         0.384,    // the music's level (20 per cent louder by the author's word on 8 December 2026; was 0.32)
   MUSIC_FILES:   ['music/track-2.m4a', 'music/track-4.m4a', 'music/track-3.m4a', 'music/track-1.m4a', 'music/track-5.m4a'],   // the game's own tracks, beside the page, played in this order from the first and round again, by the author's word (6 December 2026): gospel, the main theme (track-2), east coast rap (track-4), west coast rap (track-3), disco (track-1), then R&B and soul, the theme's early concept, "London 1" (track-5, added the same day, last before the loop). Name them by style, not number
   MUSIC_KEY:     'driftfever.cg.music.v1',
@@ -87,10 +88,18 @@ function decode(ctx, data) {
   return new Promise((res, rej) => { const p = ctx.decodeAudioData(data, res, rej); if (p && p.then) p.then(res, rej); });
 }
 /* the recordings, fetched from beside the game; fetchBytes is replaceable for a test render */
+const getAudio = name => fetch(new URL('../../assets/audio/' + name, import.meta.url)).then(r => { if (!r.ok) throw new Error(name + ' ' + r.status); return r.arrayBuffer(); });
 export async function loadBuffers(ctx, fetchBytes) {
-  const get = fetchBytes || (name => fetch(new URL('../../assets/audio/' + name, import.meta.url)).then(r => { if (!r.ok) throw new Error(name + ' ' + r.status); return r.arrayBuffer(); }));
+  const get = fetchBytes || getAudio;
   const out = {};
   for (const k of Object.keys(SOUND.FILES)) out[k] = await decode(ctx, await get(SOUND.FILES[k]));
+  return out;
+}
+/* the live park's horns, each on its own: one that fails to arrive leaves its seat on the synthesised horn */
+export async function loadHorns(ctx, fetchBytes) {
+  const get = fetchBytes || getAudio;
+  const out = [];
+  for (const f of SOUND.HORNS) { try { out.push(await decode(ctx, await get(f))); } catch (e) { out.push(null); } }
   return out;
 }
 
@@ -202,7 +211,16 @@ export function buildVoices(ctx, out, buffers) {
     else if (kind === 'coin') { tone(t, 1976, 0.08, 'square', U * 0.25); tone(t + 0.07, 2637, 0.2, 'square', U * 0.25); }
     else if (kind === 'tap') tone(t, 1200, 0.045, 'sine', U * 0.5);
     else if (kind === 'horn') horn(t, U * SOUND.LIVE.HORN * (n === undefined ? 1 : n));
+    else if (kind === 'hornseat') { const level = U * SOUND.LIVE.HORN * (n.level === undefined ? 1 : n.level), b = horns.length ? horns[(((n.seat || 1) - 1) % horns.length + horns.length) % horns.length] : null; if (b) hornRec(t, level, b); else horn(t, level); }
     else if (kind === 'whoosh') whoosh(t, U * SOUND.LIVE.WHOOSH * (n === undefined ? 1 : n));
+  }
+  /* a seat's recorded horn (SOUND.HORNS), at a level by how near it is: full, at most, a little over the synthesised one, as a recording's energy is spread */
+  let horns = [];
+  function hornRec(t, level, buffer) {
+    if (!(level > 0.002)) return;
+    const src = ctx.createBufferSource(); src.buffer = buffer;
+    const g = ctx.createGain(); g.gain.value = Math.min(1, level * 2.2);
+    src.connect(g); g.connect(master); src.start(t);
   }
   /* THE LIVE PARK (briefs/PARK-LIVE.md): another car's horn, at a level by how near it is (live/ui.js), and the whoosh of two cars passing through each other. Synthesised: a two note horn through a soft filter, and a sweep of filtered noise */
   function horn(t, level) {
@@ -220,7 +238,7 @@ export function buildVoices(ctx, out, buffers) {
     const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level, t + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
     src.connect(f); f.connect(g); g.connect(master); src.start(t); src.stop(t + 0.6);
   }
-  return { update, start, hit, launch, ui, master, rpm: () => rpm };
+  return { update, start, hit, launch, ui, master, rpm: () => rpm, setHorns(h) { horns = h || []; }, get hornCount() { return horns.filter(Boolean).length; } };
 }
 
 export function createSound() {
@@ -234,7 +252,7 @@ export function createSound() {
       if (ctx.state === 'suspended' && !document.hidden) ctx.resume().catch(() => {});
       if (!voices && !loading) {
         loading = true;
-        loadBuffers(ctx).then(b => { voices = buildVoices(ctx, ctx.destination, b); if (startWanted && performance.now() - startWanted < 1500) voices.start(ctx.currentTime); startWanted = false; }).catch(() => { /* no recordings: the game plays on in silence */ });
+        loadBuffers(ctx).then(b => { voices = buildVoices(ctx, ctx.destination, b); if (startWanted && performance.now() - startWanted < 1500) voices.start(ctx.currentTime); startWanted = false; return loadHorns(ctx).then(h => { if (voices) voices.setHorns(h); }); }).catch(() => { /* no recordings: the game plays on in silence */ });
       }
     } catch (e) { ctx = null; voices = null; }
   }
@@ -261,6 +279,8 @@ export function createSound() {
   function launch() { if (live()) voices.launch(ctx.currentTime); }
   /* ui(kind, n, delay): a score or menu sound, delay seconds from now */
   function ui(kind, n, delay) { if (live()) voices.ui(kind, n, ctx.currentTime + (delay || 0)); }
+  /* the live park's horn of a seat (1 to 11), at level (1 at its nearest) */
+  function hornOf(seat, level) { if (live()) voices.ui('hornseat', { seat, level }, ctx.currentTime); }
 
   /* THE MUSIC: the live game's four tracks, in order, looping round,
      streamed by one audio element (nothing is fetched before the first
@@ -294,7 +314,7 @@ export function createSound() {
   for (const ev of ['pointerdown', 'touchend', 'keydown']) window.addEventListener(ev, unlockMusic, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => music.sync());
 
-  return { update, engineStart, setMuted, hit, launch, ui, get muted() { return muted; }, get available() { return !!AC; }, get running() { return !!ctx && ctx.state === 'running'; }, get loaded() { return !!voices; },
+  return { update, engineStart, setMuted, hit, launch, ui, horn: hornOf, get hornsLoaded() { return voices ? voices.hornCount : 0; }, get muted() { return muted; }, get available() { return !!AC; }, get running() { return !!ctx && ctx.state === 'running'; }, get loaded() { return !!voices; },
     get music() { return music.on; }, setMusic: v => music.set(v) };
 }
 

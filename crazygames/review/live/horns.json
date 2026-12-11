@@ -1,0 +1,78 @@
+{
+ "probe": "horns",
+ "when": "2026-12-11T18:56:40.380Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "known answer: a horn before the recordings arrive is the synthesised one (no recording starts)",
+   "ok": true,
+   "detail": {
+    "loaded": 0,
+    "started": []
+   }
+  },
+  {
+   "what": "the five horns arrive after the other recordings",
+   "ok": true
+  },
+  {
+   "what": "seat 1 plays horn-1 (1 s)",
+   "ok": true,
+   "detail": [
+    1
+   ]
+  },
+  {
+   "what": "seat 2 plays horn-2 (1.4 s)",
+   "ok": true,
+   "detail": [
+    1.4
+   ]
+  },
+  {
+   "what": "seat 3 plays horn-3 (0.9 s)",
+   "ok": true,
+   "detail": [
+    0.9
+   ]
+  },
+  {
+   "what": "seat 4 plays horn-4 (0.8 s)",
+   "ok": true,
+   "detail": [
+    0.8
+   ]
+  },
+  {
+   "what": "seat 5 plays horn-5 (1.8 s)",
+   "ok": true,
+   "detail": [
+    1.8
+   ]
+  },
+  {
+   "what": "seat 6 plays horn-1 (1 s)",
+   "ok": true,
+   "detail": [
+    1
+   ]
+  },
+  {
+   "what": "seat 11 plays horn-1 (1 s)",
+   "ok": true,
+   "detail": [
+    1
+   ]
+  },
+  {
+   "what": "a horn too far off to hear plays nothing",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}

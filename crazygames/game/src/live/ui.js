@@ -149,7 +149,7 @@ export function createLiveUi(o) {
   }
   function horn() {
     if (!client.horn()) return false;
-    sound.ui('horn', 0.8);
+    if (sound.horn) sound.horn(client.id, 0.8); else sound.ui('horn', 0.8);   // his own seat's horn
     const sc = o.others && o.others(); if (sc && U.pose) sc.ring(U.pose.x, U.pose.z);
     hornBtn.classList.remove('pulse'); void hornBtn.offsetWidth; hornBtn.classList.add('pulse');
     return true;
@@ -164,7 +164,7 @@ export function createLiveUi(o) {
     if (!x || !U.pose) return;
     const d = Math.hypot(x.x - U.pose.x, x.z - U.pose.z);
     if (sc) sc.ring(x.x, x.z);
-    if (d < LIVE_UI.HORN_HEAR) sound.ui('horn', Math.pow(1 - d / LIVE_UI.HORN_HEAR, 1.5));
+    if (d < LIVE_UI.HORN_HEAR) { const lv = Math.pow(1 - d / LIVE_UI.HORN_HEAR, 1.5); if (sound.horn) sound.horn(id, lv); else sound.ui('horn', lv); }   // that player's own horn, by seat
   }
   function setNameOnly(raw) {
     const c = cleanName(raw);
