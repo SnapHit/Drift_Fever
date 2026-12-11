@@ -91,7 +91,7 @@ export function createLiveUi(o) {
   const hud = o.hud, sound = o.sound;
   let name = cleanName(store.get(LIVE_UI.NAME_KEY));
   if (!name || isBlocked(name)) { name = generatedName(); store.set(LIVE_UI.NAME_KEY, name); }
-  const U = { active: false, count: 0, list: [], tags: new Map(), pass: new Map(), tandemT: 0, tandemOff: 9, said: 0, hiddenTimer: null, lastLook: null, events: [], pickOpen: false };
+  const U = { hornsOf: new Map(), active: false, count: 0, list: [], tags: new Map(), pass: new Map(), tandemT: 0, tandemOff: 9, said: 0, hiddenTimer: null, lastLook: null, events: [], pickOpen: false };
   if (!cfg.on) return { enabled: false, get name() { return name; }, setName: n => setNameOnly(n), start() {}, stop() {}, frame: () => null, tandem: () => null, roster: () => [], invite: () => null, count: 0, state: 'off', ownHex: null, mute() {}, U };
 
   /* ---- the HUD's pieces ---- */
@@ -99,7 +99,7 @@ export function createLiveUi(o) {
   hud.el.insertBefore(tagsEl, hud.el.firstChild);
   const own = document.createElement('div'); own.className = 'lbubble own'; own.hidden = true; tagsEl.appendChild(own);
   const bar = document.createElement('div'); bar.id = 'livebar'; bar.hidden = true;
-  bar.innerHTML = '<div id="lpick" hidden>' + REACTIONS.map((r, i) => `<button type="button" data-r="${i}" aria-label="${esc(r)}"><kbd>${i + 1}</kbd><span>${esc(r)}</span></button>`).join('') + '</div>'
+  bar.innerHTML = '<div id="lpick" hidden>' + REACTIONS.map((r, i) => `<button type="button" data-r="${i}" aria-label="${esc(r)}"><kbd>${(i + 1) % 10}</kbd><span>${esc(r)}</span></button>`).join('') + '</div>'
     + '<button type="button" id="lreact" aria-label="quick reactions" title="Reactions (1 to 6)"><span>&#9786;</span></button>'
     + '<button type="button" id="lhorn" aria-label="horn" title="Horn (H)"><span>HORN</span><kbd>H</kbd></button>';
   hud.el.appendChild(bar);
@@ -116,8 +116,8 @@ export function createLiveUi(o) {
     if (!U.active || !U.inPark || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
     const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
     if (e.code === 'KeyH') { e.preventDefault(); horn(); return; }
-    const m = /^(Digit|Numpad)([1-6])$/.exec(e.code);
-    if (m) { e.preventDefault(); react(+m[2] - 1); }
+    const m = /^(Digit|Numpad)([0-9])$/.exec(e.code);   // 1 to 9, then 0 for the tenth
+    if (m) { const n = (+m[2] + 9) % 10; if (n < REACTIONS.length) { e.preventDefault(); react(n); } }
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { if (U.active && !U.hiddenTimer) U.hiddenTimer = setTimeout(() => { U.hiddenTimer = null; if (document.hidden && U.active) { client.stop(); U.awayStopped = true; } }, LIVE_UI.HIDDEN_MS); }
@@ -131,7 +131,7 @@ export function createLiveUi(o) {
     onEvent: ev => {
       U.events.push(Object.assign({ at: performance.now() }, ev)); if (U.events.length > 200) U.events.shift();   // for the probes
       if (ev.type === 'join') say(ev.name + ' joined');
-      else if (ev.type === 'left') say(ev.name + ' left');
+      else if (ev.type === 'left') { U.hornsOf.delete(ev.id); say(ev.name + ' left'); }   // a seat let go: the next to take it starts its horns afresh
       else if (ev.type === 'count') { U.count = ev.count; showCount(); if (o.onRoster) o.onRoster(); }
       else if (ev.type === 'look') { if (o.onRoster) o.onRoster(); }
       else if (ev.type === 'name') { name = ev.name; store.set(LIVE_UI.NAME_KEY, name); if (o.onRoster) o.onRoster(); }
@@ -149,8 +149,9 @@ export function createLiveUi(o) {
   }
   function horn() {
     if (!client.horn()) return false;
-    if (sound.horn) sound.horn(client.id, 0.8); else sound.ui('horn', 0.8);   // his own seat's horn
-    const sc = o.others && o.others(); if (sc && U.pose) sc.ring(U.pose.x, U.pose.z);
+    /* the horns in turn, from his seat's (12 December 2026, by the author's word: more fun than one each); no ring round the car (his word the same day) */
+    U.hornN = (U.hornN || 0) + 1;
+    if (sound.horn) sound.horn(client.id + U.hornN - 1, 0.8); else sound.ui('horn', 0.8);
     hornBtn.classList.remove('pulse'); void hornBtn.offsetWidth; hornBtn.classList.add('pulse');
     return true;
   }
@@ -163,8 +164,9 @@ export function createLiveUi(o) {
     const x = U.list.find(q => q.id === id), sc = o.others && o.others();
     if (!x || !U.pose) return;
     const d = Math.hypot(x.x - U.pose.x, x.z - U.pose.z);
-    if (sc) sc.ring(x.x, x.z);
-    if (d < LIVE_UI.HORN_HEAR) { const lv = Math.pow(1 - d / LIVE_UI.HORN_HEAR, 1.5); if (sound.horn) sound.horn(id, lv); else sound.ui('horn', lv); }   // that player's own horn, by seat
+    /* that player's horns in turn, from his seat's, counted as they reach this phone: the order he hears them in himself, unless one joined after his first */
+    const k = U.hornsOf.get(id) || 0; U.hornsOf.set(id, k + 1);
+    if (d < LIVE_UI.HORN_HEAR) { const lv = Math.pow(1 - d / LIVE_UI.HORN_HEAR, 1.5); if (sound.horn) sound.horn(id + k, lv); else sound.ui('horn', lv); }
   }
   function setNameOnly(raw) {
     const c = cleanName(raw);

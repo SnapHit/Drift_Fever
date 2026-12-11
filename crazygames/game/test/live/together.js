@@ -18,7 +18,7 @@
       three HORN presses in 0.3 s send one; H after a second sends
       another; keys 3 then 4 at once send one reaction; the picker sends
       one; the page's own bubble shows over its car; a bot's horn throws a
-      ring and its reaction shows on its tag
+      ring (none since 12 December 2026) and its reaction shows on its tag; key 0 sends the tenth, a taunt
    E  tandem and pass through: sliding beside a sliding car counts the
       drift for more and says TANDEM!; driving through a car puffs and
       whooshes (known answers: beside a car that is not sliding the
@@ -149,7 +149,10 @@ try {
   const rings0 = await page.evaluate(() => window.__ringsSeen || 0);
   kira.live.horn();
   const ringSeen = await frames(p, 700, "const sc = F.scene.others(); let n = 0; F.scene.scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'RingGeometry' && o.visible) n++; }); return n;");
-  C.check('D a horn from her throws a ring in the page', Math.max(...ringSeen) >= 1 && rings0 === 0, Math.max(...ringSeen));
+  C.check('D a horn from her throws no ring in the page (none since 12 December 2026, by the author\'s word)', Math.max(...ringSeen) === 0 && rings0 === 0, Math.max(...ringSeen));
+  const kr1 = kira.got('react').length;
+  await sleep(2100); await page.keyboard.press('0'); await frames(p, 600);
+  C.check('D key 0 sends the tenth, a taunt (yawn)', kira.got('react').length === kr1 + 1 && kira.got('react').slice(-1)[0].n === 9, kira.got('react').slice(kr1).map(e => e.n));
 
   console.log('\nE  tandem and pass through');
   kira.offset = { fwd: 0, side: 3.2 }; kira.sliding = false;

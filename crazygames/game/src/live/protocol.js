@@ -55,7 +55,7 @@ export const LIVE = {
 
 export const MSG = { POSE: 1, HORN: 2, LOOK: 4, REACT: 0x10 };
 export const POSE_BYTES = 17;
-export const REACTIONS = ['Nice drift!', 'Follow me!', 'Race you!', 'LOL', 'GG', '\u{1F525}'];
+export const REACTIONS = ['Nice drift!', 'Follow me!', 'Race you!', 'LOL', 'GG', '\u{1F525}', 'Too slow!', 'Skill issue', 'Is that all?', '\u{1F971}'];   // the last four are taunts (12 December 2026, by the author's word: "not all just happy happy love joy"); cheeky, never cruel, for a room that may hold teenagers. At most 16 (MSG.REACT + n stays under 0x20)
 export const FLAG = { SLIDING: 1, BRAKING: 2, DRIFTING: 4, SPINNING: 8, BOOST: 16, HANDBRAKE: 32 };
 
 const TURN = Math.PI * 2;

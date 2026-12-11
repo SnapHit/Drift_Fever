@@ -34,6 +34,15 @@ try {
     await runFor(page, 600, null, true);
     const s1 = await sent();
     C.check(`${tag} a tap on HORN sends a horn`, s1.horns === (s0.horns || 0) + 1, { before: s0.horns, after: s1.horns });
+    /* the horns in turn: his own presses, and a player's as they reach him (sound.horn(seat, level) read, not heard) */
+    await page.evaluate(() => { window.__hornSeats = []; const S = window.__loop.sound; S.horn = (seat, lv) => window.__hornSeats.push(seat); });
+    for (let k = 0; k < 2; k++) { await new Promise(r => setTimeout(r, 1100)); await page.touchscreen.tap(h.x, h.y); await runFor(page, 200, null, true); }
+    b.live.horn(); await runFor(page, 900, null, true); await new Promise(r => setTimeout(r, 1000)); b.live.horn(); await runFor(page, 900, null, true);
+    const seats = await page.evaluate(() => ({ seats: window.__hornSeats, me: window.__loop.live.client.id }));
+    const her = b.live.id;
+    C.check(`${tag} the horns go in turn: his next two presses, then two of hers as they reach him, each one on from the last`, seats.seats.length === 4 && seats.seats[1] === seats.seats[0] + 1 && seats.seats[3] === seats.seats[2] + 1 && seats.seats[2] === her, { ...seats, her });
+    const ringN = await runFor(page, 300, "let n = 0; F.scene.scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'RingGeometry' && o.visible) n++; }); return n;", true);
+    C.check(`${tag} no ring round either car after a horn`, Math.max(0, ...ringN) === 0, Math.max(0, ...ringN));
     const r = await at('#lreact');
     C.check(`${tag} the reactions button shows and is the top thing at its centre`, r && r.shown && r.inside, r);
     await page.touchscreen.tap(r.x, r.y);
@@ -50,7 +59,7 @@ try {
       const gap = Math.round(Math.max(0, btn.top - B, T - btn.bottom, btn.left - Rr, L - btn.right));   /* from the picker's block to the button, 0 if they touch */
       return { count: six.length, far: Math.round(far), gap, inside: six.every(r => r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight), over: others.filter(([q, r]) => six.some(x => meet(x, r))).map(([q]) => q) };
     });
-    C.check(`${tag} the six reactions open at the button: all on screen, within 16 px of it, over nothing else`, near.count === 6 && near.inside && near.gap <= 16 && near.over.length === 0, near);
+    C.check(`${tag} the ten reactions open at the button: all on screen, within 16 px of it, over nothing else`, near.count === 10 && near.inside && near.gap <= 16 && near.over.length === 0, near);
     const q = await at('#lpick button[data-r="0"]');
     C.check(`${tag} the first reaction shows and is the top thing at its centre`, q && q.shown && q.inside, q);
     if (q && q.shown) { await page.touchscreen.tap(q.x, q.y); await runFor(page, 400, null, true); }

@@ -2835,3 +2835,21 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   finding but the race countdown's known "total" flake. `live/buttons.js`
   now judges the picker by its gap to the button (within 16 px; the
   build before put it 664 px away). `RESET.GEN` '2026-12-12d'.
+- 12 December 2026, 07:00 Sydney, by the author's word ("not all just
+  happy happy love joy"): (1) **four taunts** join the reactions, ten in
+  all (`REACTIONS` in `live/protocol.js`, which the Worker reads): Too
+  slow!, Skill issue, Is that all? and a yawn, cheeky and never cruel
+  for a room that may hold teenagers; keys 1 to 9 and 0. The picker is
+  two rows of five, or upright two narrow columns of five (58 px) above
+  the button, clear of the car's right side, and under 600 px tall five
+  across, two deep, clear of its roof; the map steps aside while it
+  shows. A phone still on the build before shows nothing for a taunt
+  (it reads only six). (2) **No ring round a car when its horn
+  sounds.** (3) **A player's horns go in turn**, from his seat's
+  (`U.hornN` for his own, `U.hornsOf` for each other's, counted as they
+  arrive and started afresh when a seat is let go), so a phone that
+  joined after someone's first horn hears his in another order, which
+  costs nothing in a protocol that stays as it was.
+  `live/buttons.js` 24 checks (the horns in turn; no ring; the ten at
+  the button), `live/together.js` turned round for the ring and key 0,
+  `live/room.js` 32. `RESET.GEN` '2026-12-12e'.
