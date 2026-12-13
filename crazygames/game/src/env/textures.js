@@ -6,6 +6,10 @@
    coloured panels; the sprites are soft discs for smoke and dust, and
    a hot core for sparks and exhaust. */
 import { makeRng } from './rng.js';
+import { t, lang } from '../i18n/index.js';
+
+/* a sponsor's name as the board prints it, in the chosen language when it has one (src/i18n/zh.js 'sp.*'); the game's own name and the studio's stay as they are */
+export function sponsorWord(name) { return lang() === 'en' ? name : t('sp.' + name.toLowerCase().replace(/[^a-z]+/g, '_')); }
 
 /* Made up sponsors. None is a real company or a competitor's game. */
 export const SPONSORS = [
@@ -165,7 +169,7 @@ export function sponsorAtlas(THREE, list) {
     ctx.fillStyle = hex(fg);
     ctx.font = '900 44px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(name, W / 2, i * H + H / 2 + 2, W - 24);
+    ctx.fillText(sponsorWord(name), W / 2, i * H + H / 2 + 2, W - 24);
     ctx.fillStyle = hex(fg); ctx.globalAlpha = 0.5; ctx.fillRect(10, i * H + 6, 10, H - 12); ctx.fillRect(W - 20, i * H + 6, 10, H - 12); ctx.globalAlpha = 1;
   });
   const t = new THREE.CanvasTexture(c);

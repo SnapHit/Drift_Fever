@@ -8,6 +8,7 @@
    device whose pointer is coarse. */
 import { PADS_ON } from '../newplay.js';
 import { createPads } from './pads.js';
+import { t, onLang } from '../i18n/index.js';
 export function createTouch(root, onActive, onRestart) {
   if (PADS_ON) return createPads(root, onActive, onRestart);   // the slider and the pedals instead (briefs/NEW-PLAYER.md, ?pads=2)
   const el = document.createElement('div');
@@ -21,6 +22,8 @@ export function createTouch(root, onActive, onRestart) {
       <button type="button" data-b="hb" aria-label="drift or brake"><span class="two">DRIFT / BRAKE</span></button>
     </div>`;
   root.appendChild(el);
+  const label = () => { const [l, r, hb] = el.querySelectorAll('button'); l.setAttribute('aria-label', t('pad.leftAria')); r.setAttribute('aria-label', t('pad.rightAria')); hb.setAttribute('aria-label', t('pad.hbAria')); hb.firstElementChild.textContent = t('pad.DRIFTBRAKE'); };
+  label(); onLang(label);
   const buttons = {};
   for (const b of el.querySelectorAll('button')) buttons[b.dataset.b] = b;
   const pointers = new Map();        // pointerId -> button name or null

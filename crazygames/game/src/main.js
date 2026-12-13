@@ -300,7 +300,7 @@ function frame(t) {
     const n = Math.max(1, Math.ceil(app.countdown));
     hud.setCount(String(n), false);
     if (n !== app.lastTick) { app.lastTick = n; sound.ui('tick'); }
-    if (app.countdown <= 0) { app.state = 'drive'; input.setStarted(true); app.goShown = LOOP.GO_SHOWN; hud.setCount('GO', true); acc = 0; sound.ui('go'); sound.launch(); }
+    if (app.countdown <= 0) { app.state = 'drive'; input.setStarted(true); app.goShown = LOOP.GO_SHOWN; hud.setCount(tr('count.go'), true); acc = 0; sound.ui('go'); sound.launch(); }
   }
   const stepping = S === 'drive' || S === 'results' || S === 'free' || S === 'dev';
   app.liveMate = livePark.enabled && livePark.U.active && S === 'free' && app.park ? livePark.tandem(world.car) : null;

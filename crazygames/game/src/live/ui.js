@@ -21,6 +21,10 @@ import { cleanName, isBlocked, generatedName, nameFor } from './names.js';
 import { ROSTER, PAINTS, carById, paintById } from '../garage/roster.js';
 import { ITEMS, lookOf } from '../garage/cosmetics.js';
 import { HOST } from '../sdk/host.js';
+import { t, t as tr, onLang } from '../i18n/index.js';
+
+/* a reaction as this phone shows it: they travel as numbers (live/protocol.js REACTIONS), so each phone says them in its own language (src/i18n/en.js 'react.<n>') */
+export const reactionWord = n => t('react.' + n);
 
 export const LIVE_UI = {
   NAME_KEY:   'driftfever.cg.live.name',   // the player's name on this device (wiped with every reset, src/reset.js, like the rest)
@@ -99,9 +103,16 @@ export function createLiveUi(o) {
   hud.el.insertBefore(tagsEl, hud.el.firstChild);
   const own = document.createElement('div'); own.className = 'lbubble own'; own.hidden = true; tagsEl.appendChild(own);
   const bar = document.createElement('div'); bar.id = 'livebar'; bar.hidden = true;
-  bar.innerHTML = '<div id="lpick" hidden>' + REACTIONS.map((r, i) => `<button type="button" data-r="${i}" aria-label="${esc(r)}"><kbd>${(i + 1) % 10}</kbd><span>${esc(r)}</span></button>`).join('') + '</div>'
-    + '<button type="button" id="lreact" aria-label="quick reactions" title="Reactions (1 to 6)"><span>&#9786;</span></button>'
-    + '<button type="button" id="lhorn" aria-label="horn" title="Horn (H)"><span>HORN</span><kbd>H</kbd></button>';
+  bar.innerHTML = '<div id="lpick" hidden>' + REACTIONS.map((r, i) => `<button type="button" data-r="${i}"><kbd>${(i + 1) % 10}</kbd><span></span></button>`).join('') + '</div>'
+    + '<button type="button" id="lreact"><span>&#9786;</span></button>'
+    + '<button type="button" id="lhorn"><span></span><kbd>H</kbd></button>';
+  /* the bar's words in the chosen language, and again when it changes */
+  const label = () => {
+    for (const b of bar.querySelectorAll('#lpick [data-r]')) { const w = reactionWord(+b.dataset.r); b.setAttribute('aria-label', w); b.querySelector('span').textContent = w; }
+    const rb = bar.querySelector('#lreact'), hb = bar.querySelector('#lhorn');
+    rb.setAttribute('aria-label', t('live.reactAria')); rb.title = t('live.reactTitle'); hb.setAttribute('aria-label', t('live.hornAria')); hb.title = t('live.hornTitle'); hb.querySelector('span').textContent = t('live.HORN');
+    showCount();
+  };
   hud.el.appendChild(bar);
   const pick = bar.querySelector('#lpick'), hornBtn = bar.querySelector('#lhorn'), reactBtn = bar.querySelector('#lreact');
   const countEl = document.createElement('em'); countEl.id = 'plistL'; countEl.hidden = true;
@@ -130,10 +141,11 @@ export function createLiveUi(o) {
     online: () => { try { return navigator.onLine !== false; } catch (e) { return true; } },
     onEvent: ev => onEvent(ev),
   });
+  label(); onLang(label);
   function onEvent(ev) {
       U.events.push(Object.assign({ at: performance.now() }, ev)); if (U.events.length > 200) U.events.shift();   // for the probes
-      if (ev.type === 'join') say(ev.name + ' joined');
-      else if (ev.type === 'left') { U.hornsOf.delete(ev.id); say(ev.name + ' left'); }   // a seat let go: the next to take it starts its horns afresh
+      if (ev.type === 'join') say(t('live.joined', { name: ev.name }));
+      else if (ev.type === 'left') { U.hornsOf.delete(ev.id); say(t('live.left', { name: ev.name })); }   // a seat let go: the next to take it starts its horns afresh
       else if (ev.type === 'count') { U.count = ev.count; showCount(); if (o.onRoster) o.onRoster(); }
       else if (ev.type === 'look') { if (o.onRoster) o.onRoster(); }
       else if (ev.type === 'name') { name = ev.name; store.set(LIVE_UI.NAME_KEY, name); if (o.onRoster) o.onRoster(); }
@@ -144,8 +156,8 @@ export function createLiveUi(o) {
   function say(text) { if (U.inPark) hud.notice(text, 'live'); }
   function showCount(force) {
     const n = force !== undefined ? force : client.state === 'live' ? client.count : 0;
-    countEl.hidden = !n; countEl.textContent = n ? n + ' here' : '';   // short: it is a second line inside the list button, whose width the top row cannot spare (iphone/fit.js); the button says it in full
-    hud.plist.setAttribute('aria-label', n ? "the park's challenges; " + n + ' in the park' : "the park's challenges"); hud.plist.title = n ? 'Challenges (L) \u00b7 ' + n + ' in the park' : 'Challenges (L)';
+    countEl.hidden = !n; countEl.textContent = n ? t('live.here', { n }) : '';   // short: it is a second line inside the list button, whose width the top row cannot spare (iphone/fit.js); the button says it in full
+    hud.plist.setAttribute('aria-label', n ? t('hud.plistAria') + t('live.inParkAria', { n }) : t('hud.plistAria')); hud.plist.title = n ? t('hud.plistTitle') + ' \u00b7 ' + t('live.inParkTitle', { n }) : t('hud.plistTitle');
     hud.plist.classList.toggle('live', !!n);
   }
   function horn() {
@@ -158,7 +170,7 @@ export function createLiveUi(o) {
   }
   function react(n) {
     if (!client.react(n)) return false;
-    own.textContent = REACTIONS[n]; own.hidden = false; U.ownReactAt = performance.now();
+    own.textContent = reactionWord(n); own.hidden = false; U.ownReactAt = performance.now();
     return true;
   }
   function heard(id) {
@@ -171,7 +183,7 @@ export function createLiveUi(o) {
   }
   function setNameOnly(raw) {
     const c = cleanName(raw);
-    if (!c) return { ok: false, name, error: 'Use 2 to 16 letters, numbers and spaces' };
+    if (!c) return { ok: false, name, error: t('live.nameRule') };
     const blocked = isBlocked(c);
     name = blocked ? generatedName() : c;
     store.set(LIVE_UI.NAME_KEY, name);
@@ -238,13 +250,13 @@ export function createLiveUi(o) {
         const t = tagFor(x), d = Math.hypot(x.x - f.camera.position.x, x.z - f.camera.position.z);
         if (t.name !== x.name) { t.name = x.name; t.nameEl.textContent = x.name; }
         if (t.colour !== x.colour) { t.colour = x.colour; t.el.style.setProperty('--lc', x.colour); }
-        if (t.muted !== x.muted) { t.muted = x.muted; t.el.classList.toggle('muted', x.muted); t.el.setAttribute('aria-label', x.name + (x.muted ? ', muted: press to hear again' : ': press to mute')); }
+        if (t.muted !== x.muted) { t.muted = x.muted; t.el.classList.toggle('muted', x.muted); t.el.setAttribute('aria-label', x.name + (x.muted ? tr('live.tagMuted') : tr('live.tagMute'))); }
         const k = d <= LIVE_UI.TAG_NEAR ? 1 : Math.max(0, 1 - (d - LIVE_UI.TAG_NEAR) / (LIVE_UI.TAG_FAR - LIVE_UI.TAG_NEAR));
         const on = k > 0.02 && place(t.el, x.x, LIVE_UI.TAG_UP, x.z, f.camera, f.THREE, f.view);
         if (on !== t.shown) { t.shown = on; t.el.hidden = !on; }
         if (on) t.el.style.opacity = (x.muted ? 0.45 : 1) * (0.25 + 0.75 * k);
         const r = !x.muted && x.react !== null && now - x.reactAt < LIVE_UI.BUBBLE_MS ? x.react : -1;
-        if (r !== t.react) { t.react = r; t.bubble.hidden = r < 0; if (r >= 0) t.bubble.textContent = REACTIONS[r]; }
+        if (r !== t.react) { t.react = r; t.bubble.hidden = r < 0; if (r >= 0) t.bubble.textContent = reactionWord(r); }
       }
       for (const [id, t] of U.tags) if (!seen.has(id)) { t.el.remove(); U.tags.delete(id); U.pass.delete(id); }
       if (!own.hidden) { if (now - U.ownReactAt > LIVE_UI.BUBBLE_MS) own.hidden = true; else if (!place(own, f.pose.x, LIVE_UI.TAG_UP + 0.2, f.pose.z, f.camera, f.THREE, f.view)) own.style.transform = 'translate(-999px,-999px)'; }
@@ -260,7 +272,7 @@ export function createLiveUi(o) {
     },
     /* said once a tandem has held a moment; at most again after a gap */
     tandemFrame(mult, dt) {
-      if (mult > 1) { U.tandemT += dt; U.tandemOff = 0; if (U.tandemT >= LIVE_UI.TANDEM_SAY && !U.tandemSaid) { U.tandemSaid = true; U.said++; hud.notice('TANDEM!', 'tandem'); } }
+      if (mult > 1) { U.tandemT += dt; U.tandemOff = 0; if (U.tandemT >= LIVE_UI.TANDEM_SAY && !U.tandemSaid) { U.tandemSaid = true; U.said++; hud.notice(tr('live.tandem'), 'tandem'); } }
       else { U.tandemT = 0; U.tandemOff += dt; if (U.tandemOff >= LIVE_UI.TANDEM_GAP) U.tandemSaid = false; }
     },
     horn, react,

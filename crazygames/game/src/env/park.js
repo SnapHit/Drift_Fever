@@ -22,6 +22,7 @@
 import { buildProps } from './props.js';
 import { LOOP } from '../tune.js';
 import { VENUE_DRAW } from './venue.js';
+import { t as tw, worded } from '../i18n/index.js';
 
 /* the guided goal's beam (LOOP.PARK.GUIDE.BEAM): bright at the foot, gone at the top */
 function beamTexture(THREE) {
@@ -66,20 +67,20 @@ export const PARK_LOOK = {
   LAMP_HEAD:   [0, 7.95, -1.2],
   POOL:        { lamp: 16, place: 34, gain: { night: 0.05, rain: 0.03 }, colour: [1.0, 0.78, 0.5], lift: 0.045 },
   FLARE:       { size: 0.75, colour: [1.5, 1.17, 0.75], alpha: { night: 0.9, rain: 0.6 }, range: 320 },
-  NAMES:       { donut: 'DONUTS', eight: 'EIGHT', 'gate-a': 'GATE', 'gate-b': 'NARROW', wall: 'WALL RIDE', slalom: 'SLALOM', ring: 'BIG LOOP', trap: 'SPEED TRAP', exit: 'CAREER' },
+  NAMES:       worded({}, 'pw.name', ['donut', 'eight', 'gate-a', 'gate-b', 'wall', 'slalom', 'ring', 'trap', 'exit']),   // the words painted in the world are in the language's table (src/i18n/en.js 'pw.*'), read when the park is built
   /* WHAT TO DO THERE (5 December 2026, by the author's word: the park
      gave a player no clue what to do, and the cues should be in the
      world, as the names on the pillars are, not pop-ups): a second line
      under each name, the challenge's own words cut to a sign's
      (park/challenges.js) */
-  HOW:         { donut: 'SLIDE ROUND IT', eight: 'SLIDE ROUND BOTH', 'gate-a': 'THROUGH SIDEWAYS', 'gate-b': 'THROUGH SIDEWAYS', wall: 'SLIDE ALONG IT', slalom: 'FOLLOW THE ARROWS', ring: 'SLIDE ROUND OUTSIDE', trap: 'FLAT OUT THROUGH', exit: 'DRIVE THROUGH TO RACE' },
+  HOW:         worded({}, 'pw.how', ['donut', 'eight', 'gate-a', 'gate-b', 'wall', 'slalom', 'ring', 'trap', 'exit']),
   BAND2_H:     3.6,          // m, a band with a second line
   BEAM2:       [2.3, 1.3],   // m tall and deep, a beam with a second line
   /* the practice lines painted at the start, read from the car there:
      each line a plate on the ground, its letters drawn long so they read
      from the low chase camera as a road's markings do. {brake} is the
      input's own word (main.js sets ground.park.brakeWord) */
-  PRACTISE:    { lines: ['STEER + {brake} = SLIDE', 'HOLD {brake} TO KEEP SLIDING'], x: 0, z0: -6, w: 11, l: 7.5, gap: 1.5, colour: 0xe8e4d8 },   // z0 from the start; two lines (a third, 25 m out, did not read from the start), 11 m across so the first fits a phone held upright
+  PRACTISE:    { get lines() { return [tw('pw.practise1'), tw('pw.practise2')]; }, x: 0, z0: -6, w: 11, l: 7.5, gap: 1.5, colour: 0xe8e4d8 },   // z0 from the start; two lines (a third, 25 m out, did not read from the start), 11 m across so the first fits a phone held upright
   /* the way to the exit: chevrons from the start's west side to the arch, and its name on the floor in front of it */
   EXIT_GUIDE:  { every: 7, from: 8, to: 12, size: 1.6 },
   /* THE WAY OUT, LIT (6 December 2026, by the author's word: "the start
@@ -101,7 +102,7 @@ export const PARK_LOOK = {
     speed: 16,         // m/s the waves run towards the arch
     wave: 30,          // m from one wave to the next
     sharp: 5,          // how narrow a crest is (a power of the wave)
-    lines: [{ text: 'DRIVE THROUGH THE ARCH', at: 34 }, { text: 'TO START YOUR CAREER', at: 23 }],   // m before the arch, along the way; the far line read first, and higher on the screen
+    lines: [{ get text() { return tw('pw.arch1'); }, at: 34 }, { get text() { return tw('pw.arch2'); }, at: 23 }],   // m before the arch, along the way; the far line read first, and higher on the screen
     line: [16, 5.2],   // m across and along each line's plate
     clear: 3.5,        // m of floor kept clear of arrows round a line
   },
@@ -113,7 +114,7 @@ export const PARK_LOOK = {
     tail: 10,          // m after the last
     size: [4.6, 5.0],  // m across and along, glow included (long, so it reads from a low camera)
     base: 0.4, peak: 2.0, speed: 14, wave: 24, sharp: 5,
-    ease: 'EASE OFF: 100 KM/H', easeAt: 14,   // painted on the cone line, m before the first arrow (the park twice the size only)
+    get ease() { return tw('pw.ease'); }, easeAt: 14,   // painted on the cone line, m before the first arrow (the park twice the size only)
   },
   /* the park twice the size's paint: the big loop's lane and the runway */
   RUNWAY:      { dash: [6, 6], bars: 5, chevrons: [40, 70, 100], run_on: 30 },   // m of edge line and gap, the start's bars, chevrons at these m before the trap, and paint carried on past it
@@ -420,8 +421,8 @@ export function buildPark(THREE, ground, o) {
     return m;
   }
   if (G.exit) {
-    const Pr = K.PRACTISE, word = G.brakeWord || 'BRAKE';
-    Pr.lines.forEach((t, i) => plate(t.replace('{brake}', word), Pr.colour, ground.start.x + Pr.x, ground.start.z + Pr.z0 - i * (Pr.l + Pr.gap) - Pr.l / 2, Pr.w, Pr.l, 0));
+    const Pr = K.PRACTISE, word = tw('bw.' + (G.brakeWord || 'BRAKE'));
+    Pr.lines.forEach((ln, i) => plate(ln.replace('{brake}', word), Pr.colour, ground.start.x + Pr.x, ground.start.z + Pr.z0 - i * (Pr.l + Pr.gap) - Pr.l / 2, Pr.w, Pr.l, 0));
     /* CAREER on the floor before the arch, on the start's side, read by a car driving to it */
     const g = G.exit, s0 = ground.start, yaw = Math.atan2(-(g.x - s0.x), -(g.z - s0.z));
     const Pu = K.EXIT_PULSE, dx = g.x - s0.x, dz = g.z - s0.z, len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len;

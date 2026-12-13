@@ -16,6 +16,8 @@
    wherever it then moves, until it lifts; a thumb on the pedals can
    slide from one to the other without lifting, as on the buttons. Every
    tunable is in PADS below. */
+import { t, onLang } from '../i18n/index.js';
+
 export const PADS = {
   DEAD:     0.06,     // share of the slider's half either side of the centre that is no steering, so a thumb at rest on the knob does not steer
   CURVE:    1.6,      // the slider's share to this power is the steering, so half way is a gentle 0.33 and the end is full lock (1, straight, was tried first: the scripted strangers met 2.33 walls a lap, worst 12.7; at 1.6, 2, worst 6.7; game/test/newplay/pads.js)
@@ -45,6 +47,9 @@ export function createPads(root, onActive, onRestart) {
     <button type="button" class="brake" data-b="hb" aria-label="brake: drifts with steering, reverses when stopped"><span>BRAKE</span></button>
     <button type="button" class="go" data-b="go" aria-label="go: hold to drive"><span>GO</span></button>`;
   root.appendChild(el);
+  /* the pedals' words in the chosen language (src/i18n/index.js), and again when it changes */
+  const label = () => { const sl = el.querySelector('.slider'), br = el.querySelector('.brake'), go = el.querySelector('.go'); sl.setAttribute('aria-label', t('pad.steerAria')); br.setAttribute('aria-label', t('pad.brakeAria')); br.firstElementChild.textContent = t('pad.BRAKE'); go.setAttribute('aria-label', t('pad.goAria')); go.firstElementChild.textContent = t('pad.GO'); };
+  label(); onLang(label);
   const slider = el.querySelector('.slider'), knob = el.querySelector('.knob');
   const pedals = { hb: el.querySelector('.brake'), go: el.querySelector('.go') };
   const held = { hb: 0, go: 0 };

@@ -3,6 +3,7 @@
    iPhone's Safari does not, for anything but video), so the buttons are
    shown only where it works, and never inside another page's frame.
    Entering must happen inside a tap. */
+import { t, onLang } from '../i18n/index.js';
 const doc = document, root = document.documentElement;
 
 export function fullscreenSupported() {
@@ -25,12 +26,16 @@ export function homeScreenHelp() {
 /* the button shows where either works */
 export function fullscreenAvailable() { return fullscreenSupported() || homeScreenHelp(); }
 
+/* the card's words are in the language's table (src/i18n/en.js 'home.*'); the Share icon sits where {share} is */
+const SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const HOME = {
-  TITLE: 'Play full screen on iPhone',
-  STEPS: ['Tap Share <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> in Safari', 'Choose <b>Add to Home Screen</b>', 'Open Drift Fever from your Home Screen'],
-  NOTE: 'The Home Screen game keeps its own progress.',
-  CLOSE: 'Tap anywhere to close'
+  get TITLE() { return t('home.title'); },
+  get STEPS() { return [t('home.step1', { share: SHARE_ICON }), t('home.step2'), t('home.step3')]; },
+  get NOTE() { return t('home.note'); },
+  get CLOSE() { return t('home.close'); },
 };
+/* a card built in one language is built again in another */
+onLang(() => { const b = doc.getElementById('homehelp'); if (b) b.remove(); });
 function showHomeScreenHelp() {
   let box = doc.getElementById('homehelp');
   if (!box) {

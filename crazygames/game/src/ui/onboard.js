@@ -17,6 +17,7 @@ import { LOOP, PROFILES, FIRST } from '../tune.js';
 import { keyLabel } from '../input/layout.js';
 import { FIRST_ON } from '../first.js';
 import { autoGoStored } from '../input/pads.js';
+import { t, worded, onLang } from '../i18n/index.js';
 
 const KEYS = {
   steer: '<span class="keys"><kbd>&#9664;</kbd><kbd>&#9654;</kbd><i>or</i><kbd data-code="KeyA">A</kbd><kbd data-code="KeyD">D</kbd></span>',
@@ -28,17 +29,12 @@ const PAD = {
   drift: '<span class="keys"><kbd class="pad round">A</kbd><i>+ stick</i></span>',
   brake: '<span class="keys"><kbd class="pad round">A</kbd></span>',
 };
-const TEXT = {
-  steer: { keys: 'Steer', touch: 'Steer with the left and right buttons' },
-  drift: { keys: 'Hold SPACE while steering to slide', touch: 'Hold DRIFT / BRAKE while steering to slide' },
-  brake: { keys: 'SPACE on its own brakes', touch: 'DRIFT / BRAKE on its own brakes' },
-  chain: 'Straighten up to bank a drift chain. The longer the slide, the bigger the multiplier.',
-  clean: 'A sector with no wall hits pays a clean bonus.',
-};
+/* the words are in the language's table (src/i18n/en.js 'ob.*'), read as they are shown */
+const TEXT = worded({ steer: worded({}, 'ob.steer', ['keys', 'touch']), drift: worded({}, 'ob.drift', ['keys', 'touch']), brake: worded({}, 'ob.brake', ['keys', 'touch']) }, 'ob', ['chain', 'clean']);
 /* THE SLIDER AND THE PEDALS (briefs/NEW-PLAYER.md, ?pads=2): GO first, then Easy's three in their words; the arrow points at the pedal or the slider */
-const PADS_TEXT = { go: 'Hold GO to drive', steer: 'Slide your thumb to steer', drift: 'Hold BRAKE while steering to slide', brake: 'BRAKE on its own slows you, and reverses when stopped' };
+const PADS_TEXT = worded({}, 'ob.pads', ['go', 'steer', 'drift', 'brake']);
 const PADS_KEYS = { go: '<span class="keys"><kbd data-code="KeyW">W</kbd><i>or</i><kbd>&#9650;</kbd></span>', brake: '<span class="keys"><kbd class="wide">SPACE</kbd></span>' };
-const PADS_KEYS_TEXT = { go: 'Hold {W} to drive', brake: 'SPACE on its own brakes, and reverses when stopped' };
+const PADS_KEYS_TEXT = worded({}, 'ob.padsKeys', ['go', 'brake']);
 const PADS_AT = { go: ['at-right', 'go'], steer: ['at-left', ''], drift: ['at-right', 'hb'], brake: ['at-right', 'hb'] };
 /* Pro's five, in order; steer is Easy's */
 const PRO_STEPS = ['drive', 'steer', 'drift', 'hold', 'brake'];
@@ -56,15 +52,11 @@ const PRO_PAD = {
   hold: '<span class="keys"><kbd class="pad">RT</kbd><i>+ stick against the slide</i></span>',
   brake: '<span class="keys"><kbd class="pad">LT</kbd></span>',
 };
-const PRO_TEXT = {
-  drive: { keys: 'Hold {W} to drive', pad: 'Hold RT to drive' },
-  steer: { keys: 'Steer', pad: 'Steer' },
-  drift: { keys: 'Tap SPACE while steering to slide', pad: 'Tap A while steering to slide' },
-  hold: { keys: 'Hold the slide: throttle on, steer against it', pad: 'Hold the slide: throttle on, steer against it' },
-  brake: { keys: '{S} brakes, and reverses once stopped', pad: 'LT brakes, and reverses once stopped' },
-};
+const PRO_TEXT = Object.fromEntries(PRO_STEPS.map(k => [k, worded({}, 'ob.pro.' + k, ['keys', 'pad'])]));
 /* the letters on the caps, and in the words, as this keyboard prints them */
-const byLayout = html => html.replace(/data-code="(\w+)">(\w)</g, (m, c, q) => 'data-code="' + c + '">' + keyLabel(c, q) + '<');
+/* the little words between the key caps ("or", "+ stick"), in the chosen language */
+const words = html => html.replace(/<i>([^<]*[a-z][^<]*)<\/i>/g, (m, w) => '<i>' + t('ob.w.' + w.replace(/[^a-z]+/g, '_').replace(/^_|_$/g, '')) + '</i>');
+const byLayout = html => words(html).replace(/data-code="(\w+)">(\w)</g, (m, c, q) => 'data-code="' + c + '">' + keyLabel(c, q) + '<');
 const lettered = text => text.replace(/\{([WASD])\}/g, (m, q) => keyLabel('Key' + q, q));
 
 export function createOnboarding(root, onSkip) {
@@ -74,6 +66,7 @@ export function createOnboarding(root, onSkip) {
   el.innerHTML = `<div class="prompt" hidden></div><div class="info" hidden></div><button type="button" id="skip">SKIP</button>`;
   root.appendChild(el);
   const prompt = el.querySelector('.prompt'), info = el.querySelector('.info'), skip = el.querySelector('#skip');
+  const label = () => { skip.textContent = t('ob.SKIP'); }; label(); onLang(label);
   skip.addEventListener('click', e => { e.stopPropagation(); stop(true); if (onSkip) onSkip(); });
 
   const O = LOOP.ONBOARD, OP = PROFILES.PRO_PROMPTS;
@@ -111,22 +104,22 @@ export function createOnboarding(root, onSkip) {
     st.step = step; st.stepT = 0; st.steerT = 0; st.hbT = 0; st.shown.push(step);
     const touch = st.source === 'touch', pad = st.source === 'pad';
     if (st.mode === 'pads' && !touch && (step === 'go' || step === 'brake')) {   // the keyboard as the pedals (newplay.js KEYS_PEDALS): W drives, SPACE brakes and reverses
-      const text = step === 'go' ? (pad ? 'Drive' : lettered(PADS_KEYS_TEXT.go)) : PADS_KEYS_TEXT.brake;
+      const text = step === 'go' ? (pad ? t('ob.drive') : lettered(PADS_KEYS_TEXT.go)) : PADS_KEYS_TEXT.brake;
       setPrompt('<b>' + text + '</b>' + (pad ? '' : byLayout(PADS_KEYS[step])), 'centre'); return;
     }
     if (st.mode === 'pads' && touch) {
       const auto = step === 'go' && autoGoStored(), at = PADS_AT[auto ? 'steer' : step];   // with STEERING DRIVES on (input/pads.js), the slider is the way to go
-      setPrompt('<b>' + (auto ? 'Thumb on the slider to drive' : PADS_TEXT[step]) + '</b><span class="arrow ' + at[1] + '">&#9660;</span>', at[0]); return;
+      setPrompt('<b>' + (auto ? t('ob.thumb') : PADS_TEXT[step]) + '</b><span class="arrow ' + at[1] + '">&#9660;</span>', at[0]); return;
     }
     if (st.mode === 'pro' && !(touch && TEXT[step])) {
       /* Pro's words (a Pro run gone over to touch keeps them for drive and hold, which touch does not have) */
       const text = lettered(PRO_TEXT[step][pad ? 'pad' : 'keys']);
-      const keys = touch ? '' : pad ? PRO_PAD[step] : byLayout(PRO_KEYS[step]);
+      const keys = touch ? '' : pad ? words(PRO_PAD[step]) : byLayout(PRO_KEYS[step]);
       setPrompt('<b>' + text + '</b>' + keys, 'centre');
       return;
     }
     const text = TEXT[step][touch ? 'touch' : 'keys'];
-    const keys = touch ? '' : pad ? PAD[step] : byLayout(KEYS[step]);
+    const keys = touch ? '' : pad ? words(PAD[step]) : byLayout(KEYS[step]);
     const arrow = touch ? '<span class="arrow">&#9660;</span>' : '';
     setPrompt('<b>' + text + '</b>' + keys + arrow, touch ? (step === 'steer' ? 'at-left' : 'at-right') : 'centre');
   }
@@ -145,8 +138,8 @@ export function createOnboarding(root, onSkip) {
     const s = ctx.scoring;
     /* the explanations, when the thing first happens */
     if (st.infoKind) { st.infoT -= dt; if (st.infoT <= 0) { st.infoKind = null; setInfo(''); } }
-    if (!st.chainShown && s.lastBank >= O.INFO_CHAIN_MIN && !st.infoKind) { st.chainShown = true; st.shown.push('chain'); st.infoKind = 'chain'; st.infoT = O.INFO_SHOWN; setInfo('<b>+' + s.lastBank + (s.lastBankMult > 1 ? ' x' + s.lastBankMult : '') + ' banked.</b> ' + TEXT.chain); }
-    else if (!st.cleanShown && s.clean > 0 && !st.infoKind) { st.cleanShown = true; st.shown.push('clean'); st.infoKind = 'clean'; st.infoT = O.INFO_SHOWN; setInfo('<b>Clean sector.</b> ' + TEXT.clean); }
+    if (!st.chainShown && s.lastBank >= O.INFO_CHAIN_MIN && !st.infoKind) { st.chainShown = true; st.shown.push('chain'); st.infoKind = 'chain'; st.infoT = O.INFO_SHOWN; setInfo('<b>' + t('ob.banked', { v: '+' + s.lastBank + (s.lastBankMult > 1 ? ' x' + s.lastBankMult : '') }) + '</b> ' + TEXT.chain); }
+    else if (!st.cleanShown && s.clean > 0 && !st.infoKind) { st.cleanShown = true; st.shown.push('clean'); st.infoKind = 'clean'; st.infoT = O.INFO_SHOWN; setInfo('<b>' + t('ob.cleanSector') + '</b> ' + TEXT.clean); }
     if (st.mode === 'pads' && !st.done.go && !st.step) show('go');   // the pedals: GO is shown over the countdown, so the car moves at GO
     if (!ctx.driving) return;
     const r = ctx.record;
