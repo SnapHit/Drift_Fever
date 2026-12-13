@@ -20,8 +20,10 @@
    is a finding, with the state and where it was. The allowlist is the
    names and marks that stay (briefs/CHINESE.md "Stays as it is"): rival
    names, the live park's generated names and the probe's own made up
-   players, GG, VS, km/h, Drift Fever, SnapHit, the build label, room
-   codes, the Lab's track codes, and key caps (anything inside a <kbd>).
+   players, GG, VS, km/h, Drift Fever, SnapHit, iPhone and Safari (the
+   Home Screen card's), the language tile's EN, a pad's RT, LT, LB and
+   RB, the build label, room codes, the Lab's track codes, and key caps
+   (anything inside a <kbd>).
    Known answer: the same walk with ?lang=en must find hundreds.
 
    node game/test/zh/coverage.js [--only 390x844,1280x720] [--lang zh] [--no-known]
@@ -49,12 +51,12 @@ const SIZES = [
 const PLAYERS = ['Kira', 'Velvet Wombat 27'];
 const ROOMS = new Set(Array.from({ length: 20 }, (_, i) => { try { return roomCode(i); } catch (e) { return null; } }).filter(Boolean));
 const ALLOW_PHRASES = ['Drift Fever', 'DRIFT FEVER', 'SnapHit', 'SNAPHIT', 'km/h', 'KM/H'];
-const ALLOW_WORDS = new Set(['GG', 'VS', 'Driver', ...RIVALS.map(r => r.name), ...RIVALS.map(r => r.name.toUpperCase()), ...NAMES.ADJ, ...NAMES.ANIMAL, ...PLAYERS.flatMap(p => p.split(' '))]);
+const ALLOW_WORDS = new Set(['GG', 'VS', 'EN', 'RT', 'LT', 'LB', 'RB', 'iPhone', 'Safari', 'Driver', ...RIVALS.map(r => r.name), ...RIVALS.map(r => r.name.toUpperCase()), ...NAMES.ADJ, ...NAMES.ANIMAL, ...PLAYERS.flatMap(p => p.split(' '))]);
 
 /* in Node: a text's findings, the runs of Latin letters the allowlist does not cover */
 function findings(x) {
   if (x.cap || x.build || x.code || x.input) return [];
-  let s = x.t;
+  let s = x.t.replace(/\b[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}\b|\b[0-9A-Z]{12}\b/g, ' ');   // a Lab track code, whole or as the game writes it
   for (const p of ALLOW_PHRASES) s = s.split(p).join(' ');
   const runs = s.match(/[A-Za-z]{2,}/g) || [];
   return runs.filter(w => !ALLOW_WORDS.has(w) && !ROOMS.has(w));

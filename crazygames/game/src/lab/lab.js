@@ -4,6 +4,7 @@
    code (code.js). This turns settings into what the generator and the
    scene are asked for, and into a run spec the host plays like a career
    track, with its key the code. Pure data; no DOM. */
+import { t } from '../i18n/index.js';
 import { LOOP } from '../tune.js';
 import { encode, decode, format, FIELDS, SEED_MAX } from './code.js';
 
@@ -36,7 +37,7 @@ export function labSpec(settings, seed) {
   const code = encode(s, seed);
   if (!code) return null;
   const o = generatorOptions(s);
-  return { mode: 'lab', key: 'lab:' + code, code, name: 'Lab ' + format(code), seed, kind: s.kind, difficulty: o.difficulty, length: o.length, options: { weights: o.weights, bank: o.bank, crossover: o.crossover }, theme: s.theme, preset: s.time, settings: s };
+  return { mode: 'lab', key: 'lab:' + code, code, name: t('lab.runName', { code: format(code) }), seed, kind: s.kind, difficulty: o.difficulty, length: o.length, options: { weights: o.weights, bank: o.bank, crossover: o.crossover }, theme: s.theme, preset: s.time, settings: s };
 }
 
 /* A spec from a code, or { error }. */

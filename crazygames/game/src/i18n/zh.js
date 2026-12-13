@@ -628,4 +628,6 @@ export const ZH = {
   'sp.cassowary': '食火鸡',
   'sp.zoombat_parts': '袋熊配件',
   'sp.slideways_soda': '横漂汽水',
+  /* a Lab run's name (lab/lab.js) */
+  'lab.runName': '实验室 {code}',
 };

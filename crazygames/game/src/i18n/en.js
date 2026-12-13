@@ -614,4 +614,6 @@ export const EN = {
   'sp.cassowary': 'CASSOWARY',
   'sp.zoombat_parts': 'ZOOMBAT PARTS',
   'sp.slideways_soda': 'SLIDEWAYS SODA',
+  /* a Lab run's name (lab/lab.js) */
+  'lab.runName': 'Lab {code}',
 };
