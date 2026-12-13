@@ -888,6 +888,11 @@
   /* and so may a guided step's second line (its opening "THEN YOUR FIRST RACE"), which ran out of its box at 320 px wide */
   #hud #park.goal #parkW, #hud.dock #park.goal #parkW { white-space: normal; flex-shrink: 1; min-width: 0; overflow-wrap: anywhere; }
   @media (orientation: portrait) { #hud:not(.dock) #park.idle { flex-wrap: wrap; row-gap: 2px; max-width: calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 96px); box-sizing: border-box; } }   /* upright only: on its side a mouse's purpose keeps the room it had clear of the map (iphone/fit.js at 800x450) */
+  /* THE LANGUAGE (briefs/CHINESE.md, 14 December 2026). The title's tile is its word, 中文 or EN, where the other tiles show an icon */
+  .title .opts .langbtn .lgw { display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 18px; height: 18px; font: 800 13px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; white-space: nowrap; opacity: 1; }
+  /* Chinese: no capitals, so the wide tracking set for English capitals only spreads the characters apart; the condensed face has no CJK glyphs and falls back to the system's own (no font is fetched) */
+  html[lang^="zh"] #ui *, html[lang^="zh"] #homehelp * { letter-spacing: 0.02em !important; }
+  html[lang^="zh"] .screen kbd, html[lang^="zh"] #ui kbd { letter-spacing: 0.04em !important; }
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three.webgpu.min.js" } }</script>
 </head>

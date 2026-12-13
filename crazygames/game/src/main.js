@@ -1048,6 +1048,7 @@ function onAction(action, arg) {
   sound.ui('tap');
   switch (action) {
     case 'music': sound.setMusic(!sound.music); showMenu('title'); break;
+    case 'lang': setLang(arg); break;   // the language (briefs/CHINESE.md): remembered on the device, and everything shown said again (onLang below)
     case 'autogo': if (input.touch.pads) input.touch.setAutoGo(!input.touch.autoGo); showMenu('title'); break;   // the slider drives, or only GO does (input/pads.js AUTO_GO), a preference of the device
     case 'controls': controls.toggle(inputSource()); showMenu('title'); break;   // Pro or Easy for the input in use, a preference of the device (input/mode.js)
     case 'fullscreen': app.fsMine = true; toggleFullscreen(); break;
@@ -1139,6 +1140,12 @@ function onAction(action, arg) {
     }
   }
 }
+/* THE LANGUAGE CHANGED (the title's tile, briefs/CHINESE.md): every piece built once has been told (onLang in each); the title is drawn again on its ground, built afresh so the world's words are the new language's, with the ring kept on the tile */
+onLang(() => {
+  if (app.state !== 'title') return;
+  menuGround(); showMenu('title');
+  const b = document.querySelector('#screens [data-action="lang"]'); if (b && padnav.owns && padnav.owns()) padnav.focus('lang|' + (b.dataset.arg || ''));
+});
 hud.exit.addEventListener('click', () => { if (app.state !== 'dev') { menuGround(); showMenu('title'); } });
 /* the park's list: its button in the HUD, or L or Tab on a keyboard (the same key, or ESC by the menus' keys, comes back) */
 hud.plist.addEventListener('click', e => { e.stopPropagation(); sound.ui('tap'); openParkList(); });
