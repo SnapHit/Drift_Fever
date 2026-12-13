@@ -87,3 +87,32 @@ export function worded(o, key, fields) {
   for (const f of fields) Object.defineProperty(o, f, { get: () => t(key + '.' + f), enumerable: true, configurable: true });
   return o;
 }
+
+/* THE SCORE'S CALLOUTS. The scorers (scoring/drift.js, tandem.js,
+   race.js) are not touched by the language: their English text is read by
+   the sounds and the probes, and is the key here, said in the chosen
+   language only where it is shown. */
+const CALLOUTS = [
+  [/^(CLEAN|PACE) \+(\d+)$/, m => t('co.' + m[1].toLowerCase(), { v: m[2] })],
+  [/^CHAIN LOST$/, () => t('co.lost')], [/^BIG ANGLE$/, () => t('co.angle')], [/^LONG CHAIN$/, () => t('co.long')], [/^NEAR MISS$/, () => t('co.near')],
+  [/^ORANGE WALL x(\d+)$/, m => t('co.wall', { n: m[1] })], [/^CLOSE SLIDE$/, () => t('co.closeSlide')], [/^DOOR TO DOOR$/, () => t('co.door')],
+];
+export function sayCallout(text) {
+  if (current === 'en') return text;
+  for (const [re, f] of CALLOUTS) { const m = re.exec(text); if (m) return f(m); }
+  return text;
+}
+
+/* THE LAB'S CODE ERRORS (lab/code.js, lab/lab.js), English as the code
+   says them, which is the key here */
+const CODE_ERRORS = [
+  [/^a code has twelve characters$/, () => t('codeErr.length')], [/^no code$/, () => t('codeErr.none')],
+  [/^the character (.+) is not in a code$/, m => t('codeErr.char', { ch: m[1] })], [/^a code from another version of the game$/, () => t('codeErr.version')],
+  [/^that is not a track code \(a character may be wrong\)$/, () => t('codeErr.check')], [/^a setting in the code is out of range$/, () => t('codeErr.range')],
+  [/^a crossover needs a long circuit$/, () => t('codeErr.cross')], [/^that code does not make a track$/, () => t('codeErr.track')],
+];
+export function sayCodeError(text) {
+  if (current === 'en') return text;
+  for (const [re, f] of CODE_ERRORS) { const m = re.exec(text); if (m) return f(m); }
+  return text;
+}

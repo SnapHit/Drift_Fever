@@ -9,6 +9,7 @@
    they are read. Y is up. The car faces -Z at yaw zero, and +yaw is a
    left turn, as three.js rotates about Y. */
 import { LOOK_ON } from './fx.js';
+import { t } from './i18n/index.js';
 
 export const TUNE = {
   VEHICLE: {
@@ -794,7 +795,7 @@ export const LOOP = {
        the career has a run: what the park pays, and where the career is
        (the lit arrows run to its arch). Not a pop-up; gone whenever a
        challenge is counting. */
-    PURPOSE:        ['WIN STUNTS FOR COINS', 'THE CAREER ARCH STARTS THE RACING'],   // was 'FOLLOW THE LIGHTS TO RACE' until a play tester did not know what it meant (6 December 2026)
+    get PURPOSE() { return [t('park.purpose1'), t('park.purpose2')]; },   // the words in the language's table (src/i18n/en.js); was 'FOLLOW THE LIGHTS TO RACE' until a play tester did not know what it meant (6 December 2026)
     /* THE GUIDED GOALS (6 December 2026, after three play testers in a
        day landed in the park and could not say what to do, where to go or
        what a good score was: "I don't know what 'follow the lights' means.
@@ -810,10 +811,11 @@ export const LOOP = {
        input's own word (ground.park.brakeWord). */
     GUIDE: {
       STEPS: [
-        { id: 'gate',  text: 'DRIVE THROUGH THE GATE',             target: 'gate-a' },
-        { id: 'slide', text: 'SLIDE: HOLD {brake} AND STEER',      target: null, seconds: 1.2 },
-        { id: 'donut', text: 'SLIDE PAST THE DONUT PILLAR',        target: 'donut', near: 30, seconds: 0.8 },
-        { id: 'arch',  text: 'NOW RACE: DRIVE THROUGH THE CAREER ARCH', target: 'exit' },
+        /* each step's text is in the language's table (src/i18n/en.js 'guide.<id>') */
+        { id: 'gate',  get text() { return t('guide.gate'); },  target: 'gate-a' },
+        { id: 'slide', get text() { return t('guide.slide'); }, target: null, seconds: 1.2 },
+        { id: 'donut', get text() { return t('guide.donut'); }, target: 'donut', near: 30, seconds: 0.8 },
+        { id: 'arch',  get text() { return t('guide.arch'); },  target: 'exit' },
       ],
       /* 6 December 2026, evening, after the author's play ("I had done
          very little ... but I got something like a '4/4 go to career
@@ -825,8 +827,8 @@ export const LOOP = {
       COINS:   50,          // each goal done, but the last (which starts the career)
       DONE_SHOWN: 1.6,      // s the readout says DONE before the next goal
       /* 7 December 2026, the author on a fresh load: "why is there a message about a goal presented to the new player immediately without any context at all?". Each visit opens on what the steps are for, in the readout's place, before the first step shows (and again on a return, before the step it reached); never before the last, which says NOW RACE itself. The steps count as before while it shows. And they are STEPS, not GOALS: a short course with an end, not a list of targets. */
-      INTRO:   { seconds: 3.5, first: 'LEARN TO DRIFT IN {n} QUICK STEPS', back: 'LEARN TO DRIFT: STEP {k} OF {n}', then: 'THEN YOUR FIRST RACE' },
-      WORD:    'STEP',
+      INTRO:   { seconds: 3.5, get first() { return t('guide.first'); }, get back() { return t('guide.back'); }, get then() { return t('guide.then'); } },
+      get WORD() { return t('guide.word'); },
       BEAM:    { width: 3.2, height: 34, colour: 0xffd34d, gain: 1.6, pulse: 1.4 },   // the beam on the target: m across and tall, its colour, light over 1 (added, so it shows by day), pulses a second
     },
   },

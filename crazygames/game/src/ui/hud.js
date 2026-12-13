@@ -14,6 +14,7 @@
 import { FX_ON } from '../fx.js';
 import { CLEAN } from '../newplay.js';
 import { nudgeAllowed, nudgeLineAllowed, nudgeTick, nudgeTaken, nudgeFinish, NUDGE_LIMIT } from './nudge.js';
+import { t, t as tr, worded, onLang, sayCallout } from '../i18n/index.js';
 /* THE PHONE'S BEST SHAPE (6 December 2026, by the author's word): on a
    touch screen, the turn icon (#rotate) pulses while the phone is held
    upright; once it is turned, the full screen button pulses until the
@@ -25,8 +26,7 @@ import { nudgeAllowed, nudgeLineAllowed, nudgeTick, nudgeTaken, nudgeFinish, NUD
    after a few visits declined (ui/nudge.js). */
 const isFullscreen = () => { try { return !!(document.fullscreenElement || document.webkitFullscreenElement); } catch (e) { return false; } };   // as ui/fullscreen.js says it, without loading that module where there is no page (Node)
 export const NUDGE = { AFTER: 20, SHOWN: 6,
-  WORDS: { both: 'For the best experience, turn your phone and go full screen', turn: 'For the best experience, turn your phone', full: 'For the best experience, go full screen',
-    homeBoth: 'For the best experience, turn your phone, then tap the full screen button', homeFull: 'Tap the pulsing button to play full screen' } };   // home: an iPhone's Safari, where the button shows how (ui/fullscreen.js homeScreenHelp)
+  WORDS: worded({}, 'nudge', ['both', 'turn', 'full', 'homeBoth', 'homeFull']) };   // the words in the language's table (src/i18n/en.js 'nudge.*'); home: an iPhone's Safari, where the button shows how (ui/fullscreen.js homeScreenHelp)
 
 export const HUD_SHOW = {
   GROW:        0.12,     // the live number grows this share per multiplier step
@@ -84,6 +84,13 @@ export function createHud(root) {
     <div id="orient" hidden></div>
     <div id="rotate" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><g class="ph"><rect x="22" y="10" width="20" height="36" rx="4" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="41" r="1.8" fill="#fff"/></g><path d="M12 40 A22 22 0 0 0 34 58" fill="none" stroke="#ffd34d" stroke-width="3.5" stroke-linecap="round"/><path d="M28 52 L34 58 L27 62" fill="none" stroke="#ffd34d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;   // TURN TO LANDSCAPE (6 December 2026, the author's word): a silent pulsing phone, only on a touch screen held upright, in a run or the park (index.html #rotate)
   root.appendChild(el);
+  /* the words built into the HUD above, in the chosen language, and again when it changes (src/i18n/index.js) */
+  function label() {
+    el.querySelector('#totalL').textContent = t('hud.points'); el.querySelector('#readout .u:last-child').textContent = t('hud.deg'); el.querySelector('#boost').textContent = t('hud.boost');
+    const pl = el.querySelector('#plist'); pl.setAttribute('aria-label', t('hud.plistAria')); pl.title = t('hud.plistTitle');
+    el.querySelector('#exit').setAttribute('aria-label', t('hud.exitAria'));
+  }
+  label(); onLang(label);
   /* THE DOCK (briefs/IPHONE.md, 7 December 2026: nothing over the car or the road ahead). On a touch screen the live number, and in a race the place under the car, leave the car: the number sits under the total it is about to join, the place under the lap and the clock (index.html #hud.dock). A desktop keeps both by the car. */
   const dock = (() => { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
   if (dock) { el.classList.add('dock'); el.querySelector('#total').appendChild(el.querySelector('#live')); el.querySelector('#runinfo').appendChild(el.querySelector('#meter')); }
@@ -239,8 +246,8 @@ export function createHud(root) {
         if (!pk.shown || pk.idleOn !== 'goal') { pk.shown = true; pk.idleOn = 'goal'; parkBox.hidden = false; }
         if (key !== pk.goalKey) { pk.goalKey = key; pk.text = ''; pk.won = ''; pk.pips = ''; pk.goalAng = undefined;   // the arrow is set again for every new text (an intro has none)
 
-          parkT.textContent = g.intro ? g.intro[0] : g.done ? 'DONE' + (g.coins ? '  +' + g.coins : '') : (g.word || 'GOAL') + ' ' + g.n + ' OF ' + g.of + ' \u00b7 ' + g.text;
-          parkW.textContent = g.intro ? g.intro[1] : g.done || g.dist === null ? '' : Math.round(g.dist) + '\u00a0m';   // the metres never split from their unit when the line wraps
+          parkT.textContent = g.intro ? g.intro[0] : g.done ? t('park.done') + (g.coins ? '  +' + g.coins : '') : t('park.goal', { word: g.word || t('park.goalWord'), n: g.n, of: g.of, text: g.text });
+          parkW.textContent = g.intro ? g.intro[1] : g.done || g.dist === null ? '' : t('u.mNb', { n: Math.round(g.dist) });   // the metres never split from their unit when the line wraps
           parkBox.className = 'goal' + (g.done ? ' done' : ''); }
         const ang = g.done || g.intro || g.angle === null || g.angle === undefined ? null : Math.round(g.angle * 180 / Math.PI / 3) * 3;
         if (ang !== pk.goalAng) { pk.goalAng = ang; parkA.style.display = ang === null ? 'none' : ''; if (ang !== null) parkA.style.transform = 'rotate(' + ang + 'deg)'; }
@@ -258,7 +265,7 @@ export function createHud(root) {
       /* while a level just won is up, the line is that challenge's (with its count, if it is the one still being counted) */
       const text = winning ? pk.wonLabel + (live.id === pk.wonId ? ' ' + said : '') : label + ' ' + said;
       if (text !== pk.text) { pk.text = text; parkT.textContent = text; }
-      const wonText = winning ? pk.wonLevel.toUpperCase() + (pk.wonCoins ? ' +' + pk.wonCoins : '') : '';
+      const wonText = winning ? t('lv.' + pk.wonLevel).toUpperCase() + (pk.wonCoins ? ' +' + pk.wonCoins : '') : '';
       if (wonText !== pk.won) { pk.won = wonText; parkW.textContent = wonText; parkBox.className = winning ? 'won ' + pk.wonLevel : ''; if (winning) { parkBox.classList.remove('pop'); void parkBox.offsetWidth; parkBox.classList.add('pop'); } }
       const lv = live.id && (!winning || live.id === pk.wonId) ? live.level : 0, had = live.id && (!winning || live.id === pk.wonId) ? won : 0, pips = lv + ':' + had;
       if (pips !== pk.pips) { pk.pips = pips; parkPips.forEach((p, i) => { p.className = i < had ? 'paid' : i < lv ? 'on' : ''; }); }
@@ -275,7 +282,7 @@ export function createHud(root) {
     setMissions(list, head) {
       if (!list && !head) { if (!missionsEl.hidden) { missionsEl.hidden = true; missionsEl.innerHTML = ''; } return; }
       missionsEl.innerHTML = (head ? '<i>' + esc(head.label) + '</i><strong>' + esc(head.name) + '</strong>' : '')
-        + (list && list.length ? '<b>MISSIONS</b>' + list.map(m => '<span class="' + (m.done ? 'done' : '') + '">' + (m.done ? '&#10003;' : '&#9671;') + ' ' + esc(m.text) + '</span>').join('') : '');
+        + (list && list.length ? '<b>' + t('hud.missions') + '</b>' + list.map(m => '<span class="' + (m.done ? 'done' : '') + '">' + (m.done ? '&#10003;' : '&#9671;') + ' ' + esc(m.text) + '</span>').join('') : '');
       missionsEl.classList.toggle('headed', !!head);
       missionsEl.classList.toggle('battle', !!(head && head.battle));
       missionsEl.hidden = false;
@@ -342,7 +349,7 @@ export function createHud(root) {
           if (CLEAN) callouts.textContent = '';
           const d = document.createElement('div');
           d.className = 'callout ' + c.kind;
-          d.textContent = c.text;
+          d.textContent = sayCallout(c.text);   // the words in the chosen language (src/i18n/index.js); the English text is the scorer's own, read by the sounds
           callouts.appendChild(d);
           setTimeout(() => d.remove(), 1500);
         }
@@ -371,19 +378,19 @@ export function createHud(root) {
       const shown = counting ? '' : String(theirs);
       if (shown !== bat.lastN) { bat.lastN = shown; vsN.textContent = shown; }
       const ahead = ours > theirs ? 'ahead' : ours < theirs ? 'behind' : 'level';
-      const leadT = counting ? 'MOST POINTS WINS' : ahead === 'level' ? 'LEVEL ON POINTS' : Math.abs(ours - theirs).toLocaleString('en-AU') + (ahead === 'ahead' ? ' PTS AHEAD' : ' PTS BEHIND');
+      const leadT = counting ? tr('race.mostWins') : ahead === 'level' ? tr('race.level') : tr(ahead === 'ahead' ? 'race.ahead' : 'race.behind', { n: Math.abs(ours - theirs).toLocaleString('en-AU') });
       if (leadT !== bat.lastLead) { bat.lastLead = leadT; vs.className = counting ? 'level' : ahead; vsLead.textContent = leadT; }
       if (bat.promptT > 0) { bat.promptT -= dt; if (bat.promptT <= 0) prompt1.hidden = true; }
       /* under the player's car: his place and the gap, and the close bonus while it counts */
       /* over the countdown the sweep swings round the cars, so the place waits for GO */
       if (counting) { if (!meter.hidden) meter.hidden = true; }
       else if (meter.hidden) meter.hidden = false;
-      const place = counting ? 'GRID' : L.place === 1 ? '1ST' : '2ND';
+      const place = counting ? tr('race.grid') : L.place === 1 ? tr('race.first') : tr('race.second');
       if (place !== bat.lastPlace) { bat.lastPlace = place; placeN.textContent = place; placeBox.className = counting ? 'grid' : L.place === 1 ? 'first' : 'second'; }
       const gap = counting || !rival.solid() || L.gap < 0.05 ? '' : (L.place === 1 ? '+' : '-') + L.gap.toFixed(1) + ' s';
       if (gap !== bat.lastGap) { bat.lastGap = gap; gapT.textContent = gap; }
       /* what being first is worth at the line as things stand: the line bonus and the margin so far */
-      const atLine = !counting && L.place === 1 && rival.solid() && L.lineValue ? '+' + (L.lineValue + (marginOf ? marginOf(L.gap) : 0)).toLocaleString('en-AU') + ' AT THE LINE' : '';
+      const atLine = !counting && L.place === 1 && rival.solid() && L.lineValue ? tr('race.atLine', { n: (L.lineValue + (marginOf ? marginOf(L.gap) : 0)).toLocaleString('en-AU') }) : '';
       if (atLine !== bat.lastLine) { bat.lastLine = atLine; lineT.textContent = atLine; }
       const live = rival.solid() && t.together;
       bat.k += ((live ? t.k : 0) - bat.k) * (1 - Math.exp(-dt / HUD_BATTLE.SMOOTH));
@@ -392,7 +399,7 @@ export function createHud(root) {
       if (mode === 'on') {
         const seg = Math.max(1, Math.round(bat.k * HUD_BATTLE.METER_SEGS));
         if (seg !== bat.lastSeg) { bat.lastSeg = seg; segs.forEach((g, i) => g.classList.toggle('lit', i < seg)); }
-        const text = 'x' + t.mult.toFixed(1) + ' CLOSE';
+        const text = tr('race.close', { m: t.mult.toFixed(1) });
         if (text !== bat.lastT) { bat.lastT = text; meterT.textContent = text; }
       }
       if (!dock) meter.style.transform = 'translate(' + Math.round(carPx.x) + 'px,' + Math.round(carPx.y + HUD_BATTLE.METER_BELOW) + 'px) translate(-50%, 0)';
@@ -408,7 +415,7 @@ export function createHud(root) {
           else if (rv) { const q = tmpV.set(rv.pose.x, (rv.pose.y || 0) + HUD_BATTLE.POP_UP, rv.pose.z).project(camera); if (q.z < 1 && Math.abs(q.x) < 1 && Math.abs(q.y) < 1) { x = (q.x * 0.5 + 0.5) * view.w; y = (-q.y * 0.5 + 0.5) * view.h; } else { const r = vs.getBoundingClientRect(); x = r.left + r.width / 2; y = r.bottom + 18; } }
           const d = document.createElement('div');
           d.className = 'leadpop ' + (mineE ? 'you' : 'him') + (e.kind === 'line' ? ' line' : '');
-          d.textContent = (e.kind === 'line' ? 'FIRST HOME +' : 'LEAD +') + e.v;
+          d.textContent = tr(e.kind === 'line' ? 'race.firstHome' : 'race.lead', { v: e.v });
           d.style.left = Math.round(Math.max(60, Math.min(view.w - 60, x))) + 'px'; d.style.top = Math.round(Math.max(40, Math.min(view.h - 40, y))) + 'px';
           el.appendChild(d);
           setTimeout(() => d.remove(), HUD_BATTLE.POP_TIME);
@@ -438,7 +445,7 @@ export function createHud(root) {
         const x = view.w / 2 + ax * sc, y = Math.max(E + HUD_BATTLE.ARROW_TOP, Math.min(view.h * HUD_BATTLE.ARROW_LOW, view.h / 2 - ay * sc)), ang = Math.atan2(ax, ay) * 180 / Math.PI;
         arrow.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) translate(-50%, -50%)';
         arrow.firstElementChild.style.transform = 'rotate(' + Math.round(ang) + 'deg)';
-        const d = Math.round(Math.hypot(rv.pose.x - camera.position.x, rv.pose.z - camera.position.z)) + ' m';
+        const d = tr('u.m', { n: Math.round(Math.hypot(rv.pose.x - camera.position.x, rv.pose.z - camera.position.z)) });
         if (d !== bat.lastArrow) { bat.lastArrow = d; arrowD.textContent = d; }
       }
     },

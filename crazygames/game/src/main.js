@@ -76,6 +76,7 @@ import { PARK_TWO } from './park/layout.js';
 import { loanTune } from './park/loan.js';
 import { nudgeTick, nudgeTaken } from './ui/nudge.js';
 import { createLiveUi, liveConfig, lookIndexes } from './live/ui.js';
+import { t as tr, onLang, setLang, lang as langNow, isZh, sayCallout, sayCodeError } from './i18n/index.js';
 
 const query = new URLSearchParams(location.search);
 const MAX_STEPS = 8;              // steps per frame before time is dropped
@@ -398,7 +399,7 @@ function frame(t) {
   /* a mission done this frame: a callout and a cue */
   if (app.missions && app.missions.state.completed !== app.heardMissions) {
     const ev = app.missions.state.events;
-    for (let i = app.heardMissions || 0; i < ev.length; i++) hud.notice('MISSION: ' + app.missions.missions[ev[i]].text, 'mission');
+    for (let i = app.heardMissions || 0; i < ev.length; i++) hud.notice(tr('mission.done', { text: app.missions.missions[ev[i]].text }), 'mission');
     app.heardMissions = app.missions.state.completed;
     sound.ui('star', 3); sound.ui('coin', 0, 0.2);
   }
@@ -415,11 +416,11 @@ function frame(t) {
   if (app.rival && (S === 'drive' || S === 'countdown')) {
     hud.battle(app.tandem.state, app.rival, scoring.state, rv, scene.camera, THREE, view, dt, S === 'countdown', app.lead.state, app.lead.margin);
     /* the first battle ever: one prompt, as he starts his first slide */
-    if (app.battleIntro && app.rival.state.sliding && S === 'drive') { app.battleIntro = false; hud.prompt('Slide close to him for more points, ahead or behind', 3.2); }
+    if (app.battleIntro && app.rival.state.sliding && S === 'drive') { app.battleIntro = false; hud.prompt(tr('race.intro'), 3.2); }
     const tc = app.tandem.state;
     if ((app.heardTandem || 0) > tc.calloutCount) app.heardTandem = 0;
     if (tc.calloutCount !== app.heardTandem) {
-      for (const co of tc.callouts.slice(-Math.min(tc.callouts.length, tc.calloutCount - (app.heardTandem || 0)))) { hud.notice(co.text, co.kind); if (co.kind === 'tandem') sound.ui('clean'); }
+      for (const co of tc.callouts.slice(-Math.min(tc.callouts.length, tc.calloutCount - (app.heardTandem || 0)))) { hud.notice(sayCallout(co.text), co.kind); if (co.kind === 'tandem') sound.ui('clean'); }
       app.heardTandem = tc.calloutCount;
     }
   }
@@ -428,7 +429,7 @@ function frame(t) {
   if (onboard.active && onboard.taught) save.setOnboarded();   // the three prompts are done: never again, whatever was being driven
   if (S === 'drive' || S === 'countdown') {
     const p = app.progress.state;
-    hud.setRun(app.track.kind === 'circuit' ? 'LAP ' + Math.min(p.laps, p.lap + 1) + '/' + p.laps : Math.round(p.remaining) + ' m', app.runTime.toFixed(1));
+    hud.setRun(app.track.kind === 'circuit' ? tr('run.lap', { n: Math.min(p.laps, p.lap + 1), of: p.laps }) : tr('u.m', { n: Math.round(p.remaining) }), app.runTime.toFixed(1));
   }
   /* the garage draws its showroom into the game's canvas in the game's place */
   const showroom = S === 'garage' ? showroomNow() : null;
@@ -441,7 +442,7 @@ function frame(t) {
 /* ---- the states ---- */
 function titleInfo() {
   const d = dailySpec();
-  return { dailyDate: d.date, dailyName: d.date, dailyKind: d.kind === 'circuit' ? LOOP.LAPS + ' laps' : 'sprint', standIn: TRACK_STAND_IN, fresh: Object.keys(save.state.career).length === 0, missions: missionTally(save.state, CAREER.length), missionsOf: CAREER.length * 3, labCodes: Object.keys(save.state.lab.codes).length, storage: save.status.available, backPay: save.status.backPay || 0, sound: sound.available ? (sound.muted ? 'off' : 'on') : null, music: sound.music ? 'on' : 'off',
+  return { dailyDate: d.date, dailyName: d.date, dailyKind: d.kind === 'circuit' ? tr('kind.laps', { n: LOOP.LAPS }) : tr('kind.sprint'), standIn: TRACK_STAND_IN, fresh: Object.keys(save.state.career).length === 0, missions: missionTally(save.state, CAREER.length), missionsOf: CAREER.length * 3, labCodes: Object.keys(save.state.lab.codes).length, storage: save.status.available, backPay: save.status.backPay || 0, sound: sound.available ? (sound.muted ? 'off' : 'on') : null, music: sound.music ? 'on' : 'off',
     /* the controls (briefs/PRO-CONTROLS.md): only when Pro is on the address; pro is what a keyboard or a gamepad drives with now */
     controls: controls.available ? { pro: controls.proFor(inputSource()), source: inputSource() } : null,
     hintSource: inputSource(),   // the title's hint names the input in use (since 6 December 2026, evening: a desktop had read the phone's slider and GO)
@@ -500,7 +501,7 @@ function showRivals() {
    screen. message is shown once under the code. */
 function setLab(settings, seed, message, error) {
   const spec = labSpec(settings, seed);
-  if (!spec) { app.lab = { settings: tidySettings(settings), seed, code: '', spec: null, track: null, message: message || 'those settings do not make a code', error: true }; return; }
+  if (!spec) { app.lab = { settings: tidySettings(settings), seed, code: '', spec: null, track: null, message: message || tr('lab.noCode'), error: true }; return; }
   const track = trackFor(spec);
   app.lab = { settings: spec.settings, seed, code: spec.code, spec, track, message: message || '', error: !!error };
   save.setLabLast(spec.code);
@@ -541,7 +542,7 @@ async function copyText(text, what) {
   if (!ok) {
     try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e) { ok = false; }
   }
-  return ok ? what + ' copied' : what + ': ' + text;
+  return ok ? tr('copy.done', { what: tr('copy.' + what) }) : tr('copy.show', { what: tr('copy.' + what), text });
 }
 /* The title's backdrop: the chosen car on the daily track's line. */
 function menuGround() {
@@ -625,10 +626,10 @@ function inputSource() {
 /* which run this is, over the countdown, so a new player landed in a
    run knows it is the first of a career, and a player in Pro knows it */
 function runHead(spec) {
-  if (spec.mode === 'career') { const ch = CHAPTERS[chapterOf(spec.index)]; return { label: 'CAREER \u00b7 ' + ch.name.toUpperCase() + ' \u00b7 TRACK ' + (spec.index - ch.from + 1) + ' OF ' + (ch.to - ch.from), name: spec.name }; }
-  if (spec.mode === 'daily') return { label: 'DAILY DRIFT', name: 'A new track every day' };
-  if (spec.mode === 'lab') return { label: 'TRACK LAB', name: formatCode(spec.code) };
-  if (spec.mode === 'battle') { const d = rivalById(spec.rival); return { label: 'DRIFT RACE \u00b7 ' + d.name.toUpperCase(), name: 'Most points wins. Slide to score. Lead him at the gates and get home first for more.', battle: true }; }
+  if (spec.mode === 'career') { const ch = CHAPTERS[chapterOf(spec.index)]; return { label: tr('head.career', { chapter: ch.name.toUpperCase(), n: spec.index - ch.from + 1, of: ch.to - ch.from }), name: spec.name }; }
+  if (spec.mode === 'daily') return { label: tr('head.daily'), name: tr('head.dailyName') };
+  if (spec.mode === 'lab') return { label: tr('head.lab'), name: formatCode(spec.code) };
+  if (spec.mode === 'battle') { const d = rivalById(spec.rival); return { label: tr('head.race', { name: d.name.toUpperCase() }), name: tr('head.raceName'), battle: true }; }
   return null;
 }
 
@@ -642,11 +643,11 @@ function careerNews(index, wasOpen, nextChapterWasOpen) {
   const c = chapterOf(index), ch = CHAPTERS[c], n = index + 1, size = ch.to - ch.from, up = CHAPTERS[c + 1];
   let unlock = null, note = null, nextIndex = null;
   const trackLine = () => n < ch.to && !wasOpen
-    ? careerUnlocked(save.state, n) ? { done: true, text: 'Track ' + (n - ch.from + 1) + ' of ' + size + ' unlocked: ' + CAREER[n].name } : { done: false, text: 'Win a star to unlock track ' + (n - ch.from + 1) + ' of ' + size }
+    ? careerUnlocked(save.state, n) ? { done: true, text: tr('news.track', { n: n - ch.from + 1, of: size, name: CAREER[n].name }) } : { done: false, text: tr('news.win', { n: n - ch.from + 1, of: size }) }
     : null;
   if (up && !nextChapterWasOpen && chapterOpen(save.state, c + 1)) {
     /* this run opened the next chapter: NEXT goes to its first track */
-    unlock = { done: true, chapter: up.id, text: up.name + ' unlocked: ' + CAREER[up.from].name };
+    unlock = { done: true, chapter: up.id, text: tr('news.chapter', { chapter: up.name, name: CAREER[up.from].name }) };
     nextIndex = up.from;
     const t = trackLine(); if (t && t.done) note = { text: t.text };
   } else {
@@ -692,11 +693,11 @@ function shopPick() {
   let best = null;
   for (const kind of KINDS) for (const it of ITEMS[kind]) {
     const p = priceOf(kind, it.id);
-    if (p > 0 && p <= S.coins && !owns(mine, kind, it.id) && (!best || p > best.price)) best = { kind, item: it.id, name: it.name + ' ' + (kind === 'glow' ? 'underglow' : kind === 'smoke' ? 'smoke' : 'wheels'), price: p, hex: it.hex === undefined ? null : it.hex };
+    if (p > 0 && p <= S.coins && !owns(mine, kind, it.id) && (!best || p > best.price)) best = { kind, item: it.id, name: tr('shop.' + kind, { name: it.name }), price: p, hex: it.hex === undefined ? null : it.hex };
   }
   if (!best && S.coins >= LOOP.PAINT_PRICE) {
     const p = [paintById(FIRST.SHOP_PAINT), ...PAINTS].find(q => q.id !== mine.paint && q.id !== carById(id).paint);
-    if (p) best = { kind: 'paint', item: p.id, name: p.name + ' paint', price: LOOP.PAINT_PRICE, hex: p.hex };
+    if (p) best = { kind: 'paint', item: p.id, name: tr('shop.paint', { name: p.name }), price: LOOP.PAINT_PRICE, hex: p.hex };
   }
   return best;
 }
@@ -754,7 +755,7 @@ function startRun(spec, opts) {
   input.setStarted(false);
   screens.hide(); hud.setVisible(true); input.touch.setVisible(true);
   resetRun();
-  hud.setRun(app.track.kind === 'circuit' ? 'LAP 1/' + app.laps : Math.round(app.progress.total()) + ' m', '0.0');
+  hud.setRun(app.track.kind === 'circuit' ? tr('run.lap', { n: 1, of: app.laps }) : tr('u.m', { n: Math.round(app.progress.total()) }), '0.0');
   hud.setCount(String(Math.ceil(LOOP.COUNTDOWN)), false);
   onboard.el.classList.remove('park');
   if (teach) onboard.start(inputSource(), app.profile.controls); else if (onboard.active) onboard.stop(false);
@@ -867,15 +868,15 @@ function garageTip(def, losses) {
   if (losses < LOOP.GARAGE_TIP_LOSSES && his.price <= mine.price) return null;
   const car = ROSTER.filter(c => !S.cars[c.id] && c.price > mine.price && c.price <= S.coins).sort((a, b) => b.price - a.price)[0];
   const lv = upgradeLevels((S.cars[S.car] || {}).up), step = UPGRADE_STATS.some(k => lv[k] < LOOP.UPGRADE_PRICES.length && LOOP.UPGRADE_PRICES[lv[k]] <= S.coins);
-  const faster = his.price > mine.price ? def.name + ' drives the ' + his.name.toLowerCase() + '. ' : '';
-  const text = car ? faster + 'You can afford the ' + car.name.toLowerCase() + '.' : step ? faster + 'You can afford an upgrade.' : faster + 'Earn coins in the career for a faster car.';
+  const faster = his.price > mine.price ? tr('tip.drives', { name: def.name, car: his.name.toLowerCase() }) : '';
+  const text = car ? faster + tr('tip.car', { car: car.name.toLowerCase() }) : step ? faster + tr('tip.upgrade') : faster + tr('tip.earn');
   return { text, push: !!(car || step) && losses >= LOOP.GARAGE_TIP_LOSSES };
 }
 /* Where the career goes on from here, for a race's results: the first
    open track never finished, else the first open one short of three
    stars; null when there is neither. */
 function careerNext() {
-  const S = save.state, at = i => { const ch = CHAPTERS[chapterOf(i)]; return { index: i, name: CAREER[i].name, where: ch.name + ' track ' + (i - ch.from + 1) }; };
+  const S = save.state, at = i => { const ch = CHAPTERS[chapterOf(i)]; return { index: i, name: CAREER[i].name, where: tr('where.track', { chapter: ch.name, n: i - ch.from + 1 }) }; };
   for (let i = 0; i < CAREER.length; i++) if (careerUnlocked(S, i) && !S.career[String(i)]) return at(i);
   for (let i = 0; i < CAREER.length; i++) if (careerUnlocked(S, i) && S.career[String(i)].stars < 3) return at(i);
   return null;
@@ -915,7 +916,7 @@ function startFree(opts) {
   chooseProfile();
   onboard.el.classList.add('park');   // SKIP sits under the park's list button
   if ((!CLEAN || inputSource() !== 'touch') && save.needsOnboarding()) onboard.start(inputSource(), app.profile.controls); else if (onboard.active) onboard.stop(false);   // a new player who picks the park first was shown the controls there (until newplay.js CLEAN)
-  app.spec = { mode: 'free', key: 'free', name: 'Stunt park' };
+  app.spec = { mode: 'free', key: 'free', name: tr('park.name') };
   app.track = freeGround(LOOP.PARK.PRESETS[app.parkVisits % LOOP.PARK.PRESETS.length]);
   if (app.track.park) { const src = input.record.source; app.track.park.brakeWord = src === 'pad' ? 'A' : src === 'keys' && input.keyUsed ? 'SPACE' : touchFirst() ? 'BRAKE' : 'SPACE'; }   // the practice lines painted at the start name the button the player has (env/park.js PRACTISE): the input in use once there is one, else the device's
   app.exitSide = 0; app.exitAsked = false; app.exitPrev = null;
@@ -934,7 +935,7 @@ function startFree(opts) {
   if (scene.park()) scene.park().setWon(save.state.park.won);
   resetRun();
   /* the first visit: one line on what the park is, once */
-  if (!save.state.park.seen) { if (!CLEAN) hud.parkTip(app.loan ? 'The drift build, fully upgraded, on loan for the park. No timer: drive to a place and try it. Each level pays coins once.' : 'The stunt park. No timer: drive to a place and try it. Each level of each challenge pays coins once.', LOOP.PARK.TIP_SHOWN, app.loan ? 'loan' : ''); save.setParkSeen(); }
+  if (!save.state.park.seen) { if (!CLEAN) hud.parkTip(app.loan ? tr('park.tipLoan') : tr('park.tip'), LOOP.PARK.TIP_SHOWN, app.loan ? 'loan' : ''); save.setParkSeen(); }
 }
 /* a touch screen, for the words the park paints: its BRAKE pedal, else the keyboard's SPACE */
 function touchFirst() { try { return (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints || 0) > 0; } catch (e) { return false; } }
@@ -956,7 +957,7 @@ function parkFrame(dt) {
       if (!paid.levels.length) continue;
       const top = paid.levels[paid.levels.length - 1], c = challengeById(ev.id);
       hud.parkWon({ id: ev.id, label: c.label, level: LEVELS[top - 1], coins: paid.coins, seconds: LOOP.PARK.WON_SHOWN });
-      if (!CLEAN) hud.notice(c.name.toUpperCase() + ' ' + LEVELS[top - 1].toUpperCase() + '  +' + paid.coins, 'mission');   // the readout says it too (newplay.js CLEAN: once is enough)
+      if (!CLEAN) hud.notice(c.name.toUpperCase() + ' ' + tr('lv.' + LEVELS[top - 1]).toUpperCase() + '  +' + paid.coins, 'mission');   // the readout says it too (newplay.js CLEAN: once is enough)
       if (FX_ON) scene.fireworks(top);
       for (let i = 0; i < top; i++) sound.ui('star', i + 1, i * 0.22);
       sound.ui('coin', 0, top * 0.22);
@@ -1031,7 +1032,7 @@ function parkGuide(dt) {
     hud.parkGoal({ intro: [(n ? I.back : I.first).replace('{n}', N).replace('{k}', String(n + 1)), I.then] });
     return;
   }
-  hud.parkGoal({ n: n + 1, of: GD.STEPS.length, word: GD.WORD, text: step.text.replace('{brake}', P.brakeWord || 'BRAKE'), angle, dist });
+  hud.parkGoal({ n: n + 1, of: GD.STEPS.length, word: GD.WORD, text: step.text.replace('{brake}', tr('bw.' + (P.brakeWord || 'BRAKE'))), angle, dist });
 }
 /* the list from inside the park: the park waits as it is */
 function openParkList() { if (app.state !== 'free' || !app.park) return; app.inPark = true; showMenu('park'); }
@@ -1069,7 +1070,7 @@ function onAction(action, arg) {
     case 'live-name': {
       const field = document.getElementById('liveNameIn');
       const r = livePark.setName(arg !== undefined && arg !== null ? arg : field ? field.value : '');
-      app.liveMsg = !r.ok ? r.error : r.blocked ? 'That name is not allowed here. You are ' + r.name + '.' : 'You are ' + r.name + '.'; app.liveMsgBad = !r.ok || !!r.blocked;
+      app.liveMsg = !r.ok ? r.error : r.blocked ? tr('live.blocked', { name: r.name }) : tr('live.youAre', { name: r.name }); app.liveMsgBad = !r.ok || !!r.blocked;
       if (field) field.blur();
       showMenu('park'); break;
     }
@@ -1100,8 +1101,8 @@ function onAction(action, arg) {
       const field = document.getElementById('codeIn');
       const text = arg !== undefined && arg !== null && arg !== '' ? arg : field ? field.value : '';
       const r = specFromCode(text);
-      if (r.error) { if (app.lab) { app.lab.message = 'Not a track code: ' + r.error + '.'; app.lab.error = true; } showMenu('lab'); }
-      else { setLab(r.spec.settings, r.spec.seed, 'Track ' + r.spec.code.slice(0, 4) + '... loaded'); showMenu('lab'); }
+      if (r.error) { if (app.lab) { app.lab.message = tr('lab.notCode', { error: sayCodeError(r.error) }); app.lab.error = true; } showMenu('lab'); }
+      else { setLab(r.spec.settings, r.spec.seed, tr('lab.loaded', { code: r.spec.code.slice(0, 4) })); showMenu('lab'); }
       break;
     }
     case 'play-career': { const i = +arg; if (careerUnlocked(save.state, i)) startRun(careerSpec(i)); break; }
@@ -1158,11 +1159,11 @@ window.addEventListener('keydown', e => {
 if (fullscreenAvailable()) { hud.fs.hidden = false; hud.fs.innerHTML = fullscreenIcon(false); }   // on an iPhone's Safari it shows how to add the game to the Home Screen (ui/fullscreen.js)
 hud.fs.addEventListener('click', e => { e.stopPropagation(); app.fsMine = true; toggleFullscreen(); });
 /* sound on or off: a button in the HUD and one on the title */
-function soundButton() { hud.snd.innerHTML = soundIcon(sound.muted); hud.snd.setAttribute('aria-label', sound.muted ? 'sound off' : 'sound on'); }
+function soundButton() { hud.snd.innerHTML = soundIcon(sound.muted); hud.snd.setAttribute('aria-label', tr(sound.muted ? 'aria.soundOff' : 'aria.soundOn')); }
 if (sound.available) { hud.snd.hidden = false; soundButton(); }
 hud.snd.addEventListener('click', e => { e.stopPropagation(); sound.setMuted(!sound.muted); soundButton(); });
 onFullscreenChange(on => {
-  hud.fs.innerHTML = fullscreenIcon(on); hud.fs.setAttribute('aria-label', on ? 'exit full screen' : 'full screen');
+  hud.fs.innerHTML = fullscreenIcon(on); hud.fs.setAttribute('aria-label', tr(on ? 'aria.fsExit' : 'aria.fs'));
   /* ESC in full screen is the browser's own (it leaves full screen and the game never hears it), so leaving full screen in a run or the park by any way but the game's own button or F is ESC, and goes to the title as ESC does out of full screen (ui/padnav.js KEYNAV). Where the browser offers the Keyboard Lock API (Chromium), full screen locks ESC to the game (ui/fullscreen.js lockEscape), so ESC is the game's there and full screen is left by holding it; this is for the browsers without it. */
   const mine = app.fsMine; app.fsMine = false;
   if (on) nudgeTaken();   // full screen: the nudges have done their job (ui/nudge.js)
@@ -1224,8 +1225,8 @@ scene.ready.then(() => {
     /* a track link: the Lab on that track, one click from driving it; a
        bad code is a plain message on the Lab, never a crash */
     const r = specFromCode(query.get('track'));
-    if (r.error) { openLab(); app.lab.message = 'That link is not a track code: ' + r.error + '.'; app.lab.error = true; }
-    else setLab(r.spec.settings, r.spec.seed, 'A shared track: ' + r.spec.code.slice(0, 4) + '-' + r.spec.code.slice(4, 8) + '-' + r.spec.code.slice(8));
+    if (r.error) { openLab(); app.lab.message = tr('lab.notLink', { error: sayCodeError(r.error) }); app.lab.error = true; }
+    else setLab(r.spec.settings, r.spec.seed, tr('lab.shared', { code: r.spec.code.slice(0, 4) + '-' + r.spec.code.slice(4, 8) + '-' + r.spec.code.slice(8) }));
     showMenu('lab');
   } else if (playFirst) {
     startFree({ loan: true });
@@ -1248,7 +1249,7 @@ scene.ready.then(() => {
   screens.hide();   // the early title would stand over the message
   if (splash) splash.remove();
   const el = document.getElementById('fail');
-  el.textContent = 'The 3D renderer could not start: ' + (e && e.message || e);
+  el.textContent = tr('fail.renderer') + (e && e.message || e);
   el.hidden = false;
   console.error(e);
 });
