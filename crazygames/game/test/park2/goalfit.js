@@ -22,7 +22,7 @@ try {
       }
       return { text: T.textContent, box: [box.left, box.top, box.right, box.bottom].map(Math.round), lines: Math.round(T.getBoundingClientRect().height), hits: [...new Set(hits)].slice(0, 6) };
     });
-    const ok = !r.hits.length && /STEP 4 OF 4/.test(r.text); if (!ok) fails++;
+    const ok = !r.hits.length && /STEP 4 OF 4|第 4\/4 步/.test(r.text);   // or in Chinese (briefs/CHINESE.md, LANG_QUERY=lang=zh) if (!ok) fails++;
     console.log((ok ? 'PASS ' : 'FAIL ') + w + 'x' + h + ': ' + JSON.stringify(r));
     await pg.close();
   }

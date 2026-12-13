@@ -265,7 +265,7 @@ export function createHud(root) {
       /* while a level just won is up, the line is that challenge's (with its count, if it is the one still being counted) */
       const text = winning ? pk.wonLabel + (live.id === pk.wonId ? ' ' + said : '') : label + ' ' + said;
       if (text !== pk.text) { pk.text = text; parkT.textContent = text; }
-      const wonText = winning ? t('lv.' + pk.wonLevel).toUpperCase() + (pk.wonCoins ? ' +' + pk.wonCoins : '') : '';
+      const wonText = winning ? t('lv.' + String(pk.wonLevel).toLowerCase()).toUpperCase() + (pk.wonCoins ? ' +' + pk.wonCoins : '') : '';
       if (wonText !== pk.won) { pk.won = wonText; parkW.textContent = wonText; parkBox.className = winning ? 'won ' + pk.wonLevel : ''; if (winning) { parkBox.classList.remove('pop'); void parkBox.offsetWidth; parkBox.classList.add('pop'); } }
       const lv = live.id && (!winning || live.id === pk.wonId) ? live.level : 0, had = live.id && (!winning || live.id === pk.wonId) ? won : 0, pips = lv + ':' + had;
       if (pips !== pk.pips) { pk.pips = pips; parkPips.forEach((p, i) => { p.className = i < had ? 'paid' : i < lv ? 'on' : ''; }); }

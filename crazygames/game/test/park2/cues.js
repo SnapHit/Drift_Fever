@@ -17,7 +17,7 @@ import * as R from '../feel/lib.js';
 const args = process.argv.slice(2), arg = (k, d) => args.includes(k) ? args[args.indexOf(k) + 1] : d;
 const SIZES = arg('--sizes', '844x390,390x844,1280x720').split(',').map(s => { const [width, height] = s.split('x').map(Number); return { width, height }; });
 const PRESET = arg('--preset', 'dusk');
-const OUT = path.join(R.root, 'review', 'park2', 'cues');
+const OUT = process.env.CUES_OUT ? path.resolve(process.env.CUES_OUT) : path.join(R.root, 'review', 'park2', 'cues');   // CUES_OUT: another folder (the Chinese pictures, LANG_QUERY=lang=zh, go to review/zh/cues)
 fs.mkdirSync(OUT, { recursive: true });
 const Q = 'start=park&map=1&pads=2&park=2&first=2&cars=2&clean=2&preset=' + PRESET;
 /* poses: where the car stands for each picture (yaw 0 faces -z, north; pi/2 faces -x, west) */

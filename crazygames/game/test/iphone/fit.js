@@ -111,8 +111,9 @@ const PARK = async () => {
   const still = { id: null, value: 0, level: 0 };
   const settle = ms => new Promise(r => setTimeout(r, ms));
   T.frames(30); out.push({ stage: 'park: as it lands', p: T.pieces(), car: T.fan().car });
+  const I = await import('/src/i18n/index.js');   // the words in the language on the address (LANG_QUERY=lang=zh), the English as it was
   const steps = (K.GUIDE && K.GUIDE.STEPS) || [];
-  for (let i = 0; i < steps.length; i++) { H.parkGoal({ n: i + 1, of: steps.length, text: steps[i].text.replace('{brake}', 'BRAKE'), angle: 0.6, dist: 888, done: false }); H.park(still, '', '', 0, 1 / 60); out.push({ stage: 'park: goal ' + (i + 1), p: T.pieces() }); }
+  for (let i = 0; i < steps.length; i++) { H.parkGoal({ n: i + 1, of: steps.length, text: steps[i].text.replace('{brake}', I.t('bw.BRAKE')), angle: 0.6, dist: 888, done: false }); H.park(still, '', '', 0, 1 / 60); out.push({ stage: 'park: goal ' + (i + 1), p: T.pieces() }); }
   if (steps.length) { H.parkGoal({ done: true, coins: K.GUIDE.COINS }); H.park(still, '', '', 0, 1 / 60); out.push({ stage: 'park: goal DONE pop', p: T.pieces() }); H.parkGoal(null); H.park(still, '', '', 0, 1 / 60); }
   for (const c of C.CHALLENGES) {
     const gold = K.TARGETS ? K.TARGETS[c.id][2] : null, v = Math.max(gold || 0, c.id === 'chain' ? 99999 : c.id === 'slide' ? 9999 : c.id === 'wall' ? 999 : c.id === 'trap' || c.id === 'gate' ? 299 : 99);
@@ -127,14 +128,14 @@ const PARK = async () => {
   const lb = document.querySelector('#livebar');
   if (lb) {
     const lc = document.querySelector('#plistL'), pk = document.querySelector('#lpick');
-    lc.hidden = false; lc.textContent = '11 here'; document.querySelector('#plist').classList.add('live'); lb.hidden = false; pk.hidden = false;
-    H.notice('Velvet Wombat 27 joined', 'live');
+    lc.hidden = false; lc.textContent = I.t('live.here', { n: 11 }); document.querySelector('#plist').classList.add('live'); lb.hidden = false; pk.hidden = false;
+    H.notice(I.t('live.joined', { name: 'Velvet Wombat 27' }), 'live');
     out.push({ stage: 'park, live: the count, horn, reactions open, a joined callout', p: T.pieces() });
     document.querySelector('#callouts').textContent = ''; lc.hidden = true; document.querySelector('#plist').classList.remove('live'); lb.hidden = true; pk.hidden = true;
   }
   /* the best shape line: 21 s standing still with the HUD up (ui/hud.js NUDGE), then a callout with it and the goal */
   T.frames(60 * 21); const o = document.querySelector('#orient');
-  H.notice('ORANGE WALL x2', 'good');
+  H.notice(I.sayCallout('ORANGE WALL x2'), 'good');
   out.push({ stage: 'park: the best shape line' + (o && !o.hidden ? '' : ' (not shown here)') + ', the goal and a callout', p: T.pieces() });
   document.querySelector('#callouts').textContent = '';
   return out;
@@ -161,14 +162,14 @@ const RUN = async () => {
   T.frames(6); out.push({ stage: 'run: GO, the missions still up', p: T.pieces() });
   return out;
 };
-const RUN2 = () => {
-  const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [];
+const RUN2 = async () => {
+  const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [], I = await import('/src/i18n/index.js');
   const longest = (L.app.missions && L.app.missions.missions || []).map(m => m.text).sort((a, b) => b.length - a.length)[0] || 'Hold one slide for 6 seconds';
   { const t = document.querySelector('#totalN'); t.textContent = '124606'; t.dataset.len = '6'; }
-  H.notice('MISSION: ' + longest, 'mission');
+  H.notice(I.t('mission.done', { text: longest }), 'mission');
   out.push({ stage: 'run: under way, the goal line, a mission callout', p: T.pieces() });
   document.querySelector('#callouts').textContent = '';
-  H.notice('ORANGE WALL x2', 'good'); out.push({ stage: 'run: a score callout', p: T.pieces() });
+  H.notice(I.sayCallout('ORANGE WALL x2'), 'good'); out.push({ stage: 'run: a score callout', p: T.pieces() });
   document.querySelector('#callouts').textContent = '';
   return out;
 };
@@ -181,15 +182,15 @@ const RESULTS = () => {
   return { on: true, scrolls: s.scrollHeight > s.clientHeight + 1, scrollH: s.scrollHeight, clientH: s.clientHeight, btn, small };
 };
 const BATTLE = async () => {
-  const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [];
+  const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [], I = await import('/src/i18n/index.js');
   L.startRun(L.battleSpec(L.RIVALS[0].id)); T.frames(20); await new Promise(r => setTimeout(r, 380));
   out.push({ stage: 'race: the countdown, heading and points pill', p: T.pieces() });
   let n = 0; while (L.app.state === 'countdown' && n++ < 400) T.frames(1);
   T.frames(60);
-  H.prompt('Slide close to him for more points, ahead or behind', 3.2); T.frames(2); await new Promise(r => setTimeout(r, 380));
+  H.prompt(I.t('race.intro'), 3.2); T.frames(2); await new Promise(r => setTimeout(r, 380));
   { const t = document.querySelector('#totalN'); t.textContent = '124606'; t.dataset.len = '6'; }
   out.push({ stage: 'race: its first line, the pill, the place under the car', p: T.pieces() });
-  H.notice('x1.6 CLOSE SLIDE', 'tandem'); out.push({ stage: 'race: a callout', p: T.pieces() });
+  H.notice(I.lang() === 'en' ? 'x1.6 CLOSE SLIDE' : 'x1.6 ' + I.sayCallout('CLOSE SLIDE'), 'tandem'); out.push({ stage: 'race: a callout', p: T.pieces() });
   return out;
 };
 
