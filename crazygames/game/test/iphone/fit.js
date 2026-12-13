@@ -111,7 +111,7 @@ const PARK = async () => {
   const still = { id: null, value: 0, level: 0 };
   const settle = ms => new Promise(r => setTimeout(r, ms));
   T.frames(30); out.push({ stage: 'park: as it lands', p: T.pieces(), car: T.fan().car });
-  const I = await import('/src/i18n/index.js');   // the words in the language on the address (LANG_QUERY=lang=zh), the English as it was
+  const I = await import('/src/i18n/index.js').catch(() => ({ lang: () => 'en', t: (k, v) => ({ 'bw.BRAKE': 'BRAKE', 'race.intro': 'Slide close to him for more points, ahead or behind', 'live.here': v && v.n + ' here', 'live.joined': v && v.name + ' joined', 'mission.done': v && 'MISSION: ' + v.text })[k], sayCallout: x => x }));   // the words in the language on the address (LANG_QUERY=lang=zh), the English as it was; a build before the table (--ref) has the English alone
   const steps = (K.GUIDE && K.GUIDE.STEPS) || [];
   for (let i = 0; i < steps.length; i++) { H.parkGoal({ n: i + 1, of: steps.length, text: steps[i].text.replace('{brake}', I.t('bw.BRAKE')), angle: 0.6, dist: 888, done: false }); H.park(still, '', '', 0, 1 / 60); out.push({ stage: 'park: goal ' + (i + 1), p: T.pieces() }); }
   if (steps.length) { H.parkGoal({ done: true, coins: K.GUIDE.COINS }); H.park(still, '', '', 0, 1 / 60); out.push({ stage: 'park: goal DONE pop', p: T.pieces() }); H.parkGoal(null); H.park(still, '', '', 0, 1 / 60); }
@@ -163,7 +163,7 @@ const RUN = async () => {
   return out;
 };
 const RUN2 = async () => {
-  const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [], I = await import('/src/i18n/index.js');
+  const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [], I = await import('/src/i18n/index.js').catch(() => ({ lang: () => 'en', t: (k, v) => ({ 'bw.BRAKE': 'BRAKE', 'race.intro': 'Slide close to him for more points, ahead or behind', 'live.here': v && v.n + ' here', 'live.joined': v && v.name + ' joined', 'mission.done': v && 'MISSION: ' + v.text })[k], sayCallout: x => x }));
   const longest = (L.app.missions && L.app.missions.missions || []).map(m => m.text).sort((a, b) => b.length - a.length)[0] || 'Hold one slide for 6 seconds';
   { const t = document.querySelector('#totalN'); t.textContent = '124606'; t.dataset.len = '6'; }
   H.notice(I.t('mission.done', { text: longest }), 'mission');
@@ -182,7 +182,7 @@ const RESULTS = () => {
   return { on: true, scrolls: s.scrollHeight > s.clientHeight + 1, scrollH: s.scrollHeight, clientH: s.clientHeight, btn, small };
 };
 const BATTLE = async () => {
-  const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [], I = await import('/src/i18n/index.js');
+  const F = window.__feel, L = window.__loop, H = F.hud, T = window.__fit, out = [], I = await import('/src/i18n/index.js').catch(() => ({ lang: () => 'en', t: (k, v) => ({ 'bw.BRAKE': 'BRAKE', 'race.intro': 'Slide close to him for more points, ahead or behind', 'live.here': v && v.n + ' here', 'live.joined': v && v.name + ' joined', 'mission.done': v && 'MISSION: ' + v.text })[k], sayCallout: x => x }));
   L.startRun(L.battleSpec(L.RIVALS[0].id)); T.frames(20); await new Promise(r => setTimeout(r, 380));
   out.push({ stage: 'race: the countdown, heading and points pill', p: T.pieces() });
   let n = 0; while (L.app.state === 'countdown' && n++ < 400) T.frames(1);

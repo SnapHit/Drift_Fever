@@ -61,7 +61,7 @@ try {
       }
       /* a level won: the readout's pop (the long slide's bronze) */
       const hud = F.hud;
-      if (hud.parkWon) { L.save.state.park.guide = 9; L.startFree(); await tick(20); const I = await import('/src/i18n/index.js'); hud.parkWon({ id: 'slide', label: I.lang() === 'en' ? 'LONG SLIDE' : I.t('ch.slide.name').toUpperCase(), level: 'GOLD', coins: 300, seconds: 3 });   // in Chinese (LANG_QUERY=lang=zh) the challenge's own name await tick(4); out.push(measure('won')); }
+      if (hud.parkWon) { L.save.state.park.guide = 9; L.startFree(); await tick(20); const I = await import('/src/i18n/index.js'); hud.parkWon({ id: 'slide', label: I.lang() === 'en' ? 'LONG SLIDE' : I.t('ch.slide.name').toUpperCase(), level: 'GOLD', coins: 300, seconds: 3 }); await tick(4); out.push(measure('won')); }   // in Chinese (LANG_QUERY=lang=zh) the challenge's own name
       return out;
     });
     for (const s of states) {

@@ -108,7 +108,7 @@ const MEASURE = ({ min, touch, upright }) => {
   let minText = 99;
   const walk = document.createTreeWalker(scr, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-    if (!/[A-Za-z0-9]/.test(n.nodeValue) || !shown(n.parentElement)) continue;
+    if (!/[A-Za-z0-9\u3400-\u9fff]/.test(n.nodeValue) || !shown(n.parentElement)) continue;   // Chinese characters are letters too (briefs/CHINESE.md)
     const g = document.createRange(); g.selectNodeContents(n); const r = g.getBoundingClientRect(); if (r.width < 1) continue;
     const { r: c } = clipOf(n.parentElement); if (over(r, c) < 1) continue;
     const f = parseFloat(getComputedStyle(n.parentElement).fontSize); minText = Math.min(minText, f);

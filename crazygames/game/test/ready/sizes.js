@@ -38,7 +38,7 @@ const MEASURE = `
     }
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-      if (!/[A-Za-z0-9]/.test(n.nodeValue) || !shown(n.parentElement)) continue;   // letters and figures: a coin's dot or an arrow is a drawing
+      if (!/[A-Za-z0-9\u3400-\u9fff]/.test(n.nodeValue) || !shown(n.parentElement)) continue;   // letters (Chinese characters too, briefs/CHINESE.md) and figures: a coin's dot or an arrow is a drawing
       const f = parseFloat(getComputedStyle(n.parentElement).fontSize);
       if (f < minText) { minText = f; minTextOf = n.nodeValue.trim().slice(0, 24); }
       if (f < MINT) bad.push('small text ' + f.toFixed(1) + ' px: ' + n.nodeValue.trim().slice(0, 24));
