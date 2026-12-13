@@ -482,7 +482,7 @@ export const ZH = {
   'rs.drift': '漂移',
   'rs.clean': '零失误',
   'rs.pace': '速度',
-  'rs.led': '过检查点领先',
+  'rs.led': '检查点领先',
   'rs.firstHome': '率先冲线',
   'rs.clear': '领先 {s} 秒',
   'rs.close': '贴身',
