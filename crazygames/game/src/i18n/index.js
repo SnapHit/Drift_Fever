@@ -1,0 +1,81 @@
+/* THE LANGUAGE (briefs/CHINESE.md, 14 December 2026, by the author's
+   word: "add a Chinese language option for the game ... we're getting the
+   best response to the promotional gameplay clips on the Chinese video
+   platform Bilibili"). One table per language with the same keys
+   (en.js, zh.js); code keeps the key and asks t(key, vars) for the words.
+
+   Which language: ?lang=zh or ?lang=en on the address (remembered), else
+   the device's remembered choice (driftfever.cg.lang, which the global
+   reset keeps: src/reset.js), else the browser's: any entry of
+   navigator.languages starting zh means Chinese, everything else
+   English, as the game always was. The title's language tile switches at
+   once (setLang), and every piece built once (the HUD, the pedals, the
+   park's list button, the world's painted words) is told by onLang.
+
+   In Node (the probes' own imports) it is English. Every storage call is
+   in try/catch: with no storage the game picks by the browser each load. */
+import { EN } from './en.js';
+import { ZH } from './zh.js';
+
+export const LANG_KEY = 'driftfever.cg.lang';
+export const LANGS = ['en', 'zh'];
+const TABLES = { en: EN, zh: ZH };
+const HTML_LANG = { en: 'en-au', zh: 'zh-Hans' };   // en-au is what index.html has always said
+
+/* the browser's own wish: any entry starting zh */
+export function browserLang(list) {
+  try {
+    const l = list || (typeof navigator !== 'undefined' ? (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) : []);
+    return l.some(x => /^zh/i.test(String(x || ''))) ? 'zh' : 'en';
+  } catch (e) { return 'en'; }
+}
+function remembered() { try { const v = window.localStorage.getItem(LANG_KEY); return LANGS.includes(v) ? v : null; } catch (e) { return null; } }
+function remember(l) { try { window.localStorage.setItem(LANG_KEY, l); } catch (e) {} }
+
+let current = (() => {
+  if (typeof window === 'undefined' || typeof location === 'undefined') return 'en';
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(q)) { remember(q); return q; }
+  } catch (e) {}
+  return remembered() || browserLang();
+})();
+/* how the language was chosen this load, for the probes */
+export const LANG_FROM = (() => { try { if (typeof location === 'undefined') return 'node'; const q = new URLSearchParams(location.search).get('lang'); return LANGS.includes(q) ? 'address' : remembered() ? 'device' : 'browser'; } catch (e) { return 'browser'; } })();
+
+function markPage() { try { if (typeof document !== 'undefined') document.documentElement.lang = HTML_LANG[current]; } catch (e) {} }
+markPage();
+
+export const lang = () => current;
+export const isZh = () => current === 'zh';
+
+/* the words for a key: {name} slots filled from vars; a table entry may be
+   a function of vars (English plurals). A key missing from a table falls
+   back to English, and one missing from both is shown as the key, so a
+   gap is seen and never throws. */
+export function t(key, vars) {
+  let v = TABLES[current][key];
+  if (v === undefined) v = EN[key];
+  if (v === undefined) return key;
+  if (typeof v === 'function') v = v(vars || {});
+  if (vars && typeof v === 'string' && v.indexOf('{') >= 0) v = v.replace(/\{(\w+)\}/g, (m, k) => vars[k] !== undefined ? String(vars[k]) : m);
+  return v;
+}
+/* a key's words in a given language, whatever is chosen (the language tile names the other one in its own words) */
+export function tIn(l, key, vars) { const was = current; current = l; try { return t(key, vars); } finally { current = was; } }
+
+/* everything built once that shows words: told when the language changes */
+const listeners = [];
+export function onLang(fn) { listeners.push(fn); }
+
+/* the title's tile and the probes: switch now, remember it, and drop ?lang= from the address so a reload keeps the choice */
+export function setLang(l) {
+  if (!LANGS.includes(l)) return current;
+  remember(l);
+  try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + (u.search ? u.search : '') + u.hash); } } catch (e) {}
+  if (l === current) return current;
+  current = l;
+  markPage();
+  for (const fn of listeners) { try { fn(current); } catch (e) {} }
+  return current;
+}

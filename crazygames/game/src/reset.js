@@ -12,11 +12,15 @@
    first visit. The original game's keys (driftfever.* without .cg) are
    left alone. To wipe everyone again, change GEN.
 
+   KEEP: the device preferences a wipe must not take, since 14 December
+   2026 the language (src/i18n/index.js, briefs/CHINESE.md): a Chinese
+   player is not sent back to English by the next update.
+
    Not under automation (navigator.webdriver), where the probes seed old
    saves before the page runs, unless the page sets window.__resetTest
    first (game/test/start/reset.js). Every storage call is in try/catch:
    with no storage the game plays as it always has. */
-export const RESET = { GEN: '2026-12-12e', MARK: 'driftfever.cg.reset', PREFIX: 'driftfever.cg.' };
+export const RESET = { GEN: '2026-12-12e', MARK: 'driftfever.cg.reset', PREFIX: 'driftfever.cg.', KEEP: ['driftfever.cg.lang'] };
 
 export const resetDone = (() => {
   try {
@@ -25,7 +29,7 @@ export const resetDone = (() => {
     const ls = window.localStorage;
     if (ls.getItem(RESET.MARK) === RESET.GEN) return null;
     const gone = [];
-    for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k && k.startsWith(RESET.PREFIX) && k !== RESET.MARK) gone.push(k); }
+    for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k && k.startsWith(RESET.PREFIX) && k !== RESET.MARK && !RESET.KEEP.includes(k)) gone.push(k); }
     for (const k of gone) ls.removeItem(k);
     ls.setItem(RESET.MARK, RESET.GEN);
     return gone;

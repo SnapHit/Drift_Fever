@@ -62,7 +62,9 @@ export async function openPage(env, viewport, query, opts) {
     /* the turn (src/turn.js, the default since 7 December 2026): asked off unless a probe names it, as the probes' bars and tapes were made on the car's full throttle and the tyres' own grip */
     + (/(^|&)turn=/.test(query || '') ? '' : '&turn=1')
     /* the live park (briefs/PARK-LIVE.md): off here unless a probe names it; LIVE_QUERY=live=on runs any probe with live on, meeting the rooms shut (serve.js answers /live/health as the Worker does then) */
-    + (process.env.LIVE_QUERY && !/(^|&)live=/.test(query || '') ? '&' + process.env.LIVE_QUERY : '');
+    + (process.env.LIVE_QUERY && !/(^|&)live=/.test(query || '') ? '&' + process.env.LIVE_QUERY : '')
+    /* the language (briefs/CHINESE.md): LANG_QUERY=lang=zh runs any probe on the shared harness in Chinese */
+    + (process.env.LANG_QUERY && !/(^|&)lang=/.test(query || '') ? '&' + process.env.LANG_QUERY : '');
   await page.goto(env.url + '?' + q, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.__ready === true || (document.getElementById('fail') && !document.getElementById('fail').hidden), null, { timeout: 120000 });
   const failed = await page.evaluate(() => { const f = document.getElementById('fail'); return f && !f.hidden ? f.textContent : null; });
