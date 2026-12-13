@@ -2868,3 +2868,46 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   Also from that run: the purpose line's wider room (this morning's
   wrap fix) is upright only, as on its side with a mouse it met the map
   at 800x450; `readoutfit.js` passes at 800x450 to 1920x1080.
+- 14 December 2026, **Simplified Chinese** (`briefs/CHINESE.md`, on the
+  branch `crazygames-chinese`, never pushed; `review/zh/REPORT.md`), by
+  the author's word: the best response to the promotional clips is on
+  Bilibili. The whole game in Simplified Chinese for a browser that asks
+  for it (any `navigator.languages` entry starting `zh`), else English as
+  before. A tile on the title's bottom row reads 中文 in English and EN
+  in Chinese and switches **at once, without a reload** (the title drawn
+  again, every piece built once told through `onLang`, the title's
+  ground built afresh so the sponsors' boards change); `?lang=zh` and
+  `?lang=en` choose too, for links in Bilibili descriptions. The choice
+  is `driftfever.cg.lang`, and **the global reset keeps it**
+  (`RESET.KEEP` in `src/reset.js`; `RESET.GEN` untouched, for the
+  reviewer at the merge). One table: `src/i18n/en.js` and `zh.js`, 594
+  keys each, the glossary at the top of `zh.js`; `t(key, vars)` in
+  `src/i18n/index.js`. Tables of things (challenges, cars, paints,
+  wheels, glow, smoke, tracks, chapters, rivals' styles, the park's steps
+  and painted words) keep their ids and numbers where they were and their
+  words became getters (`worded`), so whatever reads `c.name`, the
+  probes included, gets the chosen language. **Not touched**: physics,
+  scoring, saves, ghosts, rivals, the live protocol and the Worker; the
+  scorers' English callouts are said in Chinese only where shown
+  (`sayCallout`), reactions travel as numbers and each phone says them
+  in its own language. No font is fetched: canvases fall back to the
+  phone's own CJK face. Stays English on purpose: names (rivals, live
+  players, Drift Fever, SnapHit), GG, VS, km/h, key caps, the build
+  label, room and track codes, and the CrazyGames package's own line.
+  **Live player names stay Latin letters**; Chinese names need a
+  protocol change, a Chinese blocked word list and the Worker's tests,
+  proposed and not built. New probes in `game/test/zh/`: `coverage.js`
+  (every visible text node through every reachable state at 390x844 and
+  1280x720: 0 English texts in Chinese; the same walk in English 719,
+  the known answer), `keys.js`, `switch.js` (11 checks; known answer: the
+  reset before this round wipes the choice), `world.js` (36 world lines,
+  none squeezed more than the English it replaces). `LANG_QUERY=lang=zh`
+  runs any probe on the shared harness in Chinese; `menus/check.js` and
+  `ready/sizes.js` now count Chinese characters as letters (they saw
+  only Latin ones, so their small text check passed Chinese for the
+  wrong reason); `iphone/fit.js` says its own test lines in the page's
+  language and measures a build before the table with `--ref`.
+  Fit numbers in the report. Seen on the way, on main too: with live on,
+  the reactions' picker meets the speed, R and the list button at
+  852x393, 874x402 and 956x440 (Safari from the Home Screen), in English
+  as in Chinese.
