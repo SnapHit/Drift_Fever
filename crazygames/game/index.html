@@ -894,9 +894,9 @@
   /* Chinese: no capitals, so the wide tracking set for English capitals only spreads the characters apart; the condensed face has no CJK glyphs and falls back to the system's own (no font is fetched) */
   html[lang^="zh"] #ui *, html[lang^="zh"] #homehelp * { letter-spacing: 0.02em !important; }
   html[lang^="zh"] .screen kbd, html[lang^="zh"] #ui kbd { letter-spacing: 0.04em !important; }
-  /* and the CJK fonts' own line box is taller than the Latin ones' (Noto Sans CJK's normal is about 1.45): lines set to normal are held to 1.2, near what the English gets, so a Chinese line in the menus takes the English line's height (menus/check.js found a race's results 6 px over an iPhone SE's 270) */
+  /* and the CJK fonts' own line box is taller than the Latin ones' (Noto Sans CJK's normal is about 1.45): lines set to normal are held to 1.2, near what the English gets, so a Chinese line in a run's results takes the English line's height (menus/check.js found a race's results 6 px over an iPhone SE's 270) */
   html[lang^="zh"] #hud.dock.battle #runinfo { line-height: 1.15; }   /* in a race a touch screen's lap and clock share one line, which a CJK glyph made 2 px taller, onto a race's points pill under it (iphone/fit.js, newplay/runfit.js); stacked on a desktop they keep normal, as 1.15 would make them meet */
-  html[lang^="zh"] #screens { line-height: 1.2; }   /* the menus only: in the HUD the glyphs' own taller box is what iphone/fit.js measures, and stacked pieces (the lap over the clock) would meet */
+  html[lang^="zh"] #screens .results { line-height: 1.2; }   /* the results only: in the HUD the glyphs' own taller box is what iphone/fit.js measures, and stacked pieces (the lap over the clock) would meet; on the other menus a pixel's difference in a scrolled pane's height moved a pad's ring onto a hidden tile (the garage at 852x310) */
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three.webgpu.min.js" } }</script>
 </head>
