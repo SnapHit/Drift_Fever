@@ -319,7 +319,7 @@ export const ZH = {
   'ti.LANG': '语言',
   'ti.langSub': 'EN',
   'ti.langP': '切换到英文。',
-  'ti.langAria': 'English',
+  'ti.langAria': '切换到英文',
   'ti.lang': '语言',
   'ti.backPay': '+{n} 金币，补发你已经拿到的星',
   'ti.loanOver': '那辆漂移战车是借你的。去生涯里赢一辆自己的。',
