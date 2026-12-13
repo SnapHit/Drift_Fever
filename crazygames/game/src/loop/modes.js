@@ -2,6 +2,7 @@
    order, each unlocked by a star on the one before), the daily drift (the
    seed for the local date), free drift (the car park), and the sums that
    turn a run into stars and coins. Pure data and arithmetic. */
+import { t as tr, worded } from '../i18n/index.js';
 import { LOOP, TANDEM } from '../tune.js';
 import { dailySeed, localDate } from '../ground/source.js';
 
@@ -28,32 +29,32 @@ import { dailySeed, localDate } from '../ground/source.js';
    ghostFor); stars and bests stay. */
 export const CAREER = [
   /* Rookie */
-  { name: 'First slide',   kind: 'circuit', seed: 1101, difficulty: 0.10, length: 560 },
-  { name: 'Harbour run',   kind: 'sprint',  seed: 1248, difficulty: 0.20, length: 800, was: 1202 },   // 748 m, four corners of 27 to 39 m radius and about 100 degrees (seed 1202 had none tighter than 47 m worth sliding)
-  { name: 'Crossover',     kind: 'circuit', seed: 1422, difficulty: 0.30, length: 820, was: 1327 },   // 822 m, a figure eight over a bridge, six corners of 30 m radius (seed 1327's turned 52 to 67 degrees each)
-  { name: 'Long shadows',  kind: 'sprint',  seed: 1404, difficulty: 0.40, length: 900 },
-  { name: 'Tight city',    kind: 'circuit', seed: 1505, difficulty: 0.55, length: 620 },
-  { name: 'Ridge road',    kind: 'sprint',  seed: 1606, difficulty: 0.65, length: 1000 },
-  { name: 'Hairpin heaven', kind: 'circuit', seed: 1707, difficulty: 0.80, length: 660 },
-  { name: 'The gauntlet',  kind: 'sprint',  seed: 1808, difficulty: 0.95, length: 1100 },
+  { kind: 'circuit', seed: 1101, difficulty: 0.10, length: 560 },
+  { kind: 'sprint',  seed: 1248, difficulty: 0.20, length: 800, was: 1202 },   // 748 m, four corners of 27 to 39 m radius and about 100 degrees (seed 1202 had none tighter than 47 m worth sliding)
+  { kind: 'circuit', seed: 1422, difficulty: 0.30, length: 820, was: 1327 },   // 822 m, a figure eight over a bridge, six corners of 30 m radius (seed 1327's turned 52 to 67 degrees each)
+  { kind: 'sprint',  seed: 1404, difficulty: 0.40, length: 900 },
+  { kind: 'circuit', seed: 1505, difficulty: 0.55, length: 620 },
+  { kind: 'sprint',  seed: 1606, difficulty: 0.65, length: 1000 },
+  { kind: 'circuit', seed: 1707, difficulty: 0.80, length: 660 },
+  { kind: 'sprint',  seed: 1808, difficulty: 0.95, length: 1100 },
   /* Pro */
-  { name: 'Upper deck',    kind: 'circuit', seed: 2105, difficulty: 0.50, length: [770, 840],  style: 'flowing',   crossover: 'always' },
-  { name: 'Quarry cut',    kind: 'sprint',  seed: 2213, difficulty: 0.55, length: 1100, style: 'technical' },
-  { name: 'Pin drop',      kind: 'circuit', seed: 2314, difficulty: 0.60, length: 720,  style: 'hairpins' },
-  { name: 'Breakwater',    kind: 'sprint',  seed: 2406, difficulty: 0.65, length: 1150 },
-  { name: 'Over and under', kind: 'circuit', seed: 2510, difficulty: 0.70, length: [770, 860],  style: 'technical', crossover: 'always' },
-  { name: 'Switchbacks',   kind: 'sprint',  seed: 2606, difficulty: 0.75, length: 1200, style: 'hairpins' },
-  { name: 'Smoke ring',    kind: 'circuit', seed: 2708, difficulty: 0.80, length: 760 },
-  { name: 'Razor wire',    kind: 'sprint',  seed: 2809, difficulty: 0.90, length: 1250, style: 'technical' },
+  { kind: 'circuit', seed: 2105, difficulty: 0.50, length: [770, 840],  style: 'flowing',   crossover: 'always' },
+  { kind: 'sprint',  seed: 2213, difficulty: 0.55, length: 1100, style: 'technical' },
+  { kind: 'circuit', seed: 2314, difficulty: 0.60, length: 720,  style: 'hairpins' },
+  { kind: 'sprint',  seed: 2406, difficulty: 0.65, length: 1150 },
+  { kind: 'circuit', seed: 2510, difficulty: 0.70, length: [770, 860],  style: 'technical', crossover: 'always' },
+  { kind: 'sprint',  seed: 2606, difficulty: 0.75, length: 1200, style: 'hairpins' },
+  { kind: 'circuit', seed: 2708, difficulty: 0.80, length: 760 },
+  { kind: 'sprint',  seed: 2809, difficulty: 0.90, length: 1250, style: 'technical' },
   /* Legend */
-  { name: 'Knot yard',     kind: 'circuit', seed: 3102, difficulty: 0.70, length: [780, 880],  style: 'technical', crossover: 'always' },
-  { name: 'Serpent spine', kind: 'sprint',  seed: 3202, difficulty: 0.75, length: 1250, style: 'hairpins' },
-  { name: 'High wire',     kind: 'circuit', seed: 3303, difficulty: 0.80, length: [780, 880],  style: 'hairpins',  crossover: 'always' },
-  { name: 'Needle run',    kind: 'sprint',  seed: 3404, difficulty: 0.85, length: 1300, style: 'technical' },
-  { name: 'Endless eight', kind: 'circuit', seed: 3505, difficulty: 0.85, length: [780, 880],  crossover: 'always' },
-  { name: 'Thousand turns', kind: 'sprint', seed: 3611, difficulty: 0.90, length: 1350, style: 'hairpins' },
-  { name: 'The vice',      kind: 'circuit', seed: 3707, difficulty: 0.95, length: [780, 880],  style: 'technical', crossover: 'always' },
-  { name: 'The last bend', kind: 'sprint',  seed: 3808, difficulty: 1.00, length: 1400, style: 'technical' },
+  { kind: 'circuit', seed: 3102, difficulty: 0.70, length: [780, 880],  style: 'technical', crossover: 'always' },
+  { kind: 'sprint',  seed: 3202, difficulty: 0.75, length: 1250, style: 'hairpins' },
+  { kind: 'circuit', seed: 3303, difficulty: 0.80, length: [780, 880],  style: 'hairpins',  crossover: 'always' },
+  { kind: 'sprint',  seed: 3404, difficulty: 0.85, length: 1300, style: 'technical' },
+  { kind: 'circuit', seed: 3505, difficulty: 0.85, length: [780, 880],  crossover: 'always' },
+  { kind: 'sprint', seed: 3611, difficulty: 0.90, length: 1350, style: 'hairpins' },
+  { kind: 'circuit', seed: 3707, difficulty: 0.95, length: [780, 880],  style: 'technical', crossover: 'always' },
+  { kind: 'sprint',  seed: 3808, difficulty: 1.00, length: 1400, style: 'technical' },
 ];
 
 /* The chapters: ranges over CAREER, [from, to). The first track of a
@@ -61,10 +62,13 @@ export const CAREER = [
    the chapter before it; inside a chapter a track opens with a star on
    the one before, as the ladder always has. */
 export const CHAPTERS = [
-  { id: 'rookie', name: 'Rookie', from: 0,  to: 8 },
-  { id: 'pro',    name: 'Pro',    from: 8,  to: 16 },
-  { id: 'legend', name: 'Legend', from: 16, to: 24 },
+  { id: 'rookie', from: 0,  to: 8 },
+  { id: 'pro',    from: 8,  to: 16 },
+  { id: 'legend', from: 16, to: 24 },
 ];
+/* the words: each track's name and each chapter's in the language's table (src/i18n/en.js 'tr.<index>', 'chap.<id>') */
+CAREER.forEach((c, i) => worded(c, 'tr.' + i, ['name']));
+for (const c of CHAPTERS) worded(c, 'chap.' + c.id, ['name']);
 
 /* The chapter a career index is in, as an index into CHAPTERS. */
 export function chapterOf(index) {
@@ -93,7 +97,7 @@ export function careerSpec(index) {
 export function dailySpec(date) {
   const d = localDate(date), seed = dailySeed(date);
   /* pick: the day's track is drawn from a drift mix and checked against a bar (tracks/daily.js, 9 December 2026), not the plain racing mix */
-  return { mode: 'daily', key: 'daily:' + d, date: d, name: 'Daily drift', seed, kind: seed & 1 ? 'sprint' : 'circuit', difficulty: 0.5, length: undefined, pick: 'daily' };
+  return { mode: 'daily', key: 'daily:' + d, date: d, name: tr('daily.name'), seed, kind: seed & 1 ? 'sprint' : 'circuit', difficulty: 0.5, length: undefined, pick: 'daily' };
 }
 
 /* Stars won on a range of career tracks, [from, to). */
@@ -126,9 +130,9 @@ export function tracksToOpen(save, c) {
 export function chapterNeeds(save, c) {
   if (c <= 0 || c >= CHAPTERS.length) return '';
   const k = starsToOpen(save, c), t = tracksToOpen(save, c), prev = CHAPTERS[c - 1].name, parts = [];
-  if (k) parts.push(k + ' more ' + prev + ' star' + (k === 1 ? '' : 's'));
-  if (t) parts.push((k ? 'finish ' : 'Finish ') + (t === 1 ? 'the last ' + prev + ' track' : t + ' more ' + prev + ' tracks'));
-  return parts.length ? parts.join(' and ') + ' to open ' + CHAPTERS[c].name : '';
+  if (k) parts.push(tr('need.stars', { n: k, chapter: prev }));
+  if (t) parts.push(tr(k ? 'need.finish' : 'need.Finish', { n: t, chapter: prev }));
+  return parts.length ? tr('need.open', { what: parts.join(tr('need.and')), chapter: CHAPTERS[c].name }) : '';
 }
 /* Is a chapter open: the first always, the rest by the stars of the one before and every one of its tracks finished. */
 export function chapterOpen(save, c) { return c === 0 || (c > 0 && c < CHAPTERS.length && starsToOpen(save, c) === 0 && tracksToOpen(save, c) === 0); }
@@ -174,12 +178,12 @@ export function starsFor(score, targets) { let n = 0; for (const t of targets) i
    this run has all three, the best to beat, as it always read
    (game/test/first15/goal.js). best: this track's best score, or none */
 export function goalLine(score, targets, best) {
-  const bestText = best ? 'best ' + best : '';
+  const bestText = best ? tr('goal.best', { n: best }) : '';
   if (!targets || !targets.length) return bestText;
   if (best >= targets[targets.length - 1]) return bestText;
   const n = starsFor(score, targets);
-  if (n >= targets.length) return bestText || targets.length + ' stars';
-  return Math.round(targets[n]).toLocaleString('en-AU') + ' for ' + (n + 1) + ' star' + (n ? 's' : '');
+  if (n >= targets.length) return bestText || tr('goal.stars', { n: targets.length });
+  return tr('goal.for', { pts: Math.round(targets[n]).toLocaleString('en-AU'), n: n + 1 });
 }
 /* The line under the results' GO AGAIN: how many points short of the next
    star the run was, the reason to go again ("42 more points for 3
@@ -189,9 +193,9 @@ export function goalLine(score, targets, best) {
    (game/test/first15/again.js) */
 export function againLine(score, targets) {
   const n = starsFor(score, targets || []);
-  if (!targets || n >= targets.length) return 'Enter or R';
+  if (!targets || n >= targets.length) return tr('again.keys');
   const short = Math.max(1, Math.ceil(targets[n] - score));
-  return short.toLocaleString('en-AU') + ' more point' + (short === 1 ? '' : 's') + ' for ' + (n + 1) + ' star' + (n ? 's' : '');
+  return tr('again.short', { pts: short.toLocaleString('en-AU'), one: short === 1, n: n + 1 });
 }
 
 export function coinsFor(score, stars, mode) {

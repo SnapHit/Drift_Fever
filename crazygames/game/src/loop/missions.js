@@ -10,6 +10,7 @@
    the same missions at the same steps. It freezes when the run finishes,
    so the settle after the line, which runs in frame time, cannot change
    it. Pure data and arithmetic; no DOM. */
+import { t } from '../i18n/index.js';
 import { TUNE, LOOP } from '../tune.js';
 import { starTargets, runMetres } from './modes.js';
 import { STEP } from '../physics/world.js';
@@ -64,12 +65,9 @@ export function missionsFor(track, laps) {
 
 export function textFor(m, circuit) {
   switch (m.kind) {
-    case 'hold': return 'Hold one drift for ' + m.target + ' s';
-    case 'chain': return 'Bank a chain of ' + m.target + ' points';
-    case 'clean': return m.target ? 'Drive a clean lap' : 'Drive a clean run';
-    case 'clip': return 'Slide close to ' + m.target + ' orange walls';   // a clipping zone, in the player's words (after play, 11 November 2026: nothing said what one was)
-    case 'time': return 'Finish under ' + m.target + ' s';
-    case 'mult': return 'Reach a x' + m.target + ' multiplier';
+    case 'hold': case 'chain': case 'time': case 'mult': return t('ms.' + m.kind, { n: m.target });
+    case 'clean': return t(m.target ? 'ms.cleanLap' : 'ms.cleanRun');
+    case 'clip': return t('ms.clip', { n: m.target });   // a clipping zone, in the player's words (after play, 11 November 2026: nothing said what one was)
   }
   return '';
 }

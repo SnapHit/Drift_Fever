@@ -17,27 +17,28 @@ import { TUNE, LOOP, FIRST, CARS2, TURN } from '../tune.js';
 import { FIRST_ON } from '../first.js';
 import { CARS2_ON } from '../cars2.js';
 import { TURN_ON } from '../turn.js';
+import { worded } from '../i18n/index.js';
 
 export const PAINTS = [
-  { id: 'cyan',    hex: 0x19d8ff, name: 'cyan' },
-  { id: 'amber',   hex: 0xffb81c, name: 'amber' },
-  { id: 'wine',    hex: 0x8c1f3a, name: 'wine' },
-  { id: 'flame',   hex: 0xe8452c, name: 'flame' },
-  { id: 'magenta', hex: 0xff2d8a, name: 'magenta' },
-  { id: 'lime',    hex: 0x9be31c, name: 'lime' },
-  { id: 'white',   hex: 0xeef1f7, name: 'white' },
-  { id: 'night',   hex: 0x23252e, name: 'night' },
+  { id: 'cyan',    hex: 0x19d8ff },
+  { id: 'amber',   hex: 0xffb81c },
+  { id: 'wine',    hex: 0x8c1f3a },
+  { id: 'flame',   hex: 0xe8452c },
+  { id: 'magenta', hex: 0xff2d8a },
+  { id: 'lime',    hex: 0x9be31c },
+  { id: 'white',   hex: 0xeef1f7 },
+  { id: 'night',   hex: 0x23252e },
 ];
 
 export const ROSTER = [
   {
-    id: 'starter', name: 'Starter coupe', character: 'Compact and balanced. Friendly.',
+    id: 'starter',
     price: 0, paint: 'cyan',
     dims: { length: 4.36, width: 1.83, wheelbase: 2.55, track: 1.60, wheelRadius: 0.33 },
     handling: { VEHICLE: {}, ASSIST: {} },
   },
   {
-    id: 'hatch', name: 'Light hatch', character: 'Small and twitchy. Turns in a flash, slides early.',
+    id: 'hatch',
     price: 2500, paint: 'amber', rev: 2,
     dims: { length: 3.68, width: 1.70, wheelbase: 2.32, track: 1.48, wheelRadius: 0.30 },
     handling: {
@@ -46,7 +47,7 @@ export const ROSTER = [
     },
   },
   {
-    id: 'tourer', name: 'Grand tourer', character: 'Long, wide and heavy. Smooth, holds a slide forever.',
+    id: 'tourer',
     price: 5500, paint: 'wine', rev: 2,
     dims: { length: 4.80, width: 1.90, wheelbase: 2.86, track: 1.66, wheelRadius: 0.35 },
     handling: {
@@ -55,7 +56,7 @@ export const ROSTER = [
     },
   },
   {
-    id: 'fastback', name: 'Fastback', character: 'Raw power. Fast everywhere, wants a firm hand.',
+    id: 'fastback',
     price: 10000, paint: 'flame', rev: 2,
     dims: { length: 4.70, width: 1.92, wheelbase: 2.76, track: 1.62, wheelRadius: 0.35 },
     handling: {
@@ -64,7 +65,7 @@ export const ROSTER = [
     },
   },
   {
-    id: 'driftbuild', name: 'Drift build', character: 'Low, wide and aggressive. The biggest angles.',
+    id: 'driftbuild',
     price: 16000, paint: 'magenta', rev: 2,
     dims: { length: 4.48, width: 2.00, wheelbase: 2.62, track: 1.70, wheelRadius: 0.34 },
     handling: {
@@ -73,6 +74,10 @@ export const ROSTER = [
     },
   },
 ];
+
+/* the words (a paint's name, a car's name and character) are in the language's table (src/i18n/en.js 'pt.' and 'car.') */
+for (const p of PAINTS) worded(p, 'pt.' + p.id, ['name']);
+for (const c of ROSTER) worded(c, 'car.' + c.id, ['name', 'character']);
 
 export function carById(id) { return ROSTER.find(c => c.id === id) || ROSTER[0]; }
 export function paintById(id) { return PAINTS.find(p => p.id === id) || PAINTS[0]; }
@@ -91,7 +96,7 @@ export function carRev(id, profile) {
 }
 
 export const UPGRADE_STATS = ['power', 'grip', 'steer'];
-export const UPGRADE_NAMES = { power: 'Power', grip: 'Grip', steer: 'Steering' };
+export const UPGRADE_NAMES = worded({}, 'up', UPGRADE_STATS);
 
 /* Upgrade levels from anything: { power, grip, steer }, each 0 to the
    number of prices. */

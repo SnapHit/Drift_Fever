@@ -12,34 +12,38 @@
    Nothing here is read by the physics or the score. */
 import { LOOP } from '../tune.js';
 import { WHEEL_DESIGNS } from '../cars/wheels.js';
+import { worded } from '../i18n/index.js';
 
 export const KINDS = ['wheels', 'glow', 'smoke'];
 export const STANDARD = { wheels: 'standard', glow: 'off', smoke: 'standard' };
 
-export const WHEELS = [{ id: 'standard', name: 'Standard' }, ...Object.keys(WHEEL_DESIGNS).map(id => ({ id, name: WHEEL_DESIGNS[id].name }))];
+/* each item's name is in the language's table (src/i18n/en.js: 'wh.', 'gl.', 'sm.' and the id) */
+export const WHEELS = [{ id: 'standard' }, ...Object.keys(WHEEL_DESIGNS).map(id => ({ id }))].map(w => worded(w, 'wh.' + w.id, ['name']));
 
 /* the glow's colours: chosen to be told apart on dark asphalt and never
    near the road edge's pale yellow */
 export const GLOWS = [
-  { id: 'off',     name: 'Off',     hex: null },
-  { id: 'aqua',    name: 'Aqua',    hex: 0x19d8ff },
-  { id: 'lime',    name: 'Lime',    hex: 0x7dff2a },
-  { id: 'amber',   name: 'Amber',   hex: 0xff8a1c },
-  { id: 'magenta', name: 'Magenta', hex: 0xff2d9a },
-  { id: 'violet',  name: 'Violet',  hex: 0x8a4dff },
+  { id: 'off',     hex: null },
+  { id: 'aqua',    hex: 0x19d8ff },
+  { id: 'lime',    hex: 0x7dff2a },
+  { id: 'amber',   hex: 0xff8a1c },
+  { id: 'magenta', hex: 0xff2d9a },
+  { id: 'violet',  hex: 0x8a4dff },
 ];
 
 /* the smoke's colours, as the smoke drifts away in plain light; the
    show lights them by the time of day (env/show.js smokeColours) */
 export const SMOKES = [
-  { id: 'standard',  name: 'Standard',  hex: null },
-  { id: 'aqua',      name: 'Aqua',      hex: 0x4fd8ff },
-  { id: 'lime',      name: 'Lime',      hex: 0x9be84a },
-  { id: 'tangerine', name: 'Tangerine', hex: 0xff9a3c },
-  { id: 'rose',      name: 'Rose',      hex: 0xff5fa8 },
-  { id: 'violet',    name: 'Violet',    hex: 0xa070ff },
+  { id: 'standard',  hex: null },
+  { id: 'aqua',      hex: 0x4fd8ff },
+  { id: 'lime',      hex: 0x9be84a },
+  { id: 'tangerine', hex: 0xff9a3c },
+  { id: 'rose',      hex: 0xff5fa8 },
+  { id: 'violet',    hex: 0xa070ff },
 ];
 
+for (const g of GLOWS) worded(g, 'gl.' + g.id, ['name']);
+for (const m of SMOKES) worded(m, 'sm.' + m.id, ['name']);
 export const ITEMS = { wheels: WHEELS, glow: GLOWS, smoke: SMOKES };
 const PRICES = { wheels: LOOP.COSMETICS.WHEELS, glow: LOOP.COSMETICS.GLOW, smoke: LOOP.COSMETICS.SMOKE };
 
