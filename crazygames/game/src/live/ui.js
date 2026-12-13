@@ -128,7 +128,9 @@ export function createLiveUi(o) {
   const client = createLive({
     origin: cfg.origin, name, code: cfg.code, look: [0, 0, 0, 0, 0],
     online: () => { try { return navigator.onLine !== false; } catch (e) { return true; } },
-    onEvent: ev => {
+    onEvent: ev => onEvent(ev),
+  });
+  function onEvent(ev) {
       U.events.push(Object.assign({ at: performance.now() }, ev)); if (U.events.length > 200) U.events.shift();   // for the probes
       if (ev.type === 'join') say(ev.name + ' joined');
       else if (ev.type === 'left') { U.hornsOf.delete(ev.id); say(ev.name + ' left'); }   // a seat let go: the next to take it starts its horns afresh
@@ -138,11 +140,10 @@ export function createLiveUi(o) {
       else if (ev.type === 'state') { if (ev.state !== 'live') { U.count = 0; } showCount(); if (o.onRoster) o.onRoster(); }
       else if (ev.type === 'horn') heard(ev.id);
       else if (ev.type === 'react') { /* drawn from the other's own state in frame(): its bubble */ }
-    },
-  });
+  }
   function say(text) { if (U.inPark) hud.notice(text, 'live'); }
-  function showCount() {
-    const n = client.state === 'live' ? client.count : 0;
+  function showCount(force) {
+    const n = force !== undefined ? force : client.state === 'live' ? client.count : 0;
     countEl.hidden = !n; countEl.textContent = n ? n + ' here' : '';   // short: it is a second line inside the list button, whose width the top row cannot spare (iphone/fit.js); the button says it in full
     hud.plist.setAttribute('aria-label', n ? "the park's challenges; " + n + ' in the park' : "the park's challenges"); hud.plist.title = n ? 'Challenges (L) \u00b7 ' + n + ' in the park' : 'Challenges (L)';
     hud.plist.classList.toggle('live', !!n);
@@ -263,6 +264,8 @@ export function createLiveUi(o) {
       else { U.tandemT = 0; U.tandemOff += dt; if (U.tandemOff >= LIVE_UI.TANDEM_GAP) U.tandemSaid = false; }
     },
     horn, react,
+    /* the probes (game/test/zh/coverage.js): the count and a room's events shown as the room would, with no room */
+    probe: { count: n => showCount(n), event: ev => { const was = U.inPark; U.inPark = true; onEvent(ev); U.inPark = was; } },
   };
   function clearAll() {
     for (const t of U.tags.values()) t.el.remove();

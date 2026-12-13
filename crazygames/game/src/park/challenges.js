@@ -53,25 +53,17 @@
 import { LOOP } from '../tune.js';
 import { STEP, bodyPoints } from '../physics/vehicle.js';
 import { wallGap, PARK_TWO } from './layout.js';
+import { t, worded } from '../i18n/index.js';
 
-const CHALLENGES_ONE = [
-  { id: 'donut',  name: 'Donuts',       place: 'The donut pad',     what: 'Slide right round the pillar without breaking the slide.', unit: 'turns',  label: 'DONUTS' },
-  { id: 'eight',  name: 'Figure eight', place: 'The twin pillars',  what: 'Loop one pillar, cross over, loop the other, in one chain.', unit: 'links', label: 'EIGHT' },
-  { id: 'slalom', name: 'Slalom',       place: 'The cone line',     what: 'Follow the arrows through the cones, each on the other side from the last. Ease off to about 100 km/h.', unit: 'cones', label: 'SLALOM' },
-  { id: 'wall',   name: 'Wall ride',    place: 'The long wall',     what: 'Slide along the orange wall, inside the painted line. A scrape is fine.', unit: 'm', label: 'WALL RIDE' },
-  { id: 'gate',   name: 'Gate crasher', place: 'Either gate',       what: 'Go through a gate sideways, as fast as you dare.', unit: 'km/h', label: 'GATE' },
-  { id: 'slide',  name: 'Long slide',   place: 'Anywhere',          what: 'Hold one slide without letting it straighten.', unit: 'm', label: 'SLIDE' },
-  { id: 'chain',  name: 'Big chain',    place: 'Anywhere',          what: 'Bank one big chain.', unit: 'points', label: 'CHAIN' },
-  { id: 'tour',   name: 'Grand tour',   place: 'Everywhere',        what: 'Visit the places in one chain: pad, pillars, cones, wall and both gates.', unit: 'places', label: 'TOUR' },
-];
+/* the words of each (name, place, what, the readout's label) are in the language's table (src/i18n/en.js, 'ch.<id>.*') */
+const W = ['name', 'place', 'what', 'label'];
+const ch = (id, unit) => worded({ id, unit }, 'ch.' + id, W);
+const CHALLENGES_ONE = [ch('donut', 'turns'), ch('eight', 'links'), ch('slalom', 'cones'), ch('wall', 'm'), ch('gate', 'km/h'), ch('slide', 'm'), ch('chain', 'points'), ch('tour', 'places')];
 /* the park twice the size (briefs/PARK-2.md, ?park=2): two more, and the tour's line names every place */
-const TWO = [
-  { id: 'ring',   name: 'Big loop',     place: 'The cone ring',     what: 'Slide round outside the ring of cones, one way, in one chain. Knock none.', unit: 'cones', label: 'LOOP' },
-  { id: 'trap',   name: 'Speed trap',   place: 'The runway',        what: 'Hold GO down the runway and through the trap, as fast as it goes.', unit: 'km/h', label: 'TRAP' },
-];
-const TOUR_TWO = 'Visit the places in one chain: pad, pillars, cones, wall, both gates, the loop and the trap.';
+const TWO = [ch('ring', 'cones'), ch('trap', 'km/h')];
+const TOUR_TWO = Object.defineProperty(ch('tour', 'places'), 'what', { get: () => t('ch.tour.what2'), enumerable: true, configurable: true });
 /* the challenges of a park: main's eight, or ten in the park twice the size */
-export const challengesOf = two => (two ? CHALLENGES_ONE.map(c => (c.id === 'tour' ? Object.assign({}, c, { what: TOUR_TWO }) : c)).concat(TWO) : CHALLENGES_ONE);
+export const challengesOf = two => (two ? CHALLENGES_ONE.map(c => (c.id === 'tour' ? TOUR_TWO : c)).concat(TWO) : CHALLENGES_ONE);
 /* the places the tour counts */
 export const placesOf = two => (two ? 8 : 6);
 /* the ones the game shows: the switch's */
@@ -88,7 +80,7 @@ export function parkTally(won) { let n = 0; for (const c of CHALLENGES) n += Mat
 /* a value as the readout says it */
 export function sayValue(id, v) {
   const u = challengeById(id).unit, n = Math.floor(v);
-  return u === 'm' ? n + ' m' : u === 'km/h' ? n + ' km/h' : u === 'places' ? n + ' of ' + placesOf(PARK_TWO) : String(n);
+  return u === 'm' ? t('u.m', { n }) : u === 'km/h' ? n + ' km/h' : u === 'places' ? t('u.nOf', { n, of: placesOf(PARK_TWO) }) : String(n);
 }
 
 const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };

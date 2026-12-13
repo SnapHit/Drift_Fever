@@ -79,3 +79,11 @@ export function setLang(l) {
   for (const fn of listeners) { try { fn(current); } catch (e) {} }
   return current;
 }
+
+/* a table's player facing fields as getters, so whatever reads c.name
+   gets the words of the language chosen at that moment: fields are read
+   from key + '.' + field (the English in en.js, as the table held it) */
+export function worded(o, key, fields) {
+  for (const f of fields) Object.defineProperty(o, f, { get: () => t(key + '.' + f), enumerable: true, configurable: true });
+  return o;
+}
