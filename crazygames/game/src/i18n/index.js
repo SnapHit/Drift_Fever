@@ -6,9 +6,10 @@
 
    Which language: ?lang=zh or ?lang=en on the address (remembered), else
    the device's remembered choice (driftfever.cg.lang, which the global
-   reset keeps: src/reset.js), else the browser's: any entry of
-   navigator.languages starting zh means Chinese, everything else
-   English, as the game always was. The title's language tile switches at
+   reset keeps: src/reset.js), else the browser's: its first language
+   starting zh means Chinese, everything else English, as the game always
+   was (the reviewer's change at the merge: an English phone that also
+   lists Chinese stays English). The title's language tile switches at
    once (setLang), and every piece built once (the HUD, the pedals, the
    park's list button, the world's painted words) is told by onLang.
 
@@ -22,11 +23,11 @@ export const LANGS = ['en', 'zh'];
 const TABLES = { en: EN, zh: ZH };
 const HTML_LANG = { en: 'en-au', zh: 'zh-Hans' };   // en-au is what index.html has always said
 
-/* the browser's own wish: any entry starting zh */
+/* the browser's own wish: its first language starting zh */
 export function browserLang(list) {
   try {
     const l = list || (typeof navigator !== 'undefined' ? (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) : []);
-    return l.some(x => /^zh/i.test(String(x || ''))) ? 'zh' : 'en';
+    return /^zh/i.test(String((l && l[0]) || '')) ? 'zh' : 'en';
   } catch (e) { return 'en'; }
 }
 function remembered() { try { const v = window.localStorage.getItem(LANG_KEY); return LANGS.includes(v) ? v : null; } catch (e) { return null; } }

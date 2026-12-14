@@ -2872,15 +2872,16 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   branch `crazygames-chinese`, never pushed; `review/zh/REPORT.md`), by
   the author's word: the best response to the promotional clips is on
   Bilibili. The whole game in Simplified Chinese for a browser that asks
-  for it (any `navigator.languages` entry starting `zh`), else English as
-  before. A tile on the title's bottom row reads 中文 in English and EN
+  for it (the browser's first language starting `zh`; the build asked
+  for any entry, and the reviewer narrowed it at the merge so an English
+  phone that also lists Chinese stays English), else English as before. A tile on the title's bottom row reads 中文 in English and EN
   in Chinese and switches **at once, without a reload** (the title drawn
   again, every piece built once told through `onLang`, the title's
   ground built afresh so the sponsors' boards change); `?lang=zh` and
   `?lang=en` choose too, for links in Bilibili descriptions. The choice
   is `driftfever.cg.lang`, and **the global reset keeps it**
-  (`RESET.KEEP` in `src/reset.js`; `RESET.GEN` untouched, for the
-  reviewer at the merge). One table: `src/i18n/en.js` and `zh.js`, 594
+  (`RESET.KEEP` in `src/reset.js`). Merged with `RESET.GEN`
+  '2026-12-14a': everyone's progress wiped again, the language kept. One table: `src/i18n/en.js` and `zh.js`, 594
   keys each, the glossary at the top of `zh.js`; `t(key, vars)` in
   `src/i18n/index.js`. Tables of things (challenges, cars, paints,
   wheels, glow, smoke, tracks, chapters, rivals' styles, the park's steps

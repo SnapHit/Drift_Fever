@@ -42,7 +42,7 @@ const enView = r => r.html === 'en-au' && r.row === 'Career' && r.tile === 'ф╕нц
 const env = await start();
 try {
   /* 1. the first visit */
-  for (const [name, list, want] of [['zh', ['zh-CN', 'zh'], 'zh'], ['en', ['en-AU'], 'en']]) {
+  for (const [name, list, want] of [['zh', ['zh-CN', 'zh'], 'zh'], ['en', ['en-AU'], 'en'], ['en-zh', ['en-AU', 'zh-CN'], 'en'], ['zh-en', ['zh-TW', 'en'], 'zh']]) {
     const pg = await openPage(env, { width: 390, height: 844 }, SHIPPED, { touch: true, init: langs(list) });
     await ready(pg.page); const r = await pg.page.evaluate(READ); out['first-' + name] = r;
     say(want === 'zh' ? zhView(r) && r.stored === null : enView(r) && r.stored === null, '1. a first visit with ' + JSON.stringify(list) + ' lands in ' + (want === 'zh' ? 'Chinese' : 'English') + ' ' + JSON.stringify(r));
