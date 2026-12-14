@@ -1,0 +1,105 @@
+{
+ "first-zh": {
+  "html": "zh-Hans",
+  "tile": "EN",
+  "row": "生涯",
+  "stored": null,
+  "mark": null,
+  "search": false
+ },
+ "first-en": {
+  "html": "en-au",
+  "tile": "中文",
+  "row": "Career",
+  "stored": null,
+  "mark": null,
+  "search": false
+ },
+ "tileBefore": {
+  "html": "en-au",
+  "tile": "中文",
+  "row": "Career",
+  "stored": null,
+  "mark": null,
+  "search": false
+ },
+ "tileAfter": {
+  "html": "zh-Hans",
+  "tile": "EN",
+  "row": "生涯",
+  "stored": "zh",
+  "mark": "kept",
+  "state": "title",
+  "hud": "分",
+  "pedal": "油门"
+ },
+ "tileReload": {
+  "html": "zh-Hans",
+  "tile": "EN",
+  "row": "生涯",
+  "stored": "zh",
+  "mark": null,
+  "search": false
+ },
+ "tileBack": {
+  "html": "en-au",
+  "tile": "中文",
+  "row": "Career",
+  "stored": "en",
+  "mark": null,
+  "search": false
+ },
+ "storedOverBrowser": {
+  "html": "en-au",
+  "tile": "中文",
+  "row": "Career",
+  "stored": "en",
+  "mark": null,
+  "search": false
+ },
+ "addressZh": {
+  "html": "zh-Hans",
+  "tile": "EN",
+  "row": "生涯",
+  "stored": "zh",
+  "mark": null,
+  "search": true
+ },
+ "addressThen": {
+  "html": "zh-Hans",
+  "tile": "EN",
+  "row": "生涯",
+  "stored": "zh",
+  "mark": null,
+  "search": false
+ },
+ "addressEn": {
+  "html": "en-au",
+  "tile": "中文",
+  "row": "Career",
+  "stored": "en",
+  "mark": null,
+  "search": true
+ },
+ "reset": {
+  "r": {
+   "html": "zh-Hans",
+   "tile": "EN",
+   "row": "生涯",
+   "stored": "zh",
+   "mark": null,
+   "search": false
+  },
+  "gone": [
+   "driftfever.cg.sound"
+  ]
+ },
+ "knownAnswer": {
+  "base": "e1fa3b7",
+  "gone": [
+   "driftfever.cg.lang",
+   "driftfever.cg.sound"
+  ],
+  "langAfter": null
+ }
+}
