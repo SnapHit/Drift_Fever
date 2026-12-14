@@ -40,7 +40,7 @@ function check(en, zh) {
     const runs = s.match(/[A-Za-z]{2,}/g);
     if (runs) latin.push(k + ': ' + runs.join(','));
   }
-  for (const [k, v] of Object.entries(en).concat(Object.entries(zh))) { const x = val(v); if (/[–—]/.test(String(x)) || /[–—]/.test(String(v))) dash.push(k); }
+  for (const [k, v] of Object.entries(en).concat(Object.entries(zh))) { const x = val(v); if (/[\u2013\u2014]/.test(String(x)) || /[\u2013\u2014]/.test(String(v))) dash.push(k); }
   return { keys: ek.length, missing, extra, bad, latin, dash };
 }
 
@@ -57,7 +57,7 @@ for (const f of files) for (const m of fs.readFileSync(f, 'utf8').matchAll(/\b(?
 const notIn = [...asked.keys()].filter(k => !(k in EN));
 fails += say(!notIn.length, '5. every key the code asks for by name is in the table (' + asked.size + ' named)' + (notIn.length ? ': ' + notIn.map(k => k + ' (' + asked.get(k) + ')').join(' ') : ''));
 /* the known answer */
-const broken = Object.assign({}, ZH); const gone = Object.keys(broken)[3]; delete broken[gone]; broken['ti.lang'] = 'Language'; broken['ti.on'] = '开—';
+const broken = Object.assign({}, ZH); const gone = Object.keys(broken)[3]; delete broken[gone]; broken['ti.lang'] = 'Language'; broken['ti.on'] = '开\u2014';
 const k = check(EN, broken);
 fails += say(k.missing.includes(gone) && k.latin.some(x => x.startsWith('ti.lang:')) && k.dash.includes('ti.on'), 'known answer: a broken copy is caught on 1 (' + k.missing.join(',') + '), 3 (' + k.latin.length + ') and 4 (' + k.dash.join(',') + ')');
 const bytes = fs.statSync(path.join(src, 'i18n', 'zh.js')).size, enBytes = fs.statSync(path.join(src, 'i18n', 'en.js')).size, ix = fs.statSync(path.join(src, 'i18n', 'index.js')).size;
