@@ -37,7 +37,7 @@ import { carSpec } from '../cars/index.js';
 import { CHALLENGES, LEVELS, parkTally, coinsOf } from '../park/challenges.js';
 import { RIVALS, rivalOpen, rivalsLive, rivalNeeds, rivalState, ladderSummary, rivalPaint } from '../rivals/roster.js';
 import { keyLabel } from '../input/layout.js';
-import { t, isZh } from '../i18n/index.js';
+import { t, lang, LANGS, LANG_NAME, LANG_HTML } from '../i18n/index.js';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const stars = (n, dim) => '<span class="stars' + (dim ? ' dim' : '') + '">' + [0, 1, 2].map(i => '<span class="' + (i < n ? 'on' : 'off') + '">&#9733;</span>').join('') + '</span>';
@@ -157,7 +157,7 @@ export function createScreens(root, onAction) {
       music: det(t('ti.MUSIC'), info.music === 'on' ? t('ti.on') : t('ti.off'), '<p>' + t('ti.musicP') + '</p>'),
       autogo: det(t('ti.AUTOGO'), info.autoGo === 'on' ? t('ti.on') : t('ti.off'), '<p>' + t('ti.autogoP') + '</p>'),
       controls: det(t('ti.CONTROLS'), info.controls && info.controls.pro ? t('ti.pro') : t('ti.easy'), '<p>' + t('ti.controlsP') + '</p>'),
-      /* the language (briefs/CHINESE.md): the tile names the other language in its own words */
+      /* the language (briefs/CHINESE.md, briefs/SPANISH.md): the tile names the language in use and opens the choice */
       lang: det(t('ti.LANG'), t('ti.langSub'), '<p>' + t('ti.langP') + '</p>'),
     };
     const fs = fullscreenAvailable(), fsOn = isFullscreen();
@@ -181,24 +181,28 @@ export function createScreens(root, onAction) {
           ${info.newCar ? row({ action: 'shop', arg: 'car:' + info.newCar.id, d: 'garage', cls: 'garagebtn', icon: 'garage', label: t('ti.garage') + '<i class="mark buy" aria-label="' + t('ti.newCarAria') + '">' + t('ti.newCar') + '</i>', v: esc(car.name) }) : row({ action: 'garage', d: 'garage', icon: 'garage', label: t('ti.garage'), v: esc(car.name) })}
           ${row({ action: 'lab', d: 'lab', icon: 'lab', label: t('ti.lab'), v: info.labCodes ? t('ti.labSavedV', { n: info.labCodes }) : '' })}
         </div>
-        <div class="opts">
+        <div class="opts${info.langOpen ? ' picking' : ''}">${info.langOpen ? langChoice() : `
           ${fs ? opt('fullscreen', 'fullscreen', fsOn ? t('ti.fsExit') : t('ti.fs'), '', desk() && !fsOn && nudgeAllowed() ? ' fsbtn nudge' : ' fsbtn') : ''}
           ${info.sound ? opt('sound', info.sound === 'off' ? 'mute' : 'sound', t('ti.sound'), info.sound === 'on' ? t('ti.on') : t('ti.off')) : ''}
           ${info.sound ? opt('music', 'music', t('ti.music'), info.music === 'on' ? t('ti.on') : t('ti.off')) : ''}
           ${opt('onboard', 'help', t('ti.how'))}
           ${info.autoGo ? opt('autogo', 'autogo', t('ti.autogo'), info.autoGo === 'on' ? t('ti.on') : t('ti.off')) : ''}
           ${info.controls && info.controls.source !== 'touch' ? opt('controls', 'controls', t('ti.controls'), info.controls.pro ? t('ti.pro') : t('ti.easy')) : ''}
-          ${langTile()}
+          ${langTile()}`}
         </div>
         ${buildLine()}
       </aside>
       <section class="detail"></section>
       ${legend([L_SELECT, ...(fs ? [['FULLSCREEN', ['F'], []]] : [])])}`, D, info.fresh ? 'first' : 'daily');
   }
-  /* THE LANGUAGE TILE (briefs/CHINESE.md): on the title's bottom row, the other language in its own words, 中文 in English and EN in Chinese, always as words (a phone's tiles hide their words and show icons; this one is its word) */
+  /* THE LANGUAGE TILE (briefs/CHINESE.md; a choice of three since briefs/SPANISH.md): on the title's bottom row, the language in use by its short name (EN, ES, 中文), always as words (a phone's tiles hide their words and show icons; this one is its word). Pressed, the bottom row becomes the choice in its own space: English, Español and 中文, each in its own language, one press to choose. */
   function langTile() {
-    const to = isZh() ? 'en' : 'zh';
-    return `<button type="button" class="mi opt langbtn" data-action="lang" data-arg="${to}" data-d="lang" aria-label="${t('ti.langAria')}"><span class="ic lgw" aria-hidden="true" lang="${to === 'zh' ? 'zh-Hans' : 'en'}">${t('ti.langSub')}</span><b>${t('ti.lang')}</b></button>`;
+    const l = lang();
+    return `<button type="button" class="mi opt langbtn" data-action="langs" data-d="lang" aria-haspopup="true" aria-label="${t('ti.langAria')}"><span class="ic lgw" aria-hidden="true" lang="${LANG_HTML[l]}">${t('ti.langSub')}</span><b>${t('ti.lang')}</b></button>`;
+  }
+  function langChoice() {
+    const l = lang();
+    return LANGS.map(x => `<button type="button" class="mi opt langpick${x === l ? ' on' : ''}" data-action="lang" data-arg="${x}" data-d="lang" lang="${LANG_HTML[x]}" aria-label="${LANG_NAME[x]}"${x === l ? ' aria-current="true"' : ''}><b>${LANG_NAME[x]}</b></button>`).join('');
   }
   /* THE TITLE'S HINT (briefs/PRO-CONTROLS.md): what the player's own
      input does, in HOW TO PLAY's detail. Without Pro on the address, and on

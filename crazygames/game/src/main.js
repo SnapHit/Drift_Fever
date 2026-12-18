@@ -76,7 +76,7 @@ import { PARK_TWO } from './park/layout.js';
 import { loanTune } from './park/loan.js';
 import { nudgeTick, nudgeTaken } from './ui/nudge.js';
 import { createLiveUi, liveConfig, lookIndexes } from './live/ui.js';
-import { t as tr, onLang, setLang, lang as langNow, isZh, sayCallout, sayCodeError } from './i18n/index.js';
+import { t as tr, onLang, setLang, lang as langNow, LANGS, isZh, sayCallout, sayCodeError } from './i18n/index.js';
 
 const query = new URLSearchParams(location.search);
 const MAX_STEPS = 8;              // steps per frame before time is dropped
@@ -449,11 +449,13 @@ function titleInfo() {
     autoGo: input.touch.pads && inputSource() === 'touch' ? (input.touch.autoGo ? 'on' : 'off') : null,   // the slider drives (input/pads.js AUTO_GO): its toggle, on touch only
     /* play first (briefs/NEW-PLAYER.md): the park's loan has ended this visit and the career is not begun */
     loanOver: app.loanDone && Object.keys(save.state.career).length === 0,
+    langOpen: !!app.langOpen,   // the language tile pressed: the bottom row is the choice of three (briefs/SPANISH.md)
     /* the next car up the ladder once the coins cover it (8 December 2026, the author: after beating the first rival he had the coins and saw no clear nudge to the garage): the title's Garage tile carries NEW CAR and opens on that car */
     newCar: (() => { const c = nextCar(save.state); return c && c.price <= save.state.coins ? { id: c.id, name: c.name } : null; })() };
 }
 function showMenu(name) {
   app.state = name; app.driver = null;
+  if (name !== 'title') app.langOpen = false;   // the language choice is the title's, and closes when the title is left
   if (name !== 'garage') app.preview = {};   // a preview does not leave the garage
   if (onboard.active) onboard.stop(false);
   hud.setVisible(false); hud.setCount('', false); input.touch.setVisible(false);
@@ -1048,7 +1050,9 @@ function onAction(action, arg) {
   sound.ui('tap');
   switch (action) {
     case 'music': sound.setMusic(!sound.music); showMenu('title'); break;
-    case 'lang': setLang(arg); break;   // the language (briefs/CHINESE.md): remembered on the device, and everything shown said again (onLang below)
+    /* the language (briefs/CHINESE.md, briefs/SPANISH.md): the tile opens the choice of three in the bottom row's place, with the ring on the language in use; a choice is remembered on the device and everything shown said again (onLang below), and choosing the one in use closes the choice */
+    case 'langs': app.langOpen = true; showMenu('title'); if (padnav.owns && padnav.owns()) padnav.focus('lang|' + langNow()); break;
+    case 'lang': app.langOpen = false; if (!LANGS.includes(arg) || arg === langNow()) { setLang(arg); showMenu('title'); if (padnav.owns && padnav.owns()) padnav.focus('langs|'); } else setLang(arg); break;
     case 'autogo': if (input.touch.pads) input.touch.setAutoGo(!input.touch.autoGo); showMenu('title'); break;   // the slider drives, or only GO does (input/pads.js AUTO_GO), a preference of the device
     case 'controls': controls.toggle(inputSource()); showMenu('title'); break;   // Pro or Easy for the input in use, a preference of the device (input/mode.js)
     case 'fullscreen': app.fsMine = true; toggleFullscreen(); break;
@@ -1144,7 +1148,7 @@ function onAction(action, arg) {
 onLang(() => {
   if (app.state !== 'title') return;
   menuGround(); showMenu('title');
-  const b = document.querySelector('#screens [data-action="lang"]'); if (b && padnav.owns && padnav.owns()) padnav.focus('lang|' + (b.dataset.arg || ''));
+  if (document.querySelector('#screens [data-action="langs"]') && padnav.owns && padnav.owns()) padnav.focus('langs|');
 });
 hud.exit.addEventListener('click', () => { if (app.state !== 'dev') { menuGround(); showMenu('title'); } });
 /* the park's list: its button in the HUD, or L or Tab on a keyboard (the same key, or ESC by the menus' keys, comes back) */

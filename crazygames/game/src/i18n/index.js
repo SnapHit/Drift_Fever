@@ -4,30 +4,38 @@
    platform Bilibili"). One table per language with the same keys
    (en.js, zh.js); code keeps the key and asks t(key, vars) for the words.
 
-   Which language: ?lang=zh or ?lang=en on the address (remembered), else
-   the device's remembered choice (driftfever.cg.lang, which the global
-   reset keeps: src/reset.js), else the browser's: its first language
-   starting zh means Chinese, everything else English, as the game always
-   was (the reviewer's change at the merge: an English phone that also
-   lists Chinese stays English). The title's language tile switches at
-   once (setLang), and every piece built once (the HUD, the pedals, the
-   park's list button, the world's painted words) is told by onLang.
+   Spanish (es.js, briefs/SPANISH.md, 18 December 2026) is the third.
+
+   Which language: ?lang=en, ?lang=es or ?lang=zh on the address
+   (remembered), else the device's remembered choice (driftfever.cg.lang,
+   which the global reset keeps: src/reset.js), else the browser's: its
+   first language starting es means Spanish, zh Chinese, everything else
+   English, as the game always was (the reviewer's change at the merge: an
+   English phone that also lists Chinese stays English). The title's
+   language tile opens the choice of the three, and the choice switches at
+   once (setLang); every piece built once (the HUD, the pedals, the park's
+   list button, the world's painted words) is told by onLang.
 
    In Node (the probes' own imports) it is English. Every storage call is
    in try/catch: with no storage the game picks by the browser each load. */
 import { EN } from './en.js';
 import { ZH } from './zh.js';
+import { ES } from './es.js';
 
 export const LANG_KEY = 'driftfever.cg.lang';
-export const LANGS = ['en', 'zh'];
-const TABLES = { en: EN, zh: ZH };
-const HTML_LANG = { en: 'en-au', zh: 'zh-Hans' };   // en-au is what index.html has always said
+export const LANGS = ['en', 'es', 'zh'];
+const TABLES = { en: EN, es: ES, zh: ZH };
+const HTML_LANG = { en: 'en-au', es: 'es', zh: 'zh-Hans' };   // en-au is what index.html has always said
+/* each language's name in its own words, for the title's choice, and its short name for the tile */
+export const LANG_NAME = { en: 'English', es: 'Español', zh: '中文' };
+export const LANG_HTML = HTML_LANG;
 
-/* the browser's own wish: its first language starting zh */
+/* the browser's own wish: its first language starting es or zh */
 export function browserLang(list) {
   try {
     const l = list || (typeof navigator !== 'undefined' ? (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) : []);
-    return /^zh/i.test(String((l && l[0]) || '')) ? 'zh' : 'en';
+    const first = String((l && l[0]) || '');
+    return /^zh/i.test(first) ? 'zh' : /^es/i.test(first) ? 'es' : 'en';
   } catch (e) { return 'en'; }
 }
 function remembered() { try { const v = window.localStorage.getItem(LANG_KEY); return LANGS.includes(v) ? v : null; } catch (e) { return null; } }
@@ -49,6 +57,7 @@ markPage();
 
 export const lang = () => current;
 export const isZh = () => current === 'zh';
+export const isEs = () => current === 'es';
 
 /* the words for a key: {name} slots filled from vars; a table entry may be
    a function of vars (English plurals). A key missing from a table falls
@@ -62,7 +71,7 @@ export function t(key, vars) {
   if (vars && typeof v === 'string' && v.indexOf('{') >= 0) v = v.replace(/\{(\w+)\}/g, (m, k) => vars[k] !== undefined ? String(vars[k]) : m);
   return v;
 }
-/* a key's words in a given language, whatever is chosen (the language tile names the other one in its own words) */
+/* a key's words in a given language, whatever is chosen */
 export function tIn(l, key, vars) { const was = current; current = l; try { return t(key, vars); } finally { current = was; } }
 
 /* everything built once that shows words: told when the language changes */

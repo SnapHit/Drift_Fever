@@ -1,5 +1,5 @@
 /* ENGLISH: every word a player reads, by key (src/i18n/index.js). The
-   same keys as zh.js. A value is a string with {slots}, or a function of
+   same keys as es.js and zh.js. A value is a string with {slots}, or a function of
    the slots where English needs a plural. Australian spelling. */
 export const EN = {
   /* the park's challenges (park/challenges.js) */
@@ -303,9 +303,9 @@ export const EN = {
   'ti.easy': 'Easy',
   'ti.controlsP': 'Pro: the throttle and the handbrake are yours. Easy: the car drives itself.',
   'ti.LANG': 'LANGUAGE',
-  'ti.langSub': '中文',
-  'ti.langP': 'Play in Simplified Chinese. 切换到简体中文。',
-  'ti.langAria': '中文 (Chinese)',
+  'ti.langSub': 'EN',
+  'ti.langP': 'Play in English, Spanish or Simplified Chinese.',
+  'ti.langAria': 'Language: English',
   'ti.lang': 'Language',
   'ti.backPay': '+{n} coins for the stars you have already won',
   'ti.loanOver': 'That drift build was on loan. Earn your own in the career.',
