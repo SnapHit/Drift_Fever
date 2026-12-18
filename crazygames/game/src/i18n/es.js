@@ -170,7 +170,7 @@ export const ES = {
   'goal.stars': '{n} estrellas',
   'goal.for': v => v.pts + ' para ' + v.n + (v.n > 1 ? ' estrellas' : ' estrella'),
   'again.keys': 'Enter o R',
-  'again.short': v => (v.one ? 'Falta ' : 'Faltan ') + v.pts + (v.one ? ' punto' : ' puntos') + ' para ' + v.n + (v.n > 1 ? ' estrellas' : ' estrella'),
+  'again.short': v => (v.one ? 'Falta ' : 'Faltan ') + v.pts + ' para ' + v.n + (v.n > 1 ? ' estrellas' : ' estrella'),
   /* the missions (loop/missions.js) */
   'ms.hold': 'Sostén un derrape {n} s',
   'ms.chain': 'Cobra un combo de {n} puntos',
@@ -191,7 +191,7 @@ export const ES = {
   'nudge.turn': 'Para jugar mejor, gira el teléfono',
   'nudge.full': 'Para jugar mejor, pon pantalla completa',
   'nudge.homeBoth': 'Para jugar mejor, gira el teléfono y toca el botón de pantalla completa',
-  'nudge.homeFull': 'Toca el botón que parpadea para jugar en pantalla completa',
+  'nudge.homeFull': 'Pantalla completa: toca el botón amarillo',
   'park.done': 'HECHO',
   'park.goal': v => v.word + ' ' + v.n + ' DE ' + v.of + ' \u00b7 ' + v.text,
   'park.goalWord': 'META',
@@ -218,7 +218,7 @@ export const ES = {
   'co.door': 'LADO A LADO',
   /* the game's own lines (main.js) */
   'mission.done': 'MISIÓN: {text}',
-  'race.intro': 'Derrapa cerca de él para sumar más, delante o detrás',
+  'race.intro': 'Derrapa cerca de él: suma más, delante o detrás',
   'run.lap': 'VUELTA {n}/{of}',
   'kind.laps': '{n} vueltas',
   'kind.sprint': 'esprint',
