@@ -7,9 +7,11 @@
    THE GLOSSARY, used everywhere:
      drift (noun) derrape · to drift, to slide derrapar · slide derrape
      car auto · stunt park parque de trucos (the park) · career carrera
-     (a run on a career track is a carrera too) · a drift race against a
+     (a run on a career track is a carrera too) · the park's and the
+     Lab's headings and title rows, where room is short: Parque, Taller
+     · a drift race against a
      rival duelo (duelo de derrape) · to race a rival retar · rivals
-     rivales · daily drift derrape diario · Track Lab Taller de pistas
+     rivales · daily drift pista del día (on the title's row, Del día) · Track Lab Taller de pistas
      (Taller) · garage garaje · coins monedas · stars estrellas
      GO (the pedal) GAS · BRAKE FRENO · HORN BOCINA · the countdown's GO
      ¡YA! · chain combo · to bank a chain cobrar · multiplier
@@ -126,7 +128,7 @@ export const ES = {
   'rv.r4.style': 'Derrapes largos y encadenados',
   'rv.r5.style': 'Corto y filoso en el compacto',
   'rv.r6.style': 'Te gana con el cupé base',
-  'rv.needStar': 'Gana una estrella en {track}',
+  'rv.needStar': 'Una estrella en {track}',
   'rv.needShut': v => ' (' + v.chapter + ', pista ' + v.n + ', aún cerrada)',
   'rv.needBeat': 'Vence a {name}',
   /* the career's tracks and chapters (loop/modes.js) */
@@ -134,7 +136,7 @@ export const ES = {
   'tr.1.name': 'Ruta del puerto',
   'tr.2.name': 'Cruce',
   'tr.3.name': 'Sombras largas',
-  'tr.4.name': 'Ciudad estrecha',
+  'tr.4.name': 'Callejones',
   'tr.5.name': 'La cresta',
   'tr.6.name': 'Cielo de curvas',
   'tr.7.name': 'El desafío',
@@ -157,7 +159,7 @@ export const ES = {
   'chap.rookie.name': 'Novato',
   'chap.pro.name': 'Pro',
   'chap.legend.name': 'Leyenda',
-  'daily.name': 'Derrape diario',
+  'daily.name': 'Pista del día',
   /* the career's lines (loop/modes.js) */
   'need.stars': v => v.n + (v.n === 1 ? ' estrella más' : ' estrellas más') + ' en ' + v.chapter,
   'need.finish': v => 'termina ' + (v.n === 1 ? 'la última pista de ' + v.chapter : v.n + ' pistas más de ' + v.chapter),
@@ -227,7 +229,7 @@ export const ES = {
   'copy.link': 'enlace',
   'copy.code': 'código',
   'head.career': 'CARRERA · {chapter} · PISTA {n} DE {of}',
-  'head.daily': 'DERRAPE DIARIO',
+  'head.daily': 'PISTA DEL DÍA',
   'head.dailyName': 'Una pista nueva cada día',
   'head.lab': 'TALLER DE PISTAS',
   'head.race': 'DUELO · {name}',
@@ -287,7 +289,7 @@ export const ES = {
   'lg.SECTION': 'SECCIÓN',
   'lg.AGAIN': 'OTRA VEZ',
   'lg.MENU': 'MENÚ',
-  'lg.FULLSCREEN': 'PANTALLA COMPLETA',
+  'lg.FULLSCREEN': 'PANTALLA',
   'aria.back': 'atrás',
   'ti.noMemory': '(este dispositivo no guarda nada)',
   'ti.toRace': '{what} para retar a {name}',
@@ -298,20 +300,20 @@ export const ES = {
   'ti.CAREER': 'CARRERA',
   'ti.startHere': 'Empieza aquí &middot; pista 1 de {n}',
   'ti.firstP': 'Gana una estrella en una pista para abrir la siguiente. Cada carrera paga monedas para el garaje.',
-  'ti.DAILY': 'DERRAPE DIARIO',
+  'ti.DAILY': 'PISTA DEL DÍA',
   'ti.best': 'récord {n}',
   'ti.dailyP': 'Una pista nueva cada día. Supera tu récord antes de medianoche.',
   'ti.missions': '{n}/{of} misiones',
   'ti.careerP': 'Tres capítulos de ocho pistas: Novato, Pro y Leyenda. Las estrellas abren el siguiente.',
   'ti.RIVALS': 'RIVALES',
   'ti.rivalsP': 'Seis pilotos, una escalera. En el duelo de derrape gana quien sume más.',
-  'ti.PARK': 'PARQUE DE TRUCOS',
+  'ti.PARK': 'PARQUE',
   'ti.parkSub': 'derrape libre &middot; {n} de {of} niveles ganados',
   'ti.parkP': 'Sin reloj. Ve a un lugar y pruébalo: cada nivel paga una vez.',
   'ti.GARAGE': 'GARAJE',
   'ti.buyNow': 'Tus monedas ya compran el {car}.',
   'ti.garageP': 'Compra autos, pintura, ruedas, neón, humo y mejoras.',
-  'ti.LAB': 'TALLER DE PISTAS',
+  'ti.LAB': 'TALLER',
   'ti.labSaved': v => v.n + (v.n === 1 ? ' pista tuya guardada' : ' pistas tuyas guardadas'),
   'ti.labSub': 'crea y comparte pistas',
   'ti.labP': 'Elige los ajustes, saca un código y mándalo a un amigo.',
@@ -341,12 +343,12 @@ export const ES = {
   'ti.loanOver': 'Ese bólido de derrape era prestado. Gana el tuyo en la carrera.',
   'ti.career': 'Carrera',
   'ti.startHereV': 'empieza aquí',
-  'ti.daily': 'Derrape diario',
-  'ti.park': 'Parque de trucos',
+  'ti.daily': 'Del día',
+  'ti.park': 'Parque',
   'ti.garage': 'Garaje',
   'ti.newCarAria': 'tus monedas compran un auto nuevo',
-  'ti.newCar': 'AUTO NUEVO',
-  'ti.lab': 'Taller de pistas',
+  'ti.newCar': 'NUEVO',
+  'ti.lab': 'Taller',
   'ti.labSavedV': '{n} guardadas',
   'ti.fsExit': 'Salir de pantalla completa',
   'ti.fs': 'Pantalla completa',
@@ -365,7 +367,7 @@ export const ES = {
   /* the rivals, the park's list, the career and the garage (ui/screens.js) */
   'ti.rivals': 'Rivales',
   'ti.raceWaitingAria': 'un duelo te espera',
-  'rv.RACE': 'RETAR',
+  'rv.RACE': '¡YA!',
   'rv.picAlt': '{car} en {paint}',
   'rv.BEATEN': 'VENCIDO',
   'rv.bestPlus': 'récord +{n}',
@@ -450,11 +452,11 @@ export const ES = {
   'lab.length.long': 'LARGA',
   'lab.style.flowing': 'FLUIDA',
   'lab.style.technical': 'TÉCNICA',
-  'lab.style.hairpins': 'CERRADAS',
+  'lab.style.hairpins': 'GIROS',
   'lab.style.mixed': 'MIXTA',
   'lab.theme.forest': 'BOSQUE',
   'lab.theme.coastal': 'COSTA',
-  'lab.theme.desert': 'DESIERTO',
+  'lab.theme.desert': 'DUNAS',
   'lab.theme.docks': 'PUERTO',
   'lab.theme.mountain': 'ALPINA',
   'lab.time.dusk': 'OCASO',
@@ -480,7 +482,7 @@ export const ES = {
   'lab.placeholder': '¿tienes un código? escríbelo aquí',
   'lab.codeAria': 'código de pista',
   'lab.GO': 'IR',
-  'lab.new': 'Trazado nuevo',
+  'lab.new': 'Otra pista',
   'lab.ghost': 'fantasma',
   'rs.youWin': '¡GANASTE!',
   'rs.heWins': '{name} GANA',
@@ -488,8 +490,8 @@ export const ES = {
   'rs.nextRival': 'siguiente rival',
   'rs.ladderYours': 'Toda la escalera es tuya',
   'rs.lastRival': 'El último rival de la escalera',
-  'rs.nextEarned': 'Siguiente rival desbloqueado: {name}',
-  'rs.nextNeeds': 'Siguiente, {name}:',
+  'rs.nextEarned': 'Nuevo rival: {name}',
+  'rs.nextNeeds': 'Para {name}:',
   'rs.REMATCH': 'REVANCHA',
   'rs.NEXTTRACK': 'SIGUIENTE',
   'rs.MENU': 'MENÚ',

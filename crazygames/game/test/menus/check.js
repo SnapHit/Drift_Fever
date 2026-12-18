@@ -114,8 +114,11 @@ const MEASURE = ({ min, touch, upright }) => {
     const f = parseFloat(getComputedStyle(n.parentElement).fontSize); minText = Math.min(minText, f);
     if (f < 12 - 0.05) bad.text.push(f.toFixed(1) + ' px: ' + n.nodeValue.trim().slice(0, 24));
   }
+  /* a line cut short with an ellipsis (briefs/SPANISH.md: never ellipsize a line a player needs to read): reported beside the verdict, not judged, as some English lines are cut by design */
+  const cut = [];
+  for (const e of scr.querySelectorAll('*')) { if (!shown(e)) continue; const cs = getComputedStyle(e); if (cs.textOverflow === 'ellipsis' && cs.overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1 && e.innerText.trim()) cut.push(e.innerText.replace(/\s+/g, ' ').trim().slice(0, 40)); }
   const lg = scr.querySelector('.legend');
-  return { bad, minText, controls: ctl.length, legend: shown(lg) ? lg.innerText.replace(/\s+/g, ' ').trim() : null, tabs: [...scr.querySelectorAll('.tabs .tab')].filter(shown).length, back: !!scr.querySelector('button.back') || !!scr.querySelector('.results [data-action="title"]'), screen: scr.className, focus: (document.querySelector('#screens .padfocus') || {}).dataset ? (document.querySelector('#screens .padfocus') || { dataset: {} }).dataset.action || null : null };
+  return { bad, cut, minText, controls: ctl.length, legend: shown(lg) ? lg.innerText.replace(/\s+/g, ' ').trim() : null, tabs: [...scr.querySelectorAll('.tabs .tab')].filter(shown).length, back: !!scr.querySelector('button.back') || !!scr.querySelector('.results [data-action="title"]'), screen: scr.className, focus: (document.querySelector('#screens .padfocus') || {}).dataset ? (document.querySelector('#screens .padfocus') || { dataset: {} }).dataset.action || null : null };
 };
 
 /* the views: [name, code run in the page with L the loop, frames after] */
@@ -202,7 +205,7 @@ async function run() {
         const reachBad = [...pad.missed.map(k => 'pad missed ' + k), ...keys.missed.map(k => 'keys missed ' + k)];
         const all = [...m.bad.scroll, ...m.bad.overlap, ...m.bad.text, ...m.bad.size, ...reachBad, ...lgBad];
         rows[view] = { ...m, pad, keys, legend: L, keyTry, padTry, fails: all };
-        say(all.length === 0, tag + ' ' + view + ': ' + m.controls + ' controls, smallest text ' + m.minText + ' px, ' + pad.all + ' reached by pad and keys' + (all.length ? '; ' + all.slice(0, 5).join('; ') + (all.length > 5 ? ' (+' + (all.length - 5) + ')' : '') : '') + (L.keys ? ' | keys "' + L.keys + '"' : ''));
+        say(all.length === 0, tag + ' ' + view + ': ' + m.controls + ' controls, smallest text ' + m.minText + ' px, ' + pad.all + ' reached by pad and keys' + (all.length ? '; ' + all.slice(0, 5).join('; ') + (all.length > 5 ? ' (+' + (all.length - 5) + ')' : '') : '') + (L.keys ? ' | keys "' + L.keys + '"' : '') + (m.cut && m.cut.length ? ' | cut short: ' + m.cut.map(x => '"' + x + '"').join(', ') : ''));
         if (SHOTS && SHOT_SIZES.has(tag)) {
           fs.mkdirSync(path.join(OUT, SHOTS), { recursive: true });
           await page.evaluate(({ code }) => { const L = window.__loop; new Function('L', code)(L); window.__m.frames(1); window.__m.frames(2, true); }, { code: view === 'results' || view === 'race-results' ? '' : open });
