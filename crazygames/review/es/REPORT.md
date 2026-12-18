@@ -262,7 +262,7 @@ Spain says "puedes comprar").
 ## Cost
 
 - `es.js` 28,507 bytes, **10,472 gzipped**. Everything under `game/` but
-  `test/`: 2,498,599 to 2,529,682 bytes, **+31,083**; the code and page
-  alone, gzipped, 501,529 to 512,810, **+11,281 bytes**. Every player
+  `test/`: 2,498,599 to 2,530,405 bytes, **+31,806**; the code and page
+  alone, gzipped, 501,529 to 513,045, **+11,516 bytes**. Every player
   fetches the Spanish table (a static import, as the Chinese one is);
   nothing else is fetched that was not before, no font.
