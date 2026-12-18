@@ -2931,8 +2931,9 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   the pedals). Every fit was won by shorter wording but one: the Lab's
   code row has closer spacing under `html[lang="es"]`, no smaller type. English changed only in the tile (it read 中文,
   the other language; now EN, and its detail names the three) and
-  Chinese the same. Not touched: `RESET.GEN`, physics, scoring, saves,
-  ghosts, rivals, the live protocol and the Worker. Stays as it is:
+  Chinese the same. Not touched: physics, scoring, saves, ghosts,
+  rivals, the live protocol and the Worker. Merged with `RESET.GEN`
+  '2026-12-19a': everyone's progress wiped again, the language kept. Stays as it is:
   names, GG, VS, km/h, numbers in the game's own formatting (1,580),
   key caps, the build label, room and track codes, and **live player
   names, still A to Z** (accents and ñ need the protocol, the Worker's
