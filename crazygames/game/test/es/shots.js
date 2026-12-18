@@ -28,8 +28,8 @@ try {
       const shot = async name => { await page.evaluate(`(${FR})(2, true)`); await page.screenshot({ path: path.join(OUT, name), timeout: 240000 }); console.log(name); };
       if (lang === 'es') {
         await page.evaluate(`(${FR})(60 * 4, false)`); await shot('hud-' + s.tag + '-1-park.png');
-        await page.evaluate(`window.__feel.setDriver({ drift: '*' }); (${FR})(60 * 6, false)`); await shot('hud-' + s.tag + '-2-park-slide.png');
-        await page.evaluate(`window.__feel.setDriver(null); const L = window.__loop; L.startRun(L.careerSpec(0)); let n = 0; (${FR})(20, false); while (L.app.state === 'countdown' && n++ < 600) (${FR})(1, false); (${FR})(3, false)`); await shot('hud-' + s.tag + '-3-run-go.png');
+        await page.evaluate(`const F = window.__feel; F.inject = { steer: 0, throttle: 1, brake: 0, handbrake: 0 }; (${FR})(60 * 2, false); F.inject = { steer: 1, throttle: 1, brake: 0, handbrake: 1 }; (${FR})(50, false)`); await shot('hud-' + s.tag + '-2-park-slide.png');
+        await page.evaluate(`window.__feel.inject = null; const L = window.__loop; L.startRun(L.careerSpec(0)); let n = 0; (${FR})(20, false); while (L.app.state === 'countdown' && n++ < 600) (${FR})(1, false); (${FR})(3, false)`); await shot('hud-' + s.tag + '-3-run-go.png');
         await page.evaluate(`window.__feel.setDriver({ drift: '*' }); (${FR})(60 * 12, false)`); await shot('hud-' + s.tag + '-4-run.png');
         await page.evaluate(`window.__feel.setDriver(null); window.__loop.finishNow(); (${FR})(30, false)`); await shot('hud-' + s.tag + '-5-results.png');
         await page.evaluate(`const L = window.__loop; L.startRun(L.battleSpec(L.RIVALS[0].id)); let n = 0; (${FR})(20, false); while (L.app.state === 'countdown' && n++ < 600) (${FR})(1, false); window.__feel.setDriver({ player: 'mixed', drive: L.RIVALS[0].drive }); (${FR})(60 * 8, false); window.__feel.setDriver(null)`); await shot('hud-' + s.tag + '-6-race.png');
