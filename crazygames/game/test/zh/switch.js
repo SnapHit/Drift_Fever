@@ -4,9 +4,11 @@
      1. a first visit with navigator.languages ['zh-CN', 'zh'] lands in
         Chinese (<html lang="zh-Hans">, the title's career row 生涯),
         and with ['en-AU'] in English, as the game always was;
-     2. the title's tile, pressed by a real click, switches to Chinese
-        at once, without a reload (a mark set on the page survives),
-        says 中文 before and EN after, and is remembered: a reload with
+     2. the title's tile, pressed by a real click, opens the choice of
+        three (since briefs/SPANISH.md) and 中文 there switches to Chinese
+        at once, without a reload (a mark set on the page survives); the
+        tile says EN before and 中文 after (the language in use), and it is
+        remembered: a reload with
         an English browser is still Chinese; pressed again it switches
         back to English and that is remembered over a Chinese browser;
      3. ?lang=zh wins over a device that chose English, and is
@@ -35,9 +37,11 @@ let fails = 0;
 const out = {};
 const say = (ok, t) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + t); return ok; };
 const ready = page => page.waitForFunction(() => window.__ready === true && window.__loop && window.__loop.app.state === 'free', null, { timeout: 180000, polling: 200 });
-const READ = () => { const L = window.__loop; L.action('title'); const F = window.__feel; for (let i = 0; i < 3; i++) { window.__clock = (window.__clock || 1000) + 16.7; F.draw = false; F.frame(window.__clock); } const tile = document.querySelector('#screens [data-action="lang"]'); const first = document.querySelector('#screens .title .list .mi b'); let stored = null; try { stored = localStorage.getItem('driftfever.cg.lang'); } catch (e) {} return { html: document.documentElement.lang, tile: tile ? tile.querySelector('.lgw').textContent : null, row: first ? first.textContent : null, stored, mark: window.__mark || null, search: location.search.includes('lang=') }; };
-const zhView = r => r.html === 'zh-Hans' && r.row === '生涯' && r.tile === 'EN';
-const enView = r => r.html === 'en-au' && r.row === 'Career' && r.tile === '中文';
+const READ = () => { const L = window.__loop; L.action('title'); const F = window.__feel; for (let i = 0; i < 3; i++) { window.__clock = (window.__clock || 1000) + 16.7; F.draw = false; F.frame(window.__clock); } const tile = document.querySelector('#screens [data-action="langs"]'); const first = document.querySelector('#screens .title .list .mi b'); let stored = null; try { stored = localStorage.getItem('driftfever.cg.lang'); } catch (e) {} return { html: document.documentElement.lang, tile: tile ? tile.querySelector('.lgw').textContent : null, row: first ? first.textContent : null, stored, mark: window.__mark || null, search: location.search.includes('lang=') }; };
+const zhView = r => r.html === 'zh-Hans' && r.row === '生涯' && r.tile === '中文';
+const enView = r => r.html === 'en-au' && r.row === 'Career' && r.tile === 'EN';
+/* the tile opens the choice; the choice switches (briefs/SPANISH.md) */
+const choose = async (page, l) => { await page.click('#screens [data-action="langs"]'); await page.click('#screens [data-action="lang"][data-arg="' + l + '"]'); };
 
 const env = await start();
 try {
@@ -54,18 +58,18 @@ try {
     const page = pg.page; await ready(page);
     const before = await page.evaluate(READ); out.tileBefore = before;
     await page.evaluate(() => { window.__mark = 'kept'; });
-    await page.click('#screens [data-action="lang"]');
+    await choose(page, 'zh');
     await page.evaluate(() => { const F = window.__feel; for (let i = 0; i < 3; i++) { window.__clock += 16.7; F.frame(window.__clock); } });
-    const after = await page.evaluate(() => { const tile = document.querySelector('#screens [data-action="lang"]'), first = document.querySelector('#screens .title .list .mi b'); let stored = null; try { stored = localStorage.getItem('driftfever.cg.lang'); } catch (e) {} return { html: document.documentElement.lang, tile: tile ? tile.querySelector('.lgw').textContent : null, row: first ? first.textContent : null, stored, mark: window.__mark || null, state: window.__loop.app.state, hud: document.querySelector('#totalL').textContent, pedal: (document.querySelector('#pads .go span') || {}).textContent || null }; });
+    const after = await page.evaluate(() => { const tile = document.querySelector('#screens [data-action="langs"]'), first = document.querySelector('#screens .title .list .mi b'); let stored = null; try { stored = localStorage.getItem('driftfever.cg.lang'); } catch (e) {} return { html: document.documentElement.lang, tile: tile ? tile.querySelector('.lgw').textContent : null, row: first ? first.textContent : null, stored, mark: window.__mark || null, state: window.__loop.app.state, hud: document.querySelector('#totalL').textContent, pedal: (document.querySelector('#pads .go span') || {}).textContent || null }; });
     out.tileAfter = after;
-    say(enView(before) && zhView(after) && after.mark === 'kept' && after.stored === 'zh' && after.state === 'title' && after.hud === '分', '2. the tile (中文) switches to Chinese at once, no reload, the HUD\'s built words too, remembered: ' + JSON.stringify(after));
+    say(enView(before) && zhView(after) && after.mark === 'kept' && after.stored === 'zh' && after.state === 'title' && after.hud === '分', '2. the tile\'s choice (中文) switches to Chinese at once, no reload, the HUD\'s built words too, remembered: ' + JSON.stringify(after));
     await page.reload({ waitUntil: 'load' }); await ready(page);
     const re = await page.evaluate(READ); out.tileReload = re;
     say(zhView(re) && re.stored === 'zh', '2. a reload with an English browser is still Chinese ' + JSON.stringify(re));
-    await page.click('#screens [data-action="lang"]');
+    await choose(page, 'en');
     await page.evaluate(() => { const F = window.__feel; for (let i = 0; i < 3; i++) { window.__clock += 16.7; F.frame(window.__clock); } });
     const back = await page.evaluate(READ); out.tileBack = back;
-    say(enView(back) && back.stored === 'en', '2. pressed again (EN) it is English, remembered ' + JSON.stringify(back));
+    say(enView(back) && back.stored === 'en', '2. chosen again (English) it is English, remembered ' + JSON.stringify(back));
     await pg.close();
     /* remembered over a Chinese browser: the same storage, a browser asking for Chinese */
     const p2 = await openPage(env, { width: 390, height: 844 }, SHIPPED, { touch: true, init: langs(['zh-CN', 'zh']) + `try { localStorage.setItem('driftfever.cg.lang', 'en'); } catch (e) {}` });
