@@ -452,6 +452,7 @@ export const EN = {
   'lab.GO': 'GO',
   'lab.new': 'New layout',
   'lab.ghost': 'ghost',
+  'lab.drive': 'Drive',   // the Lab's own DRIVE (the park's list has pk.drive), so Spanish can be shorter here
   'rs.youWin': 'YOU WIN',
   'rs.heWins': '{name} WINS',
   'rs.nextBeaten': 'next, beaten',

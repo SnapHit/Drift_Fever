@@ -1,7 +1,7 @@
 {
  "first-zh": {
   "html": "zh-Hans",
-  "tile": "EN",
+  "tile": "中文",
   "row": "生涯",
   "stored": null,
   "mark": null,
@@ -9,15 +9,31 @@
  },
  "first-en": {
   "html": "en-au",
-  "tile": "中文",
+  "tile": "EN",
   "row": "Career",
+  "stored": null,
+  "mark": null,
+  "search": false
+ },
+ "first-en-zh": {
+  "html": "en-au",
+  "tile": "EN",
+  "row": "Career",
+  "stored": null,
+  "mark": null,
+  "search": false
+ },
+ "first-zh-en": {
+  "html": "zh-Hans",
+  "tile": "中文",
+  "row": "生涯",
   "stored": null,
   "mark": null,
   "search": false
  },
  "tileBefore": {
   "html": "en-au",
-  "tile": "中文",
+  "tile": "EN",
   "row": "Career",
   "stored": null,
   "mark": null,
@@ -25,7 +41,7 @@
  },
  "tileAfter": {
   "html": "zh-Hans",
-  "tile": "EN",
+  "tile": "中文",
   "row": "生涯",
   "stored": "zh",
   "mark": "kept",
@@ -35,7 +51,7 @@
  },
  "tileReload": {
   "html": "zh-Hans",
-  "tile": "EN",
+  "tile": "中文",
   "row": "生涯",
   "stored": "zh",
   "mark": null,
@@ -43,7 +59,7 @@
  },
  "tileBack": {
   "html": "en-au",
-  "tile": "中文",
+  "tile": "EN",
   "row": "Career",
   "stored": "en",
   "mark": null,
@@ -51,7 +67,7 @@
  },
  "storedOverBrowser": {
   "html": "en-au",
-  "tile": "中文",
+  "tile": "EN",
   "row": "Career",
   "stored": "en",
   "mark": null,
@@ -59,7 +75,7 @@
  },
  "addressZh": {
   "html": "zh-Hans",
-  "tile": "EN",
+  "tile": "中文",
   "row": "生涯",
   "stored": "zh",
   "mark": null,
@@ -67,7 +83,7 @@
  },
  "addressThen": {
   "html": "zh-Hans",
-  "tile": "EN",
+  "tile": "中文",
   "row": "生涯",
   "stored": "zh",
   "mark": null,
@@ -75,7 +91,7 @@
  },
  "addressEn": {
   "html": "en-au",
-  "tile": "中文",
+  "tile": "EN",
   "row": "Career",
   "stored": "en",
   "mark": null,
@@ -84,7 +100,7 @@
  "reset": {
   "r": {
    "html": "zh-Hans",
-   "tile": "EN",
+   "tile": "中文",
    "row": "生涯",
    "stored": "zh",
    "mark": null,

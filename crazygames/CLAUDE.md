@@ -2912,3 +2912,44 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   the reactions' picker meets the speed, R and the list button at
   852x393, 874x402 and 956x440 (Safari from the Home Screen), in English
   as in Chinese.
+- 18 December 2026, **Spanish** (`briefs/SPANISH.md`, on the local
+  branch `crazygames-spanish`, never pushed; `review/es/REPORT.md`), by
+  the author's word: "I want to go ahead with the Spanish language
+  option now". The whole game in neutral Latin American Spanish (`tú`,
+  auto, derrape) for a browser whose **first** language starts `es`;
+  `zh` Chinese, anything else English as before. **The title's language
+  tile is now a choice of three**: it shows the language in use (EN, ES,
+  中文) and a press turns the bottom row, in its own space, into English,
+  Español and 中文, each in its own words; one press chooses, by touch,
+  mouse, keys or a pad (the ring lands on the language in use), at once
+  without a reload. `?lang=es` chooses too; the choice is the same
+  `driftfever.cg.lang` the reset keeps. `<html lang="es">`. One table
+  more, `src/i18n/es.js`, 594 keys with its glossary at the top
+  (Parque and Taller where room is short, duelo for a rival's race, aro
+  for the park's gates and portal for the career arch, GAS and FRENO on
+  the pedals). Every fit was won by shorter wording; nothing is scoped
+  to `html[lang="es"]`. English changed only in the tile (it read 中文,
+  the other language; now EN, and its detail names the three) and
+  Chinese the same. Not touched: `RESET.GEN`, physics, scoring, saves,
+  ghosts, rivals, the live protocol and the Worker. Stays as it is:
+  names, GG, VS, km/h, numbers in the game's own formatting (1,580),
+  key caps, the build label, room and track codes, and **live player
+  names, still A to Z** (accents and ñ need the protocol, the Worker's
+  checks, UTF-8 lengths against the 64 byte limit and an accent folding
+  blocked word list: proposed, not built). New probes in
+  `game/test/es/`: `coverage.js` (the Chinese walk, now `zh/walk.js`,
+  with `?lang=es` and `?lang=en`: a Spanish text the same as the
+  English one in the same state and place, or holding an English word,
+  is a finding; 0, against 709 for the English walk read as Spanish),
+  `keys.js`, `switch.js` (24 checks; known answer: the module at
+  18e7810 sends `es-MX` to English), `world.js` (no world line squeezed
+  past its English), `shots.js` (the HUD and the choice).
+  `LANG_QUERY=lang=es` runs any probe in Spanish. `menus/check.js` now
+  reports lines cut short with an ellipsis (not judged; English cuts
+  some by design), and `park2/goalfit.js` counts its failures again (the
+  count had sat inside a comment since the Chinese round). Known on main
+  and seen again: with live on, the reactions' picker at 852x393,
+  874x402, 956x440 and 844x390, and the race countdown's "total" flake.
+  Cost: es.js 10.5 KB gzipped, fetched by every player. **Nobody who
+  speaks Spanish has checked the wording**; the report lists the lines
+  least sure of.

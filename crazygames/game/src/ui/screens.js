@@ -478,7 +478,7 @@ export function createScreens(root, onAction) {
         </div>
         <div class="row2">
           ${row({ action: 'lab-new', icon: 'new', label: t('lab.new') })}
-          ${row({ action: 'lab-drive', cls: 'primary', icon: 'drive', label: t('pk.drive'), v: L.best ? t('ti.best', { n: fmt(L.best.best) }) + (L.ghost ? ' &middot; ' + t('lab.ghost') : '') : tk && tk.kind === 'circuit' ? t('kind.laps', { n: LOOP.LAPS }) : t('kind.sprint') })}
+          ${row({ action: 'lab-drive', cls: 'primary', icon: 'drive', label: t('lab.drive'), v: L.best ? t('ti.best', { n: fmt(L.best.best) }) + (L.ghost ? ' &middot; ' + t('lab.ghost') : '') : tk && tk.kind === 'circuit' ? t('kind.laps', { n: LOOP.LAPS }) : t('kind.sprint') })}
         </div>
       </aside>
       <section class="detail planbox"><canvas id="plan"></canvas><div class="planinfo">${facts}</div></section>

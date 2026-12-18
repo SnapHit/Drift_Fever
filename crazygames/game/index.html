@@ -897,6 +897,10 @@
   .title .opts.picking .mi > b { display: inline; flex: 0 0 auto; margin: 0 auto; font: 800 14px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0 !important; white-space: nowrap; text-transform: none; }
   .title .opts.picking .mi.on:not(.padfocus) > b { color: var(--bar); }   /* the ring's own amber bar carries dark words */
   .title .opts.picking .mi.on:not(.padfocus) { box-shadow: inset 0 -3px 0 var(--bar), inset 0 0 0 1px var(--tileline); }
+  /* Spanish (briefs/SPANISH.md): the Lab's code row, CÓDIGO, COPIAR and URL beside a code of fourteen characters, left the code cut short on a phone held upright (menus/check.js, 375 to 402 px wide); the words keep their size, the spacing round them is closer */
+  html[lang="es"] .coderow { gap: 4px; }
+  html[lang="es"] .coderow .codelabel { letter-spacing: 0.02em; }
+  html[lang="es"] .coderow .mini { padding-left: 7px; padding-right: 7px; letter-spacing: 0.02em; }
   /* Chinese: no capitals, so the wide tracking set for English capitals only spreads the characters apart; the condensed face has no CJK glyphs and falls back to the system's own (no font is fetched) */
   html[lang^="zh"] #ui *, html[lang^="zh"] #homehelp * { letter-spacing: 0.02em !important; }
   html[lang^="zh"] .screen kbd, html[lang^="zh"] #ui kbd { letter-spacing: 0.04em !important; }

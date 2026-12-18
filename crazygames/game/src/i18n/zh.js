@@ -466,6 +466,7 @@ export const ZH = {
   'lab.GO': '载入',
   'lab.new': '换个布局',
   'lab.ghost': '幽灵车',
+  'lab.drive': '出发',
   'rs.youWin': '你赢了',
   'rs.heWins': '{name} 赢了',
   'rs.nextBeaten': '下一位，已击败',

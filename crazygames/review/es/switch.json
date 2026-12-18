@@ -1,0 +1,363 @@
+{
+ "first-es-MX": {
+  "html": "es",
+  "tile": "ES",
+  "row": "Carrera",
+  "stored": null,
+  "mark": null,
+  "state": "title",
+  "choice": [],
+  "row2": {
+   "w": 358,
+   "h": 56,
+   "bottom": 809
+  },
+  "hud": "puntos",
+  "pedal": "GAS",
+  "brake": "FRENO"
+ },
+ "first-es-ES": {
+  "html": "es",
+  "tile": "ES",
+  "row": "Carrera",
+  "stored": null,
+  "mark": null,
+  "state": "title",
+  "choice": [],
+  "row2": {
+   "w": 358,
+   "h": 56,
+   "bottom": 809
+  },
+  "hud": "puntos",
+  "pedal": "GAS",
+  "brake": "FRENO"
+ },
+ "first-en-es": {
+  "html": "en-au",
+  "tile": "EN",
+  "row": "Career",
+  "stored": null,
+  "mark": null,
+  "state": "title",
+  "choice": [],
+  "row2": {
+   "w": 358,
+   "h": 56,
+   "bottom": 809
+  },
+  "hud": "points",
+  "pedal": "GO",
+  "brake": "BRAKE"
+ },
+ "first-zh": {
+  "html": "zh-Hans",
+  "tile": "中文",
+  "row": "生涯",
+  "stored": null,
+  "mark": null,
+  "state": "title",
+  "choice": [],
+  "row2": {
+   "w": 358,
+   "h": 56,
+   "bottom": 809
+  },
+  "hud": "分",
+  "pedal": "油门",
+  "brake": "刹车"
+ },
+ "390x844 open": {
+  "html": "en-au",
+  "tile": null,
+  "row": "Career",
+  "stored": null,
+  "mark": "kept",
+  "state": "title",
+  "choice": [
+   {
+    "arg": "en",
+    "text": "English",
+    "lang": "en-au",
+    "on": true,
+    "ring": false
+   },
+   {
+    "arg": "es",
+    "text": "Español",
+    "lang": "es",
+    "on": false,
+    "ring": false
+   },
+   {
+    "arg": "zh",
+    "text": "中文",
+    "lang": "zh-Hans",
+    "on": false,
+    "ring": false
+   }
+  ],
+  "row2": {
+   "w": 358,
+   "h": 56,
+   "bottom": 809
+  },
+  "hud": "points",
+  "pedal": "GO",
+  "brake": "BRAKE"
+ },
+ "390x844 es": {
+  "html": "es",
+  "tile": "ES",
+  "row": "Carrera",
+  "stored": "es",
+  "mark": "kept",
+  "state": "title",
+  "choice": [],
+  "row2": {
+   "w": 358,
+   "h": 56,
+   "bottom": 809
+  },
+  "hud": "puntos",
+  "pedal": "GAS",
+  "brake": "FRENO"
+ },
+ "1280x720 open": {
+  "html": "en-au",
+  "tile": null,
+  "row": "Career",
+  "stored": null,
+  "mark": "kept",
+  "state": "title",
+  "choice": [
+   {
+    "arg": "en",
+    "text": "English",
+    "lang": "en-au",
+    "on": true,
+    "ring": false
+   },
+   {
+    "arg": "es",
+    "text": "Español",
+    "lang": "es",
+    "on": false,
+    "ring": true
+   },
+   {
+    "arg": "zh",
+    "text": "中文",
+    "lang": "zh-Hans",
+    "on": false,
+    "ring": false
+   }
+  ],
+  "row2": {
+   "w": 380,
+   "h": 48,
+   "bottom": 685
+  },
+  "hud": "points",
+  "pedal": "GO",
+  "brake": "BRAKE"
+ },
+ "1280x720 es": {
+  "html": "es",
+  "tile": "ES",
+  "row": "Carrera",
+  "stored": "es",
+  "mark": "kept",
+  "state": "title",
+  "choice": [],
+  "row2": {
+   "w": 380,
+   "h": 140,
+   "bottom": 685
+  },
+  "hud": "puntos",
+  "pedal": "GAS",
+  "brake": "FRENO"
+ },
+ "storedOverBrowser": {
+  "html": "es",
+  "tile": "ES",
+  "row": "Carrera",
+  "stored": "es",
+  "mark": null,
+  "state": "title",
+  "choice": [],
+  "row2": {
+   "w": 358,
+   "h": 56,
+   "bottom": 809
+  },
+  "hud": "puntos",
+  "pedal": "GAS",
+  "brake": "FRENO"
+ },
+ "keys": {
+  "k1": {
+   "html": "en-au",
+   "tile": null,
+   "row": "Career",
+   "stored": null,
+   "mark": null,
+   "state": "title",
+   "choice": [
+    {
+     "arg": "en",
+     "text": "English",
+     "lang": "en-au",
+     "on": true,
+     "ring": true
+    },
+    {
+     "arg": "es",
+     "text": "Español",
+     "lang": "es",
+     "on": false,
+     "ring": false
+    },
+    {
+     "arg": "zh",
+     "text": "中文",
+     "lang": "zh-Hans",
+     "on": false,
+     "ring": false
+    }
+   ],
+   "row2": {
+    "w": 380,
+    "h": 48,
+    "bottom": 685
+   },
+   "hud": "points",
+   "pedal": "GO",
+   "brake": "BRAKE"
+  },
+  "k2": {
+   "html": "es",
+   "tile": "ES",
+   "row": "Carrera",
+   "stored": "es",
+   "mark": null,
+   "state": "title",
+   "choice": [],
+   "row2": {
+    "w": 380,
+    "h": 140,
+    "bottom": 685
+   },
+   "hud": "puntos",
+   "pedal": "GAS",
+   "brake": "FRENO"
+  }
+ },
+ "pad": {
+  "p1": {
+   "html": "es",
+   "tile": null,
+   "row": "Carrera",
+   "stored": "es",
+   "mark": null,
+   "state": "title",
+   "choice": [
+    {
+     "arg": "en",
+     "text": "English",
+     "lang": "en-au",
+     "on": false,
+     "ring": false
+    },
+    {
+     "arg": "es",
+     "text": "Español",
+     "lang": "es",
+     "on": true,
+     "ring": true
+    },
+    {
+     "arg": "zh",
+     "text": "中文",
+     "lang": "zh-Hans",
+     "on": false,
+     "ring": false
+    }
+   ],
+   "row2": {
+    "w": 380,
+    "h": 48,
+    "bottom": 685
+   },
+   "hud": "puntos",
+   "pedal": "GAS",
+   "brake": "FRENO"
+  },
+  "p2": {
+   "html": "es",
+   "tile": "ES",
+   "row": "Carrera",
+   "stored": "es",
+   "mark": null,
+   "state": "title",
+   "choice": [],
+   "row2": {
+    "w": 380,
+    "h": 140,
+    "bottom": 685
+   },
+   "hud": "puntos",
+   "pedal": "GAS",
+   "brake": "FRENO"
+  }
+ },
+ "address": {
+  "html": "es",
+  "tile": "ES",
+  "row": "Carrera",
+  "stored": "es",
+  "mark": null,
+  "state": "title",
+  "choice": [],
+  "row2": {
+   "w": 358,
+   "h": 56,
+   "bottom": 809
+  },
+  "hud": "puntos",
+  "pedal": "GAS",
+  "brake": "FRENO"
+ },
+ "reset": {
+  "r": {
+   "html": "es",
+   "tile": "ES",
+   "row": "Carrera",
+   "stored": "es",
+   "mark": null,
+   "state": "title",
+   "choice": [],
+   "row2": {
+    "w": 358,
+    "h": 56,
+    "bottom": 809
+   },
+   "hud": "puntos",
+   "pedal": "GAS",
+   "brake": "FRENO"
+  },
+  "gone": [
+   "driftfever.cg.sound"
+  ]
+ },
+ "knownAnswer": {
+  "base": "18e7810",
+  "was": "en",
+  "langsWas": [
+   "en",
+   "zh"
+  ],
+  "now": "es"
+ }
+}
