@@ -2924,11 +2924,12 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   mouse, keys or a pad (the ring lands on the language in use), at once
   without a reload. `?lang=es` chooses too; the choice is the same
   `driftfever.cg.lang` the reset keeps. `<html lang="es">`. One table
-  more, `src/i18n/es.js`, 594 keys with its glossary at the top
+  more, `src/i18n/es.js`, 595 keys (one new in all three, `lab.drive`)
+  with its glossary at the top
   (Parque and Taller where room is short, duelo for a rival's race, aro
   for the park's gates and portal for the career arch, GAS and FRENO on
-  the pedals). Every fit was won by shorter wording; nothing is scoped
-  to `html[lang="es"]`. English changed only in the tile (it read 中文,
+  the pedals). Every fit was won by shorter wording but one: the Lab's
+  code row has closer spacing under `html[lang="es"]`, no smaller type. English changed only in the tile (it read 中文,
   the other language; now EN, and its detail names the three) and
   Chinese the same. Not touched: `RESET.GEN`, physics, scoring, saves,
   ghosts, rivals, the live protocol and the Worker. Stays as it is:

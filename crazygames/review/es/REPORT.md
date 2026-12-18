@@ -34,7 +34,10 @@ the language tile.
 
 ## How it is built
 
-- `game/src/i18n/es.js`, **594 keys**, the same as `en.js` and `zh.js`;
+- `game/src/i18n/es.js`, **595 keys**, the same as `en.js` and `zh.js`
+  (594, and one new: `lab.drive`, the Lab's own DRIVE, Drive in English
+  and 出发 in Chinese as before, so Spanish could say Ir there and Jugar
+  in the park's list);
   `index.js` takes `es` in `LANGS`, its table, `<html lang="es">`,
   `browserLang` (first language `es`), `LANG_NAME` and `LANG_HTML`.
   Plurals are functions of their slots as in English.
@@ -47,8 +50,12 @@ the language tile.
   detail reads "Play in English, Spanish or Simplified Chinese." Chinese
   likewise: 中文 on the tile, 可选英语、西班牙语或简体中文。 in the detail.
   Nothing else in either table changed.
-- **Nothing scoped to `html[lang="es"]` was needed**: every fit was won by
-  shorter wording, no type size or spacing was changed for Spanish.
+- **One layout change for Spanish, scoped to `html[lang="es"]`**: the
+  Lab's code row (CÓDIGO, the code, COPIAR, URL) has closer spacing
+  round its words (gap 4 px, the label's and buttons' tracking 0.02em,
+  the buttons' side padding 7 px), because the code itself was cut short
+  on a phone held upright even with URL for ENLACE. Type sizes are
+  untouched everywhere; every other fit was won by shorter wording.
 - Not touched: `RESET.GEN`, the physics, scoring, saves, ghosts, rivals,
   `live/protocol.js`, `live/names.js`, the Worker, anything outside
   `crazygames/`.
@@ -102,7 +109,15 @@ Measured first, then cut; nothing was ellipsized or set smaller to fit.
   390x844 to 844x390); the Lab's DUNAS (DESIERTO cut at 800x450), GIROS
   (CERRADAS cut at 568x270), Otra pista (Trazado nuevo cut); the key
   legend's F says PANTALLA (PANTALLA COMPLETA met the panel at 800x450,
-  301 px²).
+  301 px²); the rivals' cards say duelo (duelo de derrape cut where the
+  English fits, at 852x310 to 956x440); the rivals' mark on the title is
+  VS (RETAR, RETO and ¡YA! were cut at 375 to 402 wide where RACE is
+  not); the Lab's DRIVE is Ir (Jugar beside 3 vueltas was cut at 375
+  wide) and its link button URL (with ENLACE the code was cut from 375
+  to 402 wide, and at 852x310 to 874x402). After these, every line
+  Spanish cuts short at every size is one English cuts at the same size
+  and view (the rivals' card lines in the career and the garage's NEW
+  CAR mark, cut by design).
 - **A race's results on an iPhone SE in Safari on its side (568x270)**
   needed scrolling by 15 px: the next rival's line wrapped to three
   lines. Now Para Tolvo: ○ Una estrella en Callejones ○ Vence a Kestrow
@@ -149,18 +164,20 @@ New, in `game/test/es/`:
 
 | probe | result | known answer |
 |---|---|---|
-| `coverage.js`: the Chinese round's walk (now in `zh/walk.js`, one state more: the language choice open) with `?lang=es` and `?lang=en`, 390x844 (Safari) and 1280x720 (keys), 1,162 and 1,181 states, 26,710 and 30,454 texts read. A Spanish text is a finding when it is the English walk's very text in the same state and place, or holds a word from en.js's word list (less the words Spanish shares) | **0** in Spanish; `<html lang>` es; no page errors | the English walk read as Spanish: **709** distinct texts (25,880 sightings): caught |
-| `keys.js` | 594 keys, slots alike, 17 values the same as English and each on the list (units, marks, Pro, magenta, the names), no English word in any value (518 listed), no em or en dash, all 325 keys the code names present; es.js 28,394 bytes, 10,508 gzipped | a broken copy caught on a missing key, a value left in English, an English word and a dash |
+| `coverage.js`: the Chinese round's walk (now in `zh/walk.js`, one state more: the language choice open) with `?lang=es` and `?lang=en`, 390x844 (Safari) and 1280x720 (keys), 1,162 and 1,181 states, 26,710 and 30,454 texts read. A Spanish text is a finding when it is the English walk's very text in the same state and place, or holds a word from en.js's word list (less the words Spanish shares) | **0** in Spanish; `<html lang>` es; no page errors (run again after the last wording changes: 0 again) | the English walk read as Spanish: **709** distinct texts (25,878 sightings): caught |
+| `keys.js` | 595 keys, slots alike, 17 values the same as English and each on the list (units, marks, Pro, magenta, the names), no English word in any value (511 listed), no em or en dash, all 326 keys the code names present; es.js 28,507 bytes, 10,472 gzipped | a broken copy caught on a missing key, a value left in English, an English word and a dash |
 | `switch.js` | 24 of 24: `['es-MX','es']` and `['es-ES']` land in Spanish, `['en-AU','es']` in English, `['zh-CN']` in Chinese, nothing stored; the tile by a real tap at 390x844 and click at 1280x720 opens the three in the row's space and each switches at once with no reload (a mark survives; HUD's puntos, pedals GAS and FRENO) and is remembered over the browser; the language in use closes the choice; keys and a made up pad open and choose; `?lang=es` wins and is remembered; the reset keeps Spanish | the language module at 18e7810 (from git, in Node) sends `['es-MX','es']` to English: caught |
 | `world.js`: 36 world lines as drawn | no Spanish line squeezed past the English it replaces; 11 Spanish lines wider than their span at all (the English: 18), the most 2.65 (the English 3.10); every line Spanish but DRIFT FEVER and SNAPHIT | the widest line twice over in its span: caught |
 
 Fit, in Spanish (`LANG_QUERY=lang=es`):
 
-- `menus/check.js`: MENUS_ES. The probe now also reports lines cut short
+- `menus/check.js`: **252 of 252** views at all 28 sizes (and rerun at
+  the 22 sizes the last cuts touched: all passed). The probe now also reports lines cut short
   with an ellipsis (not judged; English cuts some by design: the rivals'
   card lines in the career, the garage's NEW CAR mark, Lab codes, and at
-  568x270 Stunt park and Track Lab); every Spanish cut is one English has
-  at the same size and view.
+  568x270 Stunt park and Track Lab); over the 252 views Spanish cut 113
+  lines to the English 88 before the last cuts above, and after them
+  none that English does not cut at the same size and view.
 - `iphone/fit.js --noref`: 224 of 224 at all 28 sizes after the 568x270
   cuts above (the first run: 222 and the two at 568x270, rerun there
   alone: all passed). The race countdown's known flake did not show.
@@ -180,7 +197,7 @@ English and Chinese unchanged:
 - `look/switch.js` (MAIN_REF 18e7810): race on both tiers and three
   presets, title and garage, **0 pixels differ** in all 8; one pixel
   caught.
-- `menus/check.js` in English: MENUS_EN; in Chinese: MENUS_ZH.
+- `menus/check.js` in English: **252 of 252**; in Chinese: **252 of 252**.
 - `zh/coverage.js` (`--no-known`, its known answer measured at the merge
   of the Chinese round): **0** texts with English at both sizes, the
   language choice included (English and Español are on its allowlist, as
@@ -233,7 +250,7 @@ Te falta nivel (Skill issue) and JAJAJA (LOL); aro for the park's gates,
 MINI for the narrow one and portal for the career arch (all three chosen
 by width); GIRA CON FRENO / NO SUELTES FRENO on the ground (no "= slide"
 any more); Del día on the title's row; GAS for GO and "Gas automático"
-for AUTO GO; PANTALLA for the F key's legend; the iPhone's share sheet
+for AUTO GO; PANTALLA for the F key's legend; VS as the rivals' mark, Ir for the Lab's DRIVE and URL for its link button (all three chosen by width); the iPhone's share sheet
 label (es-MX iOS says "Agregar a inicio", Spain's "Añadir a pantalla de
 inicio": both are written); the car names (Deportivo for the fastback,
 Bólido de derrape); the track names, most of all Alfiler (Pin drop),
@@ -244,7 +261,7 @@ Spain says "puedes comprar").
 
 ## Cost
 
-- `es.js` 28,394 bytes, **10,508 gzipped**. Everything under `game/` but
+- `es.js` 28,507 bytes, **10,472 gzipped**. Everything under `game/` but
   `test/`: 2,498,599 to 2,529,682 bytes, **+31,083**; the code and page
   alone, gzipped, 501,529 to 512,810, **+11,281 bytes**. Every player
   fetches the Spanish table (a static import, as the Chinese one is);
