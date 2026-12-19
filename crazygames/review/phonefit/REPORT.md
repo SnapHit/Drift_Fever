@@ -92,3 +92,36 @@ px or two proud of the ink (the phone's CJK face most).
 `newplay/runfit.js`, `ready/sizes.js`, `baseline/handling.js`
 (unchanged: 16 cars, every number the same), `park/same.js`. Their
 shared outputs were put back to their committed versions.
+
+## 3. The title on an iPhone on its side in Safari (the reviewer's addition)
+
+**Not reproduced: the title does not scroll on 06e02c7.** The 7 December
+Status line ("the title at 290 px tall, which still scrolls") was
+written a day before the menus round (8 December), which rebuilt the
+title as tiles and made `menus/check.js` judge that nothing scrolls at
+every iPhone size; it passes here too.
+
+`phonefit/title.js` (new) measures what `menus/check.js` does not: the
+safe area (it judges the screen's edges only), 852x290 (the height
+`start/iphone.js` plays Safari at, not in `iphone/sizes.js`), a first
+visit's title (CAREER, start here) and the title with the language
+choice open, as well as a save with a little in it. At the 28 sizes
+and 852x290, three states each, in English, Spanish and Chinese: no
+scrolling, every button inside the safe area, no two overlapping, the
+wordmark over none, no text under 12 px (`logs/title-all-*.txt`, and
+852x290 in all three languages). **The known answer the reviewer asked
+for, a check that fails on 06e02c7, cannot be given honestly**: run on
+06e02c7 at the ten shortest sizes in English and Spanish it finds 0
+faults (`logs/title-06e02c7-*.txt`), and nothing in the game was
+changed for this part. The probe's own known answer is `--try` (a
+wordmark 160 px tall): at 874x292 and 852x290 the ways in scroll, the
+bottom row leaves the safe area and the rows overlap the icon row,
+caught. Pictures: `after/*-title-first.png` and `*-title-langs.png` at
+568x270, 852x290 and 874x292 in three languages (06e02c7 is the same).
+
+**Seen, not changed** (outside the ask): at 568x270 the two columns are
+too narrow for some names with their marks: "Rivals" and "Garage" lose
+their RACE and NEW CAR marks to an ellipsis, in English "Daily drift"
+and "Track Lab" too (`menus/check.js` reports these as cut short). A
+wider panel at that size (the world beside it matters little on the
+title) would give them back.
