@@ -2955,3 +2955,34 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   Cost: es.js 10.5 KB gzipped, fetched by every player. **Nobody who
   speaks Spanish has checked the wording**; the report lists the lines
   least sure of.
+- 19 December 2026, **the phone fit** (`briefs/PHONE-FIT.md`, on the
+  local branch `crazygames-fit`, never pushed; `review/phonefit/REPORT.md`,
+  pictures before and after there), by the author's word for new
+  players on phones. (1) **The reactions picker on a taller phone on its
+  side** (375 to 500 px tall, over 700 wide: 852x393, 874x402, 956x440,
+  844x390) is one row of ten straight over HORN and the reactions
+  button, 8 px above them, in the band between the top row and the car
+  (three by two had reached up over the speed, R and the list button,
+  in every language); each reaction as wide as its longest word and at
+  least 44 px, words never broken; the readout, the next star's line
+  and the best shape line step aside while it shows. `iphone/fit.js`
+  with live on passes there in all three languages and in full (28
+  sizes, English); `live/buttons.js` 24 (gap 8 px; the farthest
+  reaction is now 467 px from the button at 915x412, the cost of a
+  row). New `game/test/phonefit/picker.js` (the picture; words inside
+  their buttons, none broken; known answer f5f06f0's equal tenths break
+  ¡Sígueme!). (2) **The results, every line**: new
+  `game/test/phonefit/results.js` measures every text line of a race's
+  and a career run's results inside the screen and safe area and not
+  cut by its box, at the 28 sizes. On 06e02c7 far more was cut than the
+  small iPhone's table: BEST MARGIN, CLEAN 0 OF 12 and BEST CHAIN at
+  their thirds on nearly every phone on its side and at 800x450, more
+  in Spanish and upright. Now the labels wrap, the panel on a phone on
+  its side is as wide as the room allows up to 280 px with the table's
+  row names wrapping, on touch it runs down to the safe area (no key
+  legend to keep room for), the labels' spacing is tighter under 375 px
+  tall, and the shop line wraps rather than lose its price. 168 of 168
+  in each of three languages (known answer: 06e02c7 caught in all
+  three). `iphone/fit.js`'s own known answer (1caeaf5) needs a history
+  deeper than a shallow worktree has. No `RESET.GEN` change (the
+  reviewer's, at the merge).

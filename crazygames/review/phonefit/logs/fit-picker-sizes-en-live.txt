@@ -1,0 +1,70 @@
+......
+
+852x393h  15 and 16, side, Home Screen  (insets 0 59 21 59; clear region 25% of the screen, rows 163 to 372; the car at rest [328,193,524,377])
+PASS 852x393h the page reads the insets set (0 59 21 59)
+PASS 852x393h 1. in the clear region: none
+PASS 852x393h 2. overlaps: none
+PASS 852x393h 3. outside the screen or the safe area: none
+PASS 852x393h 4. text under 12 px: none
+PASS 852x393h 5. controls in Safari's edge swipes: none
+PASS 852x393h 6. the results: every button on screen, no small text
+PASS 852x393h the arch starts the career (countdown career), no page errors 
+     reported, not judged: the start lights over the region: run: the countdown, heading and missions "3" 3940 px2 | run: GO, the missions still up "GO" 18748 px2 | race: the countdown, heading and points pill "3" 4084 px2
+
+874x402h  16 Pro and 17 Pro, side, Home Screen  (insets 0 62 21 62; clear region 25% of the screen, rows 167 to 381; the car at rest [337,197,537,386])
+PASS 874x402h the page reads the insets set (0 62 21 62)
+PASS 874x402h 1. in the clear region: none
+FAIL 874x402h 2. overlaps: 1: race: the countdown, heading and points pill: total over vs
+PASS 874x402h 3. outside the screen or the safe area: none
+PASS 874x402h 4. text under 12 px: none
+PASS 874x402h 5. controls in Safari's edge swipes: none
+PASS 874x402h 6. the results: every button on screen, no small text
+PASS 874x402h the arch starts the career (countdown career), no page errors 
+     reported, not judged: the start lights over the region: run: the countdown, heading and missions "3" 4099 px2 | run: GO, the missions still up "GO" 19434 px2 | race: the countdown, heading and points pill "3" 4246 px2
+
+956x440h  Pro Max, side, Home Screen  (insets 0 62 21 62; clear region 25% of the screen, rows 183 to 417; the car at rest [369,216,587,422])
+PASS 956x440h the page reads the insets set (0 62 21 62)
+PASS 956x440h 1. in the clear region: none
+PASS 956x440h 2. overlaps: none
+PASS 956x440h 3. outside the screen or the safe area: none
+PASS 956x440h 4. text under 12 px: none
+PASS 956x440h 5. controls in Safari's edge swipes: none
+PASS 956x440h 6. the results: every button on screen, no small text
+PASS 956x440h the arch starts the career (countdown career), no page errors 
+     reported, not judged: the start lights over the region: run: the countdown, heading and missions "3" 4969 px2 | run: GO, the missions still up "GO" 23173 px2 | race: the countdown, heading and points pill "3" 5090 px2
+
+1280x720d  desktop 1280x720  (insets 0 0 0 0; clear region 21% of the screen, rows 310 to 623; the car at rest [493,354,787,630])
+PASS 1280x720d the page reads the insets set (0 0 0 0)
+     reported, not judged (a desktop is as it was: the live number and a race's place by the car, the keys' prompts, the missions for 2.5 s after GO): in the clear region: prompt, meter, live (26)
+PASS 1280x720d 1. in the clear region: none
+PASS 1280x720d 2. overlaps: none
+PASS 1280x720d 3. outside the screen or the safe area: none
+PASS 1280x720d 4. text under 12 px: none
+PASS 1280x720d 5. controls in Safari's edge swipes: none
+PASS 1280x720d 6. the results: every button on screen, no small text
+PASS 1280x720d the arch starts the career (countdown career), no page errors 
+     reported, not judged: the start lights over the region: run: the countdown, heading and missions "3" 12863 px2 | run: GO, the missions still up "GO" 58373 px2 | race: the countdown, heading and points pill "3" 13125 px2
+
+800x450d  CrazyGames 800x450  (insets 0 0 0 0; clear region 21% of the screen, rows 194 to 390; the car at rest [308,222,492,394])
+PASS 800x450d the page reads the insets set (0 0 0 0)
+     reported, not judged (a desktop is as it was: the live number and a race's place by the car, the keys' prompts, the missions for 2.5 s after GO): in the clear region: prompt, info, prompt1, meter, live (30)
+PASS 800x450d 1. in the clear region: none
+PASS 800x450d 2. overlaps: none
+PASS 800x450d 3. outside the screen or the safe area: none
+PASS 800x450d 4. text under 12 px: none
+PASS 800x450d 5. controls in Safari's edge swipes: none
+PASS 800x450d 6. the results: every button on screen, no small text
+PASS 800x450d the arch starts the career (countdown career), no page errors 
+     reported, not judged: the start lights over the region: run: the countdown, heading and missions "3" 15628 px2 | run: GO, the missions still up "GO" 60449 px2 | race: the countdown, heading and points pill "3" 3913 px2
+
+844x390t  Android, side 844x390  (insets 0 0 0 0; clear region 25% of the screen, rows 162 to 369; the car at rest [325,191,519,373])
+PASS 844x390t the page reads the insets set (0 0 0 0)
+PASS 844x390t 1. in the clear region: none
+PASS 844x390t 2. overlaps: none
+PASS 844x390t 3. outside the screen or the safe area: none
+PASS 844x390t 4. text under 12 px: none
+PASS 844x390t 5. controls in Safari's edge swipes: none
+PASS 844x390t 6. the results: every button on screen, no small text
+PASS 844x390t the arch starts the career (countdown career), no page errors 
+     reported, not judged: the start lights over the region: run: the countdown, heading and missions "3" 3946 px2 | run: GO, the missions still up "GO" 18423 px2 | race: the countdown, heading and points pill "3" 4054 px2
+1 FAILED

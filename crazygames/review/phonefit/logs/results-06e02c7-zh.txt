@@ -1,0 +1,10 @@
+...
+the build at 06e02c7:
+  568x270s zh race: line cut: -2,662 in SPAN [481,175,539,195] > [481,176,538,210]
+  568x270s zh run: line cut: 零失误 0/12 in SPAN [413,103,479,118] > [413,85,471,118]
+  874x292s zh race: clean
+  874x292s zh run: clean
+  667x375h zh race: line cut: -2,662 in SPAN [577,215,650,239] > [577,215,637,253]
+  667x375h zh run: line cut: 零失误 0/12 in SPAN [508,110,573,125] > [508,87,567,125]
+PASS known answer: 06e02c7 has 4 results screens with a fault at 568x270s, 874x292s, 667x375h: CAUGHT
+all passed

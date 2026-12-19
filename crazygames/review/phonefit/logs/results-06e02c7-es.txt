@@ -1,0 +1,10 @@
+...
+the build at 06e02c7:
+  568x270s es race: line outside: KESTROW [541,63,612,78] | line outside: 1,909 [575,77,612,93] | line outside: 384 [587,93,612,109] | line outside: 369 [587,109,612,125]
+  568x270s es run: line cut: derrape in SPAN [346,105,407,120] > [346,85,403,120] | line cut: limpio 0 de 12 in SPAN [413,105,513,120] > [413,85,471,120] | line cut: mejor combo in SPAN [346,144,448,159] > [346,124,403,159] | line cut: monedas in SPAN [481,144,548,159] > [481,124,538,159]
+  874x292s es race: line outside: mejor margen [715,196,824,211] | line cut: mejor margen in SPAN [715,196,824,211] > [715,176,798,211]
+  874x292s es run: line cut: limpio 0 de 12 in SPAN [622,105,722,120] > [622,85,705,120] | line cut: mejor combo in SPAN [529,144,630,159] > [529,124,612,159]
+  667x375h es race: line outside: KESTROW [641,66,712,81] | line outside: 1,909 [675,86,712,102] | line outside: 384 [687,106,712,122] | line outside: 369 [687,127,712,143]
+  667x375h es run: line cut: derrape in SPAN [438,111,499,126] > [438,87,498,126] | line cut: limpio 0 de 12 in SPAN [508,111,608,126] > [508,87,567,126] | line cut: mejor combo in SPAN [438,156,540,171] > [438,132,498,171] | line cut: monedas in SPAN [577,156,645,171] > [577,132,637,171]
+PASS known answer: 06e02c7 has 6 results screens with a fault at 568x270s, 874x292s, 667x375h: CAUGHT
+all passed

@@ -1,0 +1,10 @@
+...
+the build at 06e02c7:
+  568x270s en race: line outside: best margin [481,196,573,211] | line cut: KESTROW in detail col b [488,63,559,78] > [332,54,552,210] | line cut: 1,909 in detail col b [522,77,559,93] > [332,54,552,210] | line cut: 384 in detail col b [533,93,559,109] > [332,54,552,210]
+  568x270s en run: line cut: clean 0 of 12 in SPAN [413,105,512,120] > [413,85,471,120] | line cut: best chain in SPAN [346,144,428,159] > [346,124,403,159]
+  874x292s en race: line cut: best margin in SPAN [715,196,807,211] > [715,176,798,211]
+  874x292s en run: line cut: clean 0 of 12 in SPAN [622,105,721,120] > [622,85,705,120]
+  667x375h en race: line outside: best margin [577,239,670,254] | line cut: KESTROW in detail col b [588,66,659,81] > [424,54,651,264] | line cut: 1,909 in detail col b [622,86,659,102] > [424,54,651,264] | line cut: 384 in detail col b [634,106,659,122] > [424,54,651,264]
+  667x375h en run: line cut: clean 0 of 12 in SPAN [508,111,607,126] > [508,87,567,126] | line cut: best chain in SPAN [438,156,520,171] > [438,132,498,171]
+PASS known answer: 06e02c7 has 6 results screens with a fault at 568x270s, 874x292s, 667x375h: CAUGHT
+all passed

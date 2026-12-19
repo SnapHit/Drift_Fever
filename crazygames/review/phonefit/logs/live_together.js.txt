@@ -1,0 +1,50 @@
+  ok    setup: the shipped game lands in the park, live, alone: "1 here" in the list button, which says "1 in the park"   {"state":"live","count":1,"name":"Fizzy Moose 89","stored":"Fizzy Moose 89","label":"1 here","aria":"the park's challenges; 1 in the park","app":"free"}
+
+A  joining and leaving
+  ok    A "Kira 1 joined" said through the callouts   ["Kira 1 joined"]
+  ok    A the count follows: 2 here
+  ok    A known answer: a player in another room is never announced   ["Kira 1 joined"]
+  ok    A her car carries her name tag   {"hidden":false,"op":1}
+  ok    A her car is on the map, in her paint
+  ok    A "Juss 2 left" said when he leaves   ["Kira 1 joined","Juss 2 joined","Juss 2 left"]
+
+B  names
+  ok    B a generated default on an empty device, kept on the device, as the room has it   {"st0":{"state":"live","count":1,"name":"Fizzy Moose 89","stored":"Fizzy Moose 89","label":"1 here","aria":"the park's challenges; 1 in the park","app":"free"},"hiNames":["Fizzy Moose 89"]}
+  ok    B a typed name reaches the others (known answer for the blocked one)   ["Road Runner"]
+  ok    B and is kept on the device
+  ok    B a blocked name becomes a generated one on the phone, and says so   {"name":"Jolly Panda 29","msg":"That name is not allowed here. You are Jolly Panda 29."}
+  ok    B the others never see the blocked name   ["Jolly Panda 29"]
+  ok    B a one letter name is refused with a reason, the name kept   {"name":"Jolly Panda 29","msg":"Use 2 to 16 letters, numbers and spaces"}
+  ok    B the list shows who is in the park   ["Kira 1"]
+
+C  mute
+  ok    C known answer: before the mute her reaction shows on her tag   [null,"Follow me!"]
+  ok    C known answer: before the mute her horn reaches the page   {"h0":0,"h1":1}
+  ok    C muted: her reaction hidden   [null]
+  ok    C muted: her horn hidden   {"h1":1,"h2":1}
+  ok    C muted: her tag dimmed   {"b":null,"muted":true,"op":0.45}
+  ok    C the list row shows her muted, and a press there brings her back   {"rowMuted":"mi lperson muted","back":[null,"GG"]}
+
+D  horn and reactions from the page
+  ok    D three HORN presses in 0.3 s: one horn reaches her   1
+  ok    D H a second later: another   2
+  ok    D keys 3 then 4 at once: one reaction, the third ("Race you!")   [2]
+  ok    D the page shows its own bubble over its car   Race you!
+  ok    D the picker opens and sends the sixth (fire)   [2,5]
+  ok    D a horn from her throws no ring in the page (none since 12 December 2026, by the author's word)   0
+  ok    D key 0 sends the tenth, a taunt (yawn)   [9]
+
+E  tandem and pass through
+  ok    E known answer: beside a car that is not sliding, the bonus stays at one   1
+  ok    E sliding beside her sliding: the drift counts more   {"max":1.6,"share":0.96}
+  ok    E and TANDEM! is said   ["TANDEM!"]
+  ok    E known answer: ten metres off, no pass   {"p0":0,"p1":0}
+  ok    E through her: a pass, with a puff   {"passes":1,"puffs":1}
+
+F  the room restarts
+  ok    F the page is live again by itself   {"down":"retry","end":"live"}
+  ok    F nothing said about it (the bots that went with the room are said to have left only after the quiet time)   ["BIG ANGLE","Kira 1 left"]
+  ok    F no page errors (the outage's own refused requests aside: 2)   []
+
+PASS together: 35 checks
+exit 0
