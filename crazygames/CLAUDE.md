@@ -2984,5 +2984,22 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   tall, and the shop line wraps rather than lose its price. 168 of 168
   in each of three languages (known answer: 06e02c7 caught in all
   three). `iphone/fit.js`'s own known answer (1caeaf5) needs a history
-  deeper than a shallow worktree has. No `RESET.GEN` change (the
-  reviewer's, at the merge).
+  deeper than a shallow worktree has. Two more on the same branch, by
+  the author's word through the reviewer. (3) **The title on an iPhone
+  on its side does not scroll, and did not on 06e02c7**: the 7 December
+  line "the title at 290 px tall, which still scrolls" was overtaken by
+  the menus round the next day. New `game/test/phonefit/title.js` adds
+  the safe area, 852x290, a first visit's title and the language choice
+  open to what `menus/check.js` judged: all clean at 29 sizes in three
+  languages, and 0 faults on 06e02c7, so no failing known answer exists
+  (its own, `--try`, a too tall wordmark, is caught). Seen and left: at
+  568x270 the title's two columns cut RACE, NEW CAR and some names
+  short. (4) **The race countdown's "total over vs" was not a flake of
+  layout but a stale animation**: the run before ended by banking a
+  chain, whose number flew to the total; `hud.reset` took the number
+  away but its animation still finished and popped the new race's
+  total about half a second in (24 of 24 races), and the probe's
+  sample sometimes fell in the 0.38 s pop (2 of 24; one reached 2 px
+  into the points pill). `hud.reset` now cancels the flight (0 pops in
+  24), and `iphone/fit.js` measures the total settled. No `RESET.GEN`
+  change (the reviewer's, at the merge).

@@ -121,8 +121,8 @@ caught. Pictures: `after/*-title-first.png` and `*-title-langs.png` at
 
 **Seen, not changed** (outside the ask): at 568x270 the two columns are
 too narrow for some names with their marks: "Rivals" and "Garage" lose
-their RACE and NEW CAR marks to an ellipsis, in English "Daily drift"
-and "Track Lab" too (`menus/check.js` reports these as cut short). A
+their RACE and NEW CAR marks to an ellipsis, in English "Daily drift",
+"Stunt park" and "Track Lab" too (`menus/check.js` reports these as cut short). A
 wider panel at that size (the world beside it matters little on the
 title) would give them back.
 
@@ -147,7 +147,7 @@ live on (`logs/countdown/before-run*.txt`):
   centre (`totalPop` in `index.html`). In 2 of 24 the probe's sample
   fell inside it (1.35 and 1.23 times), and in 1 of those the total's
   glyph box reached 2 px into the points pill (852x393: its foot at
-  46.9, the pill's top at 45): the one "total over vs" failure in the
+  47.0, the pill's top at 45): the one "total over vs" failure in the
   three runs. When it falls is the race between the probe's 380 ms
   of real time and the flight's 560: hence a size or two a full run,
   never the same ones.
@@ -171,3 +171,11 @@ live on (`logs/countdown/before-run*.txt`):
   (06e02c7's `ui/hud.js`) put back, the settled `fit.js` passes the
   eight sizes in two runs out of two (`fit-settled-old-hud-run*.txt`);
   with both fixes, three out of three (`fit-settled-run*.txt`).
+
+## At the last commit
+
+`iphone/fit.js` in full, English, live on, 28 sizes, with the HUD fix:
+224 passes, 0 failures (`logs/fit-full-en-live-final.txt`);
+`newplay/runfit.js` and `clean/firstminute.js` pass after the HUD fix.
+Every shared review file the probes write was put back to its committed
+version; this folder holds the results.
