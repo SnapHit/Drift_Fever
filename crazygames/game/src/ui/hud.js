@@ -449,6 +449,6 @@ export function createHud(root) {
         if (d !== bat.lastArrow) { bat.lastArrow = d; arrowD.textContent = d; }
       }
     },
-    reset() { shown = 0; callouts.innerHTML = ''; lastTotal = -1; lastLive = -1; lastMult = -1; lastText = ''; bat.heard = 0; for (const d of el.querySelectorAll('.fly, .shard, .leadpop')) d.remove(); },
+    reset() { shown = 0; callouts.innerHTML = ''; lastTotal = -1; lastLive = -1; lastMult = -1; lastText = ''; bat.heard = 0; for (const d of el.querySelectorAll('.fly, .shard, .leadpop')) { for (const a of d.getAnimations()) a.cancel(); d.remove(); } },   // cancelled, not only taken away: a removed number's flight still finished and popped the next run's total half a second into its countdown (19 December 2026, the "total over vs" of iphone/fit.js)
   };
 }

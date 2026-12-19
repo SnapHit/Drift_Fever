@@ -74,6 +74,8 @@ const HELPERS = rule => {
     horn: ['#lhorn', 'control', 'box'], react: ['#lreact', 'control', 'box'], picker: ['#lpick', 'control', 'box'],
   };
   const pieces = () => {
+    /* the total as it settles: its pop (index.html totalPop, 0.38 s from 1.35 times its size about its centre, when a banked chain lands) is a moment, and its glyph box then reached 2 px into a race's points pill; a sample taken in that moment was this probe's "total over vs" (19 December 2026, review/phonefit/REPORT.md) */
+    { const tn = document.querySelector('#totalN'); if (tn) for (const a of tn.getAnimations()) a.finish(); }
     const out = {};
     for (const [name, [sel, kind, how]] of Object.entries(PIECES)) {
       const e = document.querySelector(sel); if (!shown(e)) continue;

@@ -125,3 +125,49 @@ their RACE and NEW CAR marks to an ellipsis, in English "Daily drift"
 and "Track Lab" too (`menus/check.js` reports these as cut short). A
 wider panel at that size (the world beside it matters little on the
 title) would give them back.
+
+## 4. The race countdown's "total over vs" (the reviewer's addition)
+
+**What it was: real, but not a layout fault; a stale animation the
+probe sometimes caught mid-way.** `iphone/fit.js` measures the race's
+countdown stage 20 frames and 380 ms after it asks for the race. A
+diagnostic copy of the probe (the same steps, recording the total's
+classes and animations at that moment and every change of its class
+from the moment the race was asked for) ran three times at 375x667,
+393x852, 440x956, 568x270, 874x402, 844x390, 852x393 and 956x440 with
+live on (`logs/countdown/before-run*.txt`):
+- **in all 24 races the new race's total popped 461 to 527 ms after
+  the race began, with no score at all.** The career run before it
+  had ended (`finishNow`) by banking a chain, which sends the number
+  flying to the total (`fly` in `ui/hud.js`, 560 ms). Starting the
+  race took the flying number away (`hud.reset`), but removing an
+  element does not stop its animation: it finished on its own and its
+  `onfinish` popped the total of the race that had just begun.
+- The pop is 0.38 s from 1.35 times the total's size, about its
+  centre (`totalPop` in `index.html`). In 2 of 24 the probe's sample
+  fell inside it (1.35 and 1.23 times), and in 1 of those the total's
+  glyph box reached 2 px into the points pill (852x393: its foot at
+  46.9, the pill's top at 45): the one "total over vs" failure in the
+  three runs. When it falls is the race between the probe's 380 ms
+  of real time and the flight's 560: hence a size or two a full run,
+  never the same ones.
+- On screen it is a "0" that jumps once, half a second into a
+  countdown, for no reason. A player meets it only by starting a run
+  within 560 ms of a chain banking, which the results' 0.7 s lockout
+  mostly prevents; the overlap itself is the glyph box, which stands
+  proud of the ink.
+
+**Fixes, both.**
+- The game: `hud.reset` cancels a flying number's animations before
+  taking it away, so its finish never fires and the new run's total
+  never pops (`ui/hud.js`; no physics, score or save involved). After
+  it, the same three runs (`logs/countdown/after-run*.txt`): **0 pops
+  and 0 overlaps in 24 races**, against 24 pops, 2 sampled mid-pop and
+  1 overlap before.
+- The probe: `iphone/fit.js` now measures the total as it settles (it
+  finishes the total's running pop before each sample), because the
+  pop is a moment by design and a real banked chain in a later stage
+  could be caught the same way. Control: with the HUD before the fix
+  (06e02c7's `ui/hud.js`) put back, the settled `fit.js` passes the
+  eight sizes in two runs out of two (`fit-settled-old-hud-run*.txt`);
+  with both fixes, three out of three (`fit-settled-run*.txt`).
