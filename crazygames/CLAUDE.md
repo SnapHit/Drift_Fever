@@ -3001,5 +3001,5 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   total about half a second in (24 of 24 races), and the probe's
   sample sometimes fell in the 0.38 s pop (2 of 24; one reached 2 px
   into the points pill). `hud.reset` now cancels the flight (0 pops in
-  24), and `iphone/fit.js` measures the total settled. No `RESET.GEN`
-  change (the reviewer's, at the merge).
+  24), and `iphone/fit.js` measures the total settled. Merged with
+  `RESET.GEN` '2026-12-19b': everyone's progress wiped again.
