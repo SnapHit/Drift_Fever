@@ -558,6 +558,7 @@
   .results table.race thead th { font-size: 12px; font-weight: 900; letter-spacing: 0.1em; }
   .results table.race thead th.you { color: var(--cyan); } .results table.race thead th.him { color: var(--rival); }
   .results table.race td { font-weight: 800; } .results table.race small { font-weight: 600; opacity: 0.7; font-size: 12px; }
+  .results .parts small, .results .facts small { white-space: normal; line-height: 1.15; }   /* a label too long for its third wraps, never cut (19 December 2026: BEST MARGIN and CLEAN 0 OF 12 were cut at the panel's edge on most phones on their side, mejor margen and limpio 0 de 12 in Spanish too; game/test/phonefit/results.js) */
 
   /* A PHONE ON ITS SIDE, or a small frame */
   @media (orientation: landscape) and (max-height: 500px) {
@@ -581,6 +582,10 @@
     .results .detail { gap: 6px; }
     .results .row2 { flex-direction: row; gap: 4px; } .results .row2 .big { flex: 1 1 0; min-width: 0; padding: 4px 8px; gap: 6px; justify-content: center; background: rgba(255,255,255,0.06); } .results .row2 .big > small, .results .row2 .big > .ic { display: none; } .results .row2 .big > b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .results .card.battle .who { font-size: 30px; } .results .duel { gap: 3px; } .results .duel .n { font-size: 20px; }
+    /* the results' detail as wide as the room beside the panel allows, up to 280 px, so a race's table fits (it ran 20 to 60 px past the right edge at 568x270 and 667x375, Delante en controles further); its row names wrap; on touch there is no key legend under it, so it runs down to the safe area (a career run's missions were cut at its foot at 568x270) */
+    .results .card > .detail { width: clamp(min(280px, calc(100vw - var(--side) - env(safe-area-inset-left) - var(--R) - 12px)), 34vw, 420px); }
+    .results table.race tbody th { white-space: normal; }
+    #screens[data-dev="touch"] .results .card > .detail { max-height: calc(100% - max(8px, env(safe-area-inset-top)) - 46px - var(--B)); }
     .lab { --side: clamp(330px, 46vw, 460px); } .lab .row2 .mi > small { display: none; }
     .lab .side { gap: 4px; } .lab .labctl { gap: 6px; } .seg button, .tog { min-height: 40px; font-size: 12px; }
   }
@@ -598,6 +603,7 @@
     .results .card.battle .who { font-size: 24px; } .results .duel { gap: 2px; } .results .duel .n { font-size: 18px; } .results .trackname { display: none; }
     .results .detail { gap: 4px; } .results .parts b, .results .facts b { font-size: 16px; } .results .missions { padding: 4px 8px; gap: 0; font-size: 12px; } .results .chapnote { display: none; }
     .results table.race th, .results table.race td { padding: 0 6px; line-height: 1.2; }
+    .results .parts small, .results .facts small { letter-spacing: 0.02em; }   /* monedas, one word, was 3 px wider than its third at 568x270 */
   }
   @media (orientation: landscape) and (max-height: 374px) and (max-width: 700px) { .rivals { --side: 72vw; } .rivals .rcard .pic { display: none; } }   /* no detail beside it there (below): the room goes to the names */
   /* a touch screen: every control at least 44 px */
