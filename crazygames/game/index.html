@@ -862,8 +862,8 @@
   @media (orientation: landscape) and (max-height: 374px), (orientation: landscape) and (max-height: 500px) and (max-width: 700px) { #hud:has(#lpick:not([hidden])) #park, #hud:has(#lpick:not([hidden])) #toBeat { visibility: hidden; } }
   /* a taller phone on its side (from the Home Screen, or an Android phone): the ten in one row straight over HORN and the reactions button, in the band between the top row and the road; three by two there reached up over the speed, R and the list button (19 December 2026, iphone/fit.js with live on at 852x393, 874x402, 956x440 and 844x390), and that band is too short for two rows at 375 px tall. The row ends at the button's right edge and stays 20 px inside the safe area at the left; the readout, the next star's line and the best shape line step aside while it shows, as on a short phone */
   @media (orientation: landscape) and (min-height: 375px) and (max-height: 500px) and (min-width: 701px) {
-    #lpick { position: absolute; top: auto; left: auto; right: 0; bottom: calc(100% + 8px); width: min(600px, calc(100vw - max(20px, env(safe-area-inset-left)) - max(20px, env(safe-area-inset-right)))); grid-template-columns: repeat(10, minmax(0, 1fr)); }
-    #lpick button { height: 40px; width: auto; min-width: 0; max-width: none; padding: 0 2px; }
+    #lpick { position: absolute; top: auto; left: auto; right: 0; bottom: calc(100% + 8px); width: min(600px, calc(100vw - max(20px, env(safe-area-inset-left)) - max(20px, env(safe-area-inset-right)))); grid-template-columns: repeat(10, auto); }
+    #lpick button { height: 40px; width: auto; min-width: 44px; max-width: none; padding: 0 2px; overflow-wrap: normal; }   /* breaks between words only (equal tenths split ¡Sígueme! in two), and never narrower than a thumb */
     #hud:has(#lpick:not([hidden])) #map, #hud:has(#lpick:not([hidden])) #park, #hud:has(#lpick:not([hidden])) #toBeat, #hud:has(#lpick:not([hidden])) #orient { visibility: hidden; }
   }
   /* a phone held upright: the six just over the reactions button, two by three, where the thumb already is (12 December 2026, the
