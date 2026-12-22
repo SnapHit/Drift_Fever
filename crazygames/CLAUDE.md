@@ -3056,3 +3056,25 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   the button. Known: two of the six scripted wanderers in
   `park2/guideintent.js` never hold BRAKE and steer for a second, as
   before the round.
+- 23 December 2026, **upright is a way to play, not a mistake to
+  correct**, by the author's word ("My own personal way to play was
+  always portrait"). This ends the turn to landscape of 6 December.
+  (1) **Nothing asks a player to turn the phone**: the turn icon and
+  the line are gone in every language. Upright the full screen button
+  pulses for 12 s, 20 s in, and no words are said; on its side it is as
+  it was (`ui/hud.js`, `ui/nudge.js`; `start/orient.js`,
+  `start/nudges.js`). (2) **The camera leans into the corner, upright
+  only** (`TUNE.CAMERA.LOOK` `LEAD_*`, `camera/chase.js`, `roadAhead`
+  in `main.js`): towards the road 1.2 s ahead, part of the way round the
+  car and part past it, capped so the car stays whole on the screen;
+  never in the park, on its side or facing back. `FOV_PORTRAIT` 78 (was
+  74). Drawn only: the physics never sees it. Measured on all 24 tracks
+  (`upright/sight.js`): under a second of road in sight in 6 to 12% of
+  frames near a corner (46% before at 390x844, 11% on its side). (3) **The controls**: BRAKE stands
+  on GO at the right edge, about the same area as before, and the slider
+  takes the rest of the width (224 px at 412, was 181), so a thumb has a
+  third more travel and finer steering; HORN and the reactions sit side
+  by side over BRAKE. On its side nothing moved. (4) New upright work is
+  looked at upright first: `iphone/fit.js` at its eleven upright sizes,
+  `upright/page.js` (real touches; `--tracks` drives all 24) and
+  `upright/shots.js` for pictures. Not seen on a real phone.

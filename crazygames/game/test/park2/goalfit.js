@@ -15,7 +15,7 @@ try {
       window.__loop.save.setCourse(2); for (let i = 0; i < 20; i++) { window.__clock += 16.7; F.frame(window.__clock); }
       const box = document.querySelector('#park').getBoundingClientRect(), T = document.querySelector('#parkT');
       const hits = [];
-      for (const el of document.querySelectorAll('button, canvas#map, #map, #rotate, #total, #totalN, #speed, #pads *, .hud *')) {
+      for (const el of document.querySelectorAll('button, canvas#map, #map, #total, #totalN, #speed, #pads *, .hud *')) {
         if (el.closest('#park') || el.offsetParent === null) continue;
         const b = el.getBoundingClientRect(); if (!b.width || !b.height) continue;
         if (b.left < box.right && b.right > box.left && b.top < box.bottom && b.bottom > box.top) hits.push((el.id || el.className || el.tagName) + '');

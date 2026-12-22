@@ -5,17 +5,15 @@
    1. A phone on its side in the park: the full screen button pulses
       until the one line (20 s, for 6 s) has gone, then stops; the visit
       counts as declined.
-   2. A phone held upright (9 December 2026, the author's second ask):
-      the turn icon shows until the line has gone; then the full screen
+   2. A phone held upright (23 December 2026: upright is a way to play):
+      no turn icon and no line; NUDGE.AFTER seconds in, the full screen
       button pulses for NUDGE_LIMIT.SECONDS; the visit counts as declined.
    3. A desktop: the title's full screen button pulses and stops; in a
       run after it, the HUD's button does not pulse.
    4. A device that has declined NUDGE_LIMIT.VISITS visits: no pulse, no
       turn icon, no line, on a phone or a desktop.
    5. Going full screen (F on a desktop) clears the count.
-   Known answer: 20ca63d (before any of it) still pulses and shows the
-   turn icon at the end, caught by 1 to 5; 2524597 (the first allowance,
-   12 s) drops the turn icon before the line, caught by 1 and 2.
+   Known answer: 321c0c6 shows the turn icon and the line, caught by 2.
      node game/test/start/nudges.js */
 import * as R from '../feel/lib.js';
 import { NUDGE_LIMIT } from '../../src/ui/nudge.js';
@@ -56,8 +54,8 @@ try {
   const side = await run({ width: 844, height: 390 }, PARK, true, `${PHONE}(${S}, ${A}, ${L})`);
   say(side.start.pulse && side.beforeLine.pulse && side.line && !side.afterLine.pulse && !side.spent.pulse && side.stored && side.stored.declined === 1, `1. a phone on its side: the full screen button pulses from the start (${side.start.pulse}) until the line has been said (${side.beforeLine.pulse}, line ${side.line}) and stops when it has gone (${!side.afterLine.pulse}); the visit counts as declined (${JSON.stringify(side.stored)})`);
   const up = await run({ width: 390, height: 844 }, PARK, true, `${PHONE}(${S}, ${A}, ${L})`);
-  say(up.start.rotate && !up.start.pulse && up.beforeLine.rotate && up.line && up.duringLine.rotate, `2. a phone upright: the turn icon shows from the start (${up.start.rotate}), with no pulse yet (${!up.start.pulse}), and stays until the line has gone (at ${A - 1} s ${up.beforeLine.rotate}, with the line ${up.duringLine.rotate})`);
-  say(!up.afterLine.rotate && up.afterLine.pulse && !up.spent.pulse && up.stored && up.stored.declined === 1, `   then, still upright, the turn icon goes (${!up.afterLine.rotate}) and the full screen button pulses (${up.afterLine.pulse}) for ${S} s (stopped after: ${!up.spent.pulse}); the visit counts as declined (${JSON.stringify(up.stored)})`);
+  say(!up.start.rotate && !up.start.pulse && !up.beforeLine.pulse && !up.beforeLine.rotate && !up.line, `2. a phone upright: no turn icon and no line, and the button still for ${A} s (${[up.start.rotate, up.start.pulse, up.beforeLine.pulse, up.line].join(', ')})`);
+  say(up.duringLine.pulse && !up.spent.pulse && up.stored && up.stored.declined === 1, `   then the full screen button pulses (${up.duringLine.pulse}) for ${S} s (stopped after: ${!up.spent.pulse}); the visit counts as declined (${up.stored && up.stored.declined})`);
   const desk = await run({ width: 1280, height: 720 }, TITLE, false, `${DESK}(${S})`);
   say(desk.start && !desk.spent.title && !desk.run, `3. a desktop: the title's full screen button pulses (${desk.start}), has stopped ${S} s on (${!desk.spent.title}), and the HUD's does not pulse in the run after (${!desk.run})`);
   const tiredUp = await run({ width: 390, height: 844 }, PARK, true, `${PHONE}(${S}, ${A}, ${NUDGE.SHOWN})`, seed(NUDGE_LIMIT.VISITS));

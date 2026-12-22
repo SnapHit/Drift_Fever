@@ -177,6 +177,16 @@ function setGround(ground, carId, paintId, start, mine) {
   app.liveHex = null;   // a fresh car in its saved paint: the park, live, paints it again
   app.carShown = { id: carId, paint: paintId, look, up: own ? upgradeLevels(own.up) : null };   // for the probes: the car on the ground now
   chase.setCeiling(deckCeiling(ground));
+  chase.setRoad(roadAhead(ground));
+}
+
+/* The road ahead of the car, for the upright camera's lean into a corner
+   (camera/chase.js setRoad): the centre line some metres on, round the
+   lap on a circuit, to its end on a sprint. null in the park. */
+function roadAhead(ground) {
+  const C = ground.centre || [], L = ground.length, n = C.length, loop = ground.kind === 'circuit';
+  if (!n || !L || ground.kind === 'park') return null;
+  return (pose, metres) => { const i = Math.round((app.world.along + metres) / L * n); return loop ? C[((i % n) + n) % n] : C[Math.max(0, Math.min(n - 1, i))]; };
 }
 
 /* The camera's ceiling under a bridge: while the car is on the road

@@ -1,19 +1,19 @@
-/* THE PHONE'S BEST SHAPE (6 December 2026, by the author's word: a
-   flashing full screen button once the phone is turned, and "if they
-   choose to ignore both all good but let's just add a message after a
-   sensible number of seconds"; ui/hud.js NUDGE). A stranger's address
-   as it ships, landing in the park:
-   1. a phone held upright (390x844, touch): the turn icon shows, the
-      full screen button does not pulse, and after NUDGE.AFTER seconds
-      one line says to turn the phone and go full screen; it goes after
-      NUDGE.SHOWN seconds and never comes back that visit;
+/* NOTHING ASKS A PLAYER TO TURN THE PHONE (23 December 2026, the author,
+   who plays upright: "I'm not a fan of turning my phone to play"; it was
+   a turn icon and a line since 6 December), and what is left of the
+   phone's nudges (ui/hud.js NUDGE). A stranger's address as it ships,
+   landing in the park:
+   1. a phone held upright (390x844, touch): no turn icon and no line,
+      ever; the full screen button is still for NUDGE.AFTER seconds;
    2. a phone on its side (844x390, touch): the full screen button
-      pulses, and the line says to go full screen;
+      pulses, and at NUDGE.AFTER seconds one line says to go full screen;
+      it goes after NUDGE.SHOWN seconds and never comes back that visit;
    3. on its side where the browser has no full screen (the button
       hidden, as on an iPhone's Safari): nothing pulses and no line;
-   4. upright, a career run's countdown card is never covered by the line
-      (8 December 2026; known answer: 4972fa7, where it is);
-   Known answer: a desktop (1280x720, no touch) gets none of it.
+   4. on its side, a career run's countdown card is never covered by the
+      line (8 December 2026; known answer: 4972fa7, where it is);
+   Known answers: a desktop (1280x720, no touch) gets no line; no word in
+   any of the three languages' nudges says to turn.
 
    node game/test/start/orient.js */
 import * as R from '../feel/lib.js';
@@ -61,14 +61,13 @@ try {
     const r = await pg.page.evaluate(`${READ}(${NUDGE.AFTER}, ${NUDGE.SHOWN}, ${!!noFs})`); r.errors = pg.errors.slice(0, 2); await pg.close(); return r;
   };
   const up = await run({ width: 390, height: 844 }, true), side = await run({ width: 844, height: 390 }, true), bare = await run({ width: 844, height: 390 }, true, true), desk = await run({ width: 1280, height: 720 }, false);
-  say(up.start.rotate && !up.start.pulse && !up.start.line && !up.before, '1. upright: the turn icon shows, the full screen button still, no line before ' + NUDGE.AFTER + ' s');
-  say(up.at.line && up.at.text === NUDGE.WORDS.both && up.gone && !up.again, '   at ' + NUDGE.AFTER + ' s "' + up.at.text + '" at ' + up.rect.join(',') + ', gone after ' + NUDGE.SHOWN + ' s, not again (' + up.gone + ', ' + !up.again + ')');
+  say(!up.start.rotate && !up.start.pulse && !up.start.line && !up.before && !up.at.line && !up.again, '1. upright: no turn icon, no line, then or later, and the full screen button still at the start (' + [up.start.rotate, up.start.line, up.before, up.at.line, up.again, up.start.pulse].join(', ') + ')');
   say(!side.start.rotate && side.start.pulse && side.at.line && side.at.text === NUDGE.WORDS.full && side.gone && !side.again, '2. on its side: no turn icon, the full screen button pulses, then "' + side.at.text + '" at ' + side.rect.join(','));
   say(!bare.start.pulse && !bare.at.line, '3. on its side with no full screen: nothing pulses and no line (' + bare.start.pulse + ', ' + bare.at.line + ')');
   say(!desk.start.rotate && desk.start.pulse && !desk.at.line, 'known answer: a desktop gets no turn icon and no line, and its full screen button pulses from the start, its own nudge since 8 December 2026 (' + [desk.start.rotate, desk.start.pulse, desk.at.line].join(', ') + ')');
-  const cardRun = async src => { const pg = await R.openPage(env, { width: 390, height: 844 }, Q, { touch: true }); await pg.page.waitForFunction(() => window.__loop && window.__loop.app.state === 'free', null, { timeout: 180000 }); const r = await pg.page.evaluate(src); r.errors = pg.errors.slice(0, 2); await pg.close(); return r; };
+  const cardRun = async src => { const pg = await R.openPage(env, { width: 844, height: 390 }, Q, { touch: true }); await pg.page.waitForFunction(() => window.__loop && window.__loop.app.state === 'free', null, { timeout: 180000 }); const r = await pg.page.evaluate(src); r.errors = pg.errors.slice(0, 2); await pg.close(); return r; };
   const due = await cardRun(`${CARD}(${NUDGE.AFTER})`), came = await cardRun(`${CARD2}(${NUDGE.AFTER})`);
-  say(due.due.card > 0 && due.due.both === 0 && due.due.lineAfter > 0, '4. upright, the line due while a career run\'s card is up: never over it (' + due.due.both + ' frames of ' + due.due.card + ' with the card), said after it has gone (' + due.due.lineAfter + ' frames)');
+  say(due.due.card > 0 && due.due.both === 0 && due.due.lineAfter > 0, '4. on its side, the line due while a career run\'s card is up: never over it (' + due.due.both + ' frames of ' + due.due.card + ' with the card), said after it has gone (' + due.due.lineAfter + ' frames)');
   say(came.up && came.card && !came.line, '   the line already up when the card comes: it goes (up ' + came.up + ', card ' + came.card + ', line after ' + came.line + ')');
   say(![up, side, bare, desk, due, came].some(r => r.errors.length), 'no page errors ' + [up, side, bare, desk, due, came].map(r => r.errors.join(' | ')).join(''));
 } finally { await env.close(); }

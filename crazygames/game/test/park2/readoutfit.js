@@ -31,7 +31,7 @@ try {
     await page.waitForFunction(() => window.__loop && window.__loop.app && window.__loop.app.state === 'free', null, { timeout: 30000 });
     /* the states: idle purpose, each guided step, a level won */
     const states = await page.evaluate(async () => {
-      const L = window.__loop, F = window.__feel, out = [];
+      const L = window.__loop, F = window.__feel, out = []; F.draw = false;   // it reads boxes, not pictures: 20 sizes in minutes, not half an hour
       const tick = async n => { for (let i = 0; i < n; i++) { window.__clock = (window.__clock || performance.now()) + 17; F.frame(window.__clock); await new Promise(r => setTimeout(r, 0)); } };
       const measure = name => {
         const box = document.querySelector('#park');

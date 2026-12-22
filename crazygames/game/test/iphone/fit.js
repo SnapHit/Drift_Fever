@@ -9,7 +9,7 @@
    first five minutes is put on screen at its longest and measured:
      the park: each guided goal and its DONE pop, every challenge's
        readout at its longest with its level won pop, the purpose line,
-       the best shape line, the turn icon, the map, the buttons, the
+       the full screen line, the map, the buttons, the
        slider and pedals, a callout, the live number by the car;
      a career run through the arch: the countdown's heading and missions,
        GO, the goal line under a six figure total, a mission's callout;
@@ -66,7 +66,7 @@ const HELPERS = rule => {
   const PIECES = {
     total: ['#totalN', 'hud', 'glyphs'], points: ['#totalL', 'hud', 'glyphs'], goalline: ['#toBeat', 'message', 'glyphs'], speed: ['#readout', 'hud', 'box'], lap: ['#lap', 'hud', 'glyphs'], clock: ['#clock', 'hud', 'glyphs'],
     exit: ['#exit', 'hud', 'box'], fs: ['#fs', 'hud', 'box'], snd: ['#snd', 'hud', 'box'], restart: ['#restart', 'hud', 'box'], list: ['#plist', 'hud', 'box'], map: ['#map', 'hud', 'box'], skip: ['#skip', 'hud', 'box'],
-    readout: ['#park', 'message', 'box'], tip: ['#parktip', 'message', 'box'], orient: ['#orient', 'message', 'box'], rotate: ['#rotate', 'message', 'box'], missions: ['#missions', 'message', 'box'], prompt1: ['#prompt1', 'message', 'box'],
+    readout: ['#park', 'message', 'box'], tip: ['#parktip', 'message', 'box'], orient: ['#orient', 'message', 'box'], missions: ['#missions', 'message', 'box'], prompt1: ['#prompt1', 'message', 'box'],
     vs: ['#vs', 'message', 'box'], meter: ['#meter', 'message', 'box'], callout: ['#callouts > .callout', 'message', 'glyphs'], live: ['#live', 'message', 'kids'], boost: ['#boost.on', 'message', 'glyphs'],
     count: ['#count.on', 'start', 'glyphs'], prompt: ['#onboard .prompt', 'message', 'box'], info: ['#onboard .info', 'message', 'box'],
     slider: ['#pads .slider', 'control', 'box'], brake: ['#pads .brake', 'control', 'box'], go: ['#pads .go', 'control', 'box'],

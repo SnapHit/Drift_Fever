@@ -21,13 +21,17 @@ driftfever.com before the next begins.
    number, the race one press away, two laps in Rookie, a short title
    until the first star. Judged by: a first star inside two minutes; runs
    in a first visit.
+   **Then, by his word on 23 December: upright is a way to play.** Done
+   23 December. He plays upright himself. Nothing asks a player to turn
+   the phone, the camera leans into the corner ahead, and the slider is
+   wider.
 3. **Competition.** A leaderboard on the daily track, then the career's,
    with other players' ghosts to race, generated names, and a score to
    share. Judged by: daily players who return.
 4. **Back to the portals.** CrazyGames and Poki, with rounds 1 to 3 in
-   and measured. Open, the author's: ads on the portals against the
-   site's "no ads", and whether to make upright play first class, which
-   Poki asks for.
+   and measured. Ads: he accepts them on the portals, "part of the
+   normal experience for players on portals" (23 December); driftfever.com
+   keeps its "no ads". Upright play, which Poki asks for, is done.
 5. **Shared tracks.** A board for every Track Lab code and a track of
    the week from players' codes.
 

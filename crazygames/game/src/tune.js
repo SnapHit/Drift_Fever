@@ -221,11 +221,19 @@ export const TUNE = {
       LOOK_UP:          0.95,    // m above the ground it looks at: the car sits lower in the picture, more road above it (0.7)
       FOV:              56,      // degrees, vertical, in landscape (62)
       FOV_SPEED:        0.32,    // degrees per m/s: the sense of speed, with less of the car lost to it (0.5)
-      FOV_PORTRAIT:     74,      // and in portrait (78)
+      FOV_PORTRAIT:     78,      // and in portrait: 74 until 23 December 2026, a little wider for the corners
       PORTRAIT_DISTANCE: 1.6,    // in portrait the view is narrow, so the camera stands further back: the car keeps about the share of the width it had (a quarter; 1.05)
       ASPECT_MAX:       1.7778,  // a screen wider than 16:9 (a phone on its side) narrows the vertical view so it sees no more across than 16:9 would: the car keeps its share
       PORTRAIT_HEIGHT:  1.45,    // and higher, for the road ahead (1.25)
       PORTRAIT_LOOK:    1.4,     // and looks further ahead (1.30)
+      LEAD_T:           1.2,     // s ahead on the road the upright camera leans towards (camera/chase.js); 0 and it never leans
+      LEAD_MIN:         14,      // m, the least that is
+      LEAD_TURN:        0.35,    // share of the angle to it the camera goes round the car by
+      LEAD_PAN:         0.35,    // and the share it looks past the car by
+      LEAD_MAX:         14,      // degrees, the most it goes round
+      LEAD_EDGE:        0.3,     // of the half screen, the most it looks past the car
+      LEAD_LAG:         0.35,    // s it takes to lean
+      LEAD_LOST:        110,     // degrees off the road ahead at which it stops leaning (from 30 less)
     },
   },
   SCORING: {

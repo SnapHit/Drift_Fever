@@ -50,13 +50,7 @@
 
   /* the HUD */
   #hud { position: absolute; inset: 0; pointer-events: none; }
-  /* TURN TO LANDSCAPE (6 December 2026, by the author's word: "the game loads on mobile on portrait so we should have a silent but flashing icon to ask the player to turn their phone to landscape for the best experience"): a phone turning on its side, pulsing, at the right under the map (the park's readout has the left under the buttons), clear of the road and the pedals; only on a touch screen held upright, only while the HUD is up (a run or the park), gone the moment the phone is turned */
-  #rotate { display: none; position: absolute; right: max(12px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 302px); width: 64px; height: 64px; border-radius: 16px; background: rgba(10, 14, 30, 0.5); animation: rotpulse 1.1s ease-in-out infinite; pointer-events: none; }
-  #rotate .ph { transform-origin: 32px 28px; animation: rottilt 2.2s ease-in-out infinite; }
-  @media (orientation: portrait) and (pointer: coarse) { #rotate { display: block; } }
-  html.nudge-over #rotate, #rotate.off { display: none !important; }   /* the nudges' allowance is spent (ui/nudge.js, 9 December 2026) */
-  @keyframes rotpulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-  /* and once the phone is turned, the full screen button pulses until the game is full screen; one line once a visit if either is still to do after 20 s (ui/hud.js NUDGE) */
+  /* the full screen button pulses for a while; one line once a visit on a phone on its side after 20 s (ui/hud.js NUDGE). Nothing asks a player to turn the phone (23 December 2026) */
   /* the full screen nudge, unmissable on any sky (7 December 2026, the author: a pale yellow pulse on a pale button "almost impossible to notice"): a solid yellow button with a dark icon and a dark outline, so it stands out against a light sky and a dark one alike, beating, with a ring thrown out from it */
   #fs.nudge { background: #ffd400; color: #14101e; box-shadow: 0 0 0 3px #14101e, 0 3px 12px rgba(0,0,0,0.55); animation: fsbeat 1s ease-in-out infinite; z-index: 2; }
   #fs.nudge::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 4px solid #ffd400; box-shadow: 0 0 0 2px rgba(20,16,30,0.6); animation: fsring 1s ease-out infinite; pointer-events: none; }
@@ -64,9 +58,7 @@
   @keyframes fsring { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.1); opacity: 0; } }
   #orient { position: absolute; left: max(12px, env(safe-area-inset-left)); top: calc(max(10px, env(safe-area-inset-top)) + 120px); max-width: min(320px, 40vw); box-sizing: border-box; padding: 6px 12px; border-radius: 12px; background: rgba(10, 14, 30, 0.72); border: 2px solid rgba(255, 211, 77, 0.6); color: #fff; font-weight: 800; font-size: 13px; line-height: 1.3; letter-spacing: 0.02em; text-shadow: 0 1px 3px rgba(0,0,0,0.7); pointer-events: none; }
   #orient[hidden] { display: none; }
-  @media (orientation: portrait) { #orient { left: auto; right: calc(max(12px, env(safe-area-inset-right)) + 72px); top: calc(max(10px, env(safe-area-inset-top)) + 302px); max-width: min(220px, 52vw); text-align: right; } }   /* beside the turn icon, left of it */
-  @keyframes rottilt { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
-  @media (prefers-reduced-motion: reduce) { #rotate, #rotate .ph { animation: none; opacity: 0.85; } #fs.nudge { animation: none; } #fs.nudge::after { animation: none; transform: scale(1.35); opacity: 0.8; } }
+  @media (prefers-reduced-motion: reduce) { #fs.nudge { animation: none; } #fs.nudge::after { animation: none; transform: scale(1.35); opacity: 0.8; } }
   #hud > * { pointer-events: none; }
   #total { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: 0.02em; }
   #totalN { font-size: clamp(28px, 6vw, 44px); line-height: 1; display: block; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
@@ -769,14 +761,13 @@
     #hud.dock #callouts, #hud.dock #prompt1, #hud.dock #orient { left: 50% !important; right: auto !important; top: calc(var(--T) + 108px) !important; bottom: auto !important; transform: translateX(-50%) !important; --tx: -50%; text-align: center !important; max-width: calc(100vw - 2 * var(--R) - 512px) !important; }
     #hud.dock #callouts { width: calc(100vw - 2 * var(--R) - 512px); }
   }
-  /* C: a phone held upright: the turn icon and what comes and goes share a row under the park's goal, left of the map; the map under the buttons, smaller on a short screen (Safari's bars showing) */
+  /* C: a phone held upright: what comes and goes has a row under the park's goal, left of the map; the map under the buttons, smaller on a short screen (Safari's bars showing) */
   @media (orientation: portrait) {
     #hud.dock #park, #hud.dock.inpark #park { top: calc(var(--T) + 112px); font-size: 13px; }
     #hud.dock #map { top: calc(var(--T) + 90px); } #hud.dock.inpark #map { top: calc(var(--T) + 142px); }
     #hud.dock #readout #angle, #hud.dock #readout #angle + .u { display: none; } #hud.dock #readout .u { margin-right: 0; }   /* the speed alone: with the angle beside it a six figure total met it */
-    #ui #rotate { left: var(--L); right: auto; top: calc(var(--T) + 178px); width: 44px; height: 44px; border-radius: 12px; } #ui #rotate svg { width: 44px; height: 44px; }
-    #hud.dock #callouts, #hud.dock #prompt1, #hud.dock #orient { left: calc(var(--L) + 52px) !important; right: auto !important; top: calc(var(--T) + 178px) !important; bottom: auto !important; transform: none !important; --tx: 0px; text-align: left !important; max-width: calc(100vw - var(--L) - var(--R) - 170px) !important; }
-    #hud.dock #callouts { width: calc(100vw - var(--L) - var(--R) - 170px); }
+    #hud.dock #callouts, #hud.dock #prompt1, #hud.dock #orient { left: var(--L) !important; right: auto !important; top: calc(var(--T) + 178px) !important; bottom: auto !important; transform: none !important; --tx: 0px; text-align: left !important; max-width: calc(100vw - var(--L) - var(--R) - 118px) !important; }
+    #hud.dock #callouts { width: calc(100vw - var(--L) - var(--R) - 118px); }
     #hud.dock #missions, #hud.dock.battle #missions.battle { top: calc(var(--T) + 110px); white-space: normal; box-sizing: border-box; max-width: calc(100vw - 2 * var(--L) - 104px); } #hud.dock.battle #missions.battle { top: calc(var(--T) + 196px); }
     #hud.dock #count { top: calc(var(--T) + 240px); } #hud.dock.battle #count { top: calc(var(--T) + 330px); }
     #hud.dock.battle #runinfo #lap, #hud.dock.battle #runinfo #clock { display: inline; margin-right: 8px; }
@@ -788,6 +779,14 @@
   @media (orientation: portrait) { #ui:has(#onboard:not([hidden]) #skip:not([hidden])) #hud.dock #map { top: calc(var(--T) + 132px); } #ui:has(#onboard:not([hidden]) #skip:not([hidden])) #hud.dock.inpark #map { top: calc(var(--T) + 186px); } }   /* while the prompts' SKIP is up (HOW TO PLAY), the map under it, where it was */
   /* the thumbs' controls never over the car: on its side the slider ends short of it (an iPhone's inset pushed it 30 px into the car) */
   @media (orientation: landscape) { #pads .slider { width: min(44vw, 300px, calc(38vw - max(20px, env(safe-area-inset-left)))); } #pads .brake { width: min(27vw, 128px, calc(38vw - max(20px, env(safe-area-inset-right)) - min(14vw, 66px) - 10px)); } }
+  /* UPRIGHT IS A WAY TO PLAY (23 December 2026, the author plays that way): the thumbs' room is the width, so the pedals stand one on the other, BRAKE over GO (with steering driving GO is the spare one), and the slider takes all that is left beside them: 209 px at 390, was 172. BRAKE keeps its size and moves out to the edge, under the thumb */
+  @media (orientation: portrait) {
+    #pads { --pw: min(32vw, 136px); --gh: 46px; --bh: min(31vw, 130px); --sh: min(24vw, 100px); --pb: max(14px, env(safe-area-inset-bottom)); }
+    #pads .slider { width: min(calc(100vw - max(20px, env(safe-area-inset-left)) - max(20px, env(safe-area-inset-right)) - var(--pw) - 16px), 340px); height: var(--sh); bottom: calc(var(--pb) + (var(--gh) + 8px + var(--bh) - var(--sh)) / 3); }
+    #pads .slider .knob { width: calc(var(--sh) - 14px); height: calc(var(--sh) - 14px); }
+    #pads .go { width: var(--pw); height: var(--gh); }
+    #pads .brake { right: max(20px, env(safe-area-inset-right)); bottom: calc(var(--pb) + var(--gh) + 8px); width: var(--pw); height: var(--bh); }
+  }
   #pads .go.auto { background: rgba(93, 255, 154, 0.2); border-color: #5dff9a; }   /* GO lit while the slider drives (input/pads.js AUTO_GO) */
   #pads .brake.down { background: rgba(25, 216, 255, 0.35); border-color: var(--cyan); }
   #onboard.pads .prompt.at-left, #onboard.pads .prompt.at-right { bottom: calc(max(14px, env(safe-area-inset-bottom)) + min(34vw, 150px) + 22px); }
@@ -878,6 +877,9 @@
   /* a phone held upright: the six just over the reactions button, two by three, where the thumb already is (12 December 2026, the
      author: they sat across the top of the screen, too far from the button); the map steps aside while they show */
   @media (orientation: portrait) {
+    /* over BRAKE, which stands on GO there: HORN and the reactions side by side (23 December 2026) */
+    #livebar { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 54px + min(31vw, 130px) + 8px); flex-direction: row; align-items: center; gap: 6px; }
+    #livebar > button { width: 54px; }   /* side by side and clear of the car on a short phone */
     #lpick { position: absolute; left: auto; top: auto; right: 0; bottom: calc(100% + 8px); width: auto; grid-template-columns: repeat(2, 52px); }
     #lpick button { height: 44px; width: 52px; }
     #hud:has(#lpick:not([hidden])) #map { visibility: hidden; }
@@ -885,7 +887,7 @@
   /* ten since the taunts (12 December 2026): two narrow columns of five (52 px), straight up from the button, clear of the car's right side; earlier, one column, never over the car (game/test/iphone/fit.js: a control may stand beside the car,
      never on it); a shorter screen takes them a little tighter, and a short one (Safari's bars on a small iPhone) has no room for six in a column, so a row of five, two deep, kept clear of the car's roof */
   @media (orientation: portrait) and (max-height: 699px) { #lpick { gap: 2px; } #lpick button { height: 40px; } }
-  @media (orientation: portrait) and (max-height: 599px) { #lpick { grid-template-columns: repeat(5, 52px); gap: 4px; bottom: calc(100% + 12px); } #lpick button { height: 44px; } }
+  @media (orientation: portrait) and (max-height: 599px) { #lpick { grid-template-columns: repeat(5, 52px); gap: 4px; bottom: calc(100% + 36px); } #lpick button { height: 44px; } }
   @media (pointer: fine) {
     #livebar { bottom: max(16px, env(safe-area-inset-bottom)); flex-direction: row; align-items: center; }
     #livebar kbd, #lpick kbd { display: inline-block; position: absolute; right: -6px; top: -8px; font: 800 12px/1 system-ui, sans-serif; padding: 2px 4px; border: 1px solid rgba(255,255,255,0.5); border-radius: 4px; background: #0b0f1e; color: #fff; }
@@ -908,8 +910,8 @@
   #hud:not(.dock) #park.goal:not([hidden]) { display: block; text-align: center; line-height: 1.3; } #hud:not(.dock) #park.goal #parkT { display: inline; margin-right: 8px; } #hud:not(.dock) #park.goal #parkA { margin-right: 5px; } #hud:not(.dock) #park.goal #parkW { display: inline; }
   #hud #park.tap #parkW, #hud #park.held #parkW, #hud.dock #park.tap #parkW, #hud.dock #park.held #parkW { white-space: nowrap; overflow-wrap: normal; }
   @media (orientation: landscape) and (max-height: 500px) and (max-width: 600px) { #hud.dock #park.held #parkW { font-size: 1em; } }   /* the oldest iPhone on its side: the Spanish hold's third line stays clear of the car */
-  /* the smallest phones, upright: the turn icon under the longest step (four lines of Spanish), and the title's names whole, without their icons */
-  @media (orientation: portrait) and (max-width: 340px) { #ui #rotate { top: calc(var(--T) + 220px); } .title .side > .list.menu:not(.early) .mi:not(.primary) .ic, .title .rivalsbtn .mark { display: none; } }
+  /* the smallest phones, upright: the title's names whole, without their icons */
+  @media (orientation: portrait) and (max-width: 340px) { .title .side > .list.menu:not(.early) .mi:not(.primary) .ic, .title .rivalsbtn .mark { display: none; } }
   @media (orientation: portrait) { #hud:not(.dock) #park.idle { flex-wrap: wrap; row-gap: 2px; max-width: calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 96px); box-sizing: border-box; } }   /* upright only: on its side a mouse's purpose keeps the room it had clear of the map (iphone/fit.js at 800x450) */
   /* THE LANGUAGE (briefs/CHINESE.md, 14 December 2026). The title's tile is its word, 中文 or EN, where the other tiles show an icon */
   .title .opts .langbtn .lgw { display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 18px; height: 18px; font: 800 13px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; white-space: nowrap; opacity: 1; }

@@ -67,8 +67,8 @@ game-covers). Their portal is https://developer.crazygames.com/.
 what the portal offers:** drift, car, racing, 3D, driving, stunt,
 upgrade, arcade.
 
-**Orientation (mobile):** landscape and portrait both work; landscape
-is the better one. Their site turns the phone for the player, so say
+**Orientation (mobile):** landscape and portrait both work, and since
+23 December 2026 neither is second best. Their site may turn the phone, so say
 what the portal lets you say.
 
 **Age rating:** fits PEGI 12: cars only, no violence, no chat, no
