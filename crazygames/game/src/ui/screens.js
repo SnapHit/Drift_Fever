@@ -72,6 +72,7 @@ const ICONS = {
   cone: '<path d="M12 4L16 18H8z"/><path d="M10 12.5h4"/><path d="M5 19h14"/>',
   board: '<path d="M4 20v-7h5v7M9.5 20V6h5v14M15 20v-9h5v9"/><path d="M3 20h18"/>',
   share: '<path d="M12 15V4M8 7.5L12 3.5l4 4"/><path d="M6 11H5v9h14v-9h-1"/>',
+  close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
   code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
   new: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
 };
@@ -103,6 +104,7 @@ export function createScreens(root, onAction) {
     const b = e.target.closest('[data-action]');
     if (!b || b.disabled || b.tagName === 'FORM') return;
     e.preventDefault();
+    if (b.dataset.action === 'more') { more(); return; }   // the results' breakdown, this screen's own
     if (b.dataset.d && details[b.dataset.d] !== undefined) showDetail(b.dataset.d);   // a row that does nothing (a locked rival, a park challenge) shows its detail when pressed, the one way a touch screen chooses a row
     onAction(b.dataset.action, b.dataset.arg);
   });
@@ -503,19 +505,19 @@ export function createScreens(root, onAction) {
     const coinsN = FX_ON ? `<b class="coinsN" data-to="${Math.round(r.coins)}">+${fmt(r.coins)}</b>` : `<b>+${fmt(r.coins)}</b>`;
     /* the next rival (briefs/RIVALS-LADDER.md): offered when he is earned, else what still earns him; the rivals screen always */
     const N = r.next, goNext = !!(N && N.id && N.open);
-    const next = goNext ? `<button type="button" class="big${r.won ? ' primary' : ''}" data-action="battle" data-arg="${esc(N.id)}">${ic('rivals')}<b>${esc(N.name.toUpperCase())}</b><small>${N.beaten ? t('rs.nextBeaten') : t('rs.nextRival')}</small></button>` : '';
     const nextLine = !N ? '' : N.last ? `<p class="unlock done">${r.won ? t('rs.ladderYours') : t('rs.lastRival')}</p>`
-      : N.open ? (r.offer ? `<p class="unlock done">&#128275; ${t('rs.nextEarned', { name: esc(N.name) })}</p>` : '')
+      : N.open ? (r.offer && !r.won ? `<p class="unlock done">${t('rs.nextEarned', { name: esc(N.name) })}</p>` : '')
       : `<p class="unlock nextr">${t('rs.nextNeeds', { name: esc(N.name) })} ${N.needs.map(n => `<span class="${n.done ? 'done' : ''}">${n.done ? '&#10003;' : '&#9675;'} ${esc(n.text)}</span>`).join(' ')}</p>`;
-    /* back into the career from a race (the author, 14 November 2026: he had to go by MENU and CAREER). After a win with no new rival to race, the next track is the main button; otherwise it sits under REMATCH */
-    const C = r.career, careerMain = !!(C && r.won && !goNext);
-    const rematch = cls => `<button type="button" class="big${cls}" data-action="again">${ic('again')}<b>${t('rs.REMATCH')}</b>${cls === ' primary' || !C ? '<small>' + t('again.keys') + '</small>' : ''}</button>`;
-    const careerBtn = cls => C ? `<button type="button" class="big${cls}" data-action="play-career" data-arg="${C.index}">${ic('career')}<b>${cls ? t('rs.NEXTTRACK') : t('ti.CAREER')}</b><small>${cls ? esc(C.where) + ' &middot; ' : ''}${esc(C.name)}</small></button>` : '';
-    const rivalsBtn = `<button type="button" class="big" data-action="rivals">${ic('rivals')}<b>${t('ti.RIVALS')}</b></button>`, menuBtn = `<button type="button" class="big" data-action="title">${ic('menu')}<b>${t('rs.MENU')}</b></button>`;
-    /* a lost race points at the garage (main.js garageTip): its line takes the next rival's place, and GARAGE takes RIVALS' button, or the main one once it is pushed */
-    const T = r.tip, garageBtn = cls => `<button type="button" class="big${cls}" data-action="garage">${ic('garage')}<b>${t('ti.GARAGE')}</b>${cls ? '<small>' + t('rs.fasterCar') + '</small>' : ''}</button>`;
-    const main = T && T.push ? garageBtn(' primary') : careerMain ? careerBtn(' primary') : rematch(r.won && goNext ? '' : ' primary');
-    const row2 = T && T.push ? rematch('') + careerBtn('') + menuBtn : T ? (C ? careerBtn('') : rivalsBtn) + garageBtn('') + menuBtn : !C ? next + rivalsBtn + menuBtn : careerMain ? rematch('') + rivalsBtn + menuBtn : goNext ? next + careerBtn('') + menuBtn : careerBtn('') + rivalsBtn + menuBtn;
+    /* THE NEXT STEP, one: a loss the garage can fix goes there; a win goes on to the next rival, else back into the career (the author, 14 November 2026: he had to go by MENU and CAREER); anything else is the race again. The rest are the small row under it, three at most */
+    const C = r.career, T = r.tip, w = T && T.push ? 'garage' : r.won && goNext ? 'rival' : r.won && C ? 'career' : 'again';
+    const ways = {
+      again: { action: 'again', icon: 'again', label: t('rs.REMATCH'), sub: r.won ? '' : t('rs.short', { n: fmt(-r.margin) }) },
+      rival: goNext && { action: 'battle', arg: N.id, icon: 'rivals', label: t('bd.RACE', { name: esc(N.name.toUpperCase()) }), short: esc(N.name.toUpperCase()), sub: N.beaten ? t('rs.nextBeaten') : t('rs.nextRival') },
+      career: C && { action: 'play-career', arg: C.index, icon: 'career', label: t('rs.NEXTTRACK'), short: t('ti.CAREER'), sub: esc(C.name) },
+      garage: T && { action: 'garage', icon: 'garage', label: t('ti.GARAGE'), sub: t('rs.fasterCar') },
+      rivals: { action: 'rivals', icon: 'rivals', label: t('ti.RIVALS') },
+    };
+    const rest = ['again', 'garage', 'rival', 'career', 'rivals'].filter(k => k !== w && ways[k]).slice(0, 2);
     const P = r.parts || {}, Q = r.rivalParts || {}, gates = Math.max(0, (r.gates || 1) - 1);
     const trow = (label, x, y, hint) => `<tr><th>${label}${hint ? ` <small>${hint}</small>` : ''}</th><td>${x}</td><td>${y}</td></tr>`;
     const n = v => fmt(v || 0);
@@ -525,25 +527,49 @@ export function createScreens(root, onAction) {
       ${trow(t('rs.firstHome'), r.lineTo === 'player' ? '+' + n((P.line || 0) + (P.clear || 0)) + (P.clear ? ` <small>${t('rs.clear', { s: (P.clearS || 0).toFixed(1) })}</small>` : '') : '', r.lineTo === 'rival' ? '+' + n(Q.line) : '')}
       ${trow(t('rs.close'), n(P.close), '')}</tbody></table>`;
     show('results', `
-      <div class="card split battle${r.won ? ' won' : ' lost'}">
-        <aside class="side col a">
-          <p class="runlabel">${esc(r.label)}</p><h2 class="who">${who}</h2><p class="trackname">${esc(r.name)} &middot; ${t('rs.mostWins')}</p>
+      <div class="card battle${r.won ? ' won' : ' lost'}"><div class="rsview"></div>
+        <section class="hero">
+          <p class="runlabel">${esc(r.label)}</p><h2 class="who" style="--d:${[...who].reduce((n, c) => n + (c > '\u2e80' ? 1.5 : 1), 0)}">${who}</h2>
+          <p class="margin">${r.won ? (r.margin ? t('rs.by', { n: fmt(r.margin) }) : t('rs.tie')) : t('rs.short', { n: fmt(-r.margin) })}<span class="trackname">${esc(r.name)} &middot; ${t('rs.mostWins')}</span></p>
           <div class="duel">
-            <div class="side2 you"><span class="nm">${t('rs.YOU')}</span><span class="n">${fmt(r.score)}</span><i style="width:${bar(r.score)}%"></i></div>
-            <div class="side2 him"><span class="nm">${esc(r.rival.name.toUpperCase())}</span><span class="n">${fmt(r.rival.total)}</span><i style="width:${bar(r.rival.total)}%"></i></div>
+            <div class="side2 you"><span class="nm">${t('rs.YOU')}</span><span class="n">${fmt(r.score)}</span><i style="--w:${bar(r.score) / 100}"></i></div>
+            <div class="side2 him"><span class="nm">${esc(r.rival.name.toUpperCase())}</span><span class="n">${fmt(r.rival.total)}</span><i style="--w:${bar(r.rival.total) / 100}"></i></div>
           </div>
-          <p class="margin">${r.won ? (r.margin ? t('rs.by', { n: fmt(r.margin) }) : t('rs.tie')) : t('rs.short', { n: fmt(-r.margin) })}</p>
           ${T ? `<p class="unlock tip">${esc(T.text)}</p>` : nextLine}
-          ${r.shop ? shopLine(r.shop) : ''}
-          <div class="acts">${main}<div class="row2">${row2}</div></div>
-        </aside>
-        <section class="detail col b">
-          ${table}
-          <div class="facts"><span>${coinsN}<small>${t('rs.coins')}${r.prize ? ' &middot; ' + t('rs.firstWin', { n: fmt(r.prize) }) : ''}</small></span><span><b>${t('rs.secs', { s: r.seconds.toFixed(1) })}</b><small>${t('rs.race')}</small></span><span><b>${r.best2 !== undefined && r.best2 > -1e9 ? (r.best2 >= 0 ? '+' : '') + fmt(r.best2) : ''}</b><small>${t('rs.bestMargin')}</small></span></div>
         </section>
+        <section class="extras">${strip(coinsN + (r.prize ? `<small>${t('rs.firstWin', { n: fmt(r.prize) })}</small>` : ''))}${r.shop ? shopLine(r.shop) : ''}</section>
+        ${acts(ways[w], rest.map(k => ways[k]))}
+        ${sheet(`${table}
+          <div class="facts"><span>${coinsN}<small>${t('rs.coins')}${r.prize ? `<span class="fw"> &middot; ${t('rs.firstWin', { n: fmt(r.prize) })}</span>` : ''}</small></span><span><b>${t('rs.secs', { s: r.seconds.toFixed(1) })}</b><small>${t('rs.race')}</small></span><span><b>${r.best2 !== undefined && r.best2 > -1e9 ? (r.best2 >= 0 ? '+' : '') + fmt(r.best2) : ''}</b><small>${t('rs.bestMargin')}</small></span></div>`)}
       </div>
       ${legend([L_SELECT, ['AGAIN', ['R'], []], ['MENU', ['ESC'], ['B']]])}`);
+    fitResults();
   }
+
+  /* THE PIECES OF BOTH RESULTS (23 December 2026, the author: "it's a
+     cramped screen and the next tap the player should tap isn't obvious
+     at all"). One job to an area: the finished car in the clear; how it
+     went; at most three quiet lines of what else there is; and ONE solid
+     button, the next step, always the same size in the same place, over a
+     small row of the other ways on. The breakdown is behind DETAILS on a
+     phone and beside it all on a desktop. */
+  function acts(main, rest) {
+    const attrs = o => `data-action="${o.action}"${o.arg !== undefined ? ` data-arg="${esc(o.arg)}"` : ''}`;
+    return `<div class="acts"><button type="button" class="nxt primary" ${attrs(main)}>${ic(main.icon)}<span><b>${main.label}</b>${main.sub ? `<small>${main.sub}</small>` : ''}</span><i class="arr" aria-hidden="true"></i></button>
+      <div class="row2">${[...rest, { action: 'title', icon: 'menu', label: t('rs.MENU') }].map(o => `<button type="button" class="sec" ${attrs(o)}>${ic(o.icon)}<b>${o.short || o.label}</b></button>`).join('')}</div></div>`;
+  }
+  /* what the run paid, and the way to its breakdown: one line, one button */
+  const strip = (coins, more) => `<button type="button" class="strip" data-action="more" aria-expanded="false"><span class="pay"><span class="coin">&#9679;</span>${coins}</span>${more || ''}<span class="det">${t('rs.DETAILS')}${ic('next')}</span></button>`;
+  const sheet = body => `<section class="detail"><header><h3>${t('rs.DETAILS')}</h3><span class="x"></span></header>${body}</section>`;
+  /* DETAILS opened or closed on a phone; the X is there only while it is open, so a pad's B and ESC close it first (padnav.js goBack) */
+  function more() {
+    const c = el.querySelector('.results .card'), x = c && c.querySelector('.detail .x'); if (!x) return;
+    const on = c.classList.toggle('more');
+    x.innerHTML = on ? `<button type="button" class="back" data-action="more" aria-label="${t('aria.back')}">${ic('close')}</button>` : '';
+    c.querySelector('.strip').setAttribute('aria-expanded', String(on));
+  }
+  /* the stars as a road to the next one: a piece of bar to each, filled as far as the score got, the star and its points at its end */
+  const starRoad = (score, targets, n) => `<div class="road stars">${targets.map((g, i) => { const from = i ? targets[i - 1] : 0, k = Math.max(0, Math.min(1, (score - from) / Math.max(1, g - from))); return `<span class="leg${i < n ? ' on' : ''}" style="--w:${k.toFixed(3)};--i:${i}"><i></i><b class="${i < n ? 'on' : 'off'}">&#9733;</b><small>${fmt(g)}</small></span>`; }).join('')}</div>`;
 
   /* THE WAY TO THE GARAGE (briefs/FIRST-MINUTE.md priority 2, ?first=2):
      what the coins already buy, shown with its colour and price, one
@@ -551,44 +577,44 @@ export function createScreens(root, onAction) {
      s: { kind, item, name, price, hex } (main.js shopPick); kind 'car' is the
      next car up the ladder, opened in the garage's Cars with BUY on it */
   function shopLine(s) {
-    const sw = s.hex === null || s.hex === undefined ? '' : `<span class="sw" style="--c:${hexOf(s.hex)}"></span>`;
-    return `<button type="button" class="shopgo" data-action="shop" data-arg="${esc(s.kind)}:${esc(s.item)}">${sw}<span class="what"><b>${esc(s.name.toUpperCase())}</b><small>${s.kind === 'car' ? t('rs.fasterCar') + ' &middot; ' : ''}${t('rs.buyNow')} &middot; ${coin(s.price)}</small></span><span class="go">${t('ti.GARAGE')} &#9654;</span></button>`;
+    const sw = s.hex === null || s.hex === undefined ? ic('garage') : `<span class="sw" style="--c:${hexOf(s.hex)}"></span>`;
+    return `<button type="button" class="tile shopgo" data-action="shop" data-arg="${esc(s.kind)}:${esc(s.item)}">${sw}<span class="what"><b>${esc(s.name.toUpperCase())}</b><small>${s.kind === 'car' ? t('rs.fasterCar') + ' &middot; ' : ''}<span class="fw">${t('rs.buyNow')} &middot; </span><span class="nw">${coin(s.price)}</span></small></span>${ic('next')}</button>`;
   }
-  /* THE RESULTS: the score, the stars and what to do next in the panel;
-     the breakdown (targets, parts, facts, missions, a Lab code) in the
-     detail on the right; upright, the breakdown above and the panel
-     under it.
-     r: { score, best, stars, targets, coins, improved, mode, name, label, seconds, nextIndex, unlock, note, laps, kind, missions, code, shop } */
+  /* THE RESULTS of a run: see THE PIECES above.
+     r: { score, best, stars, targets, coins, improved, mode, name, label, seconds, nextIndex, nextFresh, unlock, note, laps, kind, missions, code, shop } */
   function results(r) {
     if (r.battle) return battleResults(r);
-    const targets = r.targets.map((t, i) => `<span class="${r.score >= t ? 'on' : 'off'}">&#9733; ${fmt(t)}</span>`).join('');
     const coinsN = FX_ON ? `<b class="coinsN" data-to="${Math.round(r.coins)}">+${fmt(r.coins)}</b>` : `<b>+${fmt(r.coins)}</b>`;
+    const hasNext = r.nextIndex !== null && r.nextIndex !== undefined, top = r.stars >= r.targets.length;
+    /* THE NEXT STEP, one: a star won goes on, to a track that has none yet, or from three stars to whatever is next; otherwise it is this one again, and the button says how far short it was */
+    const go = hasNext && r.stars > 0 && (r.nextFresh || top || !!(r.unlock && r.unlock.done));
+    const again = { action: 'again', icon: 'again', label: t('rs.GOAGAIN'), sub: top ? t('rs.beatBest') : esc(againLine(r.score, r.targets)) };
+    const next = hasNext && { action: 'play-career', arg: r.nextIndex, icon: 'next', label: t('rs.NEXTTRACK'), short: t('rs.NEXT'), sub: esc(CAREER[r.nextIndex].name) + (r.unlock && r.unlock.done ? ' &middot; ' + t('rs.justOpen') : '') };
+    const lab = r.code && { action: 'lab', icon: 'lab', label: t('rs.LAB') };
+    /* a track that just opened is said by the button that drives it; a new chapter, or what opens the next track, is said here */
+    const U = r.unlock, news = U && (!U.done || U.chapter || !go) ? `<p class="unlock${U.done ? ' done' : ''}">${esc(U.text)}</p>` : '';
+    const M = r.missions, tally = M ? `<span class="ms${M.some(m => m.fresh) ? ' fresh' : ''}">&#10003; ${t('ti.missions', { n: M.filter(m => m.done).length, of: M.length })}</span>` : '';
+    const rival = r.offer ? `<button type="button" class="tile rivalgo" data-action="battle" data-arg="${esc(r.offer.id)}">${ic('rivals')}<span class="what"><b>${t('bd.RACE', { name: esc(r.offer.name.toUpperCase()) })}</b><small>${r.offer.fresh ? t('rs.raceHimNew') : t('rs.raceHim')}</small></span>${ic('next')}</button>` : '';
+    const shop = r.shop ? shopLine(r.shop) : '';
     show('results', `
-      <div class="card split">
-        <aside class="side col a">
+      <div class="card run"><div class="rsview"></div>
+        <section class="hero">
           ${r.label ? `<p class="runlabel">${esc(r.label)}</p>` : ''}<h2>${esc(r.name)}</h2>
-          <div class="score"><span class="n">${fmt(r.score)}</span><span class="l">${t('rs.points')}${r.improved ? ' &middot; ' + t('rs.newBest') : ''}</span>${stars(r.stars)}</div>
-          ${r.unlock ? `<p class="unlock${r.unlock.done ? ' done' : ''}">${r.unlock.done ? '&#128275; ' : ''}${esc(r.unlock.text)}</p>` : ''}
-          ${r.shop ? shopLine(r.shop) : ''}
-          ${r.board ? `<div class="bdline">${boardStrip(r.board)}</div>` : ''}
-          <div class="acts">
-            <button type="button" class="big${r.unlock && r.unlock.done ? '' : ' primary'}" data-action="again">${ic('again')}<b>${t('rs.GOAGAIN')}</b><small class="againwhy">${esc(againLine(r.score, r.targets))}</small></button>
-            <div class="row2">
-              ${r.nextIndex !== null && r.nextIndex !== undefined ? `<button type="button" class="big${r.unlock && r.unlock.done ? ' primary' : ''}" data-action="play-career" data-arg="${r.nextIndex}">${ic('next')}<b>${t('rs.NEXT')}</b><small>${esc(CAREER[r.nextIndex].name)}</small></button>` : ''}
-              ${r.offer ? `<button type="button" class="big rivalgo" data-action="battle" data-arg="${esc(r.offer.id)}">${ic('rivals')}<b>${esc(r.offer.name.toUpperCase())}</b><small>${r.offer.fresh ? t('rs.raceHimNew') : t('rs.raceHim')}</small></button>` : ''}
-              ${r.code ? `<button type="button" class="big" data-action="lab">${ic('lab')}<b>${t('rs.LAB')}</b><small>${t('rs.changeTrack')}</small></button>` : ''}
-              <button type="button" class="big" data-action="title">${ic('menu')}<b>${t('rs.MENU')}</b></button>
-            </div>
-          </div>
-        </aside>
-        <section class="detail col b">
-          <div class="targets">${targets}</div>
-          ${r.parts ? `<div class="parts"><span><b>${fmt(r.parts.drift)}</b><small>${t('rs.driftL')}</small></span><span><b>${fmt(r.parts.clean)}</b><small>${t('rs.cleanL')}${r.cleanSectors ? ' ' + t('rs.sectors', { s: String(r.cleanSectors).replace(/^(\d+) of (\d+)$/, (m, a, b) => t('u.nOf', { n: a, of: b })) }) : ''}</small></span><span><b>${fmt(r.parts.pace)}</b><small>${t('rs.paceL')}</small></span></div>` : ''}
-          <div class="facts"><span><b>${fmt(r.best)}</b><small>${t('rs.bestChain')}</small></span><span><b>${t('rs.secs', { s: r.seconds.toFixed(1) })}</b><small>${t('rs.run')}</small></span><span>${coinsN}<small>${t('rs.coins')}${r.newStars ? ' &middot; ' + t('rs.newStars', { n: r.newStars }) : ''}</small></span></div>
-          ${r.missions ? `<div class="missions">${r.missions.map(m => `<span class="${m.done ? 'done' : ''}${m.fresh ? ' fresh' : ''}">${m.done ? '&#10003;' : '&#9671;'} ${esc(m.text)}${m.fresh ? ' <b>+' + m.coins + '</b>' : ''}</span>`).join('')}</div>` : ''}
-          ${r.code ? `<div class="coderow"><span class="codelabel">${t('lab.CODE')}</span><span class="code">${formatCode(r.code)}</span><button type="button" class="mini" data-action="lab-copy">${t('lab.COPY')}</button><button type="button" class="mini" data-action="lab-link">${t('lab.LINK')}</button></div>${r.message ? `<p class="status">${esc(r.message)}</p>` : ''}` : ''}
-          ${r.note ? `<p class="chapnote">${esc(r.note.text)}</p>` : ''}
+          <div class="score"><span class="n" style="--d:${fmt(r.score).length}">${fmt(r.score)}</span><span class="l">${r.improved ? `<em>${t('rs.newBest')}</em>` : ''}<span>${t('rs.points')}</span></span></div>
+          ${starRoad(r.score, r.targets, r.stars)}
+          ${go && !top ? `<p class="need">${esc(againLine(r.score, r.targets))}</p>` : ''}${news}
         </section>
+        <section class="extras">
+          ${strip(coinsN, tally)}
+          ${r.board && r.board.state !== 'none' ? `<div class="bdline">${boardStrip(r.board)}</div>` : ''}
+          ${r.code ? `<div class="coderow"><span class="codelabel">${t('lab.CODE')}</span><span class="code">${formatCode(r.code)}</span><button type="button" class="mini" data-action="lab-copy">${t('lab.COPY')}</button><button type="button" class="mini" data-action="lab-link">${t('lab.LINK')}</button></div>${r.message ? `<p class="status">${esc(r.message)}</p>` : ''}` : ''}
+          ${r.offer && r.offer.fresh ? rival + shop : shop + rival}
+        </section>
+        ${acts(go ? next : again, (go ? [again] : [next]).concat(lab).filter(Boolean))}
+        ${sheet(`${r.parts ? `<div class="parts"><span><b>${fmt(r.parts.drift)}</b><small>${t('rs.driftL')}</small></span><span><b>${fmt(r.parts.clean)}</b><small>${t('rs.cleanL')}${r.cleanSectors ? ' ' + t('rs.sectors', { s: String(r.cleanSectors).replace(/^(\d+) of (\d+)$/, (m, a, b) => t('u.nOf', { n: a, of: b })) }) : ''}</small></span><span><b>${fmt(r.parts.pace)}</b><small>${t('rs.paceL')}</small></span></div>` : ''}
+          <div class="facts"><span><b>${fmt(r.best)}</b><small>${t('rs.bestChain')}</small></span><span><b>${t('rs.secs', { s: r.seconds.toFixed(1) })}</b><small>${t('rs.run')}</small></span><span>${coinsN}<small>${t('rs.coins')}${r.newStars ? ' &middot; ' + t('rs.newStars', { n: r.newStars }) : ''}</small></span></div>
+          ${M ? `<div class="missions">${M.map(m => `<span class="${m.done ? 'done' : ''}${m.fresh ? ' fresh' : ''}">${m.done ? '&#10003;' : '&#9671;'} ${esc(m.text)}${m.fresh ? ' <b>+' + m.coins + '</b>' : ''}</span>`).join('')}</div>` : ''}
+          ${r.note ? `<p class="chapnote">${esc(r.note.text)}</p>` : ''}`)}
       </div>
       ${legend([L_SELECT, ['AGAIN', ['R'], []], ['MENU', ['ESC'], ['B']]])}`);
     fitResults();
@@ -602,23 +628,31 @@ export function createScreens(root, onAction) {
   function boardStrip(b) {
     const D = b.data, me = D && D.me, up = D && D.above;
     const duel = b.duel ? `<p class="duelres${b.duel.by >= 0 ? ' won' : ''}">${b.duel.by > 0 ? t('bd.beat', { name: esc(b.duel.name), n: fmt(b.duel.by) }) : b.duel.by === 0 ? t('bd.tied', { name: esc(b.duel.name) }) : t('bd.short', { name: esc(b.duel.name), n: fmt(-b.duel.by) })}</p>` : '';
-    const where = b.state === 'wait' ? ['', t('bd.posting')] : b.state === 'off' ? ['', t('bd.notPosted')] : b.state !== 'ok' ? ['', t('bd.noNet')] : me ? [t('bd.rank', { n: me.rank, of: D.total }), b.said ? esc(b.said) : esc(me.name)] : ['', D.full ? t('bd.notTop', { n: D.total }) : t('bd.see')];
-    const go = `<button type="button" class="bdgo" data-action="board" data-arg="${esc(b.b)}">${ic('board')}<span>${where[0] ? `<b>${where[0]}</b>` : ''}<small>${where[1]}</small></span></button>`;
-    const chase = up ? `<button type="button" class="bdrace" data-action="duel" data-arg="${esc(up.id)}"><span><b>${b.busy ? t('bd.fetching') : b.gone ? t('bd.gone') : t('bd.RACE', { name: esc(up.name) })}</b><small>${t('bd.pts', { n: fmt(up.score) })}</small></span></button>` : '';
-    const share = me ? `<button type="button" class="bdshare" data-action="share" aria-label="${t('sh.SHARE')}">${ic('share')}</button>` : '';
+    const ok = b.state === 'ok', where = b.state === 'wait' ? t('bd.posting') : b.state === 'off' ? t('bd.notPosted') : !ok ? t('bd.noNet') : me ? '' : D.full ? t('bd.notTop', { n: D.total }) : t('bd.see');
+    const go = `<button type="button" class="tile bdgo" data-action="board" data-arg="${esc(b.b)}">${ic('board')}<span class="what">${where ? `<small>${where}</small>` : `<b>${t('bd.place', { n: me.rank })}</b> <small>${t('bd.of', { of: D.total })}</small>`}</span></button>`;
+    const chase = up ? `<button type="button" class="tile bdrace" data-action="duel" data-arg="${esc(up.id)}"><span class="what"><b>${b.said ? esc(b.said) : b.busy ? t('bd.fetching') : b.gone ? t('bd.gone') : t('bd.RACEW')}</b><small>${esc(up.name)} &middot; ${fmt(up.score)}</small></span></button>` : b.said ? `<span class="tile"><span class="what"><small>${esc(b.said)}</small></span></span>` : '';
+    const share = me ? `<button type="button" class="tile bdshare" data-action="share" aria-label="${t('sh.SHARE')}">${ic('share')}</button>` : '';
     return duel + `<div class="bdrow3">${go}${chase}${share}</div>`;
   }
-  function boardLine(b) { const d = el.querySelector('.results .bdline'); if (d) { d.innerHTML = boardStrip(b); fitResults(); } }
-  /* THE RESULTS ALWAYS FIT: a short screen where a track opened, the coins buy something, a race was run and the board answered all at once cannot hold it all. What matters least goes first, one line at a time, and only where it does not fit: the garage's line, the run's label, the parts and the chapter's note above. Every button stays */
-  const SPARE = ['.shopgo', '.runlabel', '.chapnote', '.parts', '.score .l', '.detail .missions', '.bdgo small', '.bdrace small', '.unlock'];
+  function boardLine(b) { const d = el.querySelector('.results .bdline'); if (d) { if (b.state === 'none') d.remove(); else d.innerHTML = boardStrip(b); fitResults(); } }   // no answer: no line, rather than one that says so
+  /* THE RESULTS ALWAYS FIT, and leave the car its room: where a short screen cannot hold it all, what matters least goes first, one line at a time. The next step, the row under it, the score and the stars always stay */
+  const SPARE = ['.runlabel', '.trackname', '.unlock:not(.done)', '.need', '.hero h2:not(.who)', '.duelres', '.unlock', '.bdline'];
+  const ROOM = 0.24, ROOM_TWO = [0.32, 0.5];   // the part of an screen's height kept clear for the car, and for a rival and the garage both to be offered, upright and on its side (the second goes first: a rival just earned stands before what the coins buy, that before a rival waiting)
   function fitResults() {
-    const scr = el.querySelector('.screen.results'), side = scr && scr.querySelector('.side'); if (!side || !scr.querySelector('.bdline')) return;
-    const spare = SPARE.map(q => scr.querySelector(q)).filter(Boolean); for (const e of spare) e.style.removeProperty('display');
-    const foot = side.querySelector('.acts'), over = () => Math.max(0, foot.getBoundingClientRect().bottom - innerHeight + 1, side.scrollHeight - side.clientHeight - 1, scr.scrollHeight - scr.clientHeight - 1, el.scrollHeight - el.clientHeight - 1);
-    let was = over();
-    for (const e of spare) { if (!was) return; e.style.setProperty('display', 'none', 'important'); const now = over(); if (now < was) was = now; else e.style.removeProperty('display'); }   // one that makes no room (the breakdown beside the panel, on its side) stays
+    const c = el.querySelector('.results .card'); if (!c) return;
+    const cards = [...c.querySelectorAll('.shopgo, .rivalgo')].reverse(), spare = cards.concat(SPARE.flatMap(q => [...c.querySelectorAll(q)])); for (const e of spare) e.style.removeProperty('display');
+    const hero = c.querySelector('.hero'), ex = c.querySelector('.extras'), foot = c.querySelector('.acts'), up = innerHeight > innerWidth;
+    const box = e => e.getBoundingClientRect();
+    const over = part => up ? Math.max(0, innerHeight * part - box(hero).top, box(foot).bottom - innerHeight) : Math.max(0, box(hero).bottom + 6 - box(foot).top, box(foot).bottom - innerHeight) + (c.querySelector('.strip').offsetParent ? Math.max(0, innerHeight * part - box(ex).top) : 0);   // a desktop's lines stand beside the car, not under it
+    if (cards.length > 1 && over(ROOM_TWO[up ? 0 : 1]) >= 1) cards[0].style.setProperty('display', 'none', 'important');
+    let was = over(ROOM);
+    for (const e of spare) { if (was < 1) break; if (e.style.display === 'none') continue; e.style.setProperty('display', 'none', 'important'); const now = over(ROOM); if (now < was) was = now; else e.style.removeProperty('display'); }
+    room = null;
   }
   addEventListener('resize', () => { if (current === 'results') fitResults(); });
+  /* the clear part of the screen, for the camera to put the car in (main.js): [cx, cy, w, h] in px, measured once a layout */
+  let room = null;
+  function clearRoom() { if (current !== 'results') return null; if (!room) { const v = el.querySelector('.rsview'); if (!v) return null; const q = v.getBoundingClientRect(); room = [q.left + q.width / 2, q.top + q.height / 2, q.width, q.height]; } return room; }
   /* The board: TODAY or a career track, DRIVE, then the best runs, each a
      button that races it, and the player's own under them when it is not
      among them. B: { b, data, msg, posting, today } */
@@ -641,7 +675,7 @@ export function createScreens(root, onAction) {
       <div class="list">${row({ action: 'challenge', cls: 'primary', icon: 'rivals', label: t('bd.raceIt') })}${row({ action: 'title', icon: 'menu', label: t('bd.notNow') })}</div></aside>${legend([L_SELECT, L_BACK])}`);
   }
 
-  return { el, show, hide, title, career, rivals, park, garage, lab, results, board, boardLine, challenge, get current() { return current; } };
+  return { el, show, hide, title, career, rivals, park, garage, lab, results, clearRoom, board, boardLine, challenge, get current() { return current; } };
 }
 
 export { fmt };

@@ -48,7 +48,7 @@ const PADNAV_TAB = { 4: -1, 5: 1 };   // LB and RB on a standard pad
 
 export function createPadNav(screensEl, opts) {
   const o = opts || {};
-  let active = false, key = null, cur = null, dir = null, dirT = 0, repeats = 0, mouse = false;
+  let active = false, key = null, cur = null, dir = null, dirT = 0, repeats = 0, mouse = false, shut = false;
   const was = { a: true, b: true, back: true, tab: 0 };   // held at the start counts as already pressed
   const drop = () => { if (active) { active = false; paint(null); } };
   const desk = () => { try { return matchMedia('(pointer: fine)').matches; } catch (e) { return false; } };
@@ -114,6 +114,7 @@ export function createPadNav(screensEl, opts) {
      key, else the screen's main button, else its first that is not the
      back arrow */
   function resolve(list) {
+    if (shut) { shut = false; if (screensEl.querySelector('.results')) key = null; }   // a run's results start on their next step, never on the button that began the run (23 December 2026: GO AGAIN pressed, then a star won, and the ring stood on GO AGAIN)
     let b = key && list.find(x => keyOf(x) === key);
     if (!b) b = list.find(x => x.classList.contains('primary')) || list.find(x => x.classList.contains('def')) || list.find(x => x.closest('.list')) || list.find(x => !x.classList.contains('back') && !x.classList.contains('tab')) || list[0] || null;
     key = b ? keyOf(b) : null;
@@ -163,7 +164,7 @@ export function createPadNav(screensEl, opts) {
     if (p.any) dev('pad');
     if (open() && !active && !mouse && desk()) { active = true; paint(resolve(buttons())); }   // a desktop's menus show the ring from the start (KEYNAV above)
     if (!open()) {
-      dir = null; if (cur) paint(null);
+      shut = true; dir = null; if (cur) paint(null);
       if (edge.back && o.onBack) { active = true; o.onBack(); }
       return;
     }

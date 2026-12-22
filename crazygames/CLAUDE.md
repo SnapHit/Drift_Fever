@@ -3098,3 +3098,27 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   phone, wherever the card ends (`placeCount` in `ui/hud.js`; the
   author's Pixel showed the card over the 1), and `iphone/fit.js` now
   fails when they meet.
+- 23 December 2026, **the results rebuilt round one next step**, by the
+  author's word after playing round 3 ("it's a cramped screen and the
+  next tap the player should tap isn't obvious at all"). (1) **One solid
+  amber button is the next step**, the same height in the same place
+  whatever ended (`acts` in `ui/screens.js`): a star won goes on to the
+  next track when that one has no star yet (or this run opened it, or
+  won all three); otherwise GO AGAIN, saying how far short the next star
+  was; a race won goes to the next rival, else the career; a race lost
+  is the REMATCH, or the garage when the coins fix it. At most three
+  small buttons stand under it. Never two solid buttons, never the next
+  step in the small row. (2) **The finished car stands in the clear**:
+  the panel is a shade that fades up, not a box, and the camera slides
+  and draws back until the car is in the part left free (`room` in
+  `camera/director.js`; drawn only). (3) The three stars are a bar that
+  fills towards the next. (4) **The breakdown is behind DETAILS** on a
+  phone, both ways up, and beside it all on a desktop. (5) `fitResults`
+  drops the least important line where there is no room; a new rival
+  and what the coins buy both show only where the car keeps its room.
+  (6) The ring starts on the next step after every run (`shut` in
+  `ui/padnav.js`; it had stayed on the button that began the run).
+  `game/test/results/check.js` is the measure (eight endings of
+  `cases.js` at 28 sizes, each with DETAILS open, and the choices
+  themselves), `shots.js` the pictures. A new line on the results goes
+  into `cases.js` first. Not seen on a real phone.

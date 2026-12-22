@@ -376,6 +376,7 @@ function frame(t) {
     chase.update(pose, dt, scene.camera, view.w / view.h);
     if (director) director.apply(S === 'countdown' ? 'countdown' : finishing ? 'finish' : 'drive', pose, scene.camera, dt, S === 'countdown' ? 1 - Math.max(0, app.countdown) / LOOP.COUNTDOWN : 0, chase.state, app.rival && (S === 'countdown' || S === 'drive') ? app.rival.world.car : null);
   }
+  if (director) director.room(scene.camera, view, S === 'results' ? screens.clearRoom() : null, dt);
   const g = app.ghost && (S === 'drive' || S === 'results') ? app.ghost.pose(alpha, ghostPose) : null;
   let rv = null;
   if (app.rival && (S === 'drive' || S === 'countdown' || S === 'results')) {
@@ -896,7 +897,7 @@ function finishRun() {
   if (steps >= LOOP.GHOST_MIN_STEPS && (!prevGhost || score > prevGhost.score) && !(keptCars2 && keptCars2.score >= score)) {
     ghostSaved = save.setGhost(gkey, { score, best, car: save.state.car, paint: save.state.cars[save.state.car].paint, steps, hash: app.world.hash(), tape: compactTape(tape), when: Date.now(), seconds: app.runTime, gen: app.track.version || 1, ...(spec.mode === 'career' ? { seed: spec.seed } : {}), rev: carRev(save.state.car, app.profile), up: upgradeLevels(save.state.cars[save.state.car].up), look: lookOf(save.state.cars[save.state.car]), ...ghostFields(app.profile) });
   }
-  app.results = { ...(FIRST_ON ? { shop: shopPick() } : {}), finished: true, score, best, parts: { drift: scoring.state.drift, clean: scoring.state.clean, pace: scoring.state.pace }, cleanSectors: app.race ? app.race.state.clean + ' of ' + app.race.state.sectors : '', stars, newStars, targets: app.targets, coins, improved, mode: spec.mode, name: spec.name, seconds: app.runTime, nextIndex, laps: app.laps, kind: app.track.kind, ghostSaved, steps, hash: app.world.hash(), missions, missionTally: missionTally(save.state, CAREER.length), unlock, note, offer, label: runHead(spec) ? runHead(spec).label : '', code: spec.mode === 'lab' ? spec.code : null };
+  app.results = { ...(FIRST_ON ? { shop: shopPick() } : {}), finished: true, score, best, parts: { drift: scoring.state.drift, clean: scoring.state.clean, pace: scoring.state.pace }, cleanSectors: app.race ? app.race.state.clean + ' of ' + app.race.state.sectors : '', stars, newStars, targets: app.targets, coins, improved, mode: spec.mode, name: spec.name, seconds: app.runTime, nextIndex, laps: app.laps, kind: app.track.kind, ghostSaved, steps, hash: app.world.hash(), missions, missionTally: missionTally(save.state, CAREER.length), unlock, note, nextFresh: nextIndex !== null && !(save.state.career[nextIndex] || {}).stars, offer, label: runHead(spec) ? runHead(spec).label : '', code: spec.mode === 'lab' ? spec.code : null };
   count('end.' + spec.mode); countOnce('first.finish'); if (stars > 0) countOnce('first.star');
   app.state = 'results'; app.lockout = LOOP.RESULTS_LOCKOUT;
   if (onboard.active) onboard.stop(false);
@@ -987,15 +988,15 @@ function nextRival(def) {
 let coinTimer = 0;
 function countCoins(delay) {
   clearInterval(coinTimer);
-  const el = document.querySelector('#screens .coinsN');
+  const els = [...document.querySelectorAll('#screens .coinsN')], el = els[0];   // the line under the score, and the breakdown's
   if (!el) return;
-  const to = +el.dataset.to || 0, t0 = performance.now() + delay * 1000, span = 700;
+  const to = +el.dataset.to || 0, say = s => { for (const e of els) e.textContent = s; }, t0 = performance.now() + delay * 1000, span = 700;
   const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  el.textContent = '+0';
+  say('+0');
   coinTimer = setInterval(() => {
     const k = Math.max(0, Math.min(1, (performance.now() - t0) / span));
     if (!el.isConnected) { clearInterval(coinTimer); return; }
-    el.textContent = '+' + fmt(to * (1 - Math.pow(1 - k, 3)));
+    say('+' + fmt(to * (1 - Math.pow(1 - k, 3))));
     if (k >= 1) clearInterval(coinTimer);
   }, 33);
 }

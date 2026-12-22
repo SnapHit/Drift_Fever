@@ -54,13 +54,15 @@ export const DIRECTOR = {
   SIDE_HEIGHT:    1.5,     // m above the road
   SIDE_TIME:      0.75,    // s for the camera to swing round
   SIDE_FOV:       48,      // degrees
+  ROOM_TIME:      0.6,     // s for the view to slide until the car stands in the part of the screen the results leave clear
+  ROOM_CAR:       [7, 2.6], // m, long and high, the box that part must hold: the car, its perspective and some air
 };
 
 const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 
 export function createDirector(THREE) {
-  const s = { kick: 0, kickK: 0, shake: 0, shakeT: 0, finishT: -1, side: 1, timeScale: 1, fx: 0, fz: 0, pair: 1 };
+  const s = { kick: 0, kickK: 0, shake: 0, shakeT: 0, room: 0, finishT: -1, side: 1, timeScale: 1, fx: 0, fz: 0, pair: 1 };
   const look = new THREE.Vector3(), dir = new THREE.Vector3(), from = new THREE.Vector3();
   const pv = { px: 0, py: 0, pz: 0, tx: 0, ty: 0, tz: 0 };
   /* the race's pair view: the chase camera moved back along its view and across towards the rival */
@@ -157,5 +159,20 @@ export function createDirector(THREE) {
       s.shake = Math.max(0, s.shake - dt / D.HIT_SHAKE_TIME);
     }
   }
-  return { state: s, reset, bank, hardHit, finish, apply, get timeScale() { return s.timeScale; } };
+  /* THE FINISHED CAR IN THE CLEAR (23 December 2026): behind the results the
+     view slides, and draws back where it must, until the whole car stands
+     in the part of the screen they leave free (ui/screens.js clearRoom:
+     [cx, cy, w, h] in px). Drawn only; null, any other state, gives the
+     whole view back at once. */
+  function room(cam, view, r, dt) {
+    const D = DIRECTOR;
+    if (!r || r[2] < 60 || r[3] < 60) { if (s.room) { s.room = 0; cam.clearViewOffset(); } return; }
+    s.room = Math.min(1, s.room + dt / D.ROOM_TIME);
+    const e = ease(s.room), px = view.h / 2 / (Math.tan(D.SIDE_FOV * Math.PI / 360) * D.SIDE_DIST);
+    const out = 1 + (Math.max(1, D.ROOM_CAR[0] * px / r[2], D.ROOM_CAR[1] * px / r[3]) - 1) * e;
+    const cx = view.w / 2 + (r[0] - view.w / 2) * e, cy = view.h / 2 + (r[1] - view.h / 2) * e;
+    cam.setViewOffset(view.w, view.h, view.w / 2 - cx * out, view.h / 2 - cy * out, view.w * out, view.h * out);
+  }
+
+  return { state: s, reset, bank, hardHit, finish, apply, room, get timeScale() { return s.timeScale; } };
 }

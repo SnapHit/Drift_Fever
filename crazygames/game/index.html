@@ -37,12 +37,7 @@
   body.fx #totalN.pop { animation: totalPop 0.38s cubic-bezier(0.2, 1.7, 0.35, 1); }
   @keyframes totalPop { 0% { transform: scale(1.35); color: var(--edge); } 100% { transform: scale(1); } }
   /* the results: lighter behind, so the finish and the fireworks show; the stars land one by one */
-  body.fx #screens.on:has(.screen.results) { background: linear-gradient(90deg, rgba(14,16,30,0.3), rgba(14,16,30,0.1) 60%); }
-  body.fx .results .stars > span { display: inline-block; }
-  body.fx .results .stars > span.on { animation: starLand 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
-  body.fx .results .stars > span.on:nth-child(1) { animation-delay: 0.35s; }
-  body.fx .results .stars > span.on:nth-child(2) { animation-delay: 0.63s; }
-  body.fx .results .stars > span.on:nth-child(3) { animation-delay: 0.91s; }
+  #screens.on:has(.screen.results) { background: none; }
   @keyframes starLand { 0% { opacity: 0; transform: scale(2.8) rotate(-30deg); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
   #splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
   #splash img { height: clamp(60px, 17vh, 180px); height: clamp(60px, 17dvh, 180px); width: auto; max-width: 86vw; }
@@ -285,7 +280,7 @@
   .build { font-size: 12px; opacity: 0.4; letter-spacing: 0.06em; margin: 0; font-variant-numeric: tabular-nums; flex: none; }   /* which build (src/build.js), for play testers */
 
   /* the panel */
-  .screen > .side, .results .card > .side { position: absolute; left: 0; top: 0; bottom: 0; z-index: 1; width: calc(var(--side) + env(safe-area-inset-left)); box-sizing: border-box; padding: var(--T) 14px var(--B) var(--SL); display: flex; flex-direction: column; gap: 8px; background: var(--panel); box-shadow: 1px 0 0 var(--line), 14px 0 34px rgba(0,0,0,0.32); }
+  .screen > .side { position: absolute; left: 0; top: 0; bottom: 0; z-index: 1; width: calc(var(--side) + env(safe-area-inset-left)); box-sizing: border-box; padding: var(--T) 14px var(--B) var(--SL); display: flex; flex-direction: column; gap: 8px; background: var(--panel); box-shadow: 1px 0 0 var(--line), 14px 0 34px rgba(0,0,0,0.32); }
   .screen header { display: flex; align-items: center; gap: 10px; flex: none; min-width: 0; }
   .screen .back { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,0.1); color: #fff; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
   .screen .back .ic { width: 22px; height: 22px; }
@@ -309,7 +304,7 @@
   .screen .card.padfocus, .screen .item.padfocus, .screen .paint.padfocus { border-color: #fff; transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.45), 0 0 0 2px #fff; }
 
   /* the detail: the chosen row's, on the right */
-  .screen > .detail, .results .card > .detail { position: absolute; z-index: 1; right: var(--R); top: calc(var(--T) + 52px); width: clamp(240px, 28vw, 380px); max-width: calc(100vw - var(--side) - env(safe-area-inset-left) - var(--R) - 12px); max-height: calc(100% - var(--T) - 52px - var(--B) - 52px); box-sizing: border-box; overflow: hidden; padding: 16px 18px; border-radius: 6px; background: rgba(11, 14, 30, 0.84); box-shadow: inset 3px 0 0 var(--bar), 0 10px 30px rgba(0,0,0,0.35); }
+  .screen > .detail { position: absolute; z-index: 1; right: var(--R); top: calc(var(--T) + 52px); width: clamp(240px, 28vw, 380px); max-width: calc(100vw - var(--side) - env(safe-area-inset-left) - var(--R) - 12px); max-height: calc(100% - var(--T) - 52px - var(--B) - 52px); box-sizing: border-box; overflow: hidden; padding: 16px 18px; border-radius: 6px; background: rgba(11, 14, 30, 0.84); box-shadow: inset 3px 0 0 var(--bar), 0 10px 30px rgba(0,0,0,0.35); }
   .detail h3 { margin: 0 0 4px; font-size: 34px; font-weight: 800; line-height: 0.95; letter-spacing: 0.01em; }
   .detail .dsub { margin: 0 0 8px; font-size: 13px; font-weight: 700; opacity: 0.8; }
   .detail p { margin: 6px 0; font-size: 14px; line-height: 1.35; }
@@ -381,6 +376,7 @@
   .career .row .name { flex: 1 1 auto; min-width: 0; } .career .row .name b { display: block; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .career .row .col .stars { font-size: 15px; } .career .row .lock .ic { width: 18px; height: 18px; opacity: 0.7; }
   /* the leaderboards (src/board/, 23 December 2026): the panel is the career's, a row a run */
+  .board header .tally { white-space: nowrap; }
   .board .row .n { flex: 0 0 26px; text-align: center; font-family: var(--cond); font-stretch: condensed; font-size: 18px; font-weight: 800; opacity: 0.6; }
   .board .row .name { flex: 1 1 auto; min-width: 0; } .board .row .name b { display: block; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .board .row .name small { display: block; font-size: 12px; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .board .row .col { flex: none; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; } .board .row { min-height: 48px; }
@@ -389,13 +385,7 @@
   .board .bdstep { display: flex; align-items: center; gap: 8px; flex: none; } .board .bdstep b { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .board .bdstep .mini { min-width: 48px; min-height: 44px; display: flex; align-items: center; justify-content: center; } .board .bdstep .ic { width: 20px; height: 20px; } .board .bdstep .nextb .ic { transform: scaleX(-1); }
   .board .bdpost { margin-top: 8px; }
   .challenge .chwho { margin: 10px 8px 0; font-size: 17px; line-height: 1.3; } .challenge .chwho b { color: #ffd34d; } .challenge .chn { margin: 0 8px; font-size: 56px; line-height: 1; font-weight: 900; color: var(--cyan); font-variant-numeric: tabular-nums; } .challenge .chsub { margin: 4px 8px 14px; font-size: 14px; opacity: 0.85; } .challenge .list .mi { min-height: 52px; }
-  .results .bdline { flex: none; display: flex; flex-direction: column; gap: 3px; } .results .duelres { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.2; color: #ffd34d; } .results .duelres.won { color: #5dff9a; }
-  .results .bdrow3 { display: flex; gap: 4px; align-items: stretch; } .results .bdrow3 > button { min-height: 44px; border: 0; border-radius: 4px; padding: 4px 8px; background: rgba(255,255,255,0.09); color: #fff; font: inherit; text-align: left; display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; }
-  .results .bdgo { flex: 1 1 40%; } .results .bdrace { flex: 1 1 50%; box-shadow: inset 3px 0 0 var(--cyan); } .results .bdshare { flex: 0 0 44px; justify-content: center; } .results .bdline .ic { width: 20px; height: 20px; flex: none; }
-  .results .bdrow3 b, .results .bdrow3 small { text-align: left; } .board header .tally { white-space: nowrap; }
-  .results .bdrow3 span { display: flex; flex-direction: column; min-width: 0; } .results .bdrow3 b { font-size: 14px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; } .results .bdrow3 small { font-size: 12px; opacity: 0.8; line-height: 1.2; }
   #toBeat { text-wrap: balance; }
-  .results .bdrow3 > .padfocus { background: var(--bar); color: var(--ink); }
   .career .rivalcard { gap: 10px; padding-left: 10px; box-shadow: inset 3px 0 0 var(--rival); }
   .career .rivalcard.beaten { box-shadow: inset 3px 0 0 var(--cyan); } .career .rivalcard.locked { box-shadow: inset 3px 0 0 rgba(255,255,255,0.2); }
   .career .rivalcard .vs { flex: 0 0 22px; font-family: var(--cond); font-stretch: condensed; font-size: 15px; font-weight: 800; color: var(--rival); text-align: center; }
@@ -518,61 +508,6 @@
   .status { margin: 0; font-size: 13px; font-weight: 700; color: var(--cyan); flex: none; } .status.bad { color: #ff8a8a; }
   .lab .row2 { display: flex; gap: 4px; flex: none; } .lab .row2 .mi { flex: 1 1 0; min-width: 0; }
 
-  /* THE RESULTS: the score and what to do next in the panel; the breakdown in the detail */
-  .results .card { position: absolute; inset: 0; margin: 0; padding: 0; border: 0; background: none; }
-  body.fx .results .card { background: none; }
-  .results .side { gap: 6px; }
-  .results .runlabel { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; color: var(--brand-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
-  .results .side h2 { font-size: 32px; overflow-wrap: anywhere; }
-  .results .score { display: flex; align-items: baseline; gap: 10px; flex: none; }
-  .results .score .n { font-family: var(--cond); font-stretch: condensed; font-size: clamp(40px, 9vh, 76px); font-size: clamp(40px, 9dvh, 76px); font-weight: 800; line-height: 1; color: var(--cyan); font-variant-numeric: tabular-nums; }
-  .results .score .l { font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; opacity: 0.75; }
-  .results .side .stars { font-size: 30px; line-height: 1; margin-left: auto; white-space: nowrap; }
-  .results .unlock { margin: 0; font-size: 14px; font-weight: 800; opacity: 0.85; }
-  .results .unlock.done { color: var(--brand-fill); opacity: 1; font-size: 15px; }
-  .results .unlock.tip { color: #ffb81c; opacity: 1; }
-  .results .unlock.nextr { font-size: 13px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 2px 10px; }
-  .results .unlock.nextr span { color: #ffd34d; } .results .unlock.nextr span.done { color: var(--cyan); }
-  .results .acts { margin-top: auto; display: flex; flex-direction: column; gap: 2px; flex: none; }
-  .results .row2 { display: flex; flex-direction: column; gap: 2px; }
-  .results .acts .big { flex-direction: row; align-items: center; gap: 12px; min-height: 44px; padding: 5px 12px; background: transparent; }
-  .results .acts .big.primary { background: rgba(239,90,23,0.24); }
-  .results .acts .big > b { flex: none; font-size: 19px; }
-  .results .acts .big > small { margin-left: auto; min-width: 0; text-align: right; white-space: normal; line-height: 1.2; }   /* the shortfall is the point of the line: wrap, never cut */
-  .results .rivalgo { box-shadow: inset 3px 0 0 var(--rival); }
-  .results .shopgo { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; flex: none; padding: 5px 10px; border-radius: 4px; border: 0; box-shadow: inset 0 0 0 2px rgba(255,211,77,0.75); background: linear-gradient(90deg, rgba(255,211,77,0.2), rgba(10,14,30,0.4)); color: #fff; font: inherit; text-align: left; cursor: pointer; }
-  .results .shopgo .sw { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px rgba(255,255,255,0.7), 0 0 12px var(--c); }
-  .results .shopgo .what { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
-  .results .shopgo .what b { font-size: 14px; font-weight: 900; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .results .shopgo .what small { font-size: 12px; opacity: 0.8; white-space: normal; line-height: 1.2; }   /* wraps rather than lose the price to an ellipsis (19 December 2026, phonefit/results.js) */
-  .results .shopgo .go { flex: none; font-size: 13px; font-weight: 900; letter-spacing: 0.06em; color: #ffd34d; }
-  .results .shopgo.padfocus .go { color: var(--ink); }
-  .results .detail { display: flex; flex-direction: column; gap: 10px; }
-  .results .targets { display: flex; gap: 14px; font-size: 14px; font-weight: 700; flex-wrap: wrap; } .results .targets .on { color: #ffd34d; } .results .targets .off { opacity: 0.5; }
-  .results .card > .detail { width: clamp(220px, 34vw, 420px); }
-  .results .parts, .results .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; white-space: nowrap; } .results .parts span, .results .facts span { display: flex; flex-direction: column; min-width: 0; overflow: hidden; } .results .parts b, .results .facts b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; } .results .parts small, .results .facts small { font-size: 12px; opacity: 0.72; text-transform: uppercase; letter-spacing: 0.08em; }
-  .results .missions { display: flex; flex-direction: column; gap: 3px; font-size: 13px; font-weight: 700; padding: 8px 10px; border-radius: 4px; background: rgba(255,255,255,0.06); }
-  .results .missions .done { color: #ffd34d; } .results .missions .fresh b { color: #ffd34d; margin-left: 4px; }
-  .results .chapnote { margin: 0; font-size: 13px; font-weight: 700; opacity: 0.75; }
-  .results .coderow { padding: 3px 4px 3px 10px; }
-  /* a race's results */
-  .results .card.battle .who { font-size: clamp(30px, 6vh, 44px); font-size: clamp(30px, 6dvh, 44px); font-weight: 800; line-height: 1; }
-  .results .card.battle.won .who { color: var(--cyan); } .results .card.battle.lost .who { color: var(--rival); }
-  .results .trackname { margin: 0; font-size: 13px; font-weight: 700; opacity: 0.72; }
-  .results .duel { display: flex; flex-direction: column; gap: 6px; flex: none; }
-  .results .duel .side2 { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; }
-  .results .duel .nm { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; }
-  .results .duel .n { justify-self: end; font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
-  .results .duel i { grid-column: 1 / -1; display: block; height: 6px; border-radius: 3px; }
-  .results .duel .you i { background: var(--cyan); } .results .duel .you .nm { color: var(--cyan); }
-  .results .duel .him i { background: var(--rival); } .results .duel .him .nm { color: var(--rival); }
-  .results .margin { margin: 0; font-size: 14px; font-weight: 800; opacity: 0.85; }
-  .results table.race { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .results table.race th, .results table.race td { padding: 2px 8px; text-align: right; white-space: nowrap; line-height: 1.3; }
-  .results table.race tbody th { text-align: left; font-weight: 700; opacity: 0.8; padding-left: 0; }
-  .results table.race thead th { font-size: 12px; font-weight: 900; letter-spacing: 0.1em; }
-  .results table.race thead th.you { color: var(--cyan); } .results table.race thead th.him { color: var(--rival); }
-  .results table.race td { font-weight: 800; } .results table.race small { font-weight: 600; opacity: 0.7; font-size: 12px; }
-  .results .parts small, .results .facts small { white-space: normal; line-height: 1.15; }   /* a label too long for its third wraps, never cut (19 December 2026: BEST MARGIN and CLEAN 0 OF 12 were cut at the panel's edge on most phones on their side, mejor margen and limpio 0 de 12 in Spanish too; game/test/phonefit/results.js) */
 
   /* A PHONE ON ITS SIDE, or a small frame */
   @media (orientation: landscape) and (max-height: 500px) {
@@ -580,7 +515,7 @@
     .screen .side { gap: 6px; padding-top: max(8px, env(safe-area-inset-top)); }
     .screen .rule { display: none; }
 
-    .screen > .detail, .results .card > .detail { top: calc(max(8px, env(safe-area-inset-top)) + 46px); padding: 10px 14px; max-height: calc(100% - max(8px, env(safe-area-inset-top)) - 46px - var(--B) - 48px); }
+    .screen > .detail { top: calc(max(8px, env(safe-area-inset-top)) + 46px); padding: 10px 14px; max-height: calc(100% - max(8px, env(safe-area-inset-top)) - 46px - var(--B) - 48px); }
     .detail h3 { font-size: 26px; } .detail .dpic .pic { max-height: 18vh; max-height: 18dvh; }
     .title { --side: min(54vw, 520px); }
     .title .brand { flex-direction: row; justify-content: center; gap: 12px; }
@@ -590,16 +525,6 @@
     .title .opts .mi { flex: 0 0 44px; width: 44px; min-height: 44px; padding: 0; justify-content: center; }
     .title .opts .mi > b, .title .opts .mi > small { display: none; }
     .title .opts { flex-wrap: nowrap; justify-content: space-between; }
-    .results .side { gap: 4px; }
-    .results .side h2 { font-size: 24px; } .results .side .stars { font-size: 22px; }
-    .results .score .n { font-size: 40px; }
-    .results .detail { gap: 6px; }
-    .results .row2 { flex-direction: row; gap: 4px; } .results .row2 .big { flex: 1 1 0; min-width: 0; padding: 4px 8px; gap: 6px; justify-content: center; background: rgba(255,255,255,0.06); } .results .row2 .big > small, .results .row2 .big > .ic { display: none; } .results .row2 .big > b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .results .card.battle .who { font-size: 30px; } .results .duel { gap: 3px; } .results .duel .n { font-size: 20px; }
-    /* the results' detail as wide as the room beside the panel allows, up to 280 px, so a race's table fits (it ran 20 to 60 px past the right edge at 568x270 and 667x375, Delante en controles further); its row names wrap; on touch there is no key legend under it, so it runs down to the safe area (a career run's missions were cut at its foot at 568x270) */
-    .results .card > .detail { width: clamp(min(280px, calc(100vw - var(--side) - env(safe-area-inset-left) - var(--R) - 12px)), 34vw, 420px); }
-    .results table.race tbody th { white-space: normal; }
-    #screens[data-dev="touch"] .results .card > .detail { max-height: calc(100% - max(8px, env(safe-area-inset-top)) - 46px - var(--B)); }
     .lab { --side: clamp(330px, 46vw, 460px); } .lab .row2 .mi > small { display: none; }
     .lab .side { gap: 4px; } .lab .labctl { gap: 6px; } .seg button, .tog { min-height: 40px; font-size: 12px; }
   }
@@ -610,14 +535,6 @@
     .rivals .side > .list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 2px 6px; align-content: start; }   /* the ladder down the first column, then the second */
     .rivals .rcard { gap: 6px; padding: 3px 6px 3px 8px; } .rivals .rcard .pic { width: 44px; height: 22px; } .rivals .rcard > b { font-size: 15px; }
     .title .build { display: none; }
-    .results .runlabel { display: none; }
-    .results .score .n { font-size: 32px; } .results .side h2 { font-size: 20px; } .results .side .stars { font-size: 18px; }
-    .results .shopgo .what small { display: none; }
-    .results .unlock { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
-    .results .card.battle .who { font-size: 24px; } .results .duel { gap: 2px; } .results .duel .n { font-size: 18px; } .results .trackname { display: none; }
-    .results .detail { gap: 4px; } .results .parts b, .results .facts b { font-size: 16px; } .results .missions { padding: 4px 8px; gap: 0; font-size: 12px; } .results .chapnote { display: none; }
-    .results table.race th, .results table.race td { padding: 0 6px; line-height: 1.2; }
-    .results .parts small, .results .facts small { letter-spacing: 0.02em; }   /* monedas, one word, was 3 px wider than its third at 568x270 */
   }
   @media (orientation: landscape) and (max-height: 374px) and (max-width: 700px) { .rivals { --side: 72vw; } .rivals .rcard .pic { display: none; } }   /* no detail beside it there (below): the room goes to the names */
   /* a touch screen: every control at least 44 px */
@@ -628,16 +545,15 @@
 
   /* A PHONE HELD UPRIGHT: the world above, the panel the bottom half with rows for thumbs, the detail a short panel between them (a column: the world takes what is left, at least the room under the coins) */
   @media (orientation: portrait) {
-    .screen.m2:not(.garage), .results .card { display: flex; flex-direction: column; justify-content: flex-end; }
-    .screen.m2:not(.garage)::before, .results .card::before { content: ''; flex: 1 0 calc(var(--T) + 44px); }
-    .results .card::before { flex-basis: var(--T); }
-    .screen > .side, .results .card > .side { position: relative; order: 3; flex: 0 0 auto; top: auto; bottom: auto; width: auto; height: 56%; padding: 12px var(--R) var(--B) var(--SL); border-radius: 14px 14px 0 0; box-shadow: 0 -1px 0 var(--line), 0 -14px 34px rgba(0,0,0,0.32); }
+    .screen.m2:not(.garage):not(.results) { display: flex; flex-direction: column; justify-content: flex-end; }
+    .screen.m2:not(.garage):not(.results)::before { content: ''; flex: 1 0 calc(var(--T) + 44px); }
+    .screen > .side { position: relative; order: 3; flex: 0 0 auto; top: auto; bottom: auto; width: auto; height: 56%; padding: 12px var(--R) var(--B) var(--SL); border-radius: 14px 14px 0 0; box-shadow: 0 -1px 0 var(--line), 0 -14px 34px rgba(0,0,0,0.32); }
     .screen .mi { min-height: 48px; }
     .screen .tab, .seg button, .tog, .mini, .coderow.entry input { min-height: 48px; }
-    .screen > .detail, .results .card > .detail { position: relative; order: 2; flex: 0 1 auto; min-height: 0; top: auto; right: auto; bottom: auto; width: auto; max-width: none; max-height: none; margin: 0 var(--R) 10px var(--SL); padding: 10px 14px; }
+    .screen > .detail { position: relative; order: 2; flex: 0 1 auto; min-height: 0; top: auto; right: auto; bottom: auto; width: auto; max-width: none; max-height: none; margin: 0 var(--R) 10px var(--SL); padding: 10px 14px; }
     .detail h3 { font-size: 26px; } .detail p { margin: 4px 0; }
     .detail .dpic { float: right; width: 44%; margin: 0 0 4px 10px; } .detail .dpic .pic { max-height: none; }
-    .title .side, .rivals .side, .results .side { height: auto; }
+    .title .side, .rivals .side { height: auto; }
     .rivals .rule { display: none; }
     .title .brand { position: fixed; left: 50%; top: calc(var(--T) + 46px); transform: translateX(-50%); }
     .title .lockup { height: clamp(26px, 6vh, 56px); height: clamp(26px, 6dvh, 56px); }
@@ -653,16 +569,9 @@
     .lab > .detail.planbox { flex: 1 1 0; min-height: 120px; margin-top: 0; }
     .screen.m2.lab:not(.garage)::before { flex: 0 0 calc(var(--T) + 48px); }
     .lab > .detail.planbox { min-height: 0; left: auto; right: auto; top: auto; bottom: auto; }
-    .results .row2 { flex-direction: row; gap: 4px; } .results .row2 .big { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 4px 8px; gap: 6px; justify-content: center; background: rgba(255,255,255,0.06); } .results .row2 .big > small, .results .row2 .big > .ic { display: none; } .results .row2 .big > b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .results .acts .big { min-height: 48px; }
     .screen .legend { position: absolute; bottom: auto; top: var(--T); right: auto; left: var(--SL); }
   }
   @media (orientation: portrait) and (max-height: 700px) {
-    .results .parts, .results .chapnote { display: none; }
-    .results .score .n { font-size: 36px; } .results .side h2 { font-size: 22px; } .results .side .stars { font-size: 22px; }
-    .results .runlabel, .results .trackname { display: none; }
-    .results .card.battle .who { font-size: 28px; } .results .duel .n { font-size: 20px; } .results .duel { gap: 2px; }
-    .results table.race { font-size: 12px; } .results table.race th, .results table.race td { padding: 0 6px; line-height: 1.2; }
     .title .brand { top: calc(var(--T) + 42px); }
     .title .build { display: none; }
   }
@@ -851,8 +760,7 @@
     .title .side > .list.menu:not(.early):has(.boardbtn) .mi:not(.primary) { grid-template-columns: minmax(0, 1fr); font-size: clamp(12px, 2.4vw, 14px); padding: 4px 4px; letter-spacing: -0.02em; } .title .side > .list.menu:has(.boardbtn) .mi:not(.primary) > .ic, .title .side > .list.menu:has(.boardbtn) .mi:not(.primary) .mark { display: none; } .title .side > .list.menu:has(.boardbtn) .mi:not(.primary) > b { grid-column: 1; white-space: normal; line-height: 1.1; }
   }
   @media (orientation: landscape) and (max-height: 500px) { .board header .tally { display: none; } .board .row { font-size: 14px; gap: 6px; padding-left: 6px; padding-right: 8px; } .board .row .col { font-size: 15px; } .board .row .n { flex-basis: 20px; font-size: 16px; } }
-  @media (orientation: landscape) and (max-height: 374px) { .results .bdgo small { display: none; } .results .bdrow3 b { font-size: 13px; } .results .bdrow3 > button { padding: 3px 6px; gap: 6px; } .challenge .chn { font-size: 40px; } .challenge .chsub { margin-bottom: 8px; } .challenge .chwho { margin-top: 2px; font-size: 15px; } }
-  @media (orientation: landscape) and (max-height: 290px) { .results .side:has(.bdline) h2 { font-size: 19px; line-height: 1; } .results .side:has(.bdline) .score .n { font-size: 30px; line-height: 1; } .results .side:has(.bdline) .score .l { display: none; } .results .side:has(.bdline) .duelres { font-size: 12px; } }
+  @media (orientation: landscape) and (max-height: 374px) { .challenge .chn { font-size: 40px; } .challenge .chsub { margin-bottom: 8px; } .challenge .chwho { margin-top: 2px; font-size: 15px; } }
 
   /* THE STUNT PARK, LIVE (briefs/PARK-LIVE.md, src/live/ui.js): the count as a second line inside the park's list button (under it, the map and the callouts' place had no room; measured by iphone/fit.js with LIVE_QUERY=live=on), the name tags and reaction bubbles over the cars, the horn and the reactions above the pedals (on a desktop at the bottom right, with their keys), the picker where it meets nothing, and the live rows in the park's list */
   #plist.live { padding-bottom: 13px; box-sizing: border-box; }   /* its own size kept: the tally moves up, the count sits under it inside */
@@ -953,6 +861,115 @@
   /* Chinese: no capitals, so the wide tracking set for English capitals only spreads the characters apart; the condensed face has no CJK glyphs and falls back to the system's own (no font is fetched) */
   html[lang^="zh"] #ui *, html[lang^="zh"] #homehelp * { letter-spacing: 0.02em !important; }
   html[lang^="zh"] .screen kbd, html[lang^="zh"] #ui kbd { letter-spacing: 0.04em !important; }
+  /* THE RESULTS (23 December 2026; ui/screens.js THE PIECES). A grid: the car's room, how it went (hero), what else there is (extras), the next step (acts), and the breakdown.
+     On its side and on a desktop the hero and the next step are the panel down the left and the rest stands at the bottom right, the car between; upright they are one column under the car, on a shade that fades up into the world instead of a box */
+  .results .card { position: absolute; inset: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; display: grid; gap: 0; align-items: stretch; justify-items: stretch; --pw: var(--side); grid-template-columns: calc(var(--side) + env(safe-area-inset-left)) minmax(0, 1fr) minmax(0, 340px); grid-template-rows: minmax(0, 1fr) auto; }
+  .results .card::before { content: ''; grid-area: 1 / 1 / 3 / 2; background: linear-gradient(90deg, rgba(9,11,24,0.96) 72%, rgba(9,11,24,0.86)); box-shadow: 1px 0 0 var(--line), 14px 0 34px rgba(0,0,0,0.32); }
+  .results .rsview { grid-area: 1 / 2 / 3 / 3; pointer-events: none; }
+  .results .hero { grid-area: 1 / 1 / 3 / 2; align-self: start; min-width: 0; padding: calc(var(--T) + 6px) 20px 0 var(--SL); display: flex; flex-direction: column; gap: 6px; }
+  .results .acts { grid-area: 2 / 1; align-self: end; min-width: 0; padding: 0 20px var(--B) var(--SL); display: flex; flex-direction: column; gap: 6px; }
+  .results .extras { grid-area: 2 / 3; align-self: end; min-width: 0; padding: 0 var(--R) calc(var(--B) + 50px) 0; display: flex; flex-direction: column; gap: 6px; }
+  .results .detail { grid-area: 1 / 3; align-self: end; min-width: 0; margin: 0 var(--R) 6px 0; padding: 14px 16px; border-radius: 6px; background: rgba(9,11,24,0.86); display: flex; flex-direction: column; gap: 12px; }
+  .results .detail header { display: none; }
+  .results .nw { white-space: nowrap; } .results p { margin: 0; } .results .card :is(b, small) { text-align: left; }
+  /* how it went */
+  .results .runlabel { font-size: 14px; font-weight: 800; letter-spacing: 0.06em; color: #ff8a4d; overflow-wrap: anywhere; }
+  .results .hero h2 { font-size: 24px; overflow-wrap: anywhere; }
+  .results .score { display: flex; align-items: flex-end; gap: 12px; }
+  .results .score .n { font-family: var(--cond); font-stretch: condensed; font-size: min(clamp(56px, 13vh, 104px), calc((var(--pw) - 140px) / var(--d) / 0.57)); font-weight: 800; line-height: 0.92; letter-spacing: -0.01em; color: #fff; font-variant-numeric: tabular-nums; }
+  .results .score .l { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-bottom: 0.4em; font-size: 14px; font-weight: 700; line-height: 1.1; color: rgba(238,241,247,0.72); }
+  .results .score em { padding: 3px 7px; border-radius: 3px; background: var(--cyan); color: #071320; font-family: var(--cond); font-stretch: condensed; font-style: normal; font-size: 14px; font-weight: 800; letter-spacing: 0.05em; white-space: nowrap; }
+  /* the road to the next star */
+  .results .road { display: flex; gap: 6px; margin: 4px 0 0; letter-spacing: 0; }
+  .results .leg { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6px; }
+  .results .leg > i { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.16); overflow: hidden; }
+  .results .leg > i::after { content: ''; display: block; height: 100%; border-radius: 4px; background: var(--bar); transform: scaleX(var(--w)); transform-origin: left; }
+  .results .leg > b { font-size: 34px; line-height: 1; font-weight: 400; } .results .leg > b.on { text-shadow: 0 0 18px rgba(255,211,77,0.55); }
+  .results .leg > small { grid-column: 1 / -1; justify-self: end; font-size: 13px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: rgba(238,241,247,0.6); } .results .leg.on > small { color: #ffd34d; }
+  .results .need { font-size: 14px; font-weight: 700; line-height: 1.25; color: rgba(238,241,247,0.82); }
+  .results .unlock { font-size: 14px; font-weight: 700; line-height: 1.3; color: rgba(238,241,247,0.82); } .results .unlock.done { color: #ffd34d; } .results .unlock.tip { color: #ffd34d; }
+  .results .unlock.nextr { display: flex; flex-wrap: wrap; gap: 2px 10px; } .results .unlock.nextr span { color: #ffd34d; } .results .unlock.nextr span.done { color: var(--cyan); }
+  /* a race */
+  .results .hero h2.who { font-size: min(clamp(38px, 8vh, 60px), calc((var(--pw) - 36px) / var(--d) / 0.74)); line-height: 0.95; color: var(--cyan); } .results .lost .hero h2.who { color: var(--rival); }
+  .results .margin { font-size: 18px; font-weight: 800; line-height: 1.25; } .results .trackname { display: block; font-size: 13px; font-weight: 600; opacity: 0.72; }
+  .results .duel { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 2px; }
+  .results .side2 { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; }
+  .results .side2 .nm { font-family: var(--cond); font-stretch: condensed; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; } .results .side2 .n { justify-self: end; font-family: var(--cond); font-stretch: condensed; font-size: 28px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .results .side2 i { grid-column: 1 / -1; display: block; height: 8px; border-radius: 4px; margin-top: 3px; transform: scaleX(var(--w)); transform-origin: left; }
+  .results .you i { background: var(--cyan); } .results .you .nm { color: var(--cyan); } .results .him i { background: var(--rival); } .results .him .nm { color: var(--rival); }
+  /* what else there is: every line one height and one surface, quiet */
+  .results .strip, .results .tile { min-height: 48px; box-sizing: border-box; border: 0; border-radius: 5px; padding: 5px 12px; background: rgba(28,33,58,0.86); color: #eef1f7; font: inherit; line-height: 1.2; text-align: left; display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .results .strip { width: 100%; display: none; gap: 14px; font-size: 14px; font-weight: 700; } .results .strip small { font-size: 12px; opacity: 0.75; }
+  .results .pay { display: flex; align-items: center; gap: 6px; white-space: nowrap; } .results .pay b { font-size: 17px; font-weight: 800; color: #ffd34d; font-variant-numeric: tabular-nums; }
+  .results .ms { white-space: nowrap; opacity: 0.8; } .results .ms.fresh { color: #ffd34d; opacity: 1; }
+  .results .det { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 13px; opacity: 0.8; white-space: nowrap; } .results .det .ic { width: 16px; height: 16px; }
+  .results .tile { width: 100%; } .results .tile .what { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; } .results .tile b { font-size: 15px; font-weight: 800; overflow-wrap: anywhere; } .results .tile small { font-size: 12px; opacity: 0.78; overflow-wrap: anywhere; } .results .tile > .ic:last-child:not(:only-child) { width: 16px; height: 16px; opacity: 0.6; }
+  .results .tile .sw { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px rgba(255,255,255,0.7); }
+  .results .codelabel { display: none; } .results .code { font-size: 15px; letter-spacing: 0.02em; line-height: 1.25; white-space: normal; overflow: visible; }
+  .results .bdline { display: flex; flex-direction: column; gap: 4px; } .results .duelres { font-size: 14px; font-weight: 800; line-height: 1.25; color: #ffd34d; text-shadow: 0 1px 3px rgba(0,0,0,0.8); } .results .duelres.won { color: #5dff9a; }
+  .results .bdrow3 { display: flex; gap: 4px; } .results .bdgo { flex: 0 0 auto; width: auto; } .results .bdgo:last-child { flex: 1 1 auto; } .results .bdgo b, .results .bdgo:not(:last-child) small { white-space: nowrap; } .results .bdrace { flex: 1 1 0; } .results .bdshare { flex: 0 0 48px; width: 48px; padding: 0; justify-content: center; } .results .tile.bdshare > .ic { width: 20px; height: 20px; opacity: 1; }
+  /* THE NEXT STEP: the one solid thing on the screen, and the small row under it */
+  .results .nxt { width: 100%; min-height: 68px; box-sizing: border-box; border: 0; border-radius: 6px; padding: 8px 18px; background: var(--bar); color: var(--ink); font: inherit; text-align: left; display: flex; align-items: center; gap: 14px; cursor: pointer; position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .results .nxt > .ic { width: 28px; height: 28px; stroke-width: 2.4; } .results .nxt > span { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .results .nxt b { font-family: var(--cond); font-stretch: condensed; font-size: 28px; font-weight: 800; line-height: 1; letter-spacing: 0.02em; overflow-wrap: anywhere; } .results .nxt small { font-size: 14px; font-weight: 700; line-height: 1.2; opacity: 0.85; }
+  .results .nxt .arr { flex: none; width: 12px; height: 12px; border-right: 4px solid; border-top: 4px solid; transform: rotate(45deg); margin-right: 4px; }
+  #screens .results .nxt:active { background: #ffd98a; }
+  /* the ring elsewhere (keys, a pad): one solid amber thing at a time */
+  #screens:has(.padfocus:not(.nxt)) .results .nxt { background: rgba(251,191,69,0.16); color: var(--bar); box-shadow: inset 0 0 0 2px var(--bar); }
+  .results .row2 { display: flex; gap: 4px; } .results .sec { flex: 1 1 auto; min-width: 0; min-height: 48px; border: 0; border-radius: 5px; padding: 4px 6px; background: rgba(255,255,255,0.08); color: #eef1f7; font: inherit; display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; -webkit-tap-highlight-color: transparent; } .results .sec .ic { width: 18px; height: 18px; opacity: 0.8; } .results .sec b { min-width: 0; font-family: var(--cond); font-stretch: condensed; font-size: 17px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.05; white-space: nowrap; }
+  #screens .results .padfocus, #screens .results .sec:active, #screens .results .tile:active, #screens .results .strip:active { background: var(--bar); color: var(--ink); } #screens .results .padfocus :is(b, small, .coin, .ic, .ms, .det) { color: var(--ink); opacity: 1; }
+  /* the breakdown */
+  .results .parts, .results .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .results .parts > span, .results .facts > span { display: flex; flex-direction: column; min-width: 0; } .results .parts b, .results .facts b { font-size: 20px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; } .results .parts small, .results .facts small { font-size: 13px; line-height: 1.2; opacity: 0.75; } .results .parts small::first-letter, .results .facts small::first-letter { text-transform: uppercase; }
+  .results .missions { display: flex; flex-direction: column; gap: 5px; font-size: 14px; font-weight: 700; line-height: 1.25; padding-top: 10px; border-top: 1px solid var(--line); } .results .missions .done, .results .missions .fresh b { color: #ffd34d; }
+  .results .detail .chapnote { font-size: 13px; font-weight: 600; opacity: 0.75; }
+  .results table.race { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; } .results table.race th, .results table.race td { padding: 3px 0 3px 10px; text-align: right; line-height: 1.25; } .results table.race tbody th { text-align: left; font-weight: 600; opacity: 0.85; padding-left: 0; } .results table.race td { font-weight: 800; white-space: nowrap; } .results table.race thead th { font-size: 13px; font-weight: 800; } .results table.race .you { color: var(--cyan); } .results table.race .him { color: var(--rival); } .results table.race small { font-weight: 600; opacity: 0.7; font-size: 12px; }
+  /* a phone, either way: the breakdown waits behind DETAILS, over the car and beside or above the next step */
+  @media (pointer: coarse), (orientation: portrait), (max-height: 560px) {
+    .results .strip { display: flex; }
+    .results .row2:has(.sec:nth-child(3)) .ic { display: none; }
+    .results .card:not(.more) .detail { display: none; }
+    .results .detail { z-index: 3; margin: 0; background: rgba(9,11,24,0.97); overflow-y: auto; }
+    .results .detail header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; } .results .detail h3 { margin: 0; font-size: 24px; }
+    .results .card.more :is(.extras, .rsview) { visibility: hidden; }
+    .results .detail { animation: sheetIn 0.18s ease-out; }
+  }
+  @media (orientation: landscape) and (max-height: 560px) {
+    .results .card { --side: clamp(290px, 40vw, 380px); grid-template-columns: calc(var(--side) + env(safe-area-inset-left)) minmax(0, 1fr) minmax(0, auto); }
+    .results .rsview { grid-area: 1 / 2 / 2 / 4; }
+    .results .extras { grid-area: 2 / 2 / 3 / 4; padding: 0 var(--R) var(--B) 12px; justify-self: end; width: 100%; max-width: 400px; box-sizing: border-box; }
+    .results .detail { grid-area: 1 / 2 / 3 / 4; align-self: center; justify-self: end; width: calc(100% - 12px - var(--R)); max-width: 420px; max-height: calc(100% - 16px); box-sizing: border-box; margin-right: var(--R); padding: 8px 14px 12px; gap: 8px; }
+    .results .hero { padding: max(8px, env(safe-area-inset-top)) 14px 0 var(--SL); gap: 3px; } .results .acts { padding-right: 14px; gap: 4px; } .results .hero h2 { font-size: 20px; }
+    .results .nxt { min-height: 58px; padding: 5px 14px; } .results .nxt b { font-size: 25px; } .results .nxt small { font-size: 13px; }
+    .results .sec { min-height: 44px; } .results .duel { gap: 4px; margin-top: 2px; } .results .side2 .n { font-size: 22px; } .results .leg > b { font-size: 28px; } .results .strip, .results .tile { min-height: 44px; }
+  }
+  @media (orientation: landscape) and (max-height: 330px) {
+    .results .score .n { font-size: min(46px, calc((var(--pw) - 140px) / var(--d) / 0.57)); } .results .hero h2.who { font-size: min(30px, calc((var(--pw) - 36px) / var(--d) / 0.74)); } .results .margin { font-size: 15px; } .results .nxt { min-height: 50px; } .results .nxt b { font-size: 22px; } .results .side2 .n { font-size: 18px; } .results .side2 i { height: 6px; margin-top: 1px; } .results .leg > b { font-size: 24px; } .results .leg > small { font-size: 12px; }
+    .results .detail header { min-height: 40px; margin-bottom: -6px; } .results .detail h3 { font-size: 20px; } .results .missions { gap: 2px; font-size: 13px; padding-top: 6px; } .results table.race { font-size: 13px; } .results table.race th, .results table.race td { padding-top: 0; padding-bottom: 0; } .results .parts b, .results .facts b { font-size: 17px; }
+  }
+  @media (orientation: landscape) and (max-width: 700px) and (max-height: 560px) { .results .extras { max-width: var(--side); } .results .ms, .results .strip small, .results .fw, .results .bdgo > .ic, .results .nxt .arr { display: none; } .results .tile, .results .strip { padding: 4px 8px; gap: 8px; } .results .bdshare { flex-basis: 44px; width: 44px; } }
+  @media (orientation: landscape) and (max-height: 330px) { .results .detail .chapnote { display: none; } .results .detail { padding: 4px 14px 8px; gap: 5px; } }
+  @media (orientation: portrait) {
+    .results .card { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto auto; row-gap: 12px; }
+    .results .card::before { grid-area: 2 / 1 / 5 / 2; margin-top: -84px; box-shadow: none; background: linear-gradient(rgba(9,11,24,0), rgba(9,11,24,0.86) 84px, rgba(9,11,24,0.97) 190px); }
+    .results .rsview { grid-area: 1 / 1; }
+    .results .hero { grid-area: 2 / 1; padding: 0 var(--R) 0 var(--SL); } .results .extras { grid-area: 3 / 1; padding: 0 var(--R) 0 var(--SL); } .results .acts { grid-area: 4 / 1; padding: 0 var(--R) max(14px, env(safe-area-inset-bottom)) var(--SL); }
+    .results .card { --pw: 100vw; } .results .score .n { font-size: min(clamp(56px, 11vh, 96px), calc((var(--pw) - 140px) / var(--d) / 0.57)); }
+    .results .nxt { min-height: 72px; } .results .nxt b { font-size: 30px; }
+    .results .detail { grid-area: 1 / 1 / 4 / 2; align-self: end; margin: 0 var(--R) 0 var(--SL); padding: 10px 16px 16px; max-height: calc(100% - var(--T)); box-sizing: border-box; box-shadow: 0 -10px 40px rgba(0,0,0,0.5); }
+    .results .card.more .hero { visibility: hidden; }
+  }
+  @media (orientation: portrait) and (max-height: 640px) { .results .card { row-gap: 8px; } .results .hero { gap: 3px; } .results .nxt { min-height: 60px; } .results .nxt b { font-size: 26px; } .results .leg > b { font-size: 28px; } }
+  /* the arrival: the stars land as the bar reaches them, then the button, with one sweep of light every few seconds until it is pressed */
+  @keyframes sheetIn { from { transform: translateY(14px); opacity: 0; } }
+  @keyframes legFill { from { transform: scaleX(0); } }
+  @keyframes nxtIn { from { transform: translateY(18px); opacity: 0; } }
+  @keyframes nxtSweep { 0%, 72% { transform: translateX(-130%) skewX(-20deg); } 100% { transform: translateX(330%) skewX(-20deg); } }
+  body.fx .results .leg > i::after { animation: legFill 0.28s ease-out both; animation-delay: calc(0.2s + var(--i) * 0.28s); }
+  body.fx .results .leg.on > b { animation: starLand 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; animation-delay: calc(0.42s + var(--i) * 0.28s); }
+  body.fx .results .side2 i { animation: legFill 0.7s ease-out 0.2s both; }
+  body.fx .results .nxt { animation: nxtIn 0.32s ease-out 0.35s both; }
+  body.fx .results .nxt::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.5), rgba(255,255,255,0)); transform: translateX(-130%) skewX(-20deg); pointer-events: none; animation: nxtSweep 3.4s ease-in-out 1.4s infinite; }
+  @media (prefers-reduced-motion: reduce) { body.fx .results *, body.fx .results *::after { animation: none !important; } }
   /* and the CJK fonts' own line box is taller than the Latin ones' (Noto Sans CJK's normal is about 1.45): lines set to normal are held to 1.2, near what the English gets, so a Chinese line in a run's results takes the English line's height (menus/check.js found a race's results 6 px over an iPhone SE's 270) */
   html[lang^="zh"] #hud.dock.battle #runinfo { line-height: 1.15; }   /* in a race a touch screen's lap and clock share one line, which a CJK glyph made 2 px taller, onto a race's points pill under it (iphone/fit.js, newplay/runfit.js); stacked on a desktop they keep normal, as 1.15 would make them meet */
   html[lang^="zh"] #screens .results { line-height: 1.2; }   /* the results only: in the HUD the glyphs' own taller box is what iphone/fit.js measures, and stacked pieces (the lap over the clock) would meet; on the other menus a pixel's difference in a scrolled pane's height moved a pad's ring onto a hidden tile (the garage at 852x310) */
