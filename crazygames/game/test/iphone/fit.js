@@ -171,13 +171,14 @@ const RUN2 = async () => {
   { const t = document.querySelector('#totalN'); t.textContent = '124606'; t.dataset.len = '6'; }
   H.notice(I.t('mission.done', { text: longest }), 'mission');
   out.push({ stage: 'run: under way, the goal line, a mission callout', p: T.pieces() });
+  if (I.t('bd.behind', { n: 1, name: 'x' }) !== 'bd.behind') { const l = document.querySelector('#toBeat'), was = l.textContent; l.textContent = I.t('bd.behind', { n: '12,345', name: 'Crimson Quokka 27' }); out.push({ stage: 'run: racing another player, the longest line', p: T.pieces() }); l.textContent = was; }
   document.querySelector('#callouts').textContent = '';
   H.notice(I.sayCallout('ORANGE WALL x2'), 'good'); out.push({ stage: 'run: a score callout', p: T.pieces() });
   document.querySelector('#callouts').textContent = '';
   return out;
 };
-const RESULTS = () => {
-  const L = window.__loop, T = window.__fit; L.finishNow(); T.frames(30);
+const RESULTS = async () => {
+  const L = window.__loop, T = window.__fit; if (window.__boardFake) L.app.duel = window.__boardFake; L.finishNow(); await new Promise(r => setTimeout(r, 60)); T.frames(30);
   const s = document.querySelector('#screens.on'), W = innerWidth, H = innerHeight, btn = [], small = [];
   if (!s) return { on: false };
   for (const b of s.querySelectorAll('button')) { if (!T.shown(b)) continue; const r = b.getBoundingClientRect(); if (!r.width) continue; btn.push({ text: (b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), in: r.left >= -0.5 && r.top >= -0.5 && r.right <= W + 0.5 && r.bottom <= H + 0.5 }); }
@@ -220,7 +221,7 @@ function judge(size, stage, p, rows, carBox) {
     if (r.x < sl - tol || r.y < st - tol || r.x + r.w > W - sr + tol || r.y + r.h > H - sb + tol) bad.outside.push(n + ' [' + [r.x, r.y, r.x + r.w, r.y + r.h].map(Math.round).join(',') + ']');
     if (r.font !== null && r.font < RULE.MIN_TEXT) bad.small.push(n + ' ' + r.font + ' px');
     if (r.kind === 'control' && (r.x < RULE.EDGE - 0.5 || r.x + r.w > W - RULE.EDGE + 0.5)) bad.edge.push(n + ' ' + Math.round(Math.min(r.x, W - r.x - r.w)) + ' px from the edge'); }
-  for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { const a = names[i], b = names[j]; if (((a === 'live' || b === 'live') && !touch) || a === 'count' || b === 'count') continue; if (PAIR_OK.has(a + '|' + b) || PAIR_OK.has(b + '|' + a)) continue; if (over(p[a], p[b])) bad.overlap.push(a + ' over ' + b); }
+  for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { const a = names[i], b = names[j]; if (((a === 'live' || b === 'live') && !touch) || ((a === 'count' || b === 'count') && !(touch && (a === 'missions' || b === 'missions')))) continue;   /* the count is over the grid by design, but never under or over the card (23 December 2026) */ if (PAIR_OK.has(a + '|' + b) || PAIR_OK.has(b + '|' + a)) continue; if (over(p[a], p[b])) bad.overlap.push(a + ' over ' + b); }
   return bad;
 }
 

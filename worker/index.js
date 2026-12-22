@@ -10,6 +10,9 @@
                     for a friend's room; name and look in the address)
      /live/count    POST: adds one to a few anonymous counts (below)
      /live/stats    those counts, as a page for the author
+     /live/board    GET a leaderboard, POST a run to it (worker/boards.js)
+     /live/ghost    a run on a leaderboard, to race
+     /live/boards   the author's page to remove a run; a 404 without BOARD_KEY
 
    THE OFF SWITCH COMES FIRST. Rooms are open only when BOTH the constant
    ROOMS below is true AND the dashboard variable ROOMS_OPEN is "true"
@@ -33,6 +36,8 @@
 import { DurableObject } from 'cloudflare:workers';
 import { COUNT, parseCount } from '../crazygames/game/src/count/events.js';
 import { statsPage } from './stats.js';
+import { board, ghost, admin } from './boards.js';
+export { Boards } from './boards.js';   // a class, as every export here must be
 import { LIVE, MSG, POSE_BYTES, REACTIONS, decodeLook, parseLook, roomCode, roomIndex } from '../crazygames/game/src/live/protocol.js';
 import { nameFor } from '../crazygames/game/src/live/names.js';
 
@@ -122,6 +127,9 @@ export default {
     if (url.pathname === '/live/join') return join(request, env, url);
     if (url.pathname === COUNT.PATH) return count(request, env, url);
     if (url.pathname === '/live/stats') return stats(request, env, url);
+    if (url.pathname === '/live/board') return board(request, env, url);
+    if (url.pathname === '/live/ghost') return ghost(request, env, url);
+    if (url.pathname === '/live/boards') return admin(request, env, url);
     return notFound();
   },
 };

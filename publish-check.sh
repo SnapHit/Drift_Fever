@@ -164,6 +164,12 @@ code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/count")
 [ "$code" = "404" ] && ok "404   GET /live/count" || bad "$code, NOT 404   GET /live/count"
 code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST --data 'nothing' "$BASE/live/count")
 [ "$code" = "204" ] && ok "204   POST /live/count" || bad "$code, NOT 204   POST /live/count"
+# the leaderboards (worker/boards.js, 23 December 2026): a board answers, a made up run is refused, and the author's page is shut without its key
+curl -sS "$BASE/live/board?b=c:0" | grep -q '"ok":true' && ok "/live/board answers" || bad "/live/board does not answer"
+code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H "Origin: $BASE" --data '{"r":1,"b":"c:0"}' "$BASE/live/board")
+[ "$code" = "400" ] && ok "400   a made up run posted" || bad "$code, NOT 400   a made up run posted"
+code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/boards")
+[ "$code" = "404" ] && ok "404   /live/boards without a key" || bad "$code, NOT 404   /live/boards without a key"
 code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/no-such-room-path")
 [ "$code" = "404" ] && ok "404   /live/no-such-room-path" || bad "$code, NOT 404   /live/no-such-room-path"
 

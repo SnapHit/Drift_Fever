@@ -39,6 +39,12 @@ export const LANDSCAPE = { width: 1280, height: 720 };
 export async function openPage(env, viewport, query, opts) {
   const context = await env.browser.newContext({ viewport, deviceScaleFactor: 1, hasTouch: !!(opts && opts.touch) });
   const page = await context.newPage();
+  /* BOARD_FAKE=1: the leaderboards on, with a full board of the longest names answered here (src/board/client.js), for the probes that measure what fits */
+  if (process.env.BOARD_FAKE) await page.addInitScript(() => {
+    window.__boardTest = true; window.__boardFake = { name: 'Crimson Quokka 27', score: 61234 };
+    const real = window.fetch, id = k => ('0000000000000' + k.toString(16)).slice(-14), top = Array.from({ length: 10 }, (_, k) => ({ id: id(k), name: 'Crimson Quokka ' + (27 + k), score: 91234 - k * 777, car: 'starter', me: false }));
+    window.fetch = (u, o) => String(u).startsWith('/live/board') ? Promise.resolve(new Response(JSON.stringify({ ok: true, total: 300, top, me: { rank: 287, id: id(99), name: 'Breezy Wombat 88', score: 24123, car: 'starter' }, above: { id: id(98), name: 'Crimson Quokka 27', score: 24567 } }), { headers: { 'content-type': 'application/json' } })) : real(u, o);
+  });
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });

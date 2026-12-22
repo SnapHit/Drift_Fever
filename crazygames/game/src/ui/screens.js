@@ -70,6 +70,8 @@ const ICONS = {
   track: '<path d="M7 19c-3 0-3.5-4-1-5.5L15 8c2.5-1.5 5 1 3.5 3.5S14 15 11 17s-2 2-4 2z"/>',
   star: '<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>',
   cone: '<path d="M12 4L16 18H8z"/><path d="M10 12.5h4"/><path d="M5 19h14"/>',
+  board: '<path d="M4 20v-7h5v7M9.5 20V6h5v14M15 20v-9h5v9"/><path d="M3 20h18"/>',
+  share: '<path d="M12 15V4M8 7.5L12 3.5l4 4"/><path d="M6 11H5v9h14v-9h-1"/>',
   code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
   new: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
 };
@@ -151,6 +153,7 @@ export function createScreens(root, onAction) {
       rivals: det(t('ti.RIVALS'), rivalLine, '<p>' + t('ti.rivalsP') + '</p>'),
       park: det(t('ti.PARK'), t('ti.parkSub', { n: park.won, of: park.of }), '<p>' + t('ti.parkP') + '</p>'),
       garage: det(t('ti.GARAGE'), esc(car.name), `${info.newCar ? `<p class="buyline">${t('ti.buyNow', { car: esc(info.newCar.name.toLowerCase()) })}</p>` : ''}<p>${esc(car.character)}</p><p>${t('ti.garageP')}</p>`),
+      board: det(t('bd.TITLE'), t('bd.sub'), '<p>' + t('bd.p') + '</p>'),
       lab: det(t('ti.LAB'), info.labCodes ? t('ti.labSaved', { n: info.labCodes }) : t('ti.labSub'), '<p>' + t('ti.labP') + '</p>'),
       onboard: det(t('ti.HOW'), '', `<p>${hintLine(info.controls || (KEYS_PEDALS && info.hintSource === 'keys' ? { pro: false, source: 'keys' } : null))}</p><p>${t('ti.howP')}</p>`),
       fullscreen: det(t('ti.FS'), '', '<p>' + t('ti.fsP') + (desk() ? t('ti.fsKey') : '') + '</p>'),
@@ -180,7 +183,7 @@ export function createScreens(root, onAction) {
         </div>
         <div class="list menu${info.fresh ? ' fresh' : ''}${info.early ? ' early' : ''}">
           ${info.early || info.fresh ? row({ action: 'first', d: 'first', cls: 'primary', icon: 'career', label: t('ti.career'), v: t('ti.startHereV') }) : ''}
-          ${info.early ? parkRow + `<p class="more">${t('ti.more')}</p>` : (info.fresh ? '' : lead === 'career' ? careerRow + dailyRow : dailyRow + careerRow) + (info.fresh ? dailyRow : '') + rivalsButton(save) + parkRow
+          ${info.early ? parkRow + `<p class="more">${t('ti.more')}</p>` : (info.fresh ? '' : lead === 'career' ? careerRow + dailyRow : dailyRow + careerRow) + (info.fresh ? dailyRow : '') + (info.boards ? row({ action: 'board', d: 'board', cls: 'boardbtn', icon: 'board', label: t('ti.board') }) : '') + rivalsButton(save) + parkRow
             + (info.newCar ? row({ action: 'shop', arg: 'car:' + info.newCar.id, d: 'garage', cls: 'garagebtn', icon: 'garage', label: t('ti.garage') + '<i class="mark buy" aria-label="' + t('ti.newCarAria') + '">' + t('ti.newCar') + '</i>', v: esc(car.name) }) : row({ action: 'garage', d: 'garage', icon: 'garage', label: t('ti.garage'), v: esc(car.name) }))
             + row({ action: 'lab', d: 'lab', icon: 'lab', label: t('ti.lab'), v: info.labCodes ? t('ti.labSavedV', { n: info.labCodes }) : '' })}
         </div>
@@ -567,6 +570,7 @@ export function createScreens(root, onAction) {
           <div class="score"><span class="n">${fmt(r.score)}</span><span class="l">${t('rs.points')}${r.improved ? ' &middot; ' + t('rs.newBest') : ''}</span>${stars(r.stars)}</div>
           ${r.unlock ? `<p class="unlock${r.unlock.done ? ' done' : ''}">${r.unlock.done ? '&#128275; ' : ''}${esc(r.unlock.text)}</p>` : ''}
           ${r.shop ? shopLine(r.shop) : ''}
+          ${r.board ? `<div class="bdline">${boardStrip(r.board)}</div>` : ''}
           <div class="acts">
             <button type="button" class="big${r.unlock && r.unlock.done ? '' : ' primary'}" data-action="again">${ic('again')}<b>${t('rs.GOAGAIN')}</b><small class="againwhy">${esc(againLine(r.score, r.targets))}</small></button>
             <div class="row2">
@@ -587,9 +591,57 @@ export function createScreens(root, onAction) {
         </section>
       </div>
       ${legend([L_SELECT, ['AGAIN', ['R'], []], ['MENU', ['ESC'], ['B']]])}`);
+    fitResults();
   }
 
-  return { el, show, hide, title, career, rivals, park, garage, lab, results, get current() { return current; } };
+  /* THE LEADERBOARDS (round 3, 23 December 2026; src/board/). On the
+     results: where the run stands, the run just above it to race, and
+     SHARE; the raced run's own line first. Filled in when the Worker
+     answers, in the space kept for it, so nothing moves. b: { b, state
+     (wait, ok, off, none), data, duel { name, by }, busy, gone, said } */
+  function boardStrip(b) {
+    const D = b.data, me = D && D.me, up = D && D.above;
+    const duel = b.duel ? `<p class="duelres${b.duel.by >= 0 ? ' won' : ''}">${b.duel.by > 0 ? t('bd.beat', { name: esc(b.duel.name), n: fmt(b.duel.by) }) : b.duel.by === 0 ? t('bd.tied', { name: esc(b.duel.name) }) : t('bd.short', { name: esc(b.duel.name), n: fmt(-b.duel.by) })}</p>` : '';
+    const where = b.state === 'wait' ? ['', t('bd.posting')] : b.state === 'off' ? ['', t('bd.notPosted')] : b.state !== 'ok' ? ['', t('bd.noNet')] : me ? [t('bd.rank', { n: me.rank, of: D.total }), b.said ? esc(b.said) : esc(me.name)] : ['', D.full ? t('bd.notTop', { n: D.total }) : t('bd.see')];
+    const go = `<button type="button" class="bdgo" data-action="board" data-arg="${esc(b.b)}">${ic('board')}<span>${where[0] ? `<b>${where[0]}</b>` : ''}<small>${where[1]}</small></span></button>`;
+    const chase = up ? `<button type="button" class="bdrace" data-action="duel" data-arg="${esc(up.id)}"><span><b>${b.busy ? t('bd.fetching') : b.gone ? t('bd.gone') : t('bd.RACE', { name: esc(up.name) })}</b><small>${t('bd.pts', { n: fmt(up.score) })}</small></span></button>` : '';
+    const share = me ? `<button type="button" class="bdshare" data-action="share" aria-label="${t('sh.SHARE')}">${ic('share')}</button>` : '';
+    return duel + `<div class="bdrow3">${go}${chase}${share}</div>`;
+  }
+  function boardLine(b) { const d = el.querySelector('.results .bdline'); if (d) { d.innerHTML = boardStrip(b); fitResults(); } }
+  /* THE RESULTS ALWAYS FIT: a short screen where a track opened, the coins buy something, a race was run and the board answered all at once cannot hold it all. What matters least goes first, one line at a time, and only where it does not fit: the garage's line, the run's label, the parts and the chapter's note above. Every button stays */
+  const SPARE = ['.shopgo', '.runlabel', '.chapnote', '.parts', '.score .l', '.detail .missions', '.bdgo small', '.bdrace small', '.unlock'];
+  function fitResults() {
+    const scr = el.querySelector('.screen.results'), side = scr && scr.querySelector('.side'); if (!side || !scr.querySelector('.bdline')) return;
+    const spare = SPARE.map(q => scr.querySelector(q)).filter(Boolean); for (const e of spare) e.style.removeProperty('display');
+    const foot = side.querySelector('.acts'), over = () => Math.max(0, foot.getBoundingClientRect().bottom - innerHeight + 1, side.scrollHeight - side.clientHeight - 1, scr.scrollHeight - scr.clientHeight - 1, el.scrollHeight - el.clientHeight - 1);
+    let was = over();
+    for (const e of spare) { if (!was) return; e.style.setProperty('display', 'none', 'important'); const now = over(); if (now < was) was = now; else e.style.removeProperty('display'); }   // one that makes no room (the breakdown beside the panel, on its side) stays
+  }
+  addEventListener('resize', () => { if (current === 'results') fitResults(); });
+  /* The board: TODAY or a career track, DRIVE, then the best runs, each a
+     button that races it, and the player's own under them when it is not
+     among them. B: { b, data, msg, posting, today } */
+  function board(save, B) {
+    const today = B.b === B.today, i = today ? -1 : +String(B.b).slice(2), D = B.data, tk = today ? null : CAREER[i];
+    const Dt = { drive: det(today ? t('ti.DAILY') : esc(tk.name.toUpperCase()), today ? t('bd.todaySub') : t('bd.careerSub'), '<p>' + t('bd.p') + '</p>'), post: det(t('bd.POST'), B.posting ? t('ti.on') : t('ti.off'), '<p>' + t('bd.postP') + '</p>') };
+    const line = (r, n, me) => { const id = 'b' + n; Dt[id] = det(esc(r.name), t('bd.pts', { n: fmt(r.score) }) + ' &middot; ' + esc(carById(r.car).name), '<p>' + (me ? t('bd.yoursP') : t('bd.raceP')) + '</p>');
+      return `<button type="button" class="mi row bdr${me ? ' me' : ''}" data-action="duel" data-arg="${esc(r.id)}" data-d="${id}" aria-label="${esc(r.name)} ${fmt(r.score)}"><span class="n">${n}</span><span class="name"><b>${esc(r.name)}</b><small>${me ? t('bd.you') + ' &middot; ' : ''}${esc(carById(r.car).name)}</small></span><span class="col">${fmt(r.score)}</span></button>`; };
+    const rows = !D ? `<p class="bdmsg">${t('bd.loading')}</p>` : !D.ok ? `<p class="bdmsg">${t('bd.noNet')}</p>` : !D.top.length ? `<p class="bdmsg">${t('bd.empty')}</p>` : D.top.map((r, k) => line(r, k + 1, r.me)).join('') + (D.me && D.me.rank > D.top.length ? line(D.me, D.me.rank, true) : '');
+    const step = today ? '' : `<div class="bdstep"><button type="button" class="mini" data-action="board-step" data-arg="-1" aria-label="${t('bd.prevAria')}">${ic('back')}</button><b>${i - CHAPTERS.find(c => i >= c.from && i < c.to).from + 1} &middot; ${esc(tk.name)}</b><button type="button" class="mini nextb" data-action="board-step" data-arg="1" aria-label="${t('bd.nextAria')}">${ic('back')}</button></div>`;
+    show('board', `${coins(save)}<aside class="side">${head('title', t('bd.TITLE'), D && D.ok && D.me ? t('bd.rank', { n: D.me.rank, of: D.total }) : D && D.ok && D.total ? t(D.total === 1 ? 'bd.run1' : 'bd.runs', { n: D.total }) : '')}${tabsHtml([['today', t('bd.TODAY')], ['career', t('ti.CAREER')]], today ? 'today' : 'career', 'board-tab')}${step}
+      ${B.msg ? `<p class="bdmsg say">${esc(B.msg)}</p>` : ''}
+      <div class="list">${row({ action: 'board-drive', d: 'drive', cls: 'primary', icon: 'drive', label: today ? t('bd.driveToday') : t('bd.driveTrack') })}${rows}${row({ action: 'board-post', d: 'post', cls: 'bdpost', icon: 'share', label: t('bd.post'), v: B.posting ? t('ti.on') : t('ti.off') })}</div></aside><section class="detail"></section>${legend([L_SELECT, L_TABS('SECTION'), L_BACK])}`, Dt, 'drive');
+  }
+  /* a link to somebody's run opened: who, how much, on what, and RACE */
+  function challenge(run) {
+    const career = String(run.board).startsWith('c:'), name = career ? CAREER[+run.board.slice(2)].name : t('bd.todayName');
+    show('challenge', `<aside class="side">${head('title', t('bd.CHALLENGE'))}
+      <p class="chwho"><b>${esc(run.name)}</b> ${t('bd.challenges')}</p><p class="chn">${fmt(run.score)}</p><p class="chsub">${t('bd.chOn', { track: esc(name) })} &middot; ${esc(carById(run.car).name)}</p>
+      <div class="list">${row({ action: 'challenge', cls: 'primary', icon: 'rivals', label: t('bd.raceIt') })}${row({ action: 'title', icon: 'menu', label: t('bd.notNow') })}</div></aside>${legend([L_SELECT, L_BACK])}`);
+  }
+
+  return { el, show, hide, title, career, rivals, park, garage, lab, results, board, boardLine, challenge, get current() { return current; } };
 }
 
 export { fmt };

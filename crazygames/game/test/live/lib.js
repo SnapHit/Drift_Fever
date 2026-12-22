@@ -10,6 +10,7 @@
    files out from under the first (seen: 500s for the game's own files). */
 import { spawn } from 'node:child_process';
 import path from 'node:path';
+import os from 'node:os';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import http from 'node:http';
@@ -24,6 +25,7 @@ export async function startDev(port, vars, opts) {
   const bin = path.join(cg, 'node_modules', '.bin', 'wrangler');
   const args = ['dev', '--port', String(port), '--ip', '127.0.0.1', '--log-level', 'warn'];
   for (const [k, v] of Object.entries(vars || {})) args.push('--var', k + ':' + v);
+  if (opts && opts.fresh) args.push('--persist-to', fs.mkdtempSync(path.join(os.tmpdir(), 'dev-')));   // an empty store: the leaderboards keep what a probe before posted
   const log = [];
   const child = spawn(bin, args, { cwd: repo, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: Object.assign({}, process.env, { WRANGLER_SEND_METRICS: 'false' }) });
   child.stdout.on('data', d => log.push(String(d))); child.stderr.on('data', d => log.push(String(d)));

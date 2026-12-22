@@ -24,6 +24,7 @@
    Known answer: the commit before the round (f4721cc) fails it: it has no
    legend and its career scrolls the page's lists to reach controls.
 
+   BOARD_FAKE=1 adds the leaderboard's screens (23 December 2026).
    node game/test/menus/check.js [--only 1280x720d,844x390t] [--shots <dir>] [--shot-sizes 1280x720d,844x390t] [--root <checkout>]
      --shots writes a picture of every menu at 1280x720 and 844x390 into
      review/menus/<dir>/ (the 3D backdrop drawn); --root measures another
@@ -132,6 +133,13 @@ const VIEWS = [
   ['lab', `L.action('lab')`, 3],
   ['results', `L.startRun(L.careerSpec(1)); L.skipCountdown(); window.__m.frames(40); L.finishNow()`, 60],
   ['race-results', `L.startRun(L.battleSpec('r1')); L.skipCountdown(); window.__m.frames(40); L.finishNow()`, 60],
+  /* the leaderboards (src/board/), with BOARD_FAKE=1 (feel/lib.js): a full board, a link's challenge, and the results with every line a board can add */
+  ...(process.env.BOARD_FAKE ? [
+    ['board', `L.action('board')`, 3],
+    ['board-career', `L.action('board', 'c:1')`, 3],
+    ['challenge', `L.action('title'); L.app.board = { run: { ...window.__boardFake, board: 'c:1', car: 'starter' } }; L.showMenu('challenge')`, 3],
+    ['results-duel', `L.startRun(L.careerSpec(1)); L.skipCountdown(); window.__m.frames(40); L.app.duel = window.__boardFake; L.finishNow()`, 60],
+  ] : []),
 ];
 
 /* in the page: the legend's keys tried. A screen with tabs: Q, E, LB, RB move the chosen tab; ESC goes back */

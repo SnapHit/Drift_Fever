@@ -23,8 +23,9 @@
   // cannot be removed by a revert, so migration tags are only ever
   // appended, never edited or removed.
   // Counts (22 December 2026): the anonymous counts of visits and play.
-  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "LiveRoom" }, { "name": "COUNTS", "class_name": "Counts" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveRoom"] }, { "tag": "v2", "new_sqlite_classes": ["Counts"] }],
+  // Boards (23 December 2026): the leaderboards and the runs on them.
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "LiveRoom" }, { "name": "COUNTS", "class_name": "Counts" }, { "name": "BOARDS", "class_name": "Boards" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveRoom"] }, { "tag": "v2", "new_sqlite_classes": ["Counts"] }, { "tag": "v3", "new_sqlite_classes": ["Boards"] }],
   "workers_dev": false,
   "preview_urls": false
 }

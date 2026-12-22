@@ -25,9 +25,10 @@ driftfever.com before the next begins.
    23 December. He plays upright himself. Nothing asks a player to turn
    the phone, the camera leans into the corner ahead, and the slider is
    wider.
-3. **Competition.** A leaderboard on the daily track, then the career's,
-   with other players' ghosts to race, generated names, and a score to
-   share. Judged by: daily players who return.
+3. **Competition.** Done 23 December: leaderboards on the daily track and
+   all 24 career tracks, any run on them to race, generated names, and a
+   link that challenges a friend to beat your run. Judged by: daily
+   players who return.
 4. **Back to the portals.** CrazyGames and Poki, with rounds 1 to 3 in
    and measured. Ads: he accepts them on the portals, "part of the
    normal experience for players on portals" (23 December); driftfever.com

@@ -218,7 +218,7 @@
   @media (orientation: landscape) and (max-height: 500px) { #missions { top: calc(max(10px, env(safe-area-inset-top)) + 92px); padding: 6px 14px; gap: 2px; } #missions strong + b { margin-top: 3px; } }   /* under the lap (was 24%, which met it by 3 px for the 2.5 s after GO; game/test/newplay/runfit.js) */   /* a phone on its side: clear of the steer pads under it (measured, game/test/chapters/probes.js) */
   @media (orientation: portrait) { #missions { left: 50%; top: 13%; transform: translateX(-50%); --tx: -50%; } }
   #missions b { align-self: center; font-size: 12px; letter-spacing: 0.2em; opacity: 0.7; }
-  #missions i { align-self: center; font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; color: var(--brand-line); }
+  #missions i { align-self: center; text-align: center; font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; color: var(--brand-line); }
   #missions strong { align-self: center; font-size: clamp(18px, 2.6vw, 22px); font-weight: 900; letter-spacing: 0.02em; }
   #missions strong + b { margin-top: 6px; }
   #missions span.done { opacity: 0.55; text-decoration: line-through; }
@@ -380,6 +380,22 @@
   .career .row .n { flex: 0 0 22px; text-align: center; font-family: var(--cond); font-stretch: condensed; font-size: 18px; font-weight: 800; opacity: 0.6; }
   .career .row .name { flex: 1 1 auto; min-width: 0; } .career .row .name b { display: block; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .career .row .col .stars { font-size: 15px; } .career .row .lock .ic { width: 18px; height: 18px; opacity: 0.7; }
+  /* the leaderboards (src/board/, 23 December 2026): the panel is the career's, a row a run */
+  .board .row .n { flex: 0 0 26px; text-align: center; font-family: var(--cond); font-stretch: condensed; font-size: 18px; font-weight: 800; opacity: 0.6; }
+  .board .row .name { flex: 1 1 auto; min-width: 0; } .board .row .name b { display: block; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .board .row .name small { display: block; font-size: 12px; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .board .row .col { flex: none; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; } .board .row { min-height: 48px; }
+  .board .row.me { box-shadow: inset 3px 0 0 var(--cyan); } .board .row.me .col { color: var(--cyan); } .board .row.me.padfocus .col { color: var(--ink); }
+  .board .bdmsg { margin: 0; padding: 12px 8px; font-size: 14px; line-height: 1.3; opacity: 0.85; } .board .bdmsg.say { color: #ffd34d; opacity: 1; padding: 6px 8px; }
+  .board .bdstep { display: flex; align-items: center; gap: 8px; flex: none; } .board .bdstep b { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .board .bdstep .mini { min-width: 48px; min-height: 44px; display: flex; align-items: center; justify-content: center; } .board .bdstep .ic { width: 20px; height: 20px; } .board .bdstep .nextb .ic { transform: scaleX(-1); }
+  .board .bdpost { margin-top: 8px; }
+  .challenge .chwho { margin: 10px 8px 0; font-size: 17px; line-height: 1.3; } .challenge .chwho b { color: #ffd34d; } .challenge .chn { margin: 0 8px; font-size: 56px; line-height: 1; font-weight: 900; color: var(--cyan); font-variant-numeric: tabular-nums; } .challenge .chsub { margin: 4px 8px 14px; font-size: 14px; opacity: 0.85; } .challenge .list .mi { min-height: 52px; }
+  .results .bdline { flex: none; display: flex; flex-direction: column; gap: 3px; } .results .duelres { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.2; color: #ffd34d; } .results .duelres.won { color: #5dff9a; }
+  .results .bdrow3 { display: flex; gap: 4px; align-items: stretch; } .results .bdrow3 > button { min-height: 44px; border: 0; border-radius: 4px; padding: 4px 8px; background: rgba(255,255,255,0.09); color: #fff; font: inherit; text-align: left; display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; }
+  .results .bdgo { flex: 1 1 40%; } .results .bdrace { flex: 1 1 50%; box-shadow: inset 3px 0 0 var(--cyan); } .results .bdshare { flex: 0 0 44px; justify-content: center; } .results .bdline .ic { width: 20px; height: 20px; flex: none; }
+  .results .bdrow3 b, .results .bdrow3 small { text-align: left; } .board header .tally { white-space: nowrap; }
+  .results .bdrow3 span { display: flex; flex-direction: column; min-width: 0; } .results .bdrow3 b { font-size: 14px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; } .results .bdrow3 small { font-size: 12px; opacity: 0.8; line-height: 1.2; }
+  #toBeat { text-wrap: balance; }
+  .results .bdrow3 > .padfocus { background: var(--bar); color: var(--ink); }
   .career .rivalcard { gap: 10px; padding-left: 10px; box-shadow: inset 3px 0 0 var(--rival); }
   .career .rivalcard.beaten { box-shadow: inset 3px 0 0 var(--cyan); } .career .rivalcard.locked { box-shadow: inset 3px 0 0 rgba(255,255,255,0.2); }
   .career .rivalcard .vs { flex: 0 0 22px; font-family: var(--cond); font-stretch: condensed; font-size: 15px; font-weight: 800; color: var(--rival); text-align: center; }
@@ -827,7 +843,16 @@
   }
   @media (orientation: landscape) and (max-height: 500px) { .title .side > .list.menu { gap: 6px; } }
   @media (orientation: portrait) { .title .side > .list.menu { grid-auto-rows: minmax(58px, 1fr); } }
-  @media (orientation: landscape) and (max-height: 374px) { .title .side > .list.menu { gap: 4px; } }   /* an iPhone SE on its side in Safari: three 44 px tiles and their gaps in 146 px */
+  @media (orientation: landscape) and (max-height: 374px) {
+    .title .side > .list.menu { gap: 4px; }
+    /* seven ways in since the leaderboards (23 December 2026): the main one across the top, the rest three to a row, words alone */
+    .title .side > .list.menu:not(.early):has(.boardbtn) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .title .side > .list.menu:not(.early):has(.boardbtn) .mi.primary { grid-column: 1 / -1; }
+    .title .side > .list.menu:not(.early):has(.boardbtn) .mi:not(.primary) { grid-template-columns: minmax(0, 1fr); font-size: clamp(12px, 2.4vw, 14px); padding: 4px 4px; letter-spacing: -0.02em; } .title .side > .list.menu:has(.boardbtn) .mi:not(.primary) > .ic, .title .side > .list.menu:has(.boardbtn) .mi:not(.primary) .mark { display: none; } .title .side > .list.menu:has(.boardbtn) .mi:not(.primary) > b { grid-column: 1; white-space: normal; line-height: 1.1; }
+  }
+  @media (orientation: landscape) and (max-height: 500px) { .board header .tally { display: none; } .board .row { font-size: 14px; gap: 6px; padding-left: 6px; padding-right: 8px; } .board .row .col { font-size: 15px; } .board .row .n { flex-basis: 20px; font-size: 16px; } }
+  @media (orientation: landscape) and (max-height: 374px) { .results .bdgo small { display: none; } .results .bdrow3 b { font-size: 13px; } .results .bdrow3 > button { padding: 3px 6px; gap: 6px; } .challenge .chn { font-size: 40px; } .challenge .chsub { margin-bottom: 8px; } .challenge .chwho { margin-top: 2px; font-size: 15px; } }
+  @media (orientation: landscape) and (max-height: 290px) { .results .side:has(.bdline) h2 { font-size: 19px; line-height: 1; } .results .side:has(.bdline) .score .n { font-size: 30px; line-height: 1; } .results .side:has(.bdline) .score .l { display: none; } .results .side:has(.bdline) .duelres { font-size: 12px; } }
 
   /* THE STUNT PARK, LIVE (briefs/PARK-LIVE.md, src/live/ui.js): the count as a second line inside the park's list button (under it, the map and the callouts' place had no room; measured by iphone/fit.js with LIVE_QUERY=live=on), the name tags and reaction bubbles over the cars, the horn and the reactions above the pedals (on a desktop at the bottom right, with their keys), the picker where it meets nothing, and the live rows in the park's list */
   #plist.live { padding-bottom: 13px; box-sizing: border-box; }   /* its own size kept: the tally moves up, the count sits under it inside */

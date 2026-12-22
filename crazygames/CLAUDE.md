@@ -3078,3 +3078,23 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   looked at upright first: `iphone/fit.js` at its eleven upright sizes,
   `upright/page.js` (real touches; `--tracks` drives all 24) and
   `upright/shots.js` for pictures. Not seen on a real phone.
+- 23 December 2026, **round 3, competition** (`src/board/`; the root
+  `CLAUDE.md` has the Worker's rules). A finished daily or career run
+  posts itself; the results say where it stands (#12 of 80), offer the
+  run just above to race, and SHARE (the phone's share sheet, else
+  copied) with a link, `/?race=<id>`, that opens on that run's challenge.
+  The title has a Leaderboard tile once the first star is won: TODAY, or
+  a career track by the arrows, the best ten and the player's own, each
+  pressed to race it. In such a race their car is the ghost and the line
+  under the total is the points between the two at that moment of the
+  run ("124 behind Solar Fox 61"). Races with the computer rivals, the
+  Lab and the park have no board. A career run by a link needs its track
+  open; a day's run needs its day. POST MY SCORES off keeps every run on
+  the device. Off everywhere but driftfever.com (`board/client.js`
+  `BOARD_ON`; probes set `window.__boardTest`, and `BOARD_FAKE=1` gives
+  the fit probes a full board). `path` recording only reads the car: the
+  driving baseline is untouched.
+  Also: **the countdown stands under the mission card** on an upright
+  phone, wherever the card ends (`placeCount` in `ui/hud.js`; the
+  author's Pixel showed the card over the 1), and `iphone/fit.js` now
+  fails when they meet.

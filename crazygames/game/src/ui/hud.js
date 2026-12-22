@@ -184,6 +184,13 @@ export function createHud(root) {
   const quiet = () => !prompt1.hidden || (dock && !orientEl.hidden);   // a race's first line and its callouts share a place on a desktop too
   /* the countdown's card (the run's heading and its missions) is on the screen: the best shape line never covers it (8 December 2026: upright it sat over "Drive a clean lap" on a race's card) */
   const cardUp = () => !missionsEl.hidden && missionsEl.getClientRects().length > 0;
+  /* THE COUNT STANDS UNDER THE CARD on a phone held upright, wherever the card ends (23 December 2026, the author's Pixel: "the messages overlay the countdown"): the card grows by a line when its words wrap, and the count had a fixed place. Its size is what is left above the car, 48 px at the least */
+  function placeCount() {
+    const on = dock && mq('(orientation: portrait)') && cardUp();
+    if (!on) { if (countEl.style.top) { countEl.style.removeProperty('top'); countEl.style.removeProperty('font-size'); } return; }
+    const top = missionsEl.getBoundingClientRect().bottom + 6, size = Math.max(48, Math.min(110, innerHeight * 0.52 - top));
+    countEl.style.setProperty('top', Math.round(top) + 'px', 'important'); countEl.style.setProperty('font-size', Math.round(size) + 'px', 'important');
+  }
   const busy = () => cardUp() || (dock && (!prompt1.hidden || callouts.childElementCount > 0));
   function nudge(dt) {
     if (!el.classList.contains('hidden') && mq('(pointer: fine)')) {   /* a desktop: the full screen button pulses until the game is full screen, from the first frame (8 December 2026, the author: "a pulsing nudge to make the game fullscreen as soon as it loads") */
@@ -204,7 +211,7 @@ export function createHud(root) {
     }
     if (nudgeAllowed() && nd.said && nd.showT <= 0) nudgeFinish();   // the line has run its course
     if (upright && fsTo) nd.upT += k;
-    const fsNudge = nudgeAllowed() && fsTo && (!upright || nd.upT >= NUDGE.AFTER);   // upright not in the first seconds, when it was the loudest thing on the screen
+    const fsNudge = nudgeAllowed() && fsTo && !cardUp() && (!upright || nd.upT >= NUDGE.AFTER);   // upright not in the first seconds, when it was the loudest thing on the screen
     if (fsNudge !== nd.fsOn) { nd.fsOn = fsNudge; fs.classList.toggle('nudge', fsNudge); }
     if (upright) nudgeTick(dt, fsNudge);
   }
@@ -293,7 +300,7 @@ export function createHud(root) {
     },
     /* '' for none, else the big number or GO */
     setCount(text, go) {
-      if (text !== lastCount) { lastCount = text; if (text) el.classList.toggle('started', !!go);   /* the start lights are over at GO: a touch screen clears the countdown's missions then (index.html #hud.dock.started) */  countEl.textContent = text; countEl.classList.toggle('on', !!text); countEl.classList.toggle('go', !!go); if (text) { countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop'); } }
+      if (text !== lastCount) { lastCount = text; if (text) el.classList.toggle('started', !!go); placeCount();   /* the start lights are over at GO: a touch screen clears the countdown's missions then (index.html #hud.dock.started) */  countEl.textContent = text; countEl.classList.toggle('on', !!text); countEl.classList.toggle('go', !!go); if (text) { countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop'); } }
     },
     /* extra: in a race, the lead and line bonuses the player has banked, shown in his total */
     update(score, pose, camera, THREE, view, dt, extra) {

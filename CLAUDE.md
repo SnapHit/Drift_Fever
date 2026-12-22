@@ -81,6 +81,16 @@ The Worker builds from this repo automatically on every push to `main`, and the 
 - Only a page of the site itself is counted (the `Origin` header), only what is on the list, and at most 30,000 writes a day, so a flood cannot spend the free allowance. `COUNTING` in the script is the off switch.
 - `/live/stats` is unlisted and open to anyone who knows the address (the numbers name nobody). The dashboard variable `STATS_KEY`, if the author sets it, shuts it to everyone without `?key=`. Never put its value in the repository.
 
+**The leaderboards, since 23 December 2026** (round 3, by the author's word: "Go ahead with round 3"): `/live/board` (GET a board, POST a run), `/live/ghost` (a run to race) and `/live/boards` (the author's page), in `worker/boards.js`; the rules are `crazygames/game/src/board/rules.js`, shared with the game. The rules:
+
+- **Names are generated, never typed or sent**: made in the Worker from the hash of 24 random letters the player's browser made up. Nothing else about a player is read, stored or logged. `/about/` and `llms.txt` say what is kept, so they change with it.
+- The store is a third Durable Object class, **`Boards`** (SQLite, bound as `BOARDS`, migration tag `v3`). As with the others: keep the class, its name, its binding and the tag.
+- A run is a PATH (where the car was, ten times a second, and its total), never a tape of inputs: the physics is the same to the bit only within one browser, so a tape from an iPhone would leave the road on a Pixel.
+- `checkRun` asks whether the path could have earned the score. It stops made up numbers, not a determined cheat. To take a player off, the author sets the dashboard variable `BOARD_KEY` (8 characters or more; never in the repository) and opens `/live/boards?key=...`; unset, that page is a 404.
+- Bounds: 300 runs a board, a day's board kept 8 days, 12,000 kept runs a day, about half the free plan's daily row writes. `BOARDS_ON` in the file is the off switch.
+- **Raise `BOARD.REV`** when a career track, its laps, the scoring or the handling changes enough that old runs are unfair: the career boards start again.
+- `crazygames/game/test/board/board.js` runs the real Worker and the game together; run it after any change to either.
+
 To see exactly what a deploy would publish, without deploying:
 
 ```
