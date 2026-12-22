@@ -8,6 +8,8 @@
      /live/health   { ok, open }: whether rooms are open
      /live/join     a WebSocket into a room with space (?room=CODE to ask
                     for a friend's room; name and look in the address)
+     /live/count    POST: adds one to a few anonymous counts (below)
+     /live/stats    those counts, as a page for the author
 
    THE OFF SWITCH COMES FIRST. Rooms are open only when BOTH the constant
    ROOMS below is true AND the dashboard variable ROOMS_OPEN is "true"
@@ -29,6 +31,8 @@
    closes its socket; anything malformed is dropped; horns, reactions
    and look changes are spaced in the room as well as on the phone. */
 import { DurableObject } from 'cloudflare:workers';
+import { COUNT, parseCount } from '../crazygames/game/src/count/events.js';
+import { statsPage } from './stats.js';
 import { LIVE, MSG, POSE_BYTES, REACTIONS, decodeLook, parseLook, roomCode, roomIndex } from '../crazygames/game/src/live/protocol.js';
 import { nameFor } from '../crazygames/game/src/live/names.js';
 
@@ -73,11 +77,51 @@ async function join(request, env, url) {
   return json({ ok: false, full: true }, 503);
 }
 
+/* THE COUNTS (22 December 2026, by the author's word): how many visits,
+   first drifts, runs and stars a day, and nothing about who
+   (crazygames/game/src/count/events.js is the list and says why). The
+   Worker reads a message of at most COUNT.BODY_MAX characters, keeps only
+   what is on the list, and adds it up in one Durable Object (Counts, SQLite:
+   a row for each day, count, kind of device and language). The visitor's
+   address and headers are never read into it, stored or logged. A failed
+   count is answered as a good one: the game never waits on it.
+
+   /live/stats is open to anyone who knows the address, as the numbers name
+   nobody. Setting the dashboard variable STATS_KEY shuts it to everyone
+   without ?key= and that word; unset, as shipped, it is open. */
+const COUNTING = true;   // the one line: false stops the counting, whatever the game sends
+const sydneyDay = t => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
+const done = () => new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+
+async function count(request, env, url) {
+  if (request.method !== 'POST') return notFound();
+  if (!COUNTING) return done();
+  /* the site's own pages only: a browser names where a POST came from */
+  let from = '';
+  try { from = new URL(request.headers.get('Origin') || '').host; } catch (e) { from = ''; }
+  if (from !== url.host || +(request.headers.get('Content-Length') || 0) > COUNT.BODY_MAX * 2) return done();
+  try {
+    const c = parseCount(await request.text());
+    if (c) await env.COUNTS.get(env.COUNTS.idFromName('counts')).add(sydneyDay(Date.now()), c.device, c.lang, c.events);
+  } catch (e) { /* not counted */ }
+  return done();
+}
+async function stats(request, env, url) {
+  const key = String((env && env.STATS_KEY) || '');
+  if (key && url.searchParams.get('key') !== key) return notFound();
+  const today = sydneyDay(Date.now()), from = new Date(Date.parse(today + 'T00:00:00Z') - 31 * 86400000).toISOString().slice(0, 10);
+  const rows = await env.COUNTS.get(env.COUNTS.idFromName('counts')).since(from);
+  if (url.searchParams.has('json')) return json({ today, rows });
+  return new Response(statsPage(rows, today), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/live/health') return json({ ok: true, open: roomsOpen(env) });
     if (url.pathname === '/live/join') return join(request, env, url);
+    if (url.pathname === COUNT.PATH) return count(request, env, url);
+    if (url.pathname === '/live/stats') return stats(request, env, url);
     return notFound();
   },
 };
@@ -177,6 +221,26 @@ export class LiveRoom extends DurableObject {
     try { ws.close(code === 1005 || code === 1006 || !code ? 1000 : code, 'bye'); } catch (e) { /* closed already */ }
   }
   async webSocketError(ws) { this.leave(ws); }
+}
+
+/* The counts' one store. A ceiling of 30,000 bounds a day's writes, so a flood of made
+   up counts cannot use up the account's daily allowance of rows. */
+export class Counts extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS counts (day TEXT, e TEXT, dev TEXT, lang TEXT, n INTEGER NOT NULL, PRIMARY KEY (day, e, dev, lang)) WITHOUT ROWID');
+    this.day = ''; this.writes = 0;
+  }
+  add(day, dev, lang, events) {
+    if (day !== this.day) { this.day = day; this.writes = 0; }
+    const each = new Map();
+    for (const e of events) each.set(e, (each.get(e) || 0) + 1);
+    if (this.writes + each.size > 30000) return;
+    this.writes += each.size;
+    for (const [e, n] of each) this.sql.exec('INSERT INTO counts (day, e, dev, lang, n) VALUES (?, ?, ?, ?, ?) ON CONFLICT (day, e, dev, lang) DO UPDATE SET n = n + excluded.n', day, e, dev, lang, n);
+  }
+  since(day) { return this.sql.exec('SELECT day, e, dev, lang, n FROM counts WHERE day >= ? ORDER BY day', day).toArray(); }
 }
 
 /* Nothing else may be exported from this module: the Workers runtime

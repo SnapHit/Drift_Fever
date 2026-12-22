@@ -21,6 +21,7 @@
    or a gamepad with throttle, brake and handbrake, and ?pro=a, b or c
    picks the handling (briefs/PRO-CONTROLS.md, input/mode.js). */
 import { resetDone } from './reset.js';   // first: the global reset of 6 December 2026, before anything reads storage
+import { count, countOnce, countVisit } from './count/count.js';
 import { TUNE, LOOP, FIRST, NEWPLAY, CARS2 } from './tune.js';
 import { createWorld, STEP } from './physics/world.js';
 import { createDriver } from './physics/driver.js';
@@ -761,6 +762,7 @@ function startRun(spec, opts) {
   hud.setCount(String(Math.ceil(LOOP.COUNTDOWN)), false);
   onboard.el.classList.remove('park');
   if (teach) onboard.start(inputSource(), app.profile.controls); else if (onboard.active) onboard.stop(false);
+  if (!(opts && opts.bench)) { count('run.' + spec.mode); countOnce('first.run'); }
 }
 
 function finishRun() {
@@ -809,6 +811,7 @@ function finishRun() {
     ghostSaved = save.setGhost(gkey, { score, best, car: save.state.car, paint: save.state.cars[save.state.car].paint, steps, hash: app.world.hash(), tape: compactTape(tape), when: Date.now(), seconds: app.runTime, gen: app.track.version || 1, ...(spec.mode === 'career' ? { seed: spec.seed } : {}), rev: carRev(save.state.car, app.profile), up: upgradeLevels(save.state.cars[save.state.car].up), look: lookOf(save.state.cars[save.state.car]), ...ghostFields(app.profile) });
   }
   app.results = { ...(FIRST_ON ? { shop: shopPick() } : {}), finished: true, score, best, parts: { drift: scoring.state.drift, clean: scoring.state.clean, pace: scoring.state.pace }, cleanSectors: app.race ? app.race.state.clean + ' of ' + app.race.state.sectors : '', stars, newStars, targets: app.targets, coins, improved, mode: spec.mode, name: spec.name, seconds: app.runTime, nextIndex, laps: app.laps, kind: app.track.kind, ghostSaved, steps, hash: app.world.hash(), missions, missionTally: missionTally(save.state, CAREER.length), unlock, note, offer, label: runHead(spec) ? runHead(spec).label : '', code: spec.mode === 'lab' ? spec.code : null };
+  count('end.' + spec.mode); countOnce('first.finish'); if (stars > 0) countOnce('first.star');
   app.state = 'results'; app.lockout = LOOP.RESULTS_LOCKOUT;
   if (onboard.active) onboard.stop(false);
   save.setOnboarded();
@@ -850,6 +853,7 @@ function finishBattle() {
     gates: L.gates, leadGates: L.player.gates, rivalGates: L.rival.gates, lineTo: L.owner[L.gates - 1] || null, changes: L.changes,
     coins, name: spec.name, label: runHead(spec).label, seconds: app.runTime, laps: app.laps, kind: app.track.kind, steps: tape.reduce((n, e) => n + e.n, 0), hash: app.world.hash(), rivalHash: R.hash(),
     offer: opened ? { id: opened, name: rivalById(opened).name } : null, next: nextRival(def), career: careerNext(), nextIndex: null, best2: (save.state.rivals[def.id] || {}).best };
+  count('end.battle'); countOnce('first.finish');
   app.state = 'results'; app.lockout = LOOP.RESULTS_LOCKOUT;
   if (FX_ON && won) scene.fireworks(3);
   if (won) for (let i = 0; i < 3; i++) sound.ui('star', i + 1, 0.35 + i * 0.28);
@@ -1022,6 +1026,7 @@ function parkGuide(dt) {
   } else if (step.id === 'slide') { app.guideSlide = sliding && app.guideArmed ? app.guideSlide + dt : 0; ok = app.guideSlide >= step.seconds; }
   else if (step.id === 'donut') { app.guideSlide = sliding && app.guideArmed && dist <= step.near ? app.guideSlide + dt : 0; ok = app.guideSlide >= step.seconds; }
   if (ok) {
+    if (step.id === 'slide') countOnce('first.drift');
     save.setGuide(n + 1); save.addCoins(GD.COINS); app.guideDoneT = GD.DONE_SHOWN; app.guidePrev = null; app.guideSlide = 0; app.guideArmed = false;
     sound.ui('coin', 0, 0); if (FX_ON) scene.fireworks(1);
     hud.parkGoal({ done: true, coins: GD.COINS }); if (pk) pk.setGuide(null);
@@ -1192,6 +1197,7 @@ let running = false;
 let pendingAction = null;
 if (CLEAN) document.body.classList.add('clean');   // the clean first minute's placements (index.html body.clean)
 /* PLAY FIRST (briefs/NEW-PLAYER.md, ?start=park): a visitor with nothing in the save lands driving in the stunt park, no click, in the car lent for it; anyone else opens on the title */
+const hadSave = !untouched(save.state);   // read before the landing touches it, for the counts (count/count.js)
 const playFirst = !devGround && query.get('bench') !== '1' && !query.has('track') && ((START_PARK && (untouched(save.state) || (CLEAN && parkOnly(save.state)))) || !!(liveCfg.on && liveCfg.code));   // an invite (?live=CODE, live/ui.js) lands in the park too
 if (!devGround && query.get('bench') !== '1' && !query.has('track') && !playFirst) {
   try { screens.title(save.state, titleInfo()); } catch (e) { screens.hide(); }   // the title comes with the game if it cannot come sooner
@@ -1252,6 +1258,7 @@ scene.ready.then(() => {
     showMenu('title');
   }
   running = true;
+  if (!devGround && query.get('bench') !== '1') countVisit(hadSave);
   frame(performance.now());
   requestAnimationFrame(loop);
   window.__ready = true;

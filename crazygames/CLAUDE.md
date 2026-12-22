@@ -83,18 +83,23 @@ rewrites the snapshot with `--write` in the same commit, with a Status
 entry saying why. The physics' own code (`physics/vehicle.js`,
 `world.js`) changing the fixed drive is caught too.
 
-## Every update ends with a reset for everyone, 7 December 2026
+## Progress survives every update, 22 December 2026
 
-By the author's word: "finish any new update by resetting the
-experience for everyone", for the testing and improvement phase, until
-he says otherwise. **Every push to `main` that changes what a
-player gets ends with `RESET.GEN` in `game/src/reset.js` changed** (the
-date and a letter, `'2026-12-07b'` and on), in the same push, so every
-device's next load starts as a first visit. Docs-only pushes need none.
-Each wipe is recorded in its Status entry or the commit message. The
-cost, said to him when he set it: every play tester starts from the
-park each time, so nobody keeps a save deep in the career, rivals or
-garage between updates.
+From 7 to 22 December every push to `main` that changed the game wiped
+every player's progress (`RESET.GEN`), by the author's word, while the
+only players were testers. **He ended that on 22 December 2026** after
+the market assessment ("Stop the wipes"): promotion is bringing people
+back, and a wipe took their cars, stars and coins. So:
+
+- **`RESET.GEN` in `game/src/reset.js` stays `'2026-12-19b'`.** Never
+  change it without his word at the time.
+- **A change that makes something in a save untrue repairs it** as the
+  save is read (`repair` in `game/src/loop/save.js`), once, and keeps
+  everything else. Saves are additive. Known answer: a save from the
+  build before loads with its stars, coins and cars.
+- **Testers start clean with driftfever.com/?fresh=1**, as often as they
+  like. It wipes that device, keeps its language, and marks it a
+  tester's, which is never counted (`?fresh=0` takes the mark off).
 
 ## New direction, 29 October 2026: read DESIGN.md first
 
@@ -3003,3 +3008,22 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   into the points pill). `hud.reset` now cancels the flight (0 pops in
   24), and `iphone/fit.js` measures the total settled. Merged with
   `RESET.GEN` '2026-12-19b': everyone's progress wiped again.
+- 22 December 2026, **round 1 of the market assessment's plan: keep
+  players and start seeing them** (`claude/MARKET-ASSESSMENT.md` in the
+  project; the author's "Yes I agree to all of it"). (1) The wipes have
+  ended and `?fresh=1` is the tester's (the section near the top;
+  `start/reset.js`, checks 5 and 6). (2) **Anonymous counts**
+  (`game/src/count/`: `events.js` is the one list, read by the game and
+  the Worker; `count.js` gathers and posts): visits (new, the same day,
+  the day after, the week, later), a device's first drift, long drift,
+  run, finish and star, that star inside two minutes, runs begun and
+  finished by kind, and 1, 3 and 10 minutes on the page. Sent with the
+  kind of device and the game's language and nothing else. The device
+  remembers the day it first came, the day it last came and which firsts
+  it has given (`driftfever.cg.count`); none of that is sent. Counted
+  only on driftfever.com: never on the preview, a localhost, the
+  CrazyGames package, under automation, or on a tester's device. The
+  Worker's side is in the root `CLAUDE.md`; the numbers are at
+  driftfever.com/live/stats. `game/test/count/count.js` (23 checks, the
+  real Worker under `wrangler dev`). `events.js` is imported by the
+  Worker, so a change to it changes the Worker.

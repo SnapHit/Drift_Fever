@@ -155,6 +155,15 @@ case "$HL" in
 esac
 grep -qi '^cache-control: no-store' "$PCH" 2>/dev/null && ok "/live/health is not cached" || bad "/live/health has no cache-control: no-store"
 rm -f "$PCH"
+# the anonymous counts, since 22 December 2026: the page answers (or is
+# shut by STATS_KEY), a GET of the counter is a 404, and a message from
+# no page of this site adds nothing and is answered 204
+code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/stats")
+case "$code" in 200) ok "200   /live/stats (open)" ;; 404) ok "404   /live/stats (shut by STATS_KEY)" ;; *) bad "$code   /live/stats" ;; esac
+code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/count")
+[ "$code" = "404" ] && ok "404   GET /live/count" || bad "$code, NOT 404   GET /live/count"
+code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST --data 'nothing' "$BASE/live/count")
+[ "$code" = "204" ] && ok "204   POST /live/count" || bad "$code, NOT 204   POST /live/count"
 code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/no-such-room-path")
 [ "$code" = "404" ] && ok "404   /live/no-such-room-path" || bad "$code, NOT 404   /live/no-such-room-path"
 

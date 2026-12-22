@@ -74,6 +74,13 @@ The Worker builds from this repo automatically on every push to `main`, and the 
 
 **Going live is two pushes, in order, by the reviewer**: first the commit that adds the plain Worker (`/live/health` only, no Durable Object; a revert still removes it), checked on driftfever.com with `./publish-check.sh` (the `/live/` section) before anything else; then the Durable Object and everything after it. The author then switches the account to Workers Paid (US$5 a month) and sets `ROOMS_OPEN` to `true` under the Worker's Settings, Variables and Secrets, in the dashboard. Setting it back to `false`, or deleting it, shuts every room at once without a deploy. **Done 11 December 2026, 22:29 Sydney: `ROOMS_OPEN` is `true` (Production only, plain text), still on the free plan** (Workers Paid before the game is shared widely; the free daily allowance is shared with Raywake). Cloudflare's dashboard then suggests adding the variable to `wrangler.jsonc`: never do that, or closing the rooms needs a push. **Builds for non-production branches are off** (Settings, Build, the same evening): a push to a branch no longer deploys anything. Keep work on local branches all the same.
 
+**The anonymous counts, since 22 December 2026, by the author's word** ("Count players anonymously": no accounts, cookies or personal data, just counts of visits and play). `POST /live/count` adds to them and `/live/stats` shows them, both in `worker/index.js` (the page is `worker/stats.js`; the list of what may be counted, and why, is `crazygames/game/src/count/events.js`). The rules:
+
+- **Nothing about a person is read, stored or logged**: not the address, not a header, not a country, not an identifier. A row is a day, a count's name, phone or desktop, a language and a number. Adding anything else needs the author's word, and `/about/` and `llms.txt` say what is counted, so they change with it.
+- The store is a second Durable Object class, **`Counts`** (SQLite, bound as `COUNTS`, migration tag `v2`). As with `LiveRoom`, a deployed class cannot be removed by a revert: keep the class, its name, its binding and the tag.
+- Only a page of the site itself is counted (the `Origin` header), only what is on the list, and at most 30,000 writes a day, so a flood cannot spend the free allowance. `COUNTING` in the script is the off switch.
+- `/live/stats` is unlisted and open to anyone who knows the address (the numbers name nobody). The dashboard variable `STATS_KEY`, if the author sets it, shuts it to everyone without `?key=`. Never put its value in the repository.
+
 To see exactly what a deploy would publish, without deploying:
 
 ```
