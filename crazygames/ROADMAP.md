@@ -7,6 +7,30 @@ developing it until it succeeds. **Two things are fixed: it works
 instantly in a browser, and it is called Drift Fever. Everything else is
 open to change.**
 
+## The five rounds agreed on 22 December 2026: read these first
+
+From the independent market assessment (`claude/MARKET-ASSESSMENT.md` in
+the project; the author: "Yes I agree to all of it"). They come before
+anything below that has not been done. After each, he plays it on
+driftfever.com before the next begins.
+
+1. **Keep players and start seeing them.** Done 22 December. No more
+   wipes, `?fresh=1` for testers, anonymous counts at `/live/stats`.
+   Judged by: first visits that start a run; how many come back.
+2. **A sharper first minute.** Done 22 December: one hook with one
+   number, the race one press away, two laps in Rookie, a short title
+   until the first star. Judged by: a first star inside two minutes; runs
+   in a first visit.
+3. **Competition.** A leaderboard on the daily track, then the career's,
+   with other players' ghosts to race, generated names, and a score to
+   share. Judged by: daily players who return.
+4. **Back to the portals.** CrazyGames and Poki, with rounds 1 to 3 in
+   and measured. Open, the author's: ads on the portals against the
+   site's "no ads", and whether to make upright play first class, which
+   Poki asks for.
+5. **Shared tracks.** A board for every Track Lab code and a track of
+   the week from players' codes.
+
 ## What the evidence says
 
 Their email names no fault, so this is our own reading, with the

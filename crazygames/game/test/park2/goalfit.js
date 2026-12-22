@@ -1,5 +1,5 @@
-/* THE LONGEST GUIDED GOAL FITS (6 December 2026, evening): goal 4's line,
-   STEP 4 OF 4 · NOW RACE: DRIVE THROUGH THE CAREER ARCH, at four sizes,
+/* THE LONGEST OPENING STEP FITS (6 December 2026, evening; the last of three
+   since 22 December): NOW RACE: TAP HERE OR TAKE THE ARCH, at four sizes,
    overlaps no button, the map, the turn icon, the score or the pedals
    (on a phone on its side it ran under the map and the list button
    before it wrapped). node game/test/park2/goalfit.js */
@@ -12,7 +12,7 @@ try {
     await pg.page.waitForFunction(() => window.__loop && window.__loop.app.state === 'free', null, { timeout: 180000 });
     const r = await pg.page.evaluate(() => {
       const F = window.__feel; F.draw = false; window.__clock = window.__clock || 1000;
-      window.__loop.save.setGuide(3); for (let i = 0; i < 20; i++) { window.__clock += 16.7; F.frame(window.__clock); }
+      window.__loop.save.setCourse(2); for (let i = 0; i < 20; i++) { window.__clock += 16.7; F.frame(window.__clock); }
       const box = document.querySelector('#park').getBoundingClientRect(), T = document.querySelector('#parkT');
       const hits = [];
       for (const el of document.querySelectorAll('button, canvas#map, #map, #rotate, #total, #totalN, #speed, #pads *, .hud *')) {
@@ -22,7 +22,7 @@ try {
       }
       return { text: T.textContent, box: [box.left, box.top, box.right, box.bottom].map(Math.round), lines: Math.round(T.getBoundingClientRect().height), hits: [...new Set(hits)].slice(0, 6) };
     });
-    const ok = !r.hits.length && /STEP 4 OF 4|第 4\/4 步|PASO 4 DE 4/.test(r.text);   // or in Chinese (briefs/CHINESE.md, LANG_QUERY=lang=zh) or Spanish (briefs/SPANISH.md, lang=es)
+    const ok = !r.hits.length && /STEP 3 OF 3|第 3\/3 步|PASO 3 DE 3/.test(r.text);   // or in Chinese (briefs/CHINESE.md, LANG_QUERY=lang=zh) or Spanish (briefs/SPANISH.md, lang=es)
     if (!ok) fails++;   // was inside the comment above since the Chinese round, so a failure printed FAIL and the probe still passed
     console.log((ok ? 'PASS ' : 'FAIL ') + w + 'x' + h + ': ' + JSON.stringify(r));
     await pg.close();

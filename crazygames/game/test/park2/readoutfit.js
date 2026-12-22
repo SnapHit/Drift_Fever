@@ -55,13 +55,13 @@ try {
       };
       /* the guided steps, then the purpose (guide done, no career run) */
       const st = L.save.state;
-      for (let g = 0; g <= 4; g++) {
-        st.park.guide = g; L.startFree(); await tick(g === 0 ? 260 : 40);
-        out.push(measure(g < 4 ? 'step ' + (g + 1) : 'purpose'));
+      for (let g = 0; g <= 3; g++) {
+        st.park.course = g; L.startFree(); await tick(g === 0 ? 260 : 40);
+        out.push(measure(g < 3 ? 'step ' + (g + 1) : 'purpose'));
       }
       /* a level won: the readout's pop (the long slide's bronze) */
       const hud = F.hud;
-      if (hud.parkWon) { L.save.state.park.guide = 9; L.startFree(); await tick(20); const I = await import('/src/i18n/index.js'); hud.parkWon({ id: 'slide', label: I.lang() === 'en' ? 'LONG SLIDE' : I.t('ch.slide.name').toUpperCase(), level: 'GOLD', coins: 300, seconds: 3 }); await tick(4); out.push(measure('won')); }   // in Chinese (LANG_QUERY=lang=zh) the challenge's own name
+      if (hud.parkWon) { L.save.state.park.course = 9; L.startFree(); await tick(20); const I = await import('/src/i18n/index.js'); hud.parkWon({ id: 'slide', label: I.lang() === 'en' ? 'LONG SLIDE' : I.t('ch.slide.name').toUpperCase(), level: 'GOLD', coins: 300, seconds: 3 }); await tick(4); out.push(measure('won')); }   // in Chinese (LANG_QUERY=lang=zh) the challenge's own name
       return out;
     });
     for (const s of states) {

@@ -398,7 +398,8 @@ export const FIRST = {
     DRIFT_CARVE:    0.55,    // was 0.9: a full slide at a stranger's 17 to 19 m/s carved a 24 to 26 m circle, inside every corner of track 1 (34 to 75 m), into the inside wall; now about 40 m. With a thumb's hands on track 1 the scripted slide player scores 5,111 (main 3,220), the mixed 1,816 (1,952) and the grip 536 (564); the scripted drifter, whose steering is a stick's, 517 with 1 from slides (895 with 383): open (game/test/first/stars.js)
   },
   /* career track 1's star targets with the switch (main.js firstTargets; everything else's are as they were). Main's are 450, 900 and 1,580: with the starter above, 5 of 10 strangers' first runs reached 450 (main's own strangers 1); at 380, 9 of 10 (game/test/first/stars.js). Two and three stars are unchanged and the careful scripted driver still earns one */
-  STARS:            [380, 900, 1580],
+  /* 22 December 2026: track 1 is two laps, not three (CAREER's laps in loop/modes.js), and its stars ask two thirds, the first a little under: ten scripted strangers scored 220 to 485 over two laps, so 200 is a star for all ten in 43 s (250 was 8 of 10; newplay/pads.js) */
+  STARS:            [200, 600, 1050],
   SHOP_PAINT:       'amber',   // the paint the results offer when the coins buy nothing dearer: the cover car's colour
   /* the first run's prompts with the switch (ui/onboard.js): measured with strangers' thumbs, the slide prompt 45 m before track 1's first corner (reached at about 28 m/s) and the brake prompt wherever it fell put them in the walls three times a lap, against once in three laps with the prompts skipped */
   ONBOARD: {
@@ -664,7 +665,7 @@ export const TURN = {
 export const LOOP = {
   COUNTDOWN:          3.0,     // s, 3 2 1 then GO
   GO_SHOWN:           0.8,     // s the GO stays up after the car is released
-  LAPS:               3,       // laps of a circuit
+  LAPS:               3,       // laps of a circuit (the daily, the Lab, Pro and Legend; Rookie's run 2, CAREER's laps in loop/modes.js)
   CHECKPOINTS:        3,       // per lap when a track names none (the test track)
   RESULTS_LOCKOUT:    0.7,     // s before the results screen takes the go again input
   FINISH_SETTLE:      0.35,    // s after the line before the open chain is banked and the results shown
@@ -806,28 +807,41 @@ export const LOOP = {
        arrow that turns towards its target and the metres to it, and a beam
        of light standing on the target in the world; each goal done pays
        coins and the next comes. The last is the career arch, and driving
-       through it starts the career. Saved as park.guide (the goals done),
+       through it starts the career. Saved as park.course (the steps done),
        so a player who leaves comes back to the next one. {brake} is the
        input's own word (ground.park.brakeWord). */
     GUIDE: {
+      /* ONE HOOK, ONE NUMBER (22 December 2026, the market assessment's
+         round 2: the games that win on the web are one sentence each, and
+         a stranger could not say what this one was). The steps were four
+         (through the gate, a slide, past the donut pillar, the arch), the
+         first a drive to a gate that had nothing to do with drifting. Now
+         they are the game itself: drift, hold one for HOLD seconds with
+         the seconds counting in the readout, and race. The question they
+         open on is the hook, and the hold answers it: the count runs on
+         past HOLD to the drift's end and says how long it was. The race
+         is one press away from the readout (a touch, a click or Enter) as
+         well as through the arch. Saved as park.course (loop/save.js turns
+         the old park.guide into it). */
       STEPS: [
         /* each step's text is in the language's table (src/i18n/en.js 'guide.<id>') */
-        { id: 'gate',  get text() { return t('guide.gate'); },  target: 'gate-a' },
-        { id: 'slide', get text() { return t('guide.slide'); }, target: null, seconds: 1.2 },
-        { id: 'donut', get text() { return t('guide.donut'); }, target: 'donut', near: 30, seconds: 0.8 },
+        { id: 'slide', get text() { return t('guide.slide'); }, target: null, seconds: 1 },
+        { id: 'hold',  get text() { return t('guide.hold'); },  target: null, seconds: 3 },
         { id: 'arch',  get text() { return t('guide.arch'); },  target: 'exit' },
       ],
-      /* 6 December 2026, evening, after the author's play ("I had done
-         very little ... but I got something like a '4/4 go to career
-         arch' message"): the slide and donut goals count only a slide
-         with BRAKE held, begun after the goal showed (the donut's for
-         SECONDS within NEAR), since steering alone at speed starts a
-         scoring slide (game/test/park2/guideintent.js); and the readout
-         says GOAL 1 OF 4, as "1/4" read as one done. */
-      COINS:   50,          // each goal done, but the last (which starts the career)
-      DONE_SHOWN: 1.6,      // s the readout says DONE before the next goal
-      /* 7 December 2026, the author on a fresh load: "why is there a message about a goal presented to the new player immediately without any context at all?". Each visit opens on what the steps are for, in the readout's place, before the first step shows (and again on a return, before the step it reached); never before the last, which says NOW RACE itself. The steps count as before while it shows. And they are STEPS, not GOALS: a short course with an end, not a list of targets. */
-      INTRO:   { seconds: 3.5, get first() { return t('guide.first'); }, get back() { return t('guide.back'); }, get then() { return t('guide.then'); } },
+      /* a step counts only a slide with BRAKE held, begun after the step
+         showed (6 December 2026: steering alone at speed starts a scoring
+         slide, and did the steps for a player who had not found BRAKE;
+         game/test/park2/guideintent.js); GRACE is the longest break, in
+         seconds, a held drift survives, a thumb's wobble. The readout says
+         STEP 1 OF 3, as "1/3" read as one done. */
+      GRACE:   0.3,
+      HOLD_MAX: 10,         // s the hold's count stops at, drift over or not: a circle at full lock never ends
+      COINS:   50,          // each step done, but the last (which starts the career)
+      DONE_SHOWN: 1.6,      // s the readout says DONE before the next step
+      HELD_SHOWN: 2.4,      // s it says how long the drift was held
+      /* each visit opens on the hook, in the readout's place, before the first step shows (and on a return, on the step it reached); never before the last, which says NOW RACE itself. The steps count as before while it shows. */
+      INTRO:   { seconds: 3.5, get first() { return t('guide.first'); }, get back() { return t('guide.back'); }, get then() { return t('guide.then'); }, get thenBack() { return t('guide.thenBack'); } },
       get WORD() { return t('guide.word'); },
       BEAM:    { width: 3.2, height: 34, colour: 0xffd34d, gain: 1.6, pulse: 1.4 },   // the beam on the target: m across and tall, its colour, light over 1 (added, so it shows by day), pulses a second
     },

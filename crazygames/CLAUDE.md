@@ -3027,3 +3027,32 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   driftfever.com/live/stats. `game/test/count/count.js` (23 checks, the
   real Worker under `wrangler dev`). `events.js` is imported by the
   Worker, so a change to it changes the Worker.
+- 22 December 2026, **round 2 of the same plan: a sharper first
+  minute** (the five rounds are at the top of `ROADMAP.md`).
+  (1) **One hook, one number.** A first visit's park opens on HOW LONG
+  CAN YOU HOLD A DRIFT? and has three steps, not four
+  (`LOOP.PARK.GUIDE`, `parkGuide`): drift for a second with BRAKE; hold
+  one for three, its seconds counting live in the readout, on past three
+  to the drift's end and then said (YOU HELD IT FOR 4.2 S; no count past
+  `HOLD_MAX`); then race. Until the race step they have the readout to
+  themselves: a medal won in the middle of the hold is paid and does not
+  cover it. (2) **The race is one press away**: on the last step the
+  readout is a button (touch or click, Enter on a keyboard), and the
+  arch still works. The gate and donut pillar steps are gone.
+  (3) **Rookie's four circuits run two laps** (`CAREER`'s `laps`,
+  `careerLaps`; not the daily, the Lab, Pro, Legend or the races), and
+  track 1's stars ask 200, 600 and 1,050 (`FIRST.STARS`). The scripted
+  strangers' first run takes 43 s (65 before) and wins a star in 10 of 10
+  (8 of 10 before). (4) **The title** says Career and Stunt park alone
+  until a star is won or anything else has been used, then all six; the
+  main button is Career until every Rookie track has been driven, then
+  the daily. (5) **Saves**: `park.course` replaces `park.guide`, carried
+  over; bests and ghosts made over three laps on the four shortened
+  tracks are set aside whole under `driftfever.cg.laps3`, not deleted,
+  and everything else stays (`start/laps2save.js`). `RESET.GEN`
+  untouched. Probes: `park2/guide.js` rewritten, new
+  `start/firstlook.js` (pictures at four sizes in three languages) and
+  `start/laps2save.js`; `iphone/fit.js` draws the hook, the seconds and
+  the button. Known: two of the six scripted wanderers in
+  `park2/guideintent.js` never hold BRAKE and steer for a second, as
+  before the round.

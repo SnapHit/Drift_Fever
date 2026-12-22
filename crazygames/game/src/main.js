@@ -48,7 +48,7 @@ import { createRace } from './scoring/race.js';
 import { fullscreenAvailable, toggleFullscreen, onFullscreenChange, fullscreenIcon } from './ui/fullscreen.js';
 import { createSound, soundIcon } from './audio/sound.js';
 import { createGhost, compactTape } from './loop/ghost.js';
-import { CAREER, CHAPTERS, chapterOf, chapterOpen, chapterNeeds, starsToOpen, careerSpec, dailySpec, careerUnlocked, starTargets, starScale, starsFor, coinsFor, lapsFor, goalLine } from './loop/modes.js';
+import { CAREER, CHAPTERS, careerStars, chapterOf, chapterOpen, chapterNeeds, starsToOpen, careerSpec, dailySpec, careerUnlocked, starTargets, starScale, starsFor, coinsFor, lapsFor, goalLine } from './loop/modes.js';
 import { missionsFor, allMissionsFor, createMissionJudge, missionTally } from './loop/missions.js';
 import { DEFAULT_SETTINGS, tidySettings, labSpec, specFromCode, randomSeed, linkFor, crossoverOffered, format as formatCode } from './lab/lab.js';
 import { drawPlan } from './tracks/plan.js';
@@ -441,9 +441,14 @@ function frame(t) {
 }
 
 /* ---- the states ---- */
+/* FEWER CHOICES UNTIL THE FIRST STAR (22 December 2026, the market
+   assessment's round 2): a new player's title offers the career and the
+   park; the daily, the rivals, the garage and the Lab come with the first
+   star, or at once for anyone who has already used one of them. */
+function earlyDays(S) { return FIRST_ON && CLEAN && careerStars(S) === 0 && typeof S.daily.date !== 'string' && !Object.keys(S.rivals).length && !Object.keys(S.lab.codes).length && freshGarage(S); }
 function titleInfo() {
   const d = dailySpec();
-  return { dailyDate: d.date, dailyName: d.date, dailyKind: d.kind === 'circuit' ? tr('kind.laps', { n: LOOP.LAPS }) : tr('kind.sprint'), standIn: TRACK_STAND_IN, fresh: Object.keys(save.state.career).length === 0, missions: missionTally(save.state, CAREER.length), missionsOf: CAREER.length * 3, labCodes: Object.keys(save.state.lab.codes).length, storage: save.status.available, backPay: save.status.backPay || 0, sound: sound.available ? (sound.muted ? 'off' : 'on') : null, music: sound.music ? 'on' : 'off',
+  return { dailyDate: d.date, dailyName: d.date, dailyKind: d.kind === 'circuit' ? tr('kind.laps', { n: LOOP.LAPS }) : tr('kind.sprint'), standIn: TRACK_STAND_IN, fresh: Object.keys(save.state.career).length === 0, early: earlyDays(save.state), missions: missionTally(save.state, CAREER.length), missionsOf: CAREER.length * 3, labCodes: Object.keys(save.state.lab.codes).length, storage: save.status.available, backPay: save.status.backPay || 0, sound: sound.available ? (sound.muted ? 'off' : 'on') : null, music: sound.music ? 'on' : 'off',
     /* the controls (briefs/PRO-CONTROLS.md): only when Pro is on the address; pro is what a keyboard or a gamepad drives with now */
     controls: controls.available ? { pro: controls.proFor(inputSource()), source: inputSource() } : null,
     hintSource: inputSource(),   // the title's hint names the input in use (since 6 December 2026, evening: a desktop had read the phone's slider and GO)
@@ -722,7 +727,7 @@ function startRun(spec, opts) {
   /* a race starts level: the rival on his side of the grid, the player on the other */
   setGround(app.track, carId, paint, raceDef ? gridStart(app.track, -(raceDef.side || 1)) : null);
   if (FIRST_ON) scene.keepPools(true);   // the first minute: the effects shown empty through a run, built at its countdown if not before (render/scene.js)
-  app.laps = raceDef ? battleLaps(app.track, raceDef) : lapsFor(app.track);
+  app.laps = raceDef ? battleLaps(app.track, raceDef) : lapsFor(app.track, spec);
   app.targets = firstTargets(spec) || starTargets(app.track, app.laps, starScale(spec));
   app.progress = createProgress(app.track, app.laps);
   app.race = createRace(app.track, app.laps, scoring);
@@ -936,8 +941,8 @@ function startFree(opts) {
   input.setStarted(false);
   screens.hide(); hud.setVisible(true); hud.setRun('', ''); hud.setToBeat(''); input.touch.setVisible(true);
   hud.setBattle(null);   // a race's points pill must not follow the player into the park (it did until 15 November 2026)
-  app.guidePrev = null; app.guideSlide = 0; app.guideArmed = false; app.guideDoneT = 0; app.guideIntroT = 0; app.guideOn = false; hud.parkGoal(null);   // the guided goals (LOOP.PARK.GUIDE, parkGuide) start afresh with each visit, from the save's next one
-  hud.setPark(true, parkTallyText(), PARK_TWO && CLEAN && !Object.keys(save.state.career).length && (save.state.park.guide || 0) >= LOOP.PARK.GUIDE.STEPS.length ? LOOP.PARK.PURPOSE : null);   // what the park is for, while no challenge is live, until the career has a run (LOOP.PARK.PURPOSE)
+  app.guideSlide = 0; app.guideGap = 1; app.guideLong = false; app.guideHeld = 0; app.guideArmed = false; app.guideDoneT = 0; app.guideIntroT = 0; app.guideOn = false; hud.parkGoal(null);   // the guided goals (LOOP.PARK.GUIDE, parkGuide) start afresh with each visit, from the save's next one
+  hud.setPark(true, parkTallyText(), PARK_TWO && CLEAN && !Object.keys(save.state.career).length && (save.state.park.course || 0) >= LOOP.PARK.GUIDE.STEPS.length ? LOOP.PARK.PURPOSE : null);   // what the park is for, while no challenge is live, until the career has a run (LOOP.PARK.PURPOSE)
   if (scene.park()) scene.park().setWon(save.state.park.won);
   resetRun();
   /* the first visit: one line on what the park is, once */
@@ -1003,43 +1008,62 @@ function parkFrame(dt) {
    twice the size with the clean first minute, until the career has a run. */
 function guideActive() {
   const P = app.track && app.track.park;
-  return PARK_TWO && CLEAN && !!P && !!P.exit && !Object.keys(save.state.career).length && (save.state.park.guide || 0) < LOOP.PARK.GUIDE.STEPS.length;
+  return PARK_TWO && CLEAN && !!P && !!P.exit && !Object.keys(save.state.career).length && (save.state.park.course || 0) < LOOP.PARK.GUIDE.STEPS.length;
 }
 function parkGuide(dt) {
   const GD = LOOP.PARK.GUIDE, P = app.track.park, pk = scene.park();
   if (!guideActive()) { if (app.guideOn) { app.guideOn = false; hud.parkGoal(null); if (pk) pk.setGuide(null); } return; }
-  if (!app.guideOn) { app.guideOn = true; const k = save.state.park.guide || 0; app.guideIntroN = k; app.guideIntroT = k < GD.STEPS.length - 1 ? GD.INTRO.seconds : 0; }   // each visit opens on what the steps are for (GD.INTRO)
-  if (app.guideDoneT > 0) { app.guideDoneT -= dt; hud.parkGoal({ done: true, coins: GD.COINS }); if (pk) pk.setGuide(null); return; }
-  const n = save.state.park.guide || 0, step = GD.STEPS[n], c = app.world.car;
-  const tg = step.target === 'gate-a' ? P.gates.find(q => q.id === 'a') : step.target === 'donut' ? P.donut : step.target === 'exit' ? P.exit : null;
+  if (!app.guideOn) { app.guideOn = true; const k = save.state.park.course || 0; app.guideIntroN = k; app.guideIntroT = k < GD.STEPS.length - 1 ? GD.INTRO.seconds : 0; }   // each visit opens on the hook (GD.INTRO)
+  const n = save.state.park.course || 0, step = GD.STEPS[n], c = app.world.car;
   const sliding = scoring.state.drifting && scoring.state.gap === 0 && !!input.record.handbrake;   // a slide the player made: BRAKE held (since 6 December 2026, evening: a steered slide without it did the goals for a player who had not found BRAKE)
-  if (!sliding) app.guideArmed = true;   // a goal counts only a slide begun after it showed, never one carried over from the goal before
-  let ok = false, dist = null, angle = null;
+  app.guideGap = sliding ? 0 : app.guideGap + dt;
+  if (app.guideDoneT > 0) {   /* DONE, and how long it was held */
+    app.guideDoneT -= dt;
+    hud.parkGoal({ done: true, held: app.guideHeld, coins: GD.COINS }); if (pk) pk.setGuide(null);
+    return;
+  }
+  app.guideHeld = 0;
+  if (!sliding && app.guideGap >= GD.GRACE) app.guideArmed = true;   // a step counts only a slide begun after it showed, never one carried over
+  const tg = step.target === 'exit' ? P.exit : null;
+  let dist = null, angle = null, done = false;
   if (tg) {
     const dx = tg.x - c.x, dz = tg.z - c.z, fx = -Math.sin(c.yaw), fz = -Math.cos(c.yaw), rx = Math.cos(c.yaw), rz = -Math.sin(c.yaw);
     dist = Math.hypot(dx, dz); angle = Math.atan2(dx * rx + dz * rz, dx * fx + dz * fz);
   }
-  if (step.id === 'gate') {   /* through between the piers, either way */
-    const u = tg.along === 'z' ? c.z - tg.z : c.x - tg.x, v = tg.along === 'z' ? c.x - tg.x : c.z - tg.z, p = app.guidePrev;
-    if (p && (p.u > 0) !== (u > 0)) { const t = p.u / (p.u - u), vc = p.v + (v - p.v) * (isFinite(t) ? t : 1); if (Math.abs(vc) < tg.gap / 2 + 0.5) ok = true; }
-    app.guidePrev = { u, v };
-  } else if (step.id === 'slide') { app.guideSlide = sliding && app.guideArmed ? app.guideSlide + dt : 0; ok = app.guideSlide >= step.seconds; }
-  else if (step.id === 'donut') { app.guideSlide = sliding && app.guideArmed && dist <= step.near ? app.guideSlide + dt : 0; ok = app.guideSlide >= step.seconds; }
-  if (ok) {
-    if (step.id === 'slide') countOnce('first.drift');
-    save.setGuide(n + 1); save.addCoins(GD.COINS); app.guideDoneT = GD.DONE_SHOWN; app.guidePrev = null; app.guideSlide = 0; app.guideArmed = false;
-    sound.ui('coin', 0, 0); if (FX_ON) scene.fireworks(1);
-    hud.parkGoal({ done: true, coins: GD.COINS }); if (pk) pk.setGuide(null);
+  if (step.seconds) {   /* a drift held: its seconds, through a break no longer than GRACE */
+    const over = app.guideGap >= GD.GRACE;
+    if (sliding && app.guideArmed) app.guideSlide += dt;
+    if (step.id === 'slide') done = app.guideSlide >= step.seconds;
+    else {
+      if (app.guideSlide >= step.seconds && !app.guideLong) { app.guideLong = true; sound.ui('star', 1, 0); if (FX_ON) scene.fireworks(1); }   // reached: it is said at once, and the count runs on to the drift's end
+      done = app.guideLong && (over || app.guideSlide >= GD.HOLD_MAX);
+    }
+    if (over && !done) app.guideSlide = 0;
+  }
+  if (done) {
+    countOnce(step.id === 'slide' ? 'first.drift' : 'first.hold');
+    app.guideHeld = step.id === 'hold' ? app.guideSlide : 0;
+    save.setCourse(n + 1); save.addCoins(GD.COINS); app.guideDoneT = app.guideHeld ? GD.HELD_SHOWN : GD.DONE_SHOWN; app.guideSlide = 0; app.guideLong = false; app.guideArmed = false; app.guideIntroT = 0;
+    sound.ui('coin', 0, 0); if (FX_ON && step.id === 'slide') scene.fireworks(1);
+    hud.parkGoal({ done: true, held: app.guideHeld, coins: GD.COINS }); if (pk) pk.setGuide(null);
     return;
   }
   if (pk) pk.setGuide(tg ? { x: tg.x, z: tg.z } : null);
   if (app.guideIntroT > 0 && n !== app.guideIntroN) app.guideIntroT = 0;   // a step done (or set) while it showed: straight on to the next
-  if (app.guideIntroT > 0) {   /* what the steps are for, before the step itself */
+  if (app.guideIntroT > 0 && !(app.guideSlide > 0)) {   /* the hook, before the step itself; a drift under way shows its step at once */
     app.guideIntroT -= dt; const I = GD.INTRO, N = String(GD.STEPS.length);
-    hud.parkGoal({ intro: [(n ? I.back : I.first).replace('{n}', N).replace('{k}', String(n + 1)), I.then] });
+    hud.parkGoal({ intro: [(n ? I.back : I.first).replace('{n}', N).replace('{k}', String(n + 1)), n ? I.thenBack : I.then] });
     return;
   }
-  hud.parkGoal({ n: n + 1, of: GD.STEPS.length, word: GD.WORD, text: step.text.replace('{brake}', tr('bw.' + (P.brakeWord || 'BRAKE'))), angle, dist });
+  /* the race, one press from the readout: by the input in use, or the arch alone on a gamepad */
+  const press = step.id === 'arch' ? ({ touch: 'tap', keys: 'enter' })[inputSource()] || '' : '';
+  const text = press ? tr('guide.arch.' + press) : step.text;
+  hud.parkGoal({ n: n + 1, of: GD.STEPS.length, word: GD.WORD, text: text.replace('{brake}', tr('bw.' + (P.brakeWord || 'BRAKE'))).replace('{s}', String(step.seconds || '')), angle, dist, held: step.id === 'hold' ? app.guideSlide : null, tap: !!press, free: step.id === 'arch' });
+}
+/* the last step's readout pressed: the race starts as if the arch had been driven through (at the next frame's start) */
+function guideRace() {
+  if (app.state !== 'free' || !guideActive() || app.guideDoneT > 0 || LOOP.PARK.GUIDE.STEPS[save.state.park.course || 0].id !== 'arch') return false;
+  sound.ui('tap'); app.exitAsked = true; return true;
 }
 /* the list from inside the park: the park waits as it is */
 function openParkList() { if (app.state !== 'free' || !app.park) return; app.inPark = true; showMenu('park'); }
@@ -1074,7 +1098,7 @@ function onAction(action, arg) {
     case 'free': startFree(); break;
     case 'park': app.inPark = false; showMenu('park'); break;   // the list from the title: DRIVE starts the park
     case 'park-back': closeParkList(); break;
-    case 'park-exit': { if (guideActive()) save.setGuide(LOOP.PARK.GUIDE.STEPS.length); const n = careerNext(); if (n) startRun(careerSpec(n.index)); else { menuGround(); showMenu('career'); } break; }   // the park's way out: the career's next track, or the career's list once every track is done
+    case 'park-exit': { if (guideActive()) save.setCourse(LOOP.PARK.GUIDE.STEPS.length); const n = careerNext(); if (n) startRun(careerSpec(n.index)); else { menuGround(); showMenu('career'); } break; }   // the park's way out: the career's next track, or the career's list once every track is done
     case 'park-info': break;   // a card: nothing to do, it is a button so a gamepad can walk the list
     /* THE PARK, LIVE: the name typed in the list, the invite link copied, a player muted for the visit */
     case 'live-name': {
@@ -1157,6 +1181,8 @@ onLang(() => {
 });
 hud.exit.addEventListener('click', () => { if (app.state !== 'dev') { menuGround(); showMenu('title'); } });
 /* the park's list: its button in the HUD, or L or Tab on a keyboard (the same key, or ESC by the menus' keys, comes back) */
+hud.goal.addEventListener('click', e => { e.stopPropagation(); guideRace(); });
+window.addEventListener('keydown', e => { if ((e.code === 'Enter' || e.code === 'NumpadEnter') && !e.repeat && !(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON'))) guideRace(); });
 hud.plist.addEventListener('click', e => { e.stopPropagation(); sound.ui('tap'); openParkList(); });
 window.addEventListener('keydown', e => {
   if (e.code !== 'KeyL' && e.code !== 'Tab') return;

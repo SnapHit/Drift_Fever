@@ -47,7 +47,7 @@ export const WALK = async ({ touch }) => {
   frames(60 * 4); gather('park: the first step');
   const steps = (K.GUIDE && K.GUIDE.STEPS) || [];
   for (let k = 1; k <= steps.length; k++) {
-    S.state.park.guide = k; try { S.write && S.write(); } catch (e) {}
+    S.state.park.course = k; try { S.write && S.write(); } catch (e) {}
     L.startFree(); frames(30); gather('park: step ' + (k + 1) + ', its opening line'); frames(60 * 4); gather('park: step ' + (k + 1));
   }
   /* the purpose line: the steps done, no career run */

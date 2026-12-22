@@ -4,6 +4,7 @@
    turn a run into stars and coins. Pure data and arithmetic. */
 import { t as tr, worded } from '../i18n/index.js';
 import { LOOP, TANDEM } from '../tune.js';
+import { FIRST_ON } from '../first.js';
 import { dailySeed, localDate } from '../ground/source.js';
 
 /* The career: one flat list of 24 tracks in three chapters of eight
@@ -29,13 +30,13 @@ import { dailySeed, localDate } from '../ground/source.js';
    ghostFor); stars and bests stay. */
 export const CAREER = [
   /* Rookie */
-  { kind: 'circuit', seed: 1101, difficulty: 0.10, length: 560 },
+  { kind: 'circuit', seed: 1101, difficulty: 0.10, length: 560, laps: 2 },
   { kind: 'sprint',  seed: 1248, difficulty: 0.20, length: 800, was: 1202 },   // 748 m, four corners of 27 to 39 m radius and about 100 degrees (seed 1202 had none tighter than 47 m worth sliding)
-  { kind: 'circuit', seed: 1422, difficulty: 0.30, length: 820, was: 1327 },   // 822 m, a figure eight over a bridge, six corners of 30 m radius (seed 1327's turned 52 to 67 degrees each)
+  { kind: 'circuit', seed: 1422, difficulty: 0.30, length: 820, was: 1327, laps: 2 },   // 822 m, a figure eight over a bridge, six corners of 30 m radius (seed 1327's turned 52 to 67 degrees each)
   { kind: 'sprint',  seed: 1404, difficulty: 0.40, length: 900 },
-  { kind: 'circuit', seed: 1505, difficulty: 0.55, length: 620 },
+  { kind: 'circuit', seed: 1505, difficulty: 0.55, length: 620, laps: 2 },
   { kind: 'sprint',  seed: 1606, difficulty: 0.65, length: 1000 },
-  { kind: 'circuit', seed: 1707, difficulty: 0.80, length: 660 },
+  { kind: 'circuit', seed: 1707, difficulty: 0.80, length: 660, laps: 2 },
   { kind: 'sprint',  seed: 1808, difficulty: 0.95, length: 1100 },
   /* Pro */
   { kind: 'circuit', seed: 2105, difficulty: 0.50, length: [770, 840],  style: 'flowing',   crossover: 'always' },
@@ -203,7 +204,15 @@ export function coinsFor(score, stars, mode) {
   return Math.floor(c * (mode === 'daily' ? LOOP.DAILY_BONUS : 1));
 }
 
-export function lapsFor(track) { return track.kind === 'circuit' ? LOOP.LAPS : 1; }
+/* Laps of a circuit. A Rookie circuit runs 2 (22 December 2026, the
+   market assessment's round 2: a first run of a minute and a half was
+   long for a stranger's first try, and the next one starts sooner); the
+   rest LOOP.LAPS. A race's are its own (battleLaps). ?first=1, the game
+   before the first minute, keeps LOOP.LAPS everywhere, for the probes. */
+export function careerLaps(index) { const c = CAREER[index]; return (FIRST_ON && c && c.laps) || LOOP.LAPS; }
+export function lapsFor(track, spec) { return track.kind !== 'circuit' ? 1 : spec && spec.mode === 'career' ? careerLaps(spec.index) : LOOP.LAPS; }
+/* the career tracks whose laps are not LOOP.LAPS, for the save's one repair (loop/save.js laps2) */
+export const SHORTENED = CAREER.map((c, i) => (c.laps && c.laps !== LOOP.LAPS ? i : -1)).filter(i => i >= 0);
 
 /* A drift race (briefs/DRIFT-RACE.md; the code still says battle): the
    career track of a rival, run over his laps (his `laps` in

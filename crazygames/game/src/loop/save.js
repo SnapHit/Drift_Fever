@@ -18,9 +18,12 @@
 import { LOOP, PROFILES, NEWPLAY } from '../tune.js';
 import { ROSTER, PAINTS, upgradeLevels, UPGRADE_STATS } from '../garage/roster.js';
 import { RIVALS } from '../rivals/roster.js';
+import { SHORTENED } from './modes.js';
+import { FIRST_ON } from '../first.js';
 import { carCosmetics, lookOf, isItem, owns, priceOf, STANDARD, KINDS } from '../garage/cosmetics.js';
 
 export const KEY = 'driftfever.cg.save.v' + LOOP.SAVE_VERSION;
+export const LAPS3_KEY = 'driftfever.cg.laps3';   // the bests and ghosts made on Rookie's circuits over three laps (load() below)
 
 export function defaults() {
   /* starPay: the one-off back pay of the new star bonus for stars won
@@ -47,7 +50,7 @@ export function defaults() {
      (1 bronze, 2 silver, 3 gold); seen: the park's one line of welcome
      has been shown. A save from before it has neither, which is not a
      fix: nothing won. An older build reading this save ignores it. */
-  return { v: LOOP.SAVE_VERSION, park: { won: {}, seen: false }, coins: 0, car: 'starter', cars: { starter: { paint: 'cyan', up: upgradeLevels(), ...carCosmetics() } }, career: {}, daily: {}, ghosts: {}, starPay: true, onboarded: false, missions: {}, lab: { codes: {}, last: '' }, rivals: {} };
+  return { v: LOOP.SAVE_VERSION, park: { won: {}, seen: false }, coins: 0, car: 'starter', cars: { starter: { paint: 'cyan', up: upgradeLevels(), ...carCosmetics() } }, career: {}, daily: {}, ghosts: {}, starPay: true, laps2: true, onboarded: false, missions: {}, lab: { codes: {}, last: '' }, rivals: {} };
 }
 
 /* Has this save ever finished a run: a career result or a daily result. */
@@ -177,8 +180,11 @@ export function repair(raw) {
       }
     } else if (raw.park.won !== undefined) fix();
     s.park.seen = raw.park.seen === true;
-    if (isNum(raw.park.guide) && raw.park.guide >= 0 && raw.park.guide <= 9) s.park.guide = Math.floor(raw.park.guide);   // the guided goals done (6 December 2026, LOOP.PARK.GUIDE); missing is none
+/* the opening steps done (LOOP.PARK.GUIDE): park.course since 22 December 2026, when four steps became three; before it park.guide, whose gate (1) is no step now, slide (2) the first, donut pillar (3) the second and arch (4) the last. Missing is none */
+    if (isNum(raw.park.course) && raw.park.course >= 0 && raw.park.course <= 9) s.park.course = Math.floor(raw.park.course);
+    else if (isNum(raw.park.guide) && raw.park.guide > 1 && raw.park.guide <= 9) s.park.course = Math.min(3, Math.floor(raw.park.guide) - 1);
   } else if (raw.park !== undefined) fix();
+  s.laps2 = raw.laps2 === true;   // missing on a save from before Rookie's circuits ran two laps: see load()
   return { state: s, fixes };
 }
 
@@ -204,6 +210,25 @@ export function createSave(opts) {
       let n = 0; for (const k of Object.keys(state.career)) n += state.career[k].stars;
       status.backPay = n * LOOP.NEW_STAR_BONUS;
       state.coins += status.backPay; state.starPay = true; write();
+    }
+    /* ROOKIE'S CIRCUITS RUN TWO LAPS (22 December 2026; they ran three),
+       once: a best and a ghost made over three cannot be met over two, so
+       on those tracks both are set aside, whole, under LAPS3_KEY, never
+       deleted: they are the player's. The stars, the missions and the
+       coins stay where they are, and so does every other track. If they
+       cannot be set aside (the storage is full) nothing moves, and the
+       next visit tries again. */
+    if (FIRST_ON && !state.laps2) {
+      const aside = { best: {}, ghosts: {} };
+      for (const i of SHORTENED) { const e = state.career[String(i)]; if (e && e.best > 0) aside.best[i] = e.best; }
+      for (const k of Object.keys(state.ghosts)) { const m = /^career:(\d+)$/.exec(trackKey(k)); if (m && SHORTENED.includes(+m[1])) aside.ghosts[k] = state.ghosts[k]; }
+      let kept = !Object.keys(aside.best).length && !Object.keys(aside.ghosts).length;
+      if (!kept) { try { store.setItem(LAPS3_KEY, JSON.stringify(aside)); kept = true; } catch (e) { status.lastError = String(e); } }
+      if (kept) {
+        for (const i of Object.keys(aside.best)) state.career[i].best = 0;
+        for (const k of Object.keys(aside.ghosts)) delete state.ghosts[k];
+        state.laps2 = true; write();
+      }
     }
     return state;
   }
@@ -334,8 +359,8 @@ export function createSave(opts) {
       return out;
     },
     setParkSeen() { if (!state.park.seen) { state.park.seen = true; write(); } },
-    /* the guided goals (LOOP.PARK.GUIDE): how many are done, never fewer than before */
-    setGuide(n) { const v = Math.max(state.park.guide || 0, Math.floor(n)); if (v !== (state.park.guide || 0)) { state.park.guide = v; write(); } },
+    /* the opening steps (LOOP.PARK.GUIDE): how many are done, never fewer than before */
+    setCourse(n) { const v = Math.max(state.park.course || 0, Math.floor(n)); if (v !== (state.park.course || 0)) { state.park.course = v; write(); } },
     setLabLast(code) { if (state.lab.last !== code) { state.lab.last = code; write(); } },
     ghost(key) { return state.ghosts[key] || null; },
     setGhost(key, record) {

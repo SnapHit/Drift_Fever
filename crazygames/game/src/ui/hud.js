@@ -220,7 +220,7 @@ export function createHud(root) {
   const parkA = el.querySelector('#parkA');
   const pk = { goal: null, goalKey: '', goalAng: null, on: false, text: '', pips: '', won: '', wonT: 0, wonId: null, tipT: 0, tally: '', shown: false, idle: null, idleOn: false };
   return {
-    el, exit, fs, snd, plist,
+    el, exit, fs, snd, plist, goal: parkBox,
     /* the park's HUD on or off: the list button with its tally ("7/24") and the readout */
     /* idle: [what, where] the readout says while no challenge is live (6 December 2026: a new player did not see the park's purpose), or null */
     setPark(on, tally, idle) {
@@ -233,22 +233,24 @@ export function createHud(root) {
     parkTip(text, seconds, cls) { parkTip.textContent = text; parkTip.hidden = false; pk.tipT = seconds || 5; parkTip.className = cls || ''; },   // cls: 'loan' for play first's line (briefs/NEW-PLAYER.md), placed under the prompts' SKIP on a phone
     /* a level just won: { id, label, level (bronze, silver or gold), coins, seconds } */
     parkWon(w) { pk.wonT = w.seconds || 2.6; pk.wonLabel = w.label; pk.wonLevel = w.level; pk.wonCoins = w.coins; pk.wonId = w.id; },
-    /* the guided goal in the readout's place (LOOP.PARK.GUIDE): { n, of, word, text, angle (radians, 0 ahead, + right) or null, dist (m) or null, done }, { intro: [line, line] }, or null */
+    /* the guided goal in the readout's place (LOOP.PARK.GUIDE): { n, of, word, text, angle (radians, 0 ahead, + right) or null, dist (m) or null, done, held (s) or null, tap, free (a level won may cover it) }, { intro: [line, line] }, or null */
     parkGoal(g) { pk.goal = g || null; },
     /* every frame in the park: live { id, value, level } from the judge, label and said its words, won the saved level of that challenge */
     park(live, label, said, won, dt) {
       if (!pk.on) return;
       if (pk.tipT > 0) { pk.tipT -= dt; if (pk.tipT <= 0) parkTip.hidden = true; }
       if (pk.wonT > 0) pk.wonT -= dt;
+      if (pk.goal && !pk.goal.free) pk.wonT = 0;   // the opening steps before the race have the readout to themselves: a level won in the middle of the hold is paid, and does not cover the seconds being counted
       const winning = pk.wonT > 0;
       if (pk.goal && !winning) {   /* a guided goal has the readout while it lasts: over a live challenge too, so the way on is always there */
-        const g = pk.goal, key = (g.intro ? g.intro.join('|') : g.n + '|' + g.text) + '|' + (g.done ? 'd' : '') + '|' + (g.dist === null ? '' : Math.round(g.dist / 5) * 5);
+        const g = pk.goal, secs = typeof g.held === 'number' && (g.held > 0 || !g.done) ? t('rs.secs', { s: g.held.toFixed(1) }) : '';
+        const key = (g.intro ? g.intro.join('|') : g.n + '|' + g.text) + '|' + (g.done ? 'd' : '') + '|' + secs + '|' + (g.dist === null || g.dist === undefined ? '' : Math.round(g.dist / 5) * 5);
         if (!pk.shown || pk.idleOn !== 'goal') { pk.shown = true; pk.idleOn = 'goal'; parkBox.hidden = false; }
         if (key !== pk.goalKey) { pk.goalKey = key; pk.text = ''; pk.won = ''; pk.pips = ''; pk.goalAng = undefined;   // the arrow is set again for every new text (an intro has none)
 
-          parkT.textContent = g.intro ? g.intro[0] : g.done ? t('park.done') + (g.coins ? '  +' + g.coins : '') : t('park.goal', { word: g.word || t('park.goalWord'), n: g.n, of: g.of, text: g.text });
-          parkW.textContent = g.intro ? g.intro[1] : g.done || g.dist === null ? '' : t('u.mNb', { n: Math.round(g.dist) });   // the metres never split from their unit when the line wraps
-          parkBox.className = 'goal' + (g.done ? ' done' : ''); }
+          parkT.textContent = g.intro ? g.intro[0] : g.done ? (secs ? t('guide.held', { s: g.held.toFixed(1) }) : t('park.done')) + (g.coins ? '  +' + g.coins : '') : t('park.goal', { word: g.word || t('park.goalWord'), n: g.n, of: g.of, text: g.text });
+          parkW.textContent = g.intro ? g.intro[1] : g.done ? '' : secs ? secs : g.dist === null ? '' : t('u.mNb', { n: Math.round(g.dist) });   // the hold's seconds as they are held, or the metres to the target, never split from their unit when the line wraps
+          parkBox.className = 'goal' + (g.done ? ' done' : '') + (g.tap ? ' tap' : '') + (secs && !g.done ? ' held' : ''); }
         const ang = g.done || g.intro || g.angle === null || g.angle === undefined ? null : Math.round(g.angle * 180 / Math.PI / 3) * 3;
         if (ang !== pk.goalAng) { pk.goalAng = ang; parkA.style.display = ang === null ? 'none' : ''; if (ang !== null) parkA.style.transform = 'rotate(' + ang + 'deg)'; }
         return;

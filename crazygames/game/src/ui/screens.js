@@ -20,7 +20,8 @@
 import { nudgeAllowed } from './nudge.js';
 import { PADS_ON, KEYS_PEDALS } from '../newplay.js';
 import { ROSTER, PAINTS, carById, paintById, carTune, upgradeLevels, UPGRADE_STATS, UPGRADE_NAMES } from '../garage/roster.js';
-import { CAREER, CHAPTERS, careerUnlocked, careerStars, chapterStars, chapterOpen, chapterNeeds, againLine } from '../loop/modes.js';
+import { CAREER, CHAPTERS, careerUnlocked, careerStars, chapterStars, chapterOpen, chapterNeeds, againLine, careerLaps } from '../loop/modes.js';
+import { FIRST_ON } from '../first.js';
 import { missionTally } from '../loop/missions.js';
 import { LOOP, TANDEM, TUNE } from '../tune.js';
 import { fullscreenAvailable, isFullscreen } from './fullscreen.js';
@@ -160,6 +161,11 @@ export function createScreens(root, onAction) {
       /* the language (briefs/CHINESE.md, briefs/SPANISH.md): the tile names the language in use and opens the choice */
       lang: det(t('ti.LANG'), t('ti.langSub'), '<p>' + t('ti.langP') + '</p>'),
     };
+    /* the main button: the career until every Rookie track has been driven, then the day's track (22 December 2026; it was the daily after a single run) */
+    const lead = FIRST_ON && CAREER.slice(CHAPTERS[0].from, CHAPTERS[0].to).some((c, i) => !save.career[String(CHAPTERS[0].from + i)]) ? 'career' : 'daily';
+    const dailyRow = row({ action: 'daily', d: 'daily', cls: !info.fresh && lead === 'daily' ? 'primary' : '', icon: 'daily', label: t('ti.daily'), v: daily ? fmt(daily.best) : esc(info.dailyKind) });
+    const careerRow = row({ action: 'career', d: 'career', cls: lead === 'career' ? 'primary' : '', icon: 'career', label: t('ti.career'), v: total + '/' + CAREER.length * 3 + ' &#9733;' });
+    const parkRow = row({ action: 'park', d: 'park', cls: 'parkbtn', icon: 'park', label: t('ti.park'), v: park.won + '/' + park.of });
     const fs = fullscreenAvailable(), fsOn = isFullscreen();
     const opt = (action, icon, label, v, extra) => `<button type="button" class="mi opt${extra || ''}" data-action="${action}" data-d="${action}" aria-label="${label}${v ? ' ' + v : ''}">${ic(icon)}<b>${label}</b>${v ? `<small>${v}</small>` : ''}</button>`;
     show('title', `
@@ -172,14 +178,11 @@ export function createScreens(root, onAction) {
           ${info.backPay ? `<p class="sub pay">${t('ti.backPay', { n: fmt(info.backPay) })}</p>` : ''}
           ${info.loanOver ? `<p class="sub pay loan">${t('ti.loanOver')}</p>` : ''}
         </div>
-        <div class="list menu${info.fresh ? ' fresh' : ''}">
-          ${info.fresh ? row({ action: 'first', d: 'first', cls: 'primary', icon: 'career', label: t('ti.career'), v: t('ti.startHereV') }) : ''}
-          ${row({ action: 'daily', d: 'daily', cls: info.fresh ? '' : 'primary', icon: 'daily', label: t('ti.daily'), v: daily ? fmt(daily.best) : esc(info.dailyKind) })}
-          ${info.fresh ? '' : row({ action: 'career', d: 'career', icon: 'career', label: t('ti.career'), v: total + '/' + CAREER.length * 3 + ' &#9733;' })}
-          ${rivalsButton(save)}
-          ${row({ action: 'park', d: 'park', cls: 'parkbtn', icon: 'park', label: t('ti.park'), v: park.won + '/' + park.of })}
-          ${info.newCar ? row({ action: 'shop', arg: 'car:' + info.newCar.id, d: 'garage', cls: 'garagebtn', icon: 'garage', label: t('ti.garage') + '<i class="mark buy" aria-label="' + t('ti.newCarAria') + '">' + t('ti.newCar') + '</i>', v: esc(car.name) }) : row({ action: 'garage', d: 'garage', icon: 'garage', label: t('ti.garage'), v: esc(car.name) })}
-          ${row({ action: 'lab', d: 'lab', icon: 'lab', label: t('ti.lab'), v: info.labCodes ? t('ti.labSavedV', { n: info.labCodes }) : '' })}
+        <div class="list menu${info.fresh ? ' fresh' : ''}${info.early ? ' early' : ''}">
+          ${info.early || info.fresh ? row({ action: 'first', d: 'first', cls: 'primary', icon: 'career', label: t('ti.career'), v: t('ti.startHereV') }) : ''}
+          ${info.early ? parkRow + `<p class="more">${t('ti.more')}</p>` : (info.fresh ? '' : lead === 'career' ? careerRow + dailyRow : dailyRow + careerRow) + (info.fresh ? dailyRow : '') + rivalsButton(save) + parkRow
+            + (info.newCar ? row({ action: 'shop', arg: 'car:' + info.newCar.id, d: 'garage', cls: 'garagebtn', icon: 'garage', label: t('ti.garage') + '<i class="mark buy" aria-label="' + t('ti.newCarAria') + '">' + t('ti.newCar') + '</i>', v: esc(car.name) }) : row({ action: 'garage', d: 'garage', icon: 'garage', label: t('ti.garage'), v: esc(car.name) }))
+            + row({ action: 'lab', d: 'lab', icon: 'lab', label: t('ti.lab'), v: info.labCodes ? t('ti.labSavedV', { n: info.labCodes }) : '' })}
         </div>
         <div class="opts${info.langOpen ? ' picking' : ''}">${info.langOpen ? langChoice() : `
           ${fs ? opt('fullscreen', 'fullscreen', fsOn ? t('ti.fsExit') : t('ti.fs'), '', desk() && !fsOn && nudgeAllowed() ? ' fsbtn nudge' : ' fsbtn') : ''}
@@ -193,7 +196,7 @@ export function createScreens(root, onAction) {
         ${buildLine()}
       </aside>
       <section class="detail"></section>
-      ${legend([L_SELECT, ...(fs ? [['FULLSCREEN', ['F'], []]] : [])])}`, D, info.fresh ? 'first' : 'daily');
+      ${legend([L_SELECT, ...(fs ? [['FULLSCREEN', ['F'], []]] : [])])}`, D, info.early || info.fresh ? 'first' : lead);
   }
   /* THE LANGUAGE TILE (briefs/CHINESE.md; a choice of three since briefs/SPANISH.md): on the title's bottom row, the language in use by its short name (EN, ES, 中文), always as words (a phone's tiles hide their words and show icons; this one is its word). Pressed, the bottom row becomes the choice in its own space: English, Español and 中文, each in its own language, one press to choose. */
   function langTile() {
@@ -335,8 +338,8 @@ export function createScreens(root, onAction) {
       const rows = CAREER.slice(ch.from, ch.to).map((tk, k) => {
         const i = ch.from + k, e = save.career[String(i)], playable = careerUnlocked(save, i), m = save.missions && save.missions['career:' + i];
         const nm = m ? m.filter(Boolean).length : 0;
-        D['t' + i] = det(esc(tk.name.toUpperCase()), esc(ch.name) + ' &middot; ' + t('cr.trackOf', { n: k + 1, of: size }) + ' &middot; ' + (tk.kind === 'circuit' ? t('kind.laps', { n: LOOP.LAPS }) : t('kind.sprint')),
-          playable ? `<p class="big">${stars(e ? e.stars : 0)}</p><p>${e && e.best ? t('ti.best', { n: fmt(e.best) }) : t('cr.notDriven')}</p><p>${t('cr.missions', { pips: pips(m), n: nm })}</p>` : `<p>${ic('lock')} ${t('cr.locked')}</p>`);
+        D['t' + i] = det(esc(tk.name.toUpperCase()), esc(ch.name) + ' &middot; ' + t('cr.trackOf', { n: k + 1, of: size }) + ' &middot; ' + (tk.kind === 'circuit' ? t('kind.laps', { n: careerLaps(i) }) : t('kind.sprint')),
+          playable ? `<p class="big">${stars(e ? e.stars : 0)}</p><p>${e && e.best ? t('ti.best', { n: fmt(e.best) }) : e ? '' : t('cr.notDriven')}</p><p>${t('cr.missions', { pips: pips(m), n: nm })}</p>` : `<p>${ic('lock')} ${t('cr.locked')}</p>`);
         if (c === on && playable && (!def || (!(e && e.stars >= 3) && defFull))) { def = 't' + i; defFull = !!(e && e.stars >= 3); }   // the first track of the chapter short of three stars, else its first
         return `<button type="button" class="mi row${playable ? '' : ' locked'}" data-action="play-career" data-arg="${i}" data-d="t${i}" ${playable ? '' : 'disabled'}>
         <span class="n">${k + 1}</span>

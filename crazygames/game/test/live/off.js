@@ -44,7 +44,7 @@ async function look(p) {
     return { app: L.app.state, live: L.live.enabled ? L.live.state : 'disabled', count: vis('#plistL'), bar: vis('#livebar'), tags: document.querySelectorAll('.ltag').length, calls: (window.__calls || []).length, step: (document.querySelector('#parkT') || {}).textContent || '' };
   });
 }
-const solo = s => s.app === 'free' && !s.count && !s.bar && s.tags === 0 && /STEP|LEARN/.test(s.step);
+const solo = s => s.app === 'free' && !s.count && !s.bar && s.tags === 0 && /STEP|HOW LONG/.test(s.step);
 const errs = p => p.errors.filter(e => !/Failed to load resource|WebSocket connection/.test(e));
 
 try {
