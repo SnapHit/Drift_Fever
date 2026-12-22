@@ -120,7 +120,7 @@ export function createScreens(root, onAction) {
     el.innerHTML = '<div class="screen m2 ' + name + '">' + html + '</div>';
     el.classList.add('on');
     el.classList.toggle('bare', name === 'garage');   // the garage shows the showroom through, not the menus' backdrop
-    const dd = def && el.querySelector('[data-d="' + def + '"]'); if (dd) dd.classList.add('def');   // the row the keys and a pad start on (ui/padnav.js): the screen's own choice, the next track short of three stars, the rival waiting
+    const dd = def && el.querySelector('[data-d="' + def + '"]'); if (dd) { dd.classList.add('def'); const li = dd.closest('.list'); if (li && li.scrollHeight > li.clientHeight + 1) li.scrollTop = Math.max(0, dd.offsetTop - li.offsetTop - li.clientHeight / 2 + dd.offsetHeight / 2); }   // the row the keys and a pad start on (ui/padnav.js): the screen's own choice, the next track short of three stars, the rival waiting
     const f = el.querySelector('.padfocus') || el.querySelector('button.primary[data-d]');
     showDetail(f && f.dataset.d && details[f.dataset.d] !== undefined ? f.dataset.d : detailDefault);
   }
@@ -335,7 +335,7 @@ export function createScreens(root, onAction) {
     for (let c = 0; c < CHAPTERS.length; c++) if (chapterOpen(save, c)) currentCh = c;
     const on = tab !== null && tab !== undefined && CHAPTERS[+tab] ? +tab : currentCh;
     const D = {};
-    let def = null, defFull = false;
+    let def = null, defRank = 9;
     const chapters = CHAPTERS.map((ch, c) => {
       const open = chapterOpen(save, c), size = ch.to - ch.from;
       let done = 0;
@@ -345,7 +345,7 @@ export function createScreens(root, onAction) {
         const nm = m ? m.filter(Boolean).length : 0;
         D['t' + i] = det(esc(tk.name.toUpperCase()), esc(ch.name) + ' &middot; ' + t('cr.trackOf', { n: k + 1, of: size }) + ' &middot; ' + (tk.kind === 'circuit' ? t('kind.laps', { n: careerLaps(i) }) : t('kind.sprint')),
           playable ? `<p class="big">${stars(e ? e.stars : 0)}</p><p>${e && e.best ? t('ti.best', { n: fmt(e.best) }) : e ? '' : t('cr.notDriven')}</p><p>${t('cr.missions', { pips: pips(m), n: nm })}</p>` : `<p>${ic('lock')} ${t('cr.locked')}</p>`);
-        if (c === on && playable && (!def || (!(e && e.stars >= 3) && defFull))) { def = 't' + i; defFull = !!(e && e.stars >= 3); }   // the first track of the chapter short of three stars, else its first
+        const rank = !e || !e.stars ? 0 : e.stars < 3 ? 1 : 2; if (c === on && playable && rank < defRank) { def = 't' + i; defRank = rank; }   // the first open track of the chapter with no star yet, as the results' NEXT TRACK goes, else the first short of three, else its first
         return `<button type="button" class="mi row${playable ? '' : ' locked'}" data-action="play-career" data-arg="${i}" data-d="t${i}" ${playable ? '' : 'disabled'}>
         <span class="n">${k + 1}</span>
         <span class="name"><b>${esc(tk.name)}</b></span>
@@ -413,10 +413,11 @@ export function createScreens(root, onAction) {
         const own = !!save.cars[c.id];
         return `<button type="button" class="card${c.id === sel ? ' sel' : ''}${own ? ' owned' : ''}" data-action="pick-car" data-arg="${c.id}">
         <span class="swatch" style="background:#${(PAINTS.find(p => p.id === (own ? save.cars[c.id].paint : c.paint)) || PAINTS[0]).hex.toString(16).padStart(6, '0')}"></span>
-        <b>${esc(c.name)}</b><small>${own ? (save.car === c.id ? t('gr.chosen') : t('gr.owned')) : coin(c.price)}</small>${!own && save.coins < c.price ? `<small class="need">${t('gr.more', { n: fmt(c.price - save.coins) })}</small>` : ''}</button>`;
+        <b>${esc(c.name)}</b><small>${own ? (save.car === c.id ? t('gr.chosen') : t('gr.owned')) : coin(c.price)}</small>${!own && save.coins >= c.price ? `<small class="can">${t('gr.BUY')}</small>` : ''}${!own && save.coins < c.price ? `<small class="need">${t('gr.more', { n: fmt(c.price - save.coins) })}</small>` : ''}</button>`;
       }).join('') + '</div>';
       if (!owned) action = `<button type="button" class="big primary" data-action="buy-car" data-arg="${sel}" ${save.coins >= car.price ? '' : 'disabled'}><b>${t('gr.BUY')}</b><small>${coin(car.price)}${save.coins >= car.price ? '' : ' &middot; ' + needed(car.price - save.coins)}</small></button>`;
       else if (!chosen) action = `<button type="button" class="big primary" data-action="choose-car" data-arg="${sel}"><b>${t('gr.DRIVETHIS')}</b></button>`;
+      else if (g.next) action = `<button type="button" class="big lead" data-action="play-career" data-arg="${g.next.index}"><b>${t('rs.NEXTTRACK')}</b><small>${esc(g.next.name)}</small></button>`;   // the car is chosen: the next step is to drive it (the back arrow is the way to the title)
       else action = `<button type="button" class="big" data-action="title"><b>${t('gr.CHOSEN')}</b><small>${t('gr.backTitle')}</small></button>`;
     } else if (tab === 'paint') {
       const myPaint = owned ? mine.paint : car.paint, shown = pre.paint || myPaint;
@@ -509,12 +510,12 @@ export function createScreens(root, onAction) {
       : N.open ? (r.offer && !r.won ? `<p class="unlock done">${t('rs.nextEarned', { name: esc(N.name) })}</p>` : '')
       : `<p class="unlock nextr">${t('rs.nextNeeds', { name: esc(N.name) })} ${N.needs.map(n => `<span class="${n.done ? 'done' : ''}">${n.done ? '&#10003;' : '&#9675;'} ${esc(n.text)}</span>`).join(' ')}</p>`;
     /* THE NEXT STEP, one: a loss the garage can fix goes there; a win goes on to the next rival, else back into the career (the author, 14 November 2026: he had to go by MENU and CAREER); anything else is the race again. The rest are the small row under it, three at most */
-    const C = r.career, T = r.tip, w = T && T.push ? 'garage' : r.won && goNext ? 'rival' : r.won && C ? 'career' : 'again';
+    const C = r.career, T = r.tip, w = T && T.push ? 'garage' : r.won && goNext && !N.beaten ? 'rival' : r.won && C ? 'career' : r.won && goNext ? 'rival' : 'again';   // a rival already beaten comes after the career
     const ways = {
-      again: { action: 'again', icon: 'again', label: t('rs.REMATCH'), sub: r.won ? '' : t('rs.short', { n: fmt(-r.margin) }) },
+      again: { action: 'again', icon: 'again', label: t('rs.REMATCH'), sub: '' },
       rival: goNext && { action: 'battle', arg: N.id, icon: 'rivals', label: t('bd.RACE', { name: esc(N.name.toUpperCase()) }), short: esc(N.name.toUpperCase()), sub: N.beaten ? t('rs.nextBeaten') : t('rs.nextRival') },
       career: C && { action: 'play-career', arg: C.index, icon: 'career', label: t('rs.NEXTTRACK'), short: t('ti.CAREER'), sub: esc(C.name) },
-      garage: T && { action: 'garage', icon: 'garage', label: t('ti.GARAGE'), sub: t('rs.fasterCar') },
+      garage: T && { action: 'garage', icon: 'garage', label: t('ti.GARAGE'), sub: T.car === false ? '' : t('rs.fasterCar') },
       rivals: { action: 'rivals', icon: 'rivals', label: t('ti.RIVALS') },
     };
     const rest = ['again', 'garage', 'rival', 'career', 'rivals'].filter(k => k !== w && ways[k]).slice(0, 2);

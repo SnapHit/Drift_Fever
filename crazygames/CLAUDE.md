@@ -3122,3 +3122,17 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `cases.js` at 28 sizes, each with DETAILS open, and the choices
   themselves), `shots.js` the pictures. A new line on the results goes
   into `cases.js` first. Not seen on a real phone.
+- 23 December 2026, later: **every menu's next step wears the solid
+  bar on a touch screen** (the author: "checked all the others to make
+  sure they don't have the same issues?"; they had). A keyboard and a
+  pad show it by the ring; a phone has no ring, and showed a thin edge
+  or nothing. One rule in `index.html` (THE NEXT STEP ON EVERY MENU):
+  with no ring up, `.primary`, or the `def` row of the career and the
+  rivals, is solid amber, and only that. The career opens on its first
+  open track with no star, as the results do (it was the first short of
+  three), scrolled into sight. The garage's button for the chosen car is
+  NEXT TRACK, not a way back to the title, and a car the coins cover
+  says BUY. Upright, the title's NEW CAR tag shows (it was cut to
+  "Garage..."). A race's results put the career before a rival already
+  beaten. `game/test/menus/look.js` takes the pictures; the five rarer
+  race endings are in `results/cases.js`.

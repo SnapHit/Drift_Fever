@@ -30,9 +30,9 @@ for (const [w, h] of [[390, 844], [844, 390], [1280, 720]]) {
   await seed(page, { 0: st(3), 1: st(1) }, {});
   await page.evaluate(() => { const L = window.__loop; L.startRun(L.battleSpec('r1')); const r = L.finishNow(); L.screens.results({ ...r, won: true, score: r.rival.total + 100, margin: 100 }); });
   await R.runFrames(page, 30);
-  const win = await page.evaluate(() => { const B = [...document.querySelectorAll('#screens .card button')].map(b => ({ t: b.innerText.replace(/\s+/g, ' '), primary: b.classList.contains('primary'), act: b.dataset.action, arg: b.dataset.arg, r: b.getBoundingClientRect() })); return { B, scrolls: [...document.querySelectorAll('#screens, #screens *')].filter(e => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)).length, vh: innerHeight, vw: innerWidth }; });
+  const win = await page.evaluate(() => { const B = [...document.querySelectorAll('#screens .card button')].filter(b => b.checkVisibility()).map(b => ({ t: b.innerText.replace(/\s+/g, ' '), primary: b.classList.contains('primary'), act: b.dataset.action, arg: b.dataset.arg, r: b.getBoundingClientRect() })); return { B, scrolls: [...document.querySelectorAll('#screens, #screens *')].filter(e => e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY)).length, vh: innerHeight, vw: innerWidth }; });
   const main = win.B.find(x => x.primary);
-  ok(tag + ' after a win the main button is NEXT TRACK, the first unfinished track', !!main && main.act === 'play-career' && main.arg === '2' && /NEXT TRACK Rookie track 3/.test(main.t), win.B.map(x => x.t).join(' | '));
+  ok(tag + ' after a win the main button is NEXT TRACK, the first unfinished track', !!main && main.act === 'play-career' && main.arg === '2' && /NEXT TRACK Crossover/.test(main.t), win.B.map(x => x.t).join(' | '));
   ok(tag + ' the card fits and every button is in view', win.scrolls === 0 && win.B.every(x => x.r.top >= 0 && x.r.bottom <= win.vh && x.r.left >= 0 && x.r.right <= win.vw && x.r.height >= 44), win.scrolls + ' scroll');
   await page.screenshot({ path: path.join(shots, tag + '-race-won-career.png') });
   await page.evaluate(() => document.querySelector('#screens .card button.primary').click());
@@ -42,8 +42,8 @@ for (const [w, h] of [[390, 844], [844, 390], [1280, 720]]) {
   await seed(page, { 0: st(3), 1: st(1) }, {});
   await page.evaluate(() => { const L = window.__loop; L.startRun(L.battleSpec('r1')); L.finishNow(); });
   await R.runFrames(page, 30);
-  const lost = await page.evaluate(() => [...document.querySelectorAll('#screens .card button')].map(b => (b.classList.contains('primary') ? '*' : '') + b.innerText.replace(/\s+/g, ' ')));
-  ok(tag + ' after a loss REMATCH stays main and CAREER is under it', /^\*REMATCH/.test(lost[0]) && lost.some(t => /^CAREER/.test(t)), lost.join(' | '));
+  const lost = await page.evaluate(() => [...document.querySelectorAll('#screens .card button')].filter(b => b.checkVisibility()).map(b => (b.classList.contains('primary') ? '*' : '') + b.innerText.replace(/\s+/g, ' ')));
+  ok(tag + ' after a loss REMATCH stays main and CAREER is under it', lost.some(t => /^\*REMATCH/.test(t)) && lost.some(t => /^CAREER/.test(t)), lost.join(' | '));
   await page.screenshot({ path: path.join(shots, tag + '-race-lost-career.png') });
   /* 3: the prices */
   const prices = await page.evaluate(async () => { const g = await import('./src/garage/roster.js'); return { cars: g.ROSTER.map(c => c.price), up: window.__loop.LOOP.UPGRADE_PRICES }; });

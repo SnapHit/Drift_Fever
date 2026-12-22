@@ -48,7 +48,7 @@ const MEASURE = ([sa, touch, more]) => {
   if (cam && !more) { const p = F.world.car, V = cam.position.clone(); V.set(p.x, (p.y || 0) + 0.6, p.z).project(cam); car = [(V.x + 1) / 2 * W, (1 - V.y) / 2 * H]; if (car[0] < v.left || car[0] > v.right || car[1] < v.top || car[1] > v.bottom) out.push('the car is not in the clear part: ' + car.map(Math.round) + ' in ' + bx(v)); }
   return { out: [...new Set(out)], main: main[0] && main[0].dataset.action, h: m && Math.round(m.height), car: !!car };
 };
-const WANT = { none: 'again', first: 'play-career', full: 'play-career', again: 'again', daily: 'again', lab: 'again', won: 'battle', lost: 'garage' };
+const WANT = { none: 'again', first: 'play-career', full: 'play-career', again: 'again', daily: 'again', lab: 'again', won: 'battle', lost: 'garage', wonshut: 'play-career', last: 'again', tie: 'play-career', lostplain: 'again', losttip: 'again' };
 const env = await R.start();
 try {
   for (const size of SIZES) {

@@ -569,7 +569,7 @@ function showGarage() {
   for (const k of KINDS) if (P[k] && isItem(k, P[k])) look[k] = P[k];
   showroom.show(id, paintById(P.paint || (mine ? mine.paint : carById(id).paint)).hex, look);
   showroom.setSection(app.tab);
-  screens.garage(save.state, { picked: app.picked, tab: app.tab, preview: P });
+  screens.garage(save.state, { picked: app.picked, tab: app.tab, preview: P, next: careerNext() });
 }
 
 /* THE RIVALS SCREEN (briefs/RIVALS-LADDER.md): each rival's portrait is
@@ -964,7 +964,7 @@ function garageTip(def, losses) {
   const lv = upgradeLevels((S.cars[S.car] || {}).up), step = UPGRADE_STATS.some(k => lv[k] < LOOP.UPGRADE_PRICES.length && LOOP.UPGRADE_PRICES[lv[k]] <= S.coins);
   const faster = his.price > mine.price ? tr('tip.drives', { name: def.name, car: his.name.toLowerCase() }) : '';
   const text = car ? faster + tr('tip.car', { car: car.name.toLowerCase() }) : step ? faster + tr('tip.upgrade') : faster + tr('tip.earn');
-  return { text, push: !!(car || step) && losses >= LOOP.GARAGE_TIP_LOSSES };
+  return { text, car: !!car, push: !!(car || step) && losses >= LOOP.GARAGE_TIP_LOSSES };
 }
 /* Where the career goes on from here, for a race's results: the first
    open track never finished, else the first open one short of three

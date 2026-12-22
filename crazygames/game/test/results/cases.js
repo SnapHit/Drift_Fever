@@ -17,6 +17,15 @@ export const CASES = {
 export const RACES = {
   won: r => ({ ...r, won: true, score: 1684, margin: 312, first: true, prize: 500, coins: 700, rival: { ...r.rival, total: 1372 }, best2: 312, tip: null, next: { id: LOOP.RIVALS[1].id, name: LOOP.RIVALS[1].name, open: true, beaten: false }, offer: true }),
   lost: r => ({ ...r, won: false, score: 1184, margin: -188, first: false, prize: 0, coins: 60, rival: { ...r.rival, total: 1372 }, best2: -188, tip: { text: T('tip.drives', { name: r.rival.name, car: 'Kestrel' }) + T('tip.upgrade'), push: true } }),
+  /* won, the next rival not earned yet, and the coins buy the next car */
+  wonshut: r => ({ ...r, won: true, score: 15684, margin: 1312, first: true, prize: 1500, coins: 2700, rival: { ...r.rival, total: 14372 }, best2: 1312, tip: null, next: { id: LOOP.RIVALS[2].id, name: LOOP.RIVALS[2].name, open: false, needs: [{ text: T('news.win', { n: 5, of: 8 }), done: false }, { text: T('bd.RACE', { name: LOOP.RIVALS[1].name }), done: true }] }, offer: null, career: { index: 4, name: CAREER[4].name, where: 'Rookie 5' }, shop: { kind: 'car', item: 'hatch', name: 'Dovane RS', price: 2400, hex: 0x19d8ff } }),
+  /* the last rival beaten, nothing of the career left either */
+  last: r => ({ ...r, won: true, score: 15684, margin: 1312, first: true, prize: 5000, coins: 6200, rival: { ...r.rival, name: LOOP.RIVALS[5].name, total: 14372 }, best2: 1312, tip: null, next: { last: true }, offer: null, career: null }),
+  tie: r => ({ ...r, won: true, score: 1372, margin: 0, first: false, prize: 0, coins: 60, rival: { ...r.rival, total: 1372 }, best2: 0, tip: null, next: { id: LOOP.RIVALS[1].id, name: LOOP.RIVALS[1].name, open: true, beaten: true }, offer: null }),
+  /* a first loss to a rival, with nothing to be bought */
+  lostplain: r => ({ ...r, won: false, score: 1184, margin: -188, first: false, prize: 0, coins: 60, rival: { ...r.rival, total: 1372 }, best2: -188, tip: null, next: { id: LOOP.RIVALS[1].id, name: LOOP.RIVALS[1].name, open: false, needs: [{ text: T('bd.RACE', { name: LOOP.RIVALS[0].name }), done: false }] } }),
+  /* a loss to a dearer car, the coins short: the longest words */
+  losttip: r => ({ ...r, won: false, score: 1184, margin: -188, first: false, prize: 0, coins: 60, rival: { ...r.rival, total: 1372 }, best2: -188, tip: { text: T('tip.drives', { name: r.rival.name, car: 'Kestrel' }) + T('tip.earn'), push: false } }),
 };
 /* put one of them on the screen: evaluated in the page */
 export async function put(page, name) {
