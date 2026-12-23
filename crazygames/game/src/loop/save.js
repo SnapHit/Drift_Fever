@@ -184,6 +184,11 @@ export function repair(raw) {
     if (isNum(raw.park.course) && raw.park.course >= 0 && raw.park.course <= 9) s.park.course = Math.floor(raw.park.course);
     else if (isNum(raw.park.guide) && raw.park.guide > 1 && raw.park.guide <= 9) s.park.course = Math.min(3, Math.floor(raw.park.guide) - 1);
   } else if (raw.park !== undefined) fix();
+  /* versus (added 24 December 2026, briefs/VERSUS.md): races with another person driven and won, and per track of versus/set.js the best and the last time, ms, from which a quick race picks an opponent near the player's level. Missing until the first one, which is not a fix; an older build reading this save ignores it */
+  if (isObj(raw.versus)) {
+    const V = raw.versus, count = v => (isNum(v) && v >= 0 ? Math.floor(v) : 0), times = o => { const t = {}; if (isObj(o)) for (const k of Object.keys(o)) if (/^\d{1,2}$/.test(k) && isNum(o[k]) && o[k] > 0) t[k] = Math.round(o[k]); return t; };
+    s.versus = { races: count(V.races), wins: Math.min(count(V.races), count(V.wins)), best: times(V.best), last: times(V.last) };
+  } else if (raw.versus !== undefined) fix();
   s.laps2 = raw.laps2 === true;   // missing on a save from before Rookie's circuits ran two laps: see load()
   return { state: s, fixes };
 }
@@ -345,6 +350,14 @@ export function createSave(opts) {
       e.won = e.won || !!won; e.best = Math.round(Math.max(e.best, margin)); e.when = Date.now();
       state.rivals[id] = e; write();
       return first;
+    },
+    /* a race of the versus mode over: the track of its set, the time (ms, or null when the line was never reached) and, against a person, whether it was won (1 or 0; null counts no race). Returns whether the time is a best */
+    versusResult(track, ms, won) {
+      const v = state.versus || (state.versus = { races: 0, wins: 0, best: {}, last: {} }), k = String(track), best = ms !== null && ms > 0 && !(v.best[k] <= ms);
+      if (won !== null) { v.races++; v.wins += won; }
+      if (ms !== null && ms > 0) { v.last[k] = ms; if (best) v.best[k] = ms; }
+      write();
+      return best;
     },
     /* a level of a park challenge reached (briefs/PLAYGROUND.md): every
        level up to it not yet paid is paid now, once, lower ones first, and

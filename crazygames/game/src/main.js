@@ -22,7 +22,7 @@
    picks the handling (briefs/PRO-CONTROLS.md, input/mode.js). */
 import { resetDone } from './reset.js';   // first: the global reset of 6 December 2026, before anything reads storage
 import { count, countOnce, countVisit } from './count/count.js';
-import { TUNE, LOOP, FIRST, NEWPLAY, CARS2 } from './tune.js';
+import { TUNE, LOOP, FIRST, NEWPLAY, CARS2, VERSUS } from './tune.js';
 import { createWorld, STEP } from './physics/world.js';
 import { createDriver } from './physics/driver.js';
 import { groundByName } from './ground/track.js';
@@ -80,6 +80,9 @@ import { PARK_TWO } from './park/layout.js';
 import { loanTune } from './park/loan.js';
 import { nudgeTick, nudgeTaken } from './ui/nudge.js';
 import { createLiveUi, liveConfig, lookIndexes } from './live/ui.js';
+import { createVersus } from './versus/mode.js';
+import { createBoost } from './versus/boost.js';
+import { versusTune } from './versus/car.js';
 import { t as tr, onLang, setLang, lang as langNow, LANGS, isZh, sayCallout, sayCodeError } from './i18n/index.js';
 
 const query = new URLSearchParams(location.search);
@@ -122,6 +125,18 @@ const liveCfg = liveConfig(query, location);
 const livePark = createLiveUi({ hud, sound, cfg: liveCfg, others: () => scene.others(), onRoster: () => { if (app.state === 'park' && document.activeElement && document.activeElement.id !== 'liveNameIn') showMenu('park'); } });
 /* the tandem's other car in the park: the nearest other that is sliding, as scoring/tandem.js reads a rival */
 const mate = { solid: () => true, world: { car: { x: 0, y: 0, z: 0, yaw: 0, wvx: 0, wvz: 0 } }, runDistance: () => 0, state: { sliding: true }, box: { halfWidth: 0.95 } };
+/* RACING ANOTHER PERSON (briefs/VERSUS.md, versus/mode.js): only where live may run; elsewhere it adds nothing and says nothing */
+const versus = createVersus({
+  save, hud, sound, root, get app() { return app; }, get view() { return view; }, begin: beginVersus, show: showMenu, menuGround, copy: copyText,
+  title() { menuGround(); showMenu('title'); },
+  backdrop(index) { endLoan(); app.spec = careerSpec(index); app.track = trackFor(app.spec); setGround(app.track, save.state.car, save.state.cars[save.state.car].paint); app.progress = null; app.race = null; app.ghost = null; app.missions = null; scene.setGhost(null); resetRun(); app.driver = null; },
+  stars: () => careerStars(save.state),
+  menus: s => s === 'title' || s === 'career' || s === 'rivals' || s === 'garage' || s === 'lab' || s === 'board' || s === 'challenge' || (s === 'park' && !app.inPark),
+  dress: (car, paint, look) => scene.setRival(car, paint, look), how: () => screens.how(inputSource()), score: () => scoring.state.total,
+  results(r) { app.results = r; screens.versusResults(r); },
+  verdict(won) { if (won) { if (FX_ON) scene.fireworks(3); for (let i = 0; i < 3; i++) sound.ui('star', i + 1, 0.2 + i * 0.28); } },
+  lend: fn => { if (livePark.lend) livePark.lend(fn); },
+});
 const devGround = query.get('ground');
 
 /* ---- the run: what the loop is doing now ---- */
@@ -143,6 +158,7 @@ const app = {
   parkVisits: 0, parkPaid: 0, inPark: false,   // visits this session (the park's time of day moves on with each), the judge's events already paid, and whether the list was opened from inside the park
   titleDriver: null, titleLand: null, titleLook: 0, titleStill: false,   // the live title (briefs/FIRST-MINUTE.md, ?first=2): its driver, the clear place for its car, frames since the title's layout was looked at, and whether its car has stopped for the visit
   profile: EASY,            // how the player's car is driven this run (briefs/PRO-CONTROLS.md): Easy, or Pro and its variant, chosen as the run starts (input/mode.js)
+  vs: null, boost: null,    // racing another person (versus/mode.js): the race on the road, and the boost its slides earn, which no other run has; else null
   loan: null, loanDone: false,   // play first (briefs/NEW-PLAYER.md, ?start=park): the car lent for the park (NEWPLAY.LOAN) while the first visit to it lasts, never in the save; and whether a loan has ended this visit, for the title's line
 };
 const rivalPose = { x: 0, y: 0, z: 0, yaw: 0, car: null };
@@ -167,6 +183,7 @@ function quantise(rec) {
 function setGround(ground, carId, paintId, start, mine) {
   app.ground = ground;
   app.rival = null; app.lead = null; scene.setRival(null);
+  app.vs = null; app.boost = null; versus.hud.set(null);
   app.park = null; hud.setPark(false);
   const own = mine || save.state.cars[carId];
   app.world = createWorld(start ? Object.assign({}, ground, { start }) : ground, { tune: loanTune(handlingFor(carId, own && own.up, app.profile, !!(mine && mine.first)), mine) });   // the loan may drive on round 2's handling (NEWPLAY.LOAN.first), and faster with ?park=2 (NEWPLAY.LOAN.FAST, park/loan.js)
@@ -237,6 +254,7 @@ function resetRun() {
   if (app.path) app.path.reset(world.car);
   if (app.rival) app.rival.reset();
   if (app.park) { app.park.reset(); app.parkPaid = 0; }
+  if (app.boost) app.boost.reset();
   app.tandem.reset(); if (app.lead) app.lead.reset(); app.dist = app.ground.start ? app.ground.start.along || 0 : 0; app.distAlong = app.world.along;
   tape.length = 0; acc = 0; last = -1; app.runTime = 0; input.resetRamp();
   prev.x = world.car.x; prev.y = world.car.y || 0; prev.z = world.car.z; prev.yaw = world.car.yaw;
@@ -251,6 +269,7 @@ function stepOnce(rec) {
   const inp = app.driver ? quantise(app.driver.input(world)) : rec;
   if (app.rival) app.rival.step();   // his step first: the player's world meets him where he now is
   world.stepWorld(inp);
+  if (app.boost) app.boost.step(world);   // only in a race with another person
   record(inp);
   if (app.rival) {
     /* the tandem: the player's metres into the run, unwrapped, and whether his slide scores this step (as the scoring judges it) */
@@ -280,9 +299,10 @@ function stepOnce(rec) {
 
 /* One physics step of a run in 'drive': the clock, and the line. The
    frame loop and the probes' tape replay both go through here. */
-function driveStep(rec) {
+function driveStep(rec, end) {
   stepOnce(rec);
   app.runTime += STEP;
+  if (app.vs) versus.stepped(end);   // where it is in the race, and the instant it crossed the line
   if (app.progress.state.finished && app.settle === 0) { app.settle = LOOP.FINISH_SETTLE; scoring.bank(); app.finishT = app.runTime; if (app.race) app.race.finish(app.runTime); }
 }
 
@@ -305,17 +325,19 @@ function frame(t) {
   if (window.__feel.inject) Object.assign(raw, window.__feel.inject);   // the probes' input
   const world = app.world;
   const S = app.state;
-  const menu = S === 'title' || S === 'career' || S === 'rivals' || S === 'garage' || S === 'lab' || S === 'park';
-  if (raw.restart && !menu) { if (S === 'dev' || S === 'free') resetRun(); else if (S === 'drive' || S === 'countdown') startRun(app.spec, { onboard: onboard.active, duel: app.duel }); }
+  const menu = S === 'title' || S === 'career' || S === 'rivals' || S === 'garage' || S === 'lab' || S === 'park' || S === 'versus';
+  if (raw.restart && !menu) { if (S === 'dev' || S === 'free') resetRun(); else if (app.vs) { if (S === 'drive') versus.again(); } else if (S === 'drive' || S === 'countdown') startRun(app.spec, { onboard: onboard.active, duel: app.duel }); }
   let rec = quantise(raw);
   /* the turn (?turn=2, src/turn.js): the throttle the car holds by itself is a cruise, not the whole of it; a pedal or a key held is the whole as always */
-  if (TURN_ON && raw.auto && !window.__feel.inject && !app.driver && (S === 'drive' || S === 'free') && app.turned) rec.throttle = Math.round(cruiseThrottle(world.car) * 100) / 100;
+  if (TURN_ON && raw.auto && !window.__feel.inject && !app.driver && (S === 'drive' || S === 'free') && app.turned) rec.throttle = Math.round(cruiseThrottle(world.car, app.vs ? VERSUS.CRUISE : undefined) * 100) / 100;
   let steps = 0;
+  /* A RACE WITH A PERSON KEEPS THE ROOM'S CLOCK (briefs/VERSUS.md): the count is the time left to its start, and the car is stepped up to it, never past it. null in every other run */
+  const vsAt = Math.abs(t - t0) < 250 ? t : t0, shared = app.vs && app.vs.kind === 'live' && (S === 'countdown' || (S === 'drive' && app.settle === 0)) ? versus.clock(vsAt) : null;
   if (S === 'countdown') {
-    app.countdown -= dt;
+    if (app.vs && app.vs.kind === 'live') app.countdown = shared === null ? LOOP.COUNTDOWN + 1 : -shared / 1000; else app.countdown -= dt;
     const n = Math.max(1, Math.ceil(app.countdown));
-    hud.setCount(String(n), false);
-    if (n !== app.lastTick) { app.lastTick = n; sound.ui('tick'); }
+    hud.setCount(app.countdown > LOOP.COUNTDOWN ? '' : String(n), false);
+    if (n !== app.lastTick && app.countdown <= LOOP.COUNTDOWN) { app.lastTick = n; sound.ui('tick'); }
     if (app.countdown <= 0) { app.state = 'drive'; input.setStarted(true); app.goShown = LOOP.GO_SHOWN; hud.setCount(tr('count.go'), true); acc = 0; sound.ui('go'); sound.launch(); }
   }
   const stepping = S === 'drive' || S === 'results' || S === 'free' || S === 'dev';
@@ -327,18 +349,18 @@ function frame(t) {
   if (stepping) {
     if (S === 'drive' && app.goShown > 0) { app.goShown -= dt; if (app.goShown <= 0) hud.setCount('', false); }
     if (S === 'results') { rec = STOP; app.driver = null; }
-    acc += dt * ts;
+    acc = shared === null ? acc + dt * ts : versus.due(shared);
     /* How many steps this frame: the count is rounded up when the
        accumulator is within a millionth of a step, so a 60 Hz frame is
        always two steps and a 120 Hz frame always one, instead of the
        float remainder slipping a step into the next frame. */
     steps = Math.floor(acc / STEP + 1e-6);
-    if (steps > MAX_STEPS) { steps = MAX_STEPS; acc = steps * STEP; }
+    if (steps > (shared === null ? MAX_STEPS : VERSUS.CATCH_UP)) { if (shared !== null) { steps = VERSUS.CATCH_UP; acc = versus.lose(steps); } else { steps = MAX_STEPS; acc = steps * STEP; } }
     const p0 = performance.now();
     /* Pro's keys ramp the throttle and the brake once per physics step
        (input.ramp); anything else reaches the step as it was read */
     const ramping = input.ramping && !window.__feel.inject && !app.driver && S !== 'results';
-    for (let i = 0; i < steps; i++) { const r = input.ramp(rec, ramping); if (S === 'drive') driveStep(r); else stepOnce(r); }
+    for (let i = 0; i < steps; i++) { const r = input.ramp(rec, ramping); if (S === 'drive') driveStep(r, shared === null ? null : shared - (acc - (i + 1) * STEP) * 1000); else stepOnce(r); }
     acc = Math.max(0, acc - steps * STEP);
     physMs = performance.now() - p0; lastSteps = steps;
     if (S === 'drive' && app.settle > 0) { app.settle -= dt * ts; if (app.settle <= 0) finishRun(); }
@@ -383,6 +405,8 @@ function frame(t) {
     const rs = app.rival.scoring.state;
     rv = { pose: app.rival.pose(alpha, rivalPose), world: app.rival.world, mult: rs.chain > 0 ? rs.mult : 1, fade: S === 'results' && app.rivalRanOn ? 1 : app.rival.state.fade };
   }
+  versus.tick(vsAt, dt);
+  if (app.vs && (S === 'drive' || S === 'countdown' || S === 'results')) rv = versus.frame(vsAt, dt, alpha, acc, scene.camera, THREE, pose);
   if (S !== 'garage') scene.update(pose, world, dt * ts, g, { mult: scoring.state.chain > 0 ? scoring.state.mult : 1, rival: rv });   // the garage draws its showroom, not the world: nothing to move there
   /* THE PARK, LIVE: joined while in the park (driving it or its list), left anywhere else; the other cars drawn, tagged and on the map */
   let lv = null;
@@ -446,7 +470,7 @@ function frame(t) {
   if (onboard.active && onboard.taught) save.setOnboarded();   // the three prompts are done: never again, whatever was being driven
   if (S === 'drive' || S === 'countdown') {
     const p = app.progress.state;
-    hud.setRun(app.track.kind === 'circuit' ? tr('run.lap', { n: Math.min(p.laps, p.lap + 1), of: p.laps }) : tr('u.m', { n: Math.round(p.remaining) }), app.runTime.toFixed(1));
+    if (app.vs) hud.setRun(...versus.lap(p, vsAt)); else hud.setRun(app.track.kind === 'circuit' ? tr('run.lap', { n: Math.min(p.laps, p.lap + 1), of: p.laps }) : tr('u.m', { n: Math.round(p.remaining) }), app.runTime.toFixed(1));
   }
   /* the garage draws its showroom into the game's canvas in the game's place */
   const showroom = S === 'garage' ? showroomNow() : null;
@@ -464,7 +488,7 @@ function frame(t) {
 function earlyDays(S) { return FIRST_ON && CLEAN && careerStars(S) === 0 && typeof S.daily.date !== 'string' && !Object.keys(S.rivals).length && !Object.keys(S.lab.codes).length && freshGarage(S); }
 function titleInfo() {
   const d = dailySpec();
-  return { dailyDate: d.date, dailyName: d.date, dailyKind: d.kind === 'circuit' ? tr('kind.laps', { n: LOOP.LAPS }) : tr('kind.sprint'), standIn: TRACK_STAND_IN, fresh: Object.keys(save.state.career).length === 0, early: earlyDays(save.state), missions: missionTally(save.state, CAREER.length), missionsOf: CAREER.length * 3, labCodes: Object.keys(save.state.lab.codes).length, boards: BOARD_ON, storage: save.status.available, backPay: save.status.backPay || 0, sound: sound.available ? (sound.muted ? 'off' : 'on') : null, music: sound.music ? 'on' : 'off',
+  return { dailyDate: d.date, dailyName: d.date, dailyKind: d.kind === 'circuit' ? tr('kind.laps', { n: LOOP.LAPS }) : tr('kind.sprint'), standIn: TRACK_STAND_IN, fresh: Object.keys(save.state.career).length === 0, early: earlyDays(save.state), missions: missionTally(save.state, CAREER.length), missionsOf: CAREER.length * 3, labCodes: Object.keys(save.state.lab.codes).length, boards: BOARD_ON, versus: versus.title(), storage: save.status.available, backPay: save.status.backPay || 0, sound: sound.available ? (sound.muted ? 'off' : 'on') : null, music: sound.music ? 'on' : 'off',
     /* the controls (briefs/PRO-CONTROLS.md): only when Pro is on the address; pro is what a keyboard or a gamepad drives with now */
     controls: controls.available ? { pro: controls.proFor(inputSource()), source: inputSource() } : null,
     hintSource: inputSource(),   // the title's hint names the input in use (since 6 December 2026, evening: a desktop had read the phone's slider and GO)
@@ -477,6 +501,7 @@ function titleInfo() {
 }
 function showMenu(name) {
   app.state = name; app.driver = null;
+  if (name !== 'versus') versus.left();   // any other screen, and the race and the wait for one are over
   if (name !== 'title') app.langOpen = false;   // the language choice is the title's, and closes when the title is left
   if (name !== 'garage') app.preview = {};   // a preview does not leave the garage
   if (onboard.active) onboard.stop(false);
@@ -489,6 +514,7 @@ function showMenu(name) {
   else if (name === 'lab') showLab();
   else if (name === 'board') screens.board(save.state, app.board);
   else if (name === 'challenge') screens.challenge(app.board.run);
+  else if (name === 'versus') screens.versus(versus.card());
 }
 
 /* THE LEADERBOARDS (round 3, 23 December 2026; board/): the day's track
@@ -796,6 +822,7 @@ function freshGarage(S) {
 }
 
 function startRun(spec, opts) {
+  versus.left();
   endLoan();
   app.duel = opts && opts.duel || null;   // another player's run to race (board/), in the ghost's place
   app.path = BOARD_ON && boardOf(spec) && !(opts && opts.bench) ? createPathRecorder() : null;
@@ -853,6 +880,7 @@ function startRun(spec, opts) {
 }
 
 function finishRun() {
+  if (app.vs) return finishVersus();
   if (app.spec.mode === 'battle') return finishBattle();
   const spec = app.spec, score = scoring.state.total, best = scoring.state.best;
   const stars = starsFor(score, app.targets);
@@ -909,6 +937,40 @@ function finishRun() {
   postResult(spec, app.results);
   screens.results(app.results);
   if (FX_ON) countCoins(0.45 + stars * 0.28);
+}
+/* RACING ANOTHER PERSON (versus/mode.js, briefs/VERSUS.md): the run on
+   the road. The mode's own car whatever the player owns (its looks are the
+   player's), a place on the grid, the hidden points for the coins, the
+   boost; no stars, no missions, no ghost. o: { run, index, laps, side } */
+function beginVersus(o) {
+  endLoan(); app.duel = null; app.path = null; app.missions = null; app.targets = null; app.results = null; scoring.setMinSpeed(null);
+  app.spec = careerSpec(o.index); app.spec = { ...app.spec, mode: 'versus', key: 'versus' };
+  chooseProfile(); if (app.profile.controls === 'pro') { app.profile = EASY; input.setMode(EASY.controls); }
+  app.track = trackFor(careerSpec(o.index));
+  const carId = save.state.car, start = gridStart(app.track, o.side);
+  setGround(app.track, carId, save.state.cars[carId].paint, start);
+  app.world = createWorld(Object.assign({}, app.track, { start }), { tune: versusTune() });   // every car in this mode drives the same
+  app.turned = true; app.vs = o.run; app.boost = createBoost(app.track); app.laps = o.laps;
+  o.run.path = o.run.kind === 'practice' ? null : createPathRecorder();
+  if (FIRST_ON) scene.keepPools(true);
+  app.progress = createProgress(app.track, o.laps); app.race = createRace(app.track, o.laps, scoring);
+  app.ghost = null; scene.setGhost(null); hud.setBattle(null); hud.setToBeat(''); hud.setMissions(null);
+  app.missionsShown = LOOP.MISSIONS.SHOWN; app.rivalRanOn = false; app.heardMissions = 0; app.heardCallouts = 0; app.lastTick = 0; app.settle = 0;
+  app.state = 'countdown'; app.countdown = o.run.kind === 'practice' ? 1 : LOOP.COUNTDOWN;
+  if (onboard.active) onboard.stop(false);
+  sound.engineStart(); input.setStarted(false);
+  screens.hide(); hud.setVisible(true); input.touch.setVisible(true);
+  resetRun(); if (o.run.path) o.run.path.reset(app.world.car);
+  hud.setCount('', false);
+}
+function finishVersus() {
+  const r = versus.finish();
+  if (!r) { app.settle = 0.05; return; }   // the room has not spoken yet: a moment longer on the road
+  app.results = r; app.state = 'results'; app.lockout = LOOP.RESULTS_LOCKOUT;
+  hud.setCount('', false); hud.setVisible(false); hud.setMissions(null); input.touch.setVisible(false);
+  sound.ui('coin', 0, 0.45);
+  screens.versusResults(r);
+  if (FX_ON) countCoins(0.45);
 }
 /* A drift race's end (briefs/DRIFT-RACE.md; the code says battle): the
    rival run on to his line if the player finished first, both totals
@@ -1005,6 +1067,7 @@ function countCoins(delay) {
    results, nothing paid but the challenges' levels, once each. The
    park's time of day moves on with each visit. */
 function startFree(opts) {
+  versus.left();
   endLoan();
   app.loan = (opts && opts.loan) || CLEAN ? NEWPLAY.LOAN : null;   // and from the menu too since 4 December 2026 (newplay.js CLEAN): never the starter in the park   // play first (briefs/NEW-PLAYER.md): the drift build, lent for this visit to the park
   chooseProfile();
@@ -1160,6 +1223,7 @@ function onAction(action, arg) {
   /* the title is up before the game is ready (see "go"): a press then is kept and acted on once it is, but full screen needs the press itself */
   if (!running) { if (action === 'fullscreen') toggleFullscreen(); else pendingAction = [action, arg]; return; }
   sound.ui('tap');
+  if (versus.action(action, arg)) return;
   switch (action) {
     case 'music': sound.setMusic(!sound.music); showMenu('title'); break;
     /* the language (briefs/CHINESE.md, briefs/SPANISH.md): the tile opens the choice of three in the bottom row's place, with the ring on the language in use; a choice is remembered on the device and everything shown said again (onLang below), and choosing the one in use closes the choice */
@@ -1224,7 +1288,7 @@ function onAction(action, arg) {
     }
     case 'play-career': { const i = +arg; if (careerUnlocked(save.state, i)) startRun(careerSpec(i)); break; }
     case 'battle': { const d = rivalById(arg); if (d && rivalOpen(save.state, d.id)) startRun(battleSpec(d)); break; }
-    case 'again': if (app.spec && app.spec.mode !== 'free') startRun(app.spec, app.duel && app.results && app.results.score < app.duel.score ? { duel: app.duel } : undefined); break;   // the same run again until it is beaten
+    case 'again': if (app.vs) { const b = document.querySelector('.results .nxt:not(:disabled)'); if (b) b.click(); } else if (app.spec && app.spec.mode !== 'free') startRun(app.spec, app.duel && app.results && app.results.score < app.duel.score ? { duel: app.duel } : undefined); break;   // the same run again until it is beaten
     /* the leaderboards (board/): a board, a day's or a career track's; a run on it raced; the runs kept on the device or posted; a run shared */
     case 'board': menuGround(); showBoard(arg); break;
     case 'board-tab': showBoard(arg === 'career' ? 'c:' + ((careerNext() || {}).index || 0) : todayBoard()); break;
@@ -1271,7 +1335,7 @@ onLang(() => {
   menuGround(); showMenu('title');
   if (document.querySelector('#screens [data-action="langs"]') && padnav.owns && padnav.owns()) padnav.focus('langs|');
 });
-hud.exit.addEventListener('click', () => { if (app.state !== 'dev') { menuGround(); showMenu('title'); } });
+hud.exit.addEventListener('click', () => { if (versus.leaving()) return; if (app.state !== 'dev') { menuGround(); showMenu('title'); } });
 /* the park's list: its button in the HUD, or L or Tab on a keyboard (the same key, or ESC by the menus' keys, comes back) */
 hud.goal.addEventListener('click', e => { e.stopPropagation(); guideRace(); });
 window.addEventListener('keydown', e => { if ((e.code === 'Enter' || e.code === 'NumpadEnter') && !e.repeat && !(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON'))) guideRace(); });
@@ -1318,12 +1382,16 @@ if (CLEAN) document.body.classList.add('clean');   // the clean first minute's p
 const hadSave = !untouched(save.state);   // read before the landing touches it, for the counts (count/count.js)
 const raceAsked = BOARD_ON && query.has('race') ? String(query.get('race')).toLowerCase() : null;   // somebody's run, by their link (SHARE)
 if (raceAsked !== null) { try { const u = new URL(location.href); u.searchParams.delete('race'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) { /* the address keeps it */ } }
-const playFirst = !devGround && query.get('bench') !== '1' && !query.has('track') && raceAsked === null && ((START_PARK && (untouched(save.state) || (CLEAN && parkOnly(save.state)))) || !!(liveCfg.on && liveCfg.code));   // an invite (?live=CODE, live/ui.js) lands in the park too
-if (!devGround && query.get('bench') !== '1' && !query.has('track') && !playFirst) {
+/* a friend's race (?vs=CODE), or the one this page was in when the browser threw it away: straight to it, before the park, the first steps or the title */
+const vsAsked = versus.on && query.has('vs') ? query.get('vs') : null;
+if (query.has('vs')) { try { const u = new URL(location.href); u.searchParams.delete('vs'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) { /* the address keeps it */ } }
+const versusFirst = !devGround && query.get('bench') !== '1' && !query.has('track') && versus.wants(vsAsked);
+const playFirst = !devGround && query.get('bench') !== '1' && !query.has('track') && raceAsked === null && !versusFirst && ((START_PARK && (untouched(save.state) || (CLEAN && parkOnly(save.state)))) || !!(liveCfg.on && liveCfg.code));   // an invite (?live=CODE, live/ui.js) lands in the park too
+if (!devGround && query.get('bench') !== '1' && !query.has('track') && !playFirst && !versusFirst) {
   try { screens.title(save.state, titleInfo()); } catch (e) { screens.hide(); }   // the title comes with the game if it cannot come sooner
 }
 /* playing first, the wordmark alone on the dark ground until the park's first frame (it was the bare dark ground for up to 3 s on WebGPU in the sandbox), never the title's buttons */
-const splash = playFirst ? (() => { try { const d = document.createElement('div'); d.id = 'splash'; d.innerHTML = '<img src="assets/brand/drift-fever-wordmark.svg" alt="Drift Fever">'; document.body.appendChild(d); return d; } catch (e) { return null; } })() : null;
+const splash = playFirst || versusFirst ? (() => { try { const d = document.createElement('div'); d.id = 'splash'; d.innerHTML = '<img src="assets/brand/drift-fever-wordmark.svg" alt="Drift Fever">'; document.body.appendChild(d); return d; } catch (e) { return null; } })() : null;
 function loop(t) { frame(t); requestAnimationFrame(loop); }
 scene.ready.then(() => {
   resize();
@@ -1365,6 +1433,9 @@ scene.ready.then(() => {
     if (r.error) { openLab(); app.lab.message = tr('lab.notLink', { error: sayCodeError(r.error) }); app.lab.error = true; }
     else setLab(r.spec.settings, r.spec.seed, tr('lab.shared', { code: r.spec.code.slice(0, 4) + '-' + r.spec.code.slice(4, 8) + '-' + r.spec.code.slice(8) }));
     showMenu('lab');
+  } else if (versusFirst) {
+    versus.boot(vsAsked);
+    if (splash) splash.remove();
   } else if (playFirst) {
     startFree({ loan: true });
     if (splash) splash.remove();
@@ -1427,6 +1498,7 @@ window.__loop = {
   portraits,
   carShown: () => app.carShown, loan: () => app.loan, map, startFree: o => startFree(o),   // briefs/NEW-PLAYER.md: the car on the ground, and the park's loan while it lasts
   park: () => app.park, parkList: { open: openParkList, close: closeParkList },
+  versus,   // racing another person (versus/mode.js)
   live: livePark,   // the park, live (live/ui.js): its client, its state and its events, for the probes
   rival: () => app.rival, tandem: () => app.tandem.state, lead: () => app.lead && app.lead.state,
   /* the probes: the next battle's rival with a start offset, a grip share or a driving number changed (rivals/rival.js opts); null for none */

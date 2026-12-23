@@ -33,7 +33,9 @@ export const posting = () => mem.post;
 export function setPosting(on) { mem.post = !!on; keep(); }
 export const myName = () => mem.name;
 
-async function ask(path, opts) {
+/* the same player in the races between people (src/versus/), whose name the Worker makes from the same letters */
+export const playerKey = () => me();
+export async function ask(path, opts) {
   const c = new AbortController(), timer = setTimeout(() => c.abort(), WAIT);
   try {
     const r = await fetch(path, { ...opts, signal: c.signal, cache: 'no-store', credentials: 'omit' });

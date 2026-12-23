@@ -64,6 +64,7 @@ const ICONS = {
   back: '<path d="M14.5 5l-7 7 7 7"/>',
   lock: '<rect x="5.5" y="11" width="13" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
   drive: '<path d="M8 5l11 7-11 7z"/>',
+  versus: '<circle cx="7.5" cy="8" r="3"/><path d="M2.5 19c0-4 2-6 5-6s5 2 5 6"/><circle cx="17" cy="8" r="3"/><path d="M14.5 13.6c.7-.4 1.5-.6 2.500-.6 3 0 5 2 5 6"/>',
   again: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4h-4"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   next: '<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>',
@@ -93,6 +94,8 @@ const L_TABS = word => [word, [keyLabel('KeyQ', 'Q'), keyLabel('KeyE', 'E')], ['
 const head = (back, title, tally) => `<header><button type="button" class="back" data-action="${back}" aria-label="${t('aria.back')}">${ic('back')}</button><h2>${title}</h2>${tally ? `<span class="tally">${tally}</span>` : ''}</header>`;
 /* tabs across the top of the panel, with the shoulder buttons' glyphs either side on a pad */
 const tabsHtml = (list, on, action) => `<div class="tabs"><i class="sh l" aria-hidden="true"><kbd>${esc(keyLabel('KeyQ', 'Q'))}</kbd><i class="pb wide">LB</i></i>${list.map(([id, label]) => `<button type="button" class="tab${id === on ? ' on' : ''}" data-action="${action}" data-arg="${id}">${label}</button>`).join('')}<i class="sh r" aria-hidden="true"><kbd>${esc(keyLabel('KeyE', 'E'))}</kbd><i class="pb wide">RB</i></i></div>`;
+
+const CHIPS_AFTER = [4, 0, 6, 5];   // the reactions offered on a race's results, by number (live/protocol.js REACTIONS); all ten are behind the button in the race itself
 
 export function createScreens(root, onAction) {
   const el = document.createElement('div');
@@ -156,6 +159,7 @@ export function createScreens(root, onAction) {
       park: det(t('ti.PARK'), t('ti.parkSub', { n: park.won, of: park.of }), '<p>' + t('ti.parkP') + '</p>'),
       garage: det(t('ti.GARAGE'), esc(car.name), `${info.newCar ? `<p class="buyline">${t('ti.buyNow', { car: esc(info.newCar.name.toLowerCase()) })}</p>` : ''}<p>${esc(car.character)}</p><p>${t('ti.garageP')}</p>`),
       board: det(t('bd.TITLE'), t('bd.sub'), '<p>' + t('bd.p') + '</p>'),
+      vs: det(t('vs.TITLE'), t('vs.rule'), '<p>' + t('ti.vsP') + '</p>' + (info.versus && info.versus.races ? '<p class="big">' + t('vs.record', { w: info.versus.wins, n: info.versus.races }) + '</p>' : '')),
       lab: det(t('ti.LAB'), info.labCodes ? t('ti.labSaved', { n: info.labCodes }) : t('ti.labSub'), '<p>' + t('ti.labP') + '</p>'),
       onboard: det(t('ti.HOW'), '', `<p>${hintLine(info.controls || (KEYS_PEDALS && info.hintSource === 'keys' ? { pro: false, source: 'keys' } : null))}</p><p>${t('ti.howP')}</p>`),
       fullscreen: det(t('ti.FS'), '', '<p>' + t('ti.fsP') + (desk() ? t('ti.fsKey') : '') + '</p>'),
@@ -170,6 +174,8 @@ export function createScreens(root, onAction) {
     const lead = FIRST_ON && CAREER.slice(CHAPTERS[0].from, CHAPTERS[0].to).some((c, i) => !save.career[String(CHAPTERS[0].from + i)]) ? 'career' : 'daily';
     const dailyRow = row({ action: 'daily', d: 'daily', cls: !info.fresh && lead === 'daily' ? 'primary' : '', icon: 'daily', label: t('ti.daily'), v: daily ? fmt(daily.best) : esc(info.dailyKind) });
     const careerRow = row({ action: 'career', d: 'career', cls: lead === 'career' ? 'primary' : '', icon: 'career', label: t('ti.career'), v: total + '/' + CAREER.length * 3 + ' &#9733;' });
+    /* racing a person (versus/mode.js), a row of its own right under the main one; only where it is open */
+    const vsRow = info.versus ? row({ action: 'vs', d: 'vs', cls: 'vsbtn', icon: 'versus', label: t('ti.vs'), v: t('ti.vsV') }) : '';
     const parkRow = row({ action: 'park', d: 'park', cls: 'parkbtn', icon: 'park', label: t('ti.park'), v: park.won + '/' + park.of });
     const fs = fullscreenAvailable(), fsOn = isFullscreen();
     const opt = (action, icon, label, v, extra) => `<button type="button" class="mi opt${extra || ''}" data-action="${action}" data-d="${action}" aria-label="${label}${v ? ' ' + v : ''}">${ic(icon)}<b>${label}</b>${v ? `<small>${v}</small>` : ''}</button>`;
@@ -185,7 +191,7 @@ export function createScreens(root, onAction) {
         </div>
         <div class="list menu${info.fresh ? ' fresh' : ''}${info.early ? ' early' : ''}">
           ${info.early || info.fresh ? row({ action: 'first', d: 'first', cls: 'primary', icon: 'career', label: t('ti.career'), v: t('ti.startHereV') }) : ''}
-          ${info.early ? parkRow + `<p class="more">${t('ti.more')}</p>` : (info.fresh ? '' : lead === 'career' ? careerRow + dailyRow : dailyRow + careerRow) + (info.fresh ? dailyRow : '') + (info.boards ? row({ action: 'board', d: 'board', cls: 'boardbtn', icon: 'board', label: t('ti.board') }) : '') + rivalsButton(save) + parkRow
+          ${info.early ? parkRow + `<p class="more">${t('ti.more')}</p>` : (info.fresh ? vsRow : lead === 'career' ? careerRow + vsRow + dailyRow : dailyRow + vsRow + careerRow) + (info.fresh ? dailyRow : '') + (info.boards ? row({ action: 'board', d: 'board', cls: 'boardbtn', icon: 'board', label: t('ti.board') }) : '') + rivalsButton(save) + parkRow
             + (info.newCar ? row({ action: 'shop', arg: 'car:' + info.newCar.id, d: 'garage', cls: 'garagebtn', icon: 'garage', label: t('ti.garage') + '<i class="mark buy" aria-label="' + t('ti.newCarAria') + '">' + t('ti.newCar') + '</i>', v: esc(car.name) }) : row({ action: 'garage', d: 'garage', icon: 'garage', label: t('ti.garage'), v: esc(car.name) }))
             + row({ action: 'lab', d: 'lab', icon: 'lab', label: t('ti.lab'), v: info.labCodes ? t('ti.labSavedV', { n: info.labCodes }) : '' })}
         </div>
@@ -676,7 +682,50 @@ export function createScreens(root, onAction) {
       <div class="list">${row({ action: 'challenge', cls: 'primary', icon: 'rivals', label: t('bd.raceIt') })}${row({ action: 'title', icon: 'menu', label: t('bd.notNow') })}</div></aside>${legend([L_SELECT, L_BACK])}`);
   }
 
-  return { el, show, hide, title, career, rivals, park, garage, lab, results, clearRoom, board, boardLine, challenge, get current() { return current; } };
+  /* RACING ANOTHER PERSON (briefs/VERSUS.md; versus/mode.js card says what is on it): the menu, the wait, a friend's challenge, a link that is gone. One solid next step on each, or none while there is nothing to do but wait a moment */
+  const chips = list => `<div class="chips">${list.map(n => `<button type="button" class="chip" data-action="vs-react" data-arg="${n}">${t('react.' + n)}</button>`).join('')}</div>`;
+  function versus(c) {
+    const was = el.querySelector('.versus .padfocus'), keep = was && was.dataset.action;
+    show('versus', `<aside class="side ${c.name}">${head(c.back, c.title, c.tally ? esc(c.tally) : '')}
+      ${c.who ? `<p class="vswho">${esc(c.who)}</p>` : ''}${c.sub ? `<p class="vssub">${esc(c.sub)}</p>` : ''}
+      ${c.lines.filter(Boolean).map((l, i) => `<p class="vsl${i ? ' more' : ''}">${esc(l)}</p>`).join('')}
+      ${c.link ? `<p class="vslink">${esc(c.link)}</p>` : ''}
+      <div class="list">${c.rows.map(r => row(r)).join('')}</div>${c.chips ? chips(c.chips) : ''}</aside>${legend([L_SELECT, L_BACK])}`);
+    if (keep) { const b = el.querySelector(`.versus [data-action="${keep}"]`); if (b) b.classList.add('padfocus'); }
+  }
+  /* a race's time: seconds to the hundredth, as a stopwatch says it, or to the thousandth where a hundredth would not tell the two apart */
+  const secs = (ms, fine) => { const n = fine ? ms / 1000 : Math.floor(ms / 10) / 100, m = Math.floor(n / 60); return m ? m + ':' + (n - m * 60).toFixed(fine ? 3 : 2).padStart(fine ? 6 : 5, '0') : n.toFixed(fine ? 3 : 2); };
+  /* its results: who won, both times, the margin, the coins and the race again. r: versus/mode.js result() */
+  function versusResults(r) {
+    const N = esc(r.name.toUpperCase()), who = r.wait ? t('vs.checking') : r.off ? t('vs.OFF') : r.tie ? t('vs.DEADHEAT') : r.won ? t('rs.youWin') : t('rs.heWins', { name: N });
+    const d = r.margin === null ? '' : t('rs.secs', { s: (r.margin / 1000).toFixed(r.photo ? 3 : 2) });
+    const how = r.wait ? t('vs.checkingP') : r.off ? t('vs.offP') : r.meLeft ? t('vs.youLeft') : r.tie ? t('vs.tieP') : r.gone && r.won ? t('vs.gaveUp', { name: esc(r.name) }) : r.photo ? t(r.won ? 'vs.photoWon' : 'vs.photoLost', { s: d }) : r.margin !== null ? t(r.won ? 'vs.byWon' : 'vs.byLost', { s: d }) : r.driving ? t('vs.stillOn', { name: esc(r.name) }) : r.late ? t('vs.neverHome', { name: esc(r.name) }) : r.meLate ? t('vs.tooLate') : '';
+    const time = (ms, no) => ms === null || ms === undefined ? no : t('rs.secs', { s: secs(ms, r.photo || (r.margin !== null && r.margin < 10)) });
+    const mark = r.recorded ? `<small>${t('vs.recorded')}</small>` : r.rival ? `<small>${t('vs.rival')}</small>` : '';
+    const mine = `<div class="side2 you${r.won ? ' first' : ''}"><span class="nm">${t('rs.YOU')}</span><span class="n">${time(r.mine, t('vs.dnf'))}</span></div>`, his = `<div class="side2 him${r.won === false ? ' first' : ''}"><span class="nm">${N}${mark}</span><span class="n">${time(r.theirs, r.driving ? t('vs.driving') : t('vs.dnf'))}</span></div>`;
+    const coinsN = FX_ON ? `<b class="coinsN" data-to="${Math.round(r.coins)}">+${fmt(r.coins)}</b>` : `<b>+${fmt(r.coins)}</b>`;
+    /* THE NEXT STEP, one: the race again while the other is there to have it; otherwise somebody else */
+    const live = r.kind === 'live', again = r.asked ? { action: 'none', icon: 'again', label: t('vs.WAITING'), sub: t('vs.waitFor', { name: esc(r.name) }), cls: 'asked' } : { action: 'vs-again', icon: 'again', label: t('rs.REMATCH'), sub: r.away ? t('vs.awayBefore', { name: esc(r.name) }) : r.theyAsk ? t('vs.isReady2', { name: esc(r.name) }) : t('vs.nextTrack') };
+    const other = { action: 'vs-quick', icon: 'versus', label: t(live ? 'vs.QUICK' : 'vs.NEXTOPP'), short: t('vs.QUICK'), sub: live && !r.off ? t('vs.hasGone', { name: esc(r.name) }) : t('vs.nextTrack') };
+    const friend = { action: 'vs-friend', icon: 'share', label: t('vs.FRIEND') };
+    const main = live && r.can ? again : other, rest = r.stars === 0 ? [{ action: 'first', icon: 'career', label: t('ti.CAREER') }] : live && r.can ? [{ ...other, sub: '' }] : [friend];
+    show('results', `
+      <div class="card battle versusr${r.wait || r.off || r.tie ? ' even' : r.won ? ' won' : ' lost'}"><div class="rsview"></div>
+        <section class="hero">
+          <p class="runlabel">${esc(r.track)} &middot; ${t('kind.laps', { n: r.laps })}</p><h2 class="who" style="--d:${[...who].reduce((n, c) => n + (c > '\u2e80' ? 1.5 : 1), 0)}">${who}</h2>
+          ${how ? `<p class="margin">${how}</p>` : ''}
+          <div class="duel">${r.won === false ? his + mine : mine + his}</div>
+          ${r.improved ? `<p class="unlock done">${t('vs.best')}</p>` : ''}
+        </section>
+        <section class="extras"><p class="strip plain"><span class="pay"><span class="coin">&#9679;</span>${coinsN}</span>${r.bonus ? `<small>${t('vs.bonus', { n: r.bonus })}</small>` : ''}</p>${live && r.can ? chips(CHIPS_AFTER) : ''}</section>
+        ${acts(main, rest)}
+      </div>
+      ${legend([L_SELECT, ['AGAIN', ['R'], []], ['MENU', ['ESC'], ['B']]])}`);
+    if (r.asked) { const b = el.querySelector('.nxt'); if (b) { b.disabled = true; b.classList.add('asked'); } }
+    fitResults();
+  }
+
+  return { el, show, hide, title, career, rivals, park, garage, lab, results, clearRoom, board, boardLine, challenge, versus, versusResults, how: src => hintLine(src === 'touch' ? null : { pro: false, source: src }), get current() { return current; } };
 }
 
 export { fmt };

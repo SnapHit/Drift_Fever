@@ -124,9 +124,9 @@ export function createLiveUi(o) {
   for (const el of [hornBtn, reactBtn, pick]) el.addEventListener('click', stop);
   function setPick(on) { U.pickOpen = !!on; pick.hidden = !on; reactBtn.classList.toggle('on', !!on); }
   window.addEventListener('keydown', e => {
-    if (!U.active || !U.inPark || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+    if ((!U.active || !U.inPark) && !U.lent || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
     const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
-    if (e.code === 'KeyH') { e.preventDefault(); horn(); return; }
+    if (e.code === 'KeyH' && !U.lent) { e.preventDefault(); horn(); return; }
     const m = /^(Digit|Numpad)([0-9])$/.exec(e.code);   // 1 to 9, then 0 for the tenth
     if (m) { const n = (+m[2] + 9) % 10; if (n < REACTIONS.length) { e.preventDefault(); react(n); } }
   });
@@ -169,6 +169,7 @@ export function createLiveUi(o) {
     return true;
   }
   function react(n) {
+    if (U.lent) return U.lent(n);
     if (!client.react(n)) return false;
     own.textContent = reactionWord(n); own.hidden = false; U.ownReactAt = performance.now();
     return true;
@@ -276,6 +277,8 @@ export function createLiveUi(o) {
       else { U.tandemT = 0; U.tandemOff += dt; if (U.tandemOff >= LIVE_UI.TANDEM_GAP) U.tandemSaid = false; }
     },
     horn, react,
+    /* the reactions' button and their picker lent to a race with another person (versus/mode.js), without the horn: fn(n) sends one, and null gives them back */
+    lend(fn) { U.lent = fn || null; bar.classList.toggle('lent', !!fn); if (U.lent || !U.active) { bar.hidden = !fn; setPick(false); } },
     /* the probes (game/test/zh/coverage.js): the count and a room's events shown as the room would, with no room */
     probe: { count: n => showCount(n), event: ev => { const was = U.inPark; U.inPark = true; onEvent(ev); U.inPark = was; } },
   };
