@@ -16,7 +16,7 @@
    C  the same with one page stalled, one slow at drawing, one hidden for a
       while and one for too long, and one closed.
 
-   node game/test/versus/race.js [--only A] [--shots dir]   (from crazygames/, PLAYWRIGHT_BROWSERS_PATH set) */
+   node game/test/versus/race.js [--only A] [--each 200] [--shots dir]   (from crazygames/, PLAYWRIGHT_BROWSERS_PATH set) */
 import fs from 'node:fs';
 import { startDev, checker, SET, sleep } from './lib.js';
 import { openBrowser, openPage } from './pages.js';
@@ -33,7 +33,7 @@ import { createAhead, standing, AHEAD } from '../../src/versus/ahead.js';
 import { encodeVPose, decodeVPose } from '../../src/versus/rules.js';
 import { poseFlags } from '../../src/live/client.js';
 
-const args = process.argv.slice(2), ONLY = args.includes('--only') ? args[args.indexOf('--only') + 1] : 'ABC', SHOTS = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : null;
+const args = process.argv.slice(2), EACH = args.includes('--each') ? +args[args.indexOf('--each') + 1] : null, ONLY = args.includes('--only') ? args[args.indexOf('--only') + 1] : 'ABC', SHOTS = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : null;
 if (process.env.AHEAD) Object.assign(AHEAD, JSON.parse(process.env.AHEAD));   // the numbers of ahead.js tried
 const C = checker('race'), out = {}, N = JSON.parse(fs.readFileSync(new URL('players.json', import.meta.url)));
 const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; }, at = (a, k) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(s.length * k))]; };
@@ -129,12 +129,13 @@ if (/[BC]/.test(ONLY)) {
     out.pages = [];
     let keep = null;
     if (ONLY.includes('B')) for (const [each, port] of [[0, 0], [80, 8863], [200, 8864]]) {
+      if (EACH !== null && EACH !== each) continue;
       let origin = dev.origin; if (each) { const p = await startProxy(port, 8862, { rtt: each * 2, jitter: 0.5 }); proxies.push(p); origin = p.origin; }
       console.log('\nB  two pages, ' + each + ' ms each way');
       const [A, B] = await friends(origin);
       for (let n = 0; n < 2; n++) {
         await go(A, B); const [a, b] = await Promise.all([done(A), done(B)]);
-        const starts = await Promise.all([A, B].map(P => P.ev(() => { const S = window.__loop.versus.V.race.S; return { off: S.clock.off + performance.timeOrigin, rtt: S.clock.rtt }; })));
+        const starts = await Promise.all([A, B].map(P => P.ev(() => { const S = window.__loop.versus.V.race.S; return { off: S.clock.off - performance.timeOrigin, rtt: S.clock.rtt }; })));
         out.pages.push({ each, a, b, clocks: Math.abs(starts[0].off - starts[1].off) });
         C.check('B ' + each + ' ms: the same winner, the same times on both: ' + line(a, b) + ', the two clocks ' + Math.abs(starts[0].off - starts[1].off).toFixed(1) + ' ms apart', agree(a, b), { a: a.words, b: b.words });
         for (const [who, r] of [['host', a], ['guest', b]]) if (r.saw && r.margin !== null) console.log('     ' + who + ' at the line: ' + (r.saw.foe >= r.saw.metres ? 'the other already over it' : 'the other ' + (r.saw.metres - r.saw.foe).toFixed(1) + ' m short of it') + ', place ' + r.saw.place + ', result ' + (r.won ? 'won' : 'lost'));

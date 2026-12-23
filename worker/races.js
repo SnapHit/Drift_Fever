@@ -129,7 +129,11 @@ export class Races extends DurableObject {
     if (!R) return;
     this.seen = [now, now];
     /* woken with a race under way and a seat's socket gone: the room itself was restarted (a deploy), not the player */
-    if (R.start && !R.verdict) { let cut = false; R.seats.forEach((s, i) => { if (!this.sock(i) && !s.gone && !s.out && s.ms === null) { s.gone = now; s.cut = true; cut = true; } }); if (cut) { this.save(); this.wake(now + VS.KEEP_CUT_MS); } }
+    if (R.start && !R.verdict) {
+      const [a, b] = R.seats, none = !this.sock(0) && !this.sock(1), both = none && a.gone && b.gone && Math.abs(a.gone - b.gone) < 2000;   // or each was told its socket was closing as the room went down: both at once is the room, not two players
+      let cut = false; R.seats.forEach((s, i) => { if (!this.sock(i) && (!s.gone || both) && !s.out && s.ms === null) { s.gone = now; s.cut = true; cut = true; } });
+      if (cut) { this.save(); this.wake(now + VS.KEEP_CUT_MS); }
+    }
   }
   save() { this.ctx.storage.put('race', this.R); }
   wake(at) { this.ctx.storage.setAlarm(at); }   // the slow clock, which outlives the object
@@ -183,7 +187,8 @@ export class Races extends DurableObject {
       this.tell(1 - i, b);
     } else if (type === VMSG.READY && b.length === 2) {
       if (b[1] !== (R.n & 255) || R.start || s.ready) return;
-      s.gone = 0; s.ready = true; this.tell(1 - i, { t: 'seat', i, ...this.seat(i) });
+      s.gone = 0; s.ready = true; this.save();   // kept: a host waiting alone says nothing for minutes, and the object is put to sleep after ten seconds of that and forgets what only its memory held
+      this.tell(1 - i, { t: 'seat', i, ...this.seat(i) });
       if (R.seats.length === 2 && [0, 1].every(k => R.seats[k].ready && this.here(k))) {
         R.start = now + (R.n || R.kind === 'match' ? VS.LEAD : VS.LEAD_FIRST);   // two who met through the finder are both on its screen already
         this.pose = [null, null];
@@ -195,7 +200,8 @@ export class Races extends DurableObject {
       const f = decodeFin(b);
       if (!f || f.n !== (R.n & 255) || !R.start || now < R.start || s.ms !== null || s.out) return;
       const el = now - R.start, c = readClaim(f.ms, el, this.pose[i], this.metres(), SET[R.track].floor, s.away || 0);
-      s.ms = R.verdict ? Math.max(c.ms, el) : c.ms; s.at = now; s.fair = c.ok;   // once the room has spoken a late claim is home when it came, never before the winner
+      const won = R.seats[1 - i].ms;
+      s.ms = R.verdict && won !== null && c.ms <= won ? Math.max(el, won + 1) : c.ms; s.at = now; s.fair = c.ok;   // its own time; but once the room has spoken nobody is home before the winner, and a claim to have been counts as when it came
       this.save();
       if (R.verdict) this.all({ t: 'home', i, ms: s.ms });
     } else if (type === VMSG.AGAIN) {

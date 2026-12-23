@@ -86,6 +86,8 @@ if ([...'CDEFGIJK'].some(on)) {
       const wrong = player(d.origin, { code: c, token: 'f'.repeat(32) }); await wrong.wait('no'); C.check('C a wrong token gets no seat', wrong.S.why === 'gone', wrong.S.why);
       for (const bad of ['', 'short', "x' OR 1=1", 'O'.repeat(10)]) { const r = await rawGet(d.origin + VS.RACE + '?as=host&code=' + encodeURIComponent(bad), { Upgrade: 'websocket' }); C.check('C "' + bad + '" is no code (400)', r.status === 400, r.status); }
       const plain = await rawGet(d.origin + VS.RACE + '?as=host&code=' + code(), {}); C.check('C only a WebSocket', plain.status === 426, plain.status);
+      /* a host who is ready and says nothing for longer than the room stays awake: found on 24 December 2026, when the room forgot it */
+      const h = player(d.origin, { code: code(), as: 'host' }); all.push(h); await h.wait('hi'); await sleep(900); h.r.ready(); await sleep(14000); const g = player(d.origin, { code: h.S.code }); all.push(g); await g.wait('hi'); g.r.ready(); const went = await g.wait('go', 4000); C.check('C a host ready and silent for 14 s, the room asleep meanwhile, is still ready when the guest comes', !!went && !!(await h.wait('go', 1000)), { host: g.S.seats[0] && g.S.seats[0].ready }); h.bye(); g.bye();
       a.bye(); await b.wait('end'); C.check('C the host gone before a race, it is over for the guest', b.S.state === 'over' && b.S.why === 'left', b.S.why);
     }
     if (on('D')) {
