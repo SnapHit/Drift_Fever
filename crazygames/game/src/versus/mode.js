@@ -153,7 +153,7 @@ export function createVersus(H) {
     const o = other(), sw = { action: 'vs-calls', icon: 'sound', label: t('vs.calls'), v: calls() ? t('ti.on') : t('ti.off'), cls: 'small' };
     if (V.screen === 'menu') {
       const W = H.save.state.versus || {}, rec = W.races ? t('vs.record', { w: W.wins || 0, n: W.races }) : '';
-      return { name: 'menu', title: t('vs.TITLE'), tally: rec, big: '', lines: [t('vs.rule')], back: 'title', rows: [
+      return { name: 'menu', title: t('vs.TITLE'), lines: [t('vs.rule'), rec], back: 'title', rows: [
         { action: 'vs-friend', cls: 'primary', icon: 'share', label: t('vs.friend'), v: t('vs.friendV') },
         { action: 'vs-quick', icon: 'versus', label: t('vs.quick'), v: t('vs.quickV') }, sw] };
     }
