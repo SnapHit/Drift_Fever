@@ -19,7 +19,7 @@ export function createVersusHud(hud) {
   const bub = document.createElement('div'); bub.className = 'lbubble vrbub'; bub.hidden = true; hud.el.appendChild(bub);
   const mine = document.createElement('div'); mine.className = 'lbubble vrbub own'; mine.hidden = true; hud.el.appendChild(mine);
   const q = s => hud.el.querySelector(s), place = q('#vrPlace'), gap = q('#vrGap'), box = q('#vrBoost'), bar = q('#vrBoost i'), word = q('#vrBoost b'), say = q('#vrSay'), tag = q('#tag'), tagName = q('#tagName'), tagMore = q('#tagMult'), arrow = q('#arrow'), arrowD = q('#arrowD');
-  const S = { on: false, place: '', gap: '', k: -1, mode: '', sayT: 0, hold: false, tag: null, arrow: null, name: '', bubT: 0, mineT: 0, gapT: 0 };
+  const S = { on: false, place: '', gap: '', k: -1, mode: '', sayT: 0, hold: false, tag: null, arrow: null, name: '', bubT: 0, mineT: 0, gapT: 0, half: 0 };
   const label = () => { word.textContent = t('hud.boost'); S.place = ''; S.gap = ''; };
   label(); onLang(label);
   let V = null;
@@ -30,7 +30,7 @@ export function createVersusHud(hud) {
     set(o) {
       S.on = !!o; el.hidden = !o; hud.el.classList.toggle('versus', !!o); hud.el.classList.toggle('vsalone', !!(o && o.alone));
       tag.hidden = true; arrow.hidden = true; bub.hidden = true; mine.hidden = true; say.hidden = true; S.sayT = 0; S.hold = false; S.tag = null; S.arrow = null; S.k = -1; S.mode = ''; S.place = ''; S.gap = ''; S.gapT = 0; place.textContent = ''; gap.textContent = ''; box.className = '';
-      if (o) { S.name = o.name || ''; tagName.textContent = S.name.toUpperCase(); tagMore.textContent = o.more ? o.more : ''; }
+      if (o) { S.name = o.name || ''; tagName.textContent = S.name.toUpperCase(); tagMore.textContent = o.more ? o.more : ''; S.half = 0; }
     },
     /* one quiet line; hold: until the next one, or until it is taken away with '' */
     say(text, hold) { say.hidden = !text; say.textContent = text || ''; S.sayT = hold ? Infinity : SAY; S.hold = !!hold; },
@@ -60,7 +60,8 @@ export function createVersusHud(hud) {
       if (o.in) {
         if (tag.hidden) tag.hidden = false; if (!arrow.hidden) arrow.hidden = true;
         tag.style.opacity = F.fade > 0.2 ? '0.5' : '';
-        put(tag, Math.max(60, Math.min(f.view.w - 60, o.x)), o.y);
+        if (!S.half) S.half = tag.offsetWidth / 2 + 6;   // measured once a name
+        put(tag, Math.max(S.half, Math.min(f.view.w - S.half, o.x)), o.y);
         if (S.bubT > 0) { bub.hidden = false; put(bub, Math.max(70, Math.min(f.view.w - 70, o.x)), o.y - 26); } else bub.hidden = true;
         return;
       }

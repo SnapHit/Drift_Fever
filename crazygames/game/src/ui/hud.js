@@ -285,7 +285,7 @@ export function createHud(root) {
         + (list && list.length ? '<b>' + t('hud.missions') + '</b>' + list.map(m => '<span class="' + (m.done ? 'done' : '') + '">' + (m.done ? '&#10003;' : '&#9671;') + ' ' + esc(m.text) + '</span>').join('') : '');
       missionsEl.classList.toggle('headed', !!head);
       missionsEl.classList.toggle('battle', !!(head && head.battle));
-      missionsEl.hidden = false;
+      missionsEl.hidden = false; placeCount();   // a card changed while the count is up (a quick race's opponent, named in it) moves the count with it
       if (!orientEl.hidden) { nd.showT = 0; orientEl.hidden = true; nd.said = false; }   // the card comes first; the best shape line waits until it has gone, and is said then
     },
     /* a one line notice that rises and fades like the score's callouts */

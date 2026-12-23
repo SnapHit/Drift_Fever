@@ -720,6 +720,7 @@ export const ES = {
   'vs.quick': 'Carrera rápida',
   'vs.quickV': 'corre ya',
   'vs.QUICK': 'CARRERA RÁPIDA',
+  'vs.QUICKS': 'RÁPIDA',
   'vs.NEXTOPP': 'OTRO RIVAL',
   'vs.nextTrack': 'En la pista siguiente',
   'vs.calls': 'Avisar si alguien reta',

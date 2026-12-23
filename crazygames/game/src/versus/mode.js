@@ -174,7 +174,7 @@ export function createVersus(H) {
     if (V.screen === 'meet') return { name: 'meet', title: t('vs.TITLE'), who: soon ? t('vs.startsIn', { s: left }) : t('vs.meeting', { name: otherName() }), sub: on, lines: [V.msg || t('vs.rule')], back: 'vs-leave', chips: o && o.here ? CHIPS : null, rows: [] };
     /* the host, waiting */
     const link = location.host + '/?vs=' + (S ? S.code : '');
-    return { name: 'wait', chips: o && o.here ? CHIPS : null, title: t('vs.friendT'), who: soon ? t('vs.startsIn', { s: left }) : o && o.here ? t('vs.opened', { name: o.name }) : V.shared ? t('vs.waiting') : t('vs.sendFirst'), sub: on, lines: V.msg ? [V.msg, t('vs.keep')] : [t('vs.keep')], link: soon || (o && o.here) ? '' : link, back: 'vs-leave', rows: soon ? [] : V.shared || (o && o.here) ? [
+    return { name: 'wait', chips: o && o.here ? CHIPS : null, title: t('vs.friendT'), who: soon ? t('vs.startsIn', { s: left }) : o && o.here ? t('vs.opened', { name: o.name }) : V.shared ? t('vs.waiting') : t('vs.sendFirst'), sub: on, lines: V.msg ? [V.msg, t('vs.keep')] : [t('vs.keep')], link: soon || (o && o.here) ? '' : link, back: 'vs-leave', rows: soon ? [] : o && o.here ? [{ action: 'vs-practise', cls: 'primary', icon: 'track', label: t('vs.practise') }] : V.shared ? [
       { action: 'vs-practise', cls: 'primary', icon: 'track', label: t('vs.practise') }, { action: 'vs-send', icon: 'share', label: t('vs.sendAgain') }] : [
       { action: 'vs-send', cls: 'primary', icon: 'share', label: t('vs.send') }, { action: 'vs-practise', icon: 'track', label: t('vs.practise') }] };
   }
@@ -376,7 +376,7 @@ export function createVersus(H) {
   /* where one may be shown. An offer is the player's own asking, so it may come over a quick race, quietly; a call only where nothing is being driven but the park, and never to a newcomer */
   function may() {
     const s = H.app.state, busy = !!V.race;
-    if (V.offer) return !busy;
+    if (V.offer) return !busy && s !== 'countdown';   // not over the start: it waits its few seconds and there are twenty
     if (V.call) return !busy && !V.quick && calls() && H.stars() > 0 && (H.menus(s) || s === 'results' || s === 'free' || s === 'versus');
     return !!V.line && (H.menus(s) || s === 'results' || s === 'versus' || s === 'free' || (!!V.run && V.run.kind !== 'live' && s === 'drive'));
   }

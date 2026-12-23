@@ -688,6 +688,7 @@ export const EN = {
   'vs.quick': 'Quick race',
   'vs.quickV': 'race now',
   'vs.QUICK': 'QUICK RACE',
+  'vs.QUICKS': 'QUICK RACE',
   'vs.NEXTOPP': 'NEXT OPPONENT',
   'vs.nextTrack': 'On the next track',
   'vs.calls': 'Hear who wants a race',

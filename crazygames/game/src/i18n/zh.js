@@ -702,6 +702,7 @@ export const ZH = {
   'vs.quick': '快速比赛',
   'vs.quickV': '马上开赛',
   'vs.QUICK': '快速比赛',
+  'vs.QUICKS': '快速比赛',
   'vs.NEXTOPP': '下一位对手',
   'vs.nextTrack': '换下一条赛道',
   'vs.calls': '有人约赛时提醒',

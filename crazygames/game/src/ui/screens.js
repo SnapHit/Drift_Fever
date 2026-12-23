@@ -687,9 +687,9 @@ export function createScreens(root, onAction) {
   function versus(c) {
     const was = el.querySelector('.versus .padfocus'), keep = was && was.dataset.action;
     show('versus', `<aside class="side ${c.name}">${head(c.back, c.title, c.tally ? esc(c.tally) : '')}
-      ${c.who ? `<p class="vswho">${esc(c.who)}</p>` : ''}${c.sub ? `<p class="vssub">${esc(c.sub)}</p>` : ''}
+      <div class="vstext">${c.who ? `<p class="vswho">${esc(c.who)}</p>` : ''}${c.sub ? `<p class="vssub">${esc(c.sub)}</p>` : ''}
       ${c.lines.filter(Boolean).map((l, i) => `<p class="vsl${i ? ' more' : ''}">${esc(l)}</p>`).join('')}
-      ${c.link ? `<p class="vslink">${esc(c.link)}</p>` : ''}
+      ${c.link ? `<p class="vslink">${esc(c.link)}</p>` : ''}</div>
       <div class="list">${c.rows.map(r => row(r)).join('')}</div>${c.chips ? chips(c.chips) : ''}</aside>${legend([L_SELECT, L_BACK])}`);
     if (keep) { const b = el.querySelector(`.versus [data-action="${keep}"]`); if (b) b.classList.add('padfocus'); }
   }
@@ -706,7 +706,7 @@ export function createScreens(root, onAction) {
     const coinsN = FX_ON ? `<b class="coinsN" data-to="${Math.round(r.coins)}">+${fmt(r.coins)}</b>` : `<b>+${fmt(r.coins)}</b>`;
     /* THE NEXT STEP, one: the race again while the other is there to have it; otherwise somebody else */
     const live = r.kind === 'live', again = r.asked ? { action: 'none', icon: 'again', label: t('vs.WAITING'), sub: t('vs.waitFor', { name: esc(r.name) }), cls: 'asked' } : { action: 'vs-again', icon: 'again', label: t('rs.REMATCH'), sub: r.away ? t('vs.awayBefore', { name: esc(r.name) }) : r.theyAsk ? t('vs.isReady2', { name: esc(r.name) }) : t('vs.nextTrack') };
-    const other = { action: 'vs-quick', icon: 'versus', label: t(live ? 'vs.QUICK' : 'vs.NEXTOPP'), short: t('vs.QUICK'), sub: live && !r.off ? t('vs.hasGone', { name: esc(r.name) }) : t('vs.nextTrack') };
+    const other = { action: 'vs-quick', icon: 'versus', label: t(live ? 'vs.QUICK' : 'vs.NEXTOPP'), short: t('vs.QUICKS'), sub: live && !r.off ? t('vs.hasGone', { name: esc(r.name) }) : t('vs.nextTrack') };
     const friend = { action: 'vs-friend', icon: 'share', label: t('vs.FRIEND') };
     const main = live && r.can ? again : other, rest = r.stars === 0 ? [{ action: 'first', icon: 'career', label: t('ti.CAREER') }] : live && r.can ? [{ ...other, sub: '' }] : [friend];
     show('results', `
