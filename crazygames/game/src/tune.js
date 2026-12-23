@@ -664,6 +664,62 @@ export const TURN = {
   },
 };
 
+/* RACING ANOTHER PERSON (briefs/VERSUS.md, 24 December 2026; src/versus/).
+   Nothing outside the mode reads any of this: every other car, rival,
+   ghost and leaderboard run is the same to the bit.
+
+   CAR is layered over the one car everyone drives in this mode, the
+   starter as a phone drives it in the career (versus/car.js). Why it is
+   not the career's car to the number: there, a held turn on GO takes a 34
+   m corner flat out (TURN_GRIP_MAX 2), so a driver who never slides loses
+   nothing and a slide, settling at 24 m/s, loses half a second a corner
+   that no boost gives back on straights of 36 to 90 m (measured: the best
+   sliding driver level with the best that never slides at any boost
+   tried). So here a slide keeps its speed (DRIFT_CRUISE, DRIFT_SCRUB) and
+   bends as tightly as the paid cars' do (DRIFT_CARVE), and the held
+   turn's help is a little less, with the speed the slider holds by itself
+   (CRUISE, in place of TURN.CRUISE) lower to match, so a newcomer who
+   only steers stays on the road as in the career.
+   BOOST is what a slide earns (versus/boost.js). game/test/versus/boost.js
+   is the measure of all of it. */
+export const VERSUS = {
+  CAR: {
+    VEHICLE: {
+      BOOST_MIN_DRIFT: 1e9,  // the physics' own slingshot, which fires mid corner, never: the push is given by versus/boost.js
+      BOOST_ACCEL:   16,     // m/s^2 of extra drive while the boost pushes
+      BOOST_TOP:     18,     // m/s added to the top speed meanwhile
+      TURN_GRIP_MAX: 1.6,    // TURN's 2: a held turn on grip takes a 34 m corner at 29 m/s, not 33
+    },
+    ASSIST: {
+      DRIFT_CRUISE:  33,     // m/s a slide settles to (24)
+      DRIFT_SCRUB:   7,      // m/s^2 it slows at above that (9)
+      DRIFT_CARVE:   1.0,    // rad/s its path bends per radian of slide (0.55; the paid cars 0.9)
+    },
+    SCALE: {},
+  },
+  CRUISE: { SPEED: 27.5, BAND: 3 },   // the throttle the slider holds by itself, on grip: full to 27.5 m/s, nothing by 30.5 (110 km/h); in a slide and through a boost it is full
+  BOOST: {
+    MAX:        3,           // s of push the tank holds
+    PER_CORNER: 1.3,         // s of push for every 90 degrees of road slid through
+    MIN_ANGLE:  12,          // degrees of slide before it fills (as the score's)
+    MIN_SPEED:  8,           // m/s
+    BEND_NEAR:  8,           // m either side of the car the road's bend is read over
+    STRAIGHT_R: 150,         // m: a road bending less than this counts as straight
+    SEE:        160,         // m ahead the road is read
+    SETTLED:    8,           // degrees of slide or less, for SETTLE_T s, before it may push
+    SETTLE_T:   0.08,
+    NOSE:       14,          // degrees the car may point off the road's own line
+    FIRE_MIN:   0.2,         // s in the tank before it pushes
+    START_M:    26,          // m of straight ahead it needs to begin, or START_T s at the car's speed if that is more
+    START_T:    0.9,
+    STOP_M:     10,          // and it stops this short of the bend, or STOP_T s
+    STOP_T:     0.5,
+  },
+  CATCH_UP: 36,              // physics steps (0.3 s) a frame may make up on the race's clock; a phone that stalls longer has lost the rest of the time, and its race goes on from there
+  /* what a win adds to the coins of the points (LOOP.COIN_PER_POINT, as in the career), and never for a race the other gave up. A paint is 60, an upgrade's first step 400 */
+  COINS: { WIN: 60, QUICK: 30 },   // over a person; over a recorded run or a rival
+};
+
 /* THE GAME LOOP BLOCK: everything tunable about a run that is not the
    car's feel. The countdown, the lap count, how a run's score turns into
    stars and coins, what cars and paint cost, and how the ghost looks.
