@@ -127,7 +127,6 @@ if (/[BC]/.test(ONLY)) {
   const again = async (A, B) => { await A.tap('.nxt'); await A.until(() => window.__loop.results().asked || window.__loop.app.state === 'versus', 8000); await B.tap('.nxt'); };
   try {
     out.pages = [];
-    let keep = null;
     if (ONLY.includes('B')) for (const [each, port] of [[0, 0], [80, 8863], [200, 8864]]) {
       if (EACH !== null && EACH !== each) continue;
       let origin = dev.origin; if (each) { const p = await startProxy(port, 8862, { rtt: each * 2, jitter: 0.5 }); proxies.push(p); origin = p.origin; }
@@ -144,12 +143,11 @@ if (/[BC]/.test(ONLY)) {
         if (n === 0) await again(A, B);
       }
       C.check('B ' + each + ' ms: no fault in either page', !A.errors.length && !B.errors.length, [...A.errors, ...B.errors].slice(0, 3));
-      if (each === 0) keep = [A, B]; else { await A.ctx.close(); await B.ctx.close(); }
+      await A.ctx.close(); await B.ctx.close();
     }
     if (ONLY.includes('C')) {
       console.log('\nC  phones that are not well');
-      const [A, B] = keep || await friends(dev.origin), dist = (P, m) => P.until(m => { const R = window.__loop.versus.V.run; return R && R.dist > m; }, 60000, m);
-      if (keep) await again(A, B);
+      const [A, B] = await friends(dev.origin), dist = (P, m) => P.until(m => { const R = window.__loop.versus.V.run; return R && R.dist > m; }, 60000, m);
       /* stalled: nothing at all runs in the guest's page for 3 s, twice */
       await go(A, B); await dist(B, 200); await B.ev(() => { const t = performance.now(); while (performance.now() - t < 3000); }); await dist(B, 700); await B.ev(() => { const t = performance.now(); while (performance.now() - t < 3000); });
       { const [a, b] = await Promise.all([done(A), done(B)]); C.check('C a page that stalls 3 s twice loses that time (' + b.lost.toFixed(1) + ' s) and no more: ' + line(a, b), agree(a, b) && a.won && b.lost > 5 && b.lost < 7 && b.why === 'line'); out.stalled = { a, b }; }
@@ -164,7 +162,7 @@ if (/[BC]/.test(ONLY)) {
       /* hidden for good: it has lost, and the other drives on and wins */
       await again(A, B); await go(A, B); await dist(B, 300); await hide(B, true); await sleep(11500); const drive = await A.text('#vrSay'), still = (await A.state()).app;
       { const a = await done(A); C.check('C a page put away for longer has lost: "' + drive + '" while the other drives on (' + still + '), and it wins at the line: "' + a.words + '"', a.won === true && a.why === 'left' && /gone/.test(drive || '') && still === 'drive' && a.bonus === 0); out.gone = { a, drive };
-        await hide(B, false); await sleep(1500); const b = await B.ev(() => ({ state: window.__loop.app.state, out: window.__loop.versus.V.run && window.__loop.versus.V.run.out, verdict: window.__loop.versus.V.run && window.__loop.versus.V.run.verdict, msg: document.querySelector('#vscall') && document.querySelector('#vscall').innerText })); C.check('C and it is told so when it comes back', b.verdict && b.verdict.won === false, b);
+        await hide(B, false); await sleep(1500); const b = await B.ev(() => ({ state: window.__loop.app.state, out: window.__loop.versus.V.run && window.__loop.versus.V.run.out, verdict: window.__loop.versus.V.run && window.__loop.versus.V.run.verdict, msg: document.querySelector('#vscall') && document.querySelector('#vscall').innerText })); const shown = await B.until(() => { const e = document.querySelector('.results .hero'); return e && e.innerText.replace(/\s+/g, ' '); }, 8000).catch(() => null); C.check('C and it is told so when it comes back: "' + shown + '"', b.verdict && b.verdict.won === false && /WINS/.test(shown || '') && /gone too long/.test(shown || ''), b.out);
         if (SHOTS) await A.shot(SHOTS + '/results-walkover.png'); }
       C.check('C no fault in either page', !A.errors.length && !B.errors.length, [...A.errors, ...B.errors].slice(0, 3));
       await A.ctx.close(); await B.ctx.close();

@@ -22,7 +22,7 @@
      begin(o) a run on the road, backdrop(career index), show(menu),
      title(), menuGround(), copy(text, what), stars(), menus(state),
      dress(car, paint, look) the other car, how() the controls in words,
-     score(), results(r), verdict(won, tie), lend(fn) the reactions' button } */
+     score(), results(r), finish() the run's end, verdict(won), lend(fn) the reactions' button } */
 import { HOST } from '../sdk/host.js';
 import { VERSUS, LOOP } from '../tune.js';
 import { STEP } from '../physics/vehicle.js';
@@ -128,7 +128,7 @@ export function createVersus(H) {
       redraw();
     } else if (e.type === 'go') { H.sound.ui('star', 3); if (V.run && V.run.kind === 'practice') hud.say(t('vs.toGrid', { name: otherName() }), true); redraw(); }
     else if (e.type === 'off') { if (inRace() && H.app.state === 'countdown') { stand(); V.msg = t(e.why === 'left' ? 'vs.leftBefore' : 'vs.awayBefore', { name: otherName() }); prepare(); screen(V.as === 'match' ? 'meet' : V.as === 'guest' ? 'join' : 'wait'); } else if (V.run && V.run.kind === 'practice') hud.say(t('vs.awayBefore', { name: otherName() }), true); redraw(); }
-    else if (e.type === 'out') { if (inRace()) { if (e.me) V.run.out = e.why; else { V.run.foeOut = e.why; if (!V.run.verdict) hud.say(t(e.why === 'cut' ? 'vs.cutOff' : 'vs.goneDrive', { name: V.run.name }), true); } } }
+    else if (e.type === 'out') { if (inRace()) { if (e.me) { V.run.out = e.why; hud.say(t('vs.youLeft'), true); } else { V.run.foeOut = e.why; if (!V.run.verdict) hud.say(t(e.why === 'cut' ? 'vs.cutOff' : 'vs.goneDrive', { name: V.run.name }), true); } } }
     else if (e.type === 'verdict') { if (V.run && V.run.kind === 'live') { V.run.verdict = S.verdict; if (inRace() && V.run.home === null && S.verdict.win === 1 - S.seat) hud.say(t('vs.isHome', { name: otherName() }), true); if (V.run.result) settle(); } }
     else if (e.type === 'home') { if (V.run && V.run.kind === 'live') { if (e.me && e.ms === null && V.run.home === null) V.run.out = 'late'; if (V.run.result) settle(); } }
     else if (e.type === 'over' || e.type === 'again') redraw();
@@ -264,6 +264,8 @@ export function createVersus(H) {
       else if (c !== null && c < 0) { const s = Math.ceil(-c / 1000); if (s !== secs) { secs = s; if (V.run && V.run.kind === 'practice' && c < -GRID_MS) hud.say(t('vs.toGridIn', { name: otherName(), s: Math.max(1, Math.ceil((-c - GRID_MS) / 1000)) }), true); if (state === 'versus') redraw(); } }
       if (V.run && R === V.race && V.run.kind === 'live' && R.S.startAt !== null) V.run.startAt = R.S.startAt;
     }
+    /* gone too long, or never home in the time there was: the room has said so and there is no line to wait for, so once it has said who won, a moment, and the results */
+    { const U = V.run; if (U && U.kind === 'live' && U.out && U.verdict && !U.result && H.app.vs === U && state === 'drive') { U.outT = (U.outT || 0) + dt; if (U.outT > 1.4) H.finish(); } }
     slowT -= dt; if (slowT <= 0) { slowT = 1; listen(); }
     if ((V.call && now() > V.call.until) || (V.offer && now() > V.offer.until)) { if (V.offer && !V.offer.me) V.find.no(V.offer.id); else if (V.offer) { V.find.no(V.offer.id); tellLine(t('vs.noAnswer', { name: V.offer.name }), 4000); } V.call = null; V.offer = null; }
     if (V.line && now() > V.line.until) V.line = null;
@@ -304,7 +306,7 @@ export function createVersus(H) {
     }
     const B = H.app.boost;
     if (B && B.state.fired !== R.fired) { R.fired = B.state.fired; if (R.fired) H.sound.ui('whoosh', 1.6); }
-    if (R.kind === 'live' && F && state === 'drive' && R.home === null && !R.verdict && !R.foeOut) { const quiet = F.age > 1.7; if (quiet !== !!R.quiet) { R.quiet = quiet; hud.say(quiet ? t('vs.outOfTouch', { name: R.name }) : '', quiet); } }
+    if (R.kind === 'live' && F && state === 'drive' && R.home === null && !R.verdict && !R.foeOut) { const quiet = F.age > 1.7; if (quiet !== !!R.quiet) { R.quiet = quiet; hud.say(t(quiet ? 'vs.outOfTouch' : 'vs.back2', { name: R.name }), quiet); } }
     const done = state === 'results';
     if (state === 'drive' || counting) hud.frame({ place: R.kind === 'practice' ? 0 : R.place, gap: R.home !== null ? null : R.gap, boost: B ? B.state : null, foe: F, counting, camera, THREE, view: H.view, pose, dt, done: (R.foeOut && R.foeOut !== 'late') || (R.verdict && R.verdict.win >= 0 && R.verdict.win === 1 - R.verdict.me) });
     if (!F || (done && F.fade >= 0.95)) return F ? { ...F, fade: 1 } : null;
@@ -322,7 +324,7 @@ export function createVersus(H) {
       R.verdict = { win, why: 'line', ms: [Math.round(R.home), theirs === null ? null : Math.round(theirs)], out: [null, null], me: 0, won: win === 0 ? true : win === 1 ? false : null, tie: win === -1, margin: theirs === null ? null : Math.abs(R.home - theirs), photo: theirs !== null && Math.abs(R.home - theirs) < VS.PHOTO_MS };
     }
     /* the points were added up out of sight: they make coins at the career's rate, and nothing else */
-    R.result = { score: H.score(), coins: Math.floor(H.score() * LOOP.COIN_PER_POINT), bonus: 0, paid: false };
+    R.result = { score: H.score(), coins: R.home === null ? 0 : Math.floor(H.score() * LOOP.COIN_PER_POINT), bonus: 0, paid: false };   // a run never finished pays nothing, as everywhere
     H.save.addCoins(R.result.coins);
     settle();
     keepRun(R);

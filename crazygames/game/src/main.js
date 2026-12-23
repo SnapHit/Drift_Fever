@@ -132,7 +132,7 @@ const versus = createVersus({
   backdrop(index) { endLoan(); app.spec = careerSpec(index); app.track = trackFor(app.spec); setGround(app.track, save.state.car, save.state.cars[save.state.car].paint); app.progress = null; app.race = null; app.ghost = null; app.missions = null; scene.setGhost(null); resetRun(); app.driver = null; },
   stars: () => careerStars(save.state),
   menus: s => s === 'title' || s === 'career' || s === 'rivals' || s === 'garage' || s === 'lab' || s === 'board' || s === 'challenge' || (s === 'park' && !app.inPark),
-  dress: (car, paint, look) => scene.setRival(car, paint, look), how: () => screens.how(inputSource()), score: () => scoring.state.total,
+  dress: (car, paint, look) => scene.setRival(car, paint, look), how: () => screens.how(inputSource()), score: () => scoring.state.total, finish: () => finishVersus(),
   results(r) { app.results = r; screens.versusResults(r); },
   verdict(won) { if (won) { if (FX_ON) scene.fireworks(3); for (let i = 0; i < 3; i++) sound.ui('star', i + 1, 0.2 + i * 0.28); } },
   lend: fn => { if (livePark.lend) livePark.lend(fn); },
