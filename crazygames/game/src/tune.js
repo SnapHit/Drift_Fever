@@ -700,7 +700,8 @@ export const VERSUS = {
   CRUISE: { SPEED: 27.5, BAND: 3 },   // the throttle the slider holds by itself, on grip: full to 27.5 m/s, nothing by 30.5 (110 km/h); in a slide and through a boost it is full
   BOOST: {
     MAX:        3,           // s of push the tank holds
-    PER_CORNER: 1.3,         // s of push for every 90 degrees of road slid through
+    PER_CORNER: 1.6,         // s of push for every 90 degrees of road slid through
+    SLIDE_MIN:  20,          // degrees of road a slide has carried round before it counts: a newcomer's odd twitch earns nothing, which kept them off the walls it was pushing them into
     MIN_ANGLE:  12,          // degrees of slide before it fills (as the score's)
     MIN_SPEED:  8,           // m/s
     BEND_NEAR:  8,           // m either side of the car the road's bend is read over

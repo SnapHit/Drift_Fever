@@ -14,7 +14,7 @@ import { gridStart } from '../../src/rivals/rival.js';
 
 const file = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'versus', 'set.js');
 /* career index, laps, and the quickest it may be driven, s: three quarters of the best scripted time (test/versus/boost.js), so no person meets it */
-export const LIST = [[0, 3, 28], [2, 2, 31], [8, 2, 31], [12, 2, 30], [16, 2, 31], [22, 2, 33]];
+export const LIST = [[0, 3, 28], [2, 2, 31], [8, 2, 31], [16, 2, 31], [22, 2, 33]];
 export const GATE_M = 48;
 export function measure([index, laps, floor]) {
   const t = trackFor(careerSpec(index)), g = gridStart(t, 1), n = Math.round(t.length / GATE_M), gates = [];

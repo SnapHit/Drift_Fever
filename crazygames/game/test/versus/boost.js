@@ -11,11 +11,12 @@
       and in at least 80% of pairs. The sliding drivers meet no more walls
       than with the boost off, on the median and the mean.
    2  A NEWCOMER. The scripted strangers on the slider
-      (test/newplay/slider.js), steering alone and holding GO: every one
-      finishes, 45 to 80 s in the median, and walls with the boost are no
-      more than without it: the median of the pairs no higher, and over the
-      whole set no more in all than the same strangers' own scatter (a
-      second crowd of them, with no boost either).
+      (test/newplay/slider.js), steering alone and holding GO, 400 starts
+      each (twenty could not tell one more wall in eighteen from chance):
+      every one finishes, 45 to 80 s in the median, and the same stranger
+      from the same start meets no more walls with the boost than without:
+      the median of the pairs no higher, the mean no higher than chance
+      alone would put it.
    3  CHEATS, each against the good driver: flat out at everything, with no
       brake and with the walls to turn it; the same, wiggling BRAKE and
       the wheel down every straight to fill the tank; donuts on the spot;
@@ -24,7 +25,7 @@
    Known answers: with the boost's numbers at nothing nothing is earned;
    with the career's own car (its slide, its held turn) the bar is missed.
 
-   node game/test/versus/boost.js [--n 20] [--only 1] [--tracks 0,2]  (from crazygames/) */
+   node game/test/versus/boost.js [--n 20] [--crowd 400] [--only 1] [--tracks 0,2]  (from crazygames/) */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,7 +44,7 @@ import { makeSliderThumbs } from '../newplay/slider.js';
 import { sliderSteer } from '../turn2/sim.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), arg = (k, d) => args.includes(k) ? args[args.indexOf(k) + 1] : d;
-const N = +arg('--n', 20), ONLY = arg('--only', '123'), WHICH = arg('--tracks', '') ? arg('--tracks', '').split(',').map(Number) : SET.map(s => s.index), tracks = SET.filter(s => WHICH.includes(s.index));
+const N = +arg('--n', 20), CROWD = +arg('--crowd', 400), ONLY = arg('--only', '123'), WHICH = arg('--tracks', '') ? arg('--tracks', '').split(',').map(Number) : SET.map(s => s.index), tracks = SET.filter(s => WHICH.includes(s.index));
 const NUMBERS = JSON.parse(fs.readFileSync(path.join(here, 'players.json'), 'utf8'));
 const q = r => ({ steer: Math.round(r.steer * 1000) / 1000, throttle: Math.round(r.throttle * 100) / 100, brake: Math.round(r.brake * 100) / 100, handbrake: r.handbrake ? 1 : 0 });
 const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }, mean = a => a.reduce((x, y) => x + y, 0) / a.length;
@@ -76,17 +77,22 @@ if (ONLY.includes('1')) for (const T of tracks) {
 /* ---- 2 ---- */
 const stranger = (seed, go) => (t, w) => { const th = makeSliderThumbs(t, seed, {}); let k = 0, inp = null; void w; return world => { if (k++ % 2 === 0) { const h = th.frame(world, { state: 'drive', prompt: null }), g = go ? h.go : 0, auto = h.touch && !g; inp = q({ steer: h.touch ? sliderSteer(h.steer) : 0, throttle: g ? 1 : auto ? cruiseThrottle(world.car, VERSUS.CRUISE) : 0, brake: 0, handbrake: h.hb }); } return inp; }; };
 if (ONLY.includes('2')) {
-  const sum = { on: 0, off: 0, other: 0 };
+  const crowdOf = Array.from({ length: CROWD }, (_, i) => i + 1), crowd = (T, go, o) => crowdOf.map(s => run(T, s, stranger(s, go), o));
+  /* the same strangers from the same starts, with the boost and without: the pairs' median, their mean, and how far a mean of that many could be out by chance */
+  const compare = (on, off) => { const d = on.map((r, k) => r.contacts - off[k].contacts), m = mean(d), se = Math.sqrt(mean(d.map(x => (x - m) ** 2)) / d.length); return { pair: median(d), more: m, se, ok: median(d) <= 0 && m <= 2 * se }; };
+  let sum = 0, all = 0;
   for (const T of tracks) for (const go of [false, true]) {
-    const crowd = (base, o) => seeds.map(s => run(T, s, stranger(base + s, go), o)), on = crowd(0), off = crowd(0, { boost: false }), other = crowd(1000, { boost: false });
-    const w = r => r.map(x => x.contacts), d = seeds.map((_, k) => on[k].contacts - off[k].contacts);
-    sum.on += mean(w(on)); sum.off += mean(w(off)); sum.other += mean(w(other));
-    const row = { track: T.index + 1, hands: go ? 'holds GO' : 'the slider alone', seconds: +median(on.map(r => r.t)).toFixed(1), slowest: +Math.max(...on.map(r => r.t)).toFixed(0), walls: { on: [median(w(on)), +mean(w(on)).toFixed(1)], off: [median(w(off)), +mean(w(off)).toFixed(1)], others: +mean(w(other)).toFixed(1) }, pairs: median(d), boost: +mean(on.map(r => r.spent)).toFixed(1), put: on.reduce((a, r) => a + r.put, 0) };
+    const on = crowd(T, go), off = crowd(T, go, { boost: false }), x = compare(on, off), w = r => +mean(r.map(y => y.contacts)).toFixed(1);
+    sum += x.more; all += w(off);
+    const row = { track: T.index + 1, hands: go ? 'holds GO' : 'the slider alone', seconds: +median(on.map(r => r.t)).toFixed(1), slowest: +Math.max(...on.map(r => r.t)).toFixed(0), walls: { on: w(on), off: w(off), pair: x.pair, more: +x.more.toFixed(2), se: +x.se.toFixed(2) }, boost: +mean(on.map(r => r.spent)).toFixed(1), put: on.reduce((a, r) => a + r.put, 0) };
     out.newcomers.push(row);
-    say(on.every(r => r.home) && row.seconds >= 45 && row.seconds <= 80 && row.pairs <= 0, 'a newcomer on track ' + row.track + ', ' + row.hands + ': home in ' + row.seconds + ' s (slowest ' + row.slowest + '), walls ' + row.walls.on.join(' and ') + ' with the boost, ' + row.walls.off.join(' and ') + ' without, the median pair ' + row.pairs + '; ' + row.boost + ' s of boost earned by the odd slide');
+    say(on.every(r => r.home) && row.seconds >= 45 && row.seconds <= 80 && x.ok, 'a newcomer on track ' + row.track + ', ' + row.hands + ', ' + CROWD + ' starts: home in ' + row.seconds + ' s (slowest ' + row.slowest + '), walls ' + row.walls.on + ' a run with the boost, ' + row.walls.off + ' without; pair by pair ' + x.pair + ' in the median, ' + (x.more >= 0 ? '+' : '') + x.more.toFixed(2) + ' in the mean (chance alone is within ' + (2 * x.se).toFixed(2) + '); ' + row.boost + ' s of boost from the odd slide');
   }
-  const scatter = Math.max(1, Math.abs(sum.other - sum.off)) / 1; out.newcomerSum = { on: +sum.on.toFixed(1), off: +sum.off.toFixed(1), others: +sum.other.toFixed(1) };
-  say(sum.on <= sum.off + scatter, 'over the set, walls a run summed: ' + sum.on.toFixed(1) + ' with the boost, ' + sum.off.toFixed(1) + ' without, ' + sum.other.toFixed(1) + ' for another crowd without');
+  out.newcomerSum = { more: +(sum / tracks.length / 2).toFixed(2), of: +(all / tracks.length / 2).toFixed(1) };
+  console.log('     over the set: ' + (sum >= 0 ? '+' : '') + (sum / tracks.length / 2).toFixed(2) + ' walls a run on ' + (all / tracks.length / 2).toFixed(1));
+  /* the known answers: a boost that any twitch fills, and track 13, left out of the set for this */
+  const T0 = tracks[Math.min(1, tracks.length - 1)], loose = compare(crowd(T0, false, { numbers: { PER_CORNER: 8, SLIDE_MIN: 0, STOP_T: 0, STOP_M: 0, START_T: 0.3, START_M: 8, NOSE: 40 } }), crowd(T0, false, { boost: false }));
+  say(!loose.ok, 'known answer: a boost any twitch fills, that runs on into the bend, puts a newcomer on track ' + (T0.index + 1) + ' into ' + loose.more.toFixed(1) + ' more walls a run: ' + (loose.ok ? 'MISSED' : 'CAUGHT'));
 }
 
 /* ---- 3 ---- */

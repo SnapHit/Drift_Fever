@@ -6,7 +6,8 @@
 
    HOW IT IS EARNED. While the car slides through a bend the tank fills
    by the angle the ROAD turns under it, not by the clock and not by how
-   far the car is thrown sideways. So a corner is worth the same however
+   far the car is thrown sideways, once it has carried round a little of
+   it (SLIDE_MIN), so a twitch earns nothing. So a corner is worth the same however
    it is slid, a wiggle down a straight is worth nothing (the road does
    not turn), nor is a donut on the spot, and a lap's boost has a ceiling
    nobody can beat: the lap's own corners.
@@ -40,8 +41,8 @@ function readRoad(track, B) {
 export function createBoost(track, tuning) {
   const B = Object.assign({}, VERSUS.BOOST, tuning || {}), S = { tank: 0, max: B.MAX, filling: false, firing: false, fired: 0, earned: 0, spent: 0, lost: 0 };
   const road = readRoad(track, B);
-  let along = null, settled = 0;
-  function reset() { S.tank = 0; S.filling = false; S.firing = false; S.fired = 0; S.earned = 0; S.spent = 0; S.lost = 0; along = null; settled = 0; }
+  let along = null, settled = 0, turned = 0;
+  function reset() { S.tank = 0; S.filling = false; S.firing = false; S.fired = 0; S.earned = 0; S.spent = 0; S.lost = 0; along = null; settled = 0; turned = 0; }
   /* after world.stepWorld, every step */
   function step(world) {
     const c = world.car, i = world.centreIndex, L = track.length;
@@ -54,9 +55,9 @@ export function createBoost(track, tuning) {
     /* sliding the corner's own way: a right hand bend (bend < 0) with the nose right of the travel (slip > 0) */
     const slide = c.drifting && slip >= B.MIN_ANGLE && c.speed >= B.MIN_SPEED && c.vx > 0 && !world.touching;
     if (slide && Math.abs(bend) > 1 / B.STRAIGHT_R && c.slip * bend < 0 && d > 0 && d < 3) {
-      const got = Math.min(B.MAX - S.tank, Math.abs(bend) * d * DEG / 90 * B.PER_CORNER);
-      S.filling = true; S.tank += got; S.earned += got;
-    }
+      turned += Math.abs(bend) * d * DEG;
+      if (turned > B.SLIDE_MIN) { const got = Math.min(B.MAX - S.tank, Math.abs(bend) * d * DEG / 90 * B.PER_CORNER); S.filling = true; S.tank += got; S.earned += got; }
+    } else if (!c.drifting) turned = 0;
     settled = !c.drifting && slip < B.SETTLED ? settled + STEP : 0;
     const nose = Math.abs(near(c.yaw - track.centre[i].heading)) * DEG, ahead = road.clear[i];
     const ok = settled >= B.SETTLE_T && !world.touching && c.hb === 0 && c.vx > B.MIN_SPEED && nose < B.NOSE && S.tank > 0;

@@ -123,7 +123,7 @@ export function createVersus(H) {
     else if (e.type === 'state') { if (e.state === 'lost') { if (V.run && V.run.kind === 'live') return lost(); V.race = null; forget(); dead('net'); } else if (e.state === 'retry' && inRace()) hud.say(t('vs.reaching'), true); }
     else if (e.type === 'seat') {
       const nm = e.name || otherName(); if (e.name) V.met = e.name;   // kept after the seat has gone, for the words that say so
-      if (inRace()) { if (e.back) hud.say(t('vs.back2', { name: nm })); else if (!e.here && !V.run.verdict) hud.say(t('vs.outOfTouch', { name: nm }), true); }
+      if (inRace()) { if (e.back) hud.say(t('vs.back2', { name: nm })); else if (!e.here && !e.left && !V.run.foeOut && !V.run.verdict) hud.say(t('vs.outOfTouch', { name: nm }), true); }
       else if (V.run && V.run.kind === 'practice') { H.lend(e.here && !e.left ? react : null); if (e.left) hud.say(t('vs.hasGone', { name: nm }), true); else if (!e.back) { hud.say(t('vs.here', { name: nm }), true); H.sound.ui('star', 2); } }
       redraw();
     } else if (e.type === 'go') { H.sound.ui('star', 3); if (V.run && V.run.kind === 'practice') hud.say(t('vs.toGrid', { name: otherName() }), true); redraw(); }
@@ -155,12 +155,13 @@ export function createVersus(H) {
       const W = H.save.state.versus || {}, rec = W.races ? t('vs.record', { w: W.wins || 0, n: W.races }) : '';
       return { name: 'menu', title: t('vs.TITLE'), tally: rec, big: '', lines: [t('vs.rule')], back: 'title', rows: [
         { action: 'vs-friend', cls: 'primary', icon: 'share', label: t('vs.friend'), v: t('vs.friendV') },
-        { action: 'vs-quick', icon: 'drive', label: t('vs.quick'), v: t('vs.quickV') }, sw] };
+        { action: 'vs-quick', icon: 'versus', label: t('vs.quick'), v: t('vs.quickV') }, sw] };
     }
     if (V.screen === 'dead') {
-      const own = V.why === 'own', fresh = !own && (H.stars() === 0 || !V.open);
-      return { name: 'dead', title: t('vs.TITLE'), who: t('vs.no.' + (V.why || 'gone') + 'T', { name: V.met || t('vs.aFriend') }), lines: [t('vs.no.' + (V.why || 'gone'), { name: V.met || t('vs.aFriend') })], back: 'title', rows: fresh ? [{ action: 'vs-play', cls: 'primary', icon: 'drive', label: t('vs.play') }] : [
-        { action: own ? 'vs-own' : 'vs-friend', cls: 'primary', icon: 'share', label: own ? t('vs.backToIt') : t('vs.friend'), v: own ? '' : t('vs.friendV') }, { action: 'vs-quick', icon: 'drive', label: t('vs.quick'), v: t('vs.quickV') }] };
+      /* one next step: the player's own link is sent again; a new player goes to the game (they cannot make a race yet, so they are told to ask for one); anybody else makes a race of their own */
+      const own = V.why === 'own', why = V.why || 'gone', fresh = !own && (H.stars() === 0 || !V.open), nm = { name: V.met || t('vs.aFriend') };
+      const rows = own ? [{ action: 'vs-send', cls: 'primary', icon: 'share', label: t('vs.send') }] : fresh ? [{ action: 'vs-play', cls: 'primary', icon: 'drive', label: t('vs.play') }] : [{ action: 'vs-friend', cls: 'primary', icon: 'share', label: t('vs.friend'), v: t('vs.friendV') }, { action: 'vs-quick', icon: 'versus', label: t('vs.quick'), v: t('vs.quickV') }];
+      return { name: 'dead', title: t('vs.TITLE'), who: t('vs.no.' + why + 'T', nm), lines: [t(fresh && (why === 'gone' || why === 'over') ? 'vs.no.ask' : 'vs.no.' + why, nm)].concat(V.msg ? [V.msg] : []), back: 'title', rows };
     }
     const left = R && S.startAt !== null ? Math.max(0, Math.ceil((S.startAt - now()) / 1000)) : null, soon = left !== null;
     if (V.screen === 'join') {
@@ -180,8 +181,8 @@ export function createVersus(H) {
 
   /* the link sent: the phone's share sheet, else copied. Called inside the tap, as a share sheet asks */
   function share() {
-    const R = V.race; if (!R) return;
-    const url = location.origin + '/?vs=' + R.S.code, text = t('vs.shareText');
+    const R = V.race, code = R ? R.S.code : V.asking; if (!code) return;
+    const url = location.origin + '/?vs=' + code, text = t('vs.shareText');
     const sent = () => { V.shared = true; V.msg = ''; remember(); redraw(); };
     const copy = () => H.copy(text + ' ' + url, 'Link').then(m => { V.msg = m.replace(/https?:\/\//g, ''); V.shared = true; remember(); redraw(); });
     let sheet = false; try { sheet = !!navigator.share && matchMedia('(pointer: coarse)').matches; } catch (e) { sheet = false; }
@@ -408,7 +409,6 @@ export function createVersus(H) {
     switch (a) {
       case 'vs': H.menuGround(); V.msg = ''; { const p = pending(); if (V.race) { redraw(); screen(V.as === 'guest' ? 'join' : 'wait'); } else if (p && p.as === 'host') enter(p.code, p.as, p.token); else screen('menu'); } return true;
       case 'vs-friend': V.met = null; V.quick = null; if (V.find) V.find.seek(false); enter(makeCode(b => crypto.getRandomValues(b)), 'host'); share(); return true;
-      case 'vs-own': { const p = pending(); if (p) enter(p.code, p.as, p.token); else { V.met = null; H.menuGround(); screen('menu'); } return true; }
       case 'vs-send': share(); return true;
       case 'vs-calls': box.set(local, CALLS, calls() ? '0' : '1'); if (!calls()) V.call = null; listen(); redraw(); toast(); return true;
       case 'vs-quick': quick(); return true;
@@ -440,7 +440,7 @@ export function createVersus(H) {
     /* a friend's link, or a race this very page was in when it was thrown away; called once the game is ready. */
     wants(asked) { return V.on && (asked !== null && asked !== undefined || !!pending()); },
     boot(asked) {
-      const p = pending(), code = readCode(asked), mineAgain = p && (!asked || p.code === code);
+      const p = pending(), code = V.asking = readCode(asked), mineAgain = p && (!asked || p.code === code);
       V.asked = true; V.open = true; V.screen = 'join'; V.as = 'guest';
       fetch('/live/health', { cache: 'no-store', credentials: 'omit' }).then(r => r.json()).catch(() => null).then(o => { V.open = !!(o && o.open); if (asked && !code) { V.open = !!(o && o.open); dead('gone'); return; } if (!V.open) { if (code) dead(o ? 'shut' : 'net'); else { forget(); H.title(); } return; } if (mineAgain) { enter(p.code, p.as, p.token); V.shared = !!p.shared; V.joining = p.as === 'guest' && !p.go; } else enter(code, 'guest'); });
       H.menuGround(); screen('join');

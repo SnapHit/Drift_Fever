@@ -794,7 +794,7 @@ export const ES = {
   'vs.best': 'Tu mejor tiempo aquí',
   'vs.bonus': '{n} por ganar',
   'vs.play': 'Jugar Drift Fever',
-  'vs.backToIt': 'Volver a tu carrera',
+  'vs.no.ask': 'Pídele otro a tu amigo.',
   'vs.no.goneT': 'Esa carrera ya no está',
   'vs.no.gone': 'El enlace venció. Crea uno nuevo y mándalo.',
   'vs.no.fullT': 'Esa carrera está llena',

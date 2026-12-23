@@ -762,7 +762,7 @@ export const EN = {
   'vs.best': 'Your best time here',
   'vs.bonus': '{n} for the win',
   'vs.play': 'Play Drift Fever',
-  'vs.backToIt': 'Back to your race',
+  'vs.no.ask': 'Ask your friend for a new one.',
   'vs.no.goneT': 'That race has gone',
   'vs.no.gone': 'The link has run out. Make a new one and send it back.',
   'vs.no.fullT': 'That race is full',

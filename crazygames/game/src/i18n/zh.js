@@ -776,7 +776,7 @@ export const ZH = {
   'vs.best': '你在这里的最佳时间',
   'vs.bonus': '获胜奖励 {n}',
   'vs.play': '玩 Drift Fever',
-  'vs.backToIt': '回到你的比赛',
+  'vs.no.ask': '请朋友再发一个新的。',
   'vs.no.goneT': '这场比赛已经不在了',
   'vs.no.gone': '链接已失效。新建一个发给对方吧。',
   'vs.no.fullT': '这场比赛人满了',

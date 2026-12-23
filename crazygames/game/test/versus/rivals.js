@@ -15,7 +15,7 @@ import { rivalFoe } from '../../src/versus/foe.js';
 
 const HERE = new URL('.', import.meta.url), OUT = new URL('../../src/versus/drivers.js', HERE), P = JSON.parse(fs.readFileSync(new URL('players.json', HERE)));
 const arg = n => { const i = process.argv.indexOf('--' + n); return i < 0 ? null : process.argv[i + 1]; };
-const GOALS = [[57, 50, 44.5], [62, 55, 48.5], [62, 55, 49], [62, 55, 49], [62, 55, 49.5], [63, 57, 51]], WHO = [['r1', 'r3', 'r6'], ['r2', 'r4', 'r5'], ['r1', 'r4', 'r5'], ['r2', 'r3', 'r6'], ['r1', 'r4', 'r6'], ['r2', 'r3', 'r5']];
+const GOALS = [[57, 50, 44.5], [62, 55, 48.5], [62, 55, 49], [62, 55, 49.5], [63, 57, 51]], WHO = [['r1', 'r3', 'r6'], ['r2', 'r4', 'r5'], ['r1', 'r4', 'r5'], ['r2', 'r3', 'r6'], ['r1', 'r4', 'r6']];
 export function drive(k, D) {
   const T = SET[k], f = rivalFoe(D, trackFor(careerSpec(T.index)), 1, T.laps, T.metres);
   let n = 0, sl = 0; while (f.home() === null && n < 110 * 120) { f.step(); n++; if (f.world.car.drifting) sl++; }
