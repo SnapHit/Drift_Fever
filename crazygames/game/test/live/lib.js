@@ -26,6 +26,7 @@ export async function startDev(port, vars, opts) {
   const args = ['dev', '--port', String(port), '--ip', '127.0.0.1', '--log-level', 'warn'];
   for (const [k, v] of Object.entries(vars || {})) args.push('--var', k + ':' + v);
   if (opts && opts.fresh) args.push('--persist-to', fs.mkdtempSync(path.join(os.tmpdir(), 'dev-')));   // an empty store: the leaderboards keep what a probe before posted
+  if (opts && opts.persist) args.push('--persist-to', opts.persist);   // a store the probe keeps, to start the Worker on it again (test/versus/room.js)
   const log = [];
   const child = spawn(bin, args, { cwd: repo, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: Object.assign({}, process.env, { WRANGLER_SEND_METRICS: 'false' }) });
   child.stdout.on('data', d => log.push(String(d))); child.stderr.on('data', d => log.push(String(d)));

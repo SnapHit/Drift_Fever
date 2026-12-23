@@ -24,8 +24,10 @@
   // appended, never edited or removed.
   // Counts (22 December 2026): the anonymous counts of visits and play.
   // Boards (23 December 2026): the leaderboards and the runs on them.
-  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "LiveRoom" }, { "name": "COUNTS", "class_name": "Counts" }, { "name": "BOARDS", "class_name": "Boards" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveRoom"] }, { "tag": "v2", "new_sqlite_classes": ["Counts"] }, { "tag": "v3", "new_sqlite_classes": ["Boards"] }],
+  // Races (24 December 2026): racing another person, a race an object, and
+  // one that finds people (worker/races.js).
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "LiveRoom" }, { "name": "COUNTS", "class_name": "Counts" }, { "name": "BOARDS", "class_name": "Boards" }, { "name": "RACES", "class_name": "Races" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveRoom"] }, { "tag": "v2", "new_sqlite_classes": ["Counts"] }, { "tag": "v3", "new_sqlite_classes": ["Boards"] }, { "tag": "v4", "new_sqlite_classes": ["Races"] }],
   "workers_dev": false,
   "preview_urls": false
 }

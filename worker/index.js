@@ -13,6 +13,9 @@
      /live/board    GET a leaderboard, POST a run to it (worker/boards.js)
      /live/ghost    a run on a leaderboard, to race
      /live/boards   the author's page to remove a run; a 404 without BOARD_KEY
+     /live/race     a WebSocket into a race with one other person (worker/races.js)
+     /live/find     a WebSocket that hears when somebody wants a race
+     /live/run      a recorded run of that kind of race: GET one to race, POST one (worker/boards.js)
 
    THE OFF SWITCH COMES FIRST. Rooms are open only when BOTH the constant
    ROOMS below is true AND the dashboard variable ROOMS_OPEN is "true"
@@ -36,10 +39,13 @@
 import { DurableObject } from 'cloudflare:workers';
 import { COUNT, parseCount } from '../crazygames/game/src/count/events.js';
 import { statsPage } from './stats.js';
-import { board, ghost, admin } from './boards.js';
+import { board, ghost, admin, run } from './boards.js';
+import { races } from './races.js';
 export { Boards } from './boards.js';   // a class, as every export here must be
+export { Races } from './races.js';
 import { LIVE, MSG, POSE_BYTES, REACTIONS, decodeLook, parseLook, roomCode, roomIndex } from '../crazygames/game/src/live/protocol.js';
 import { nameFor } from '../crazygames/game/src/live/names.js';
+import { VS } from '../crazygames/game/src/versus/rules.js';
 
 const ROOMS = true;   // the one line: false shuts every room, whatever the dashboard says
 
@@ -130,6 +136,8 @@ export default {
     if (url.pathname === '/live/board') return board(request, env, url);
     if (url.pathname === '/live/ghost') return ghost(request, env, url);
     if (url.pathname === '/live/boards') return admin(request, env, url);
+    if (url.pathname === VS.RACE || url.pathname === VS.FIND) return races(request, env, url, roomsOpen(env));
+    if (url.pathname === VS.RUN) return run(request, env, url, roomsOpen(env));
     return notFound();
   },
 };
