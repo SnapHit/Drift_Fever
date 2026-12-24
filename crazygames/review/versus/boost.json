@@ -10,7 +10,9 @@
   "ASSIST": {
    "DRIFT_CRUISE": 33,
    "DRIFT_SCRUB": 7,
-   "DRIFT_CARVE": 1
+   "DRIFT_CARVE": 1.1,
+   "DRIFT_ANGLE": 16,
+   "DRIFT_RANGE": 24
   },
   "SCALE": {}
  },
@@ -20,6 +22,7 @@
   "SLIDE_MIN": 20,
   "MIN_ANGLE": 12,
   "MIN_SPEED": 8,
+  "KEEP": 0.75,
   "BEND_NEAR": 8,
   "STRAIGHT_R": 150,
   "SEE": 160,
@@ -37,299 +40,354 @@
    "track": 1,
    "name": "First slide",
    "laps": 3,
-   "grip": 47.8,
-   "slide": 40.6,
-   "mixed": 42,
+   "grip": 51.9,
+   "slide": 39.9,
+   "mixed": 42.1,
    "best": "slide",
-   "off": 42.2,
-   "lead": 7.2,
+   "off": 41.8,
+   "lead": 12,
    "pairs": "20/20",
    "walls": {
-    "grip": 12.8,
+    "grip": 20.2,
     "on": [
      0,
      0.15
     ],
     "off": [
      0,
-     0.45
+     0.2
     ]
    },
-   "boost": 3.8,
-   "top": 186
+   "boost": 3.6,
+   "top": 188
   },
   {
    "track": 3,
    "name": "Crossover",
    "laps": 2,
-   "grip": 57.1,
-   "slide": 43.4,
-   "mixed": 43.4,
+   "grip": 53,
+   "slide": 42.2,
+   "mixed": 43.2,
    "best": "slide",
-   "off": 45.7,
-   "lead": 13.7,
+   "off": 43.9,
+   "lead": 10.8,
    "pairs": "20/20",
    "walls": {
-    "grip": 7.5,
+    "grip": 23,
     "on": [
      0,
-     0.2
+     0.6
     ],
     "off": [
      0,
-     0.85
+     1.15
     ]
    },
-   "boost": 5.8,
-   "top": 173
-  },
-  {
-   "track": 9,
-   "name": "Upper deck",
-   "laps": 2,
-   "grip": 50.5,
-   "slide": 44.8,
-   "mixed": 48.3,
-   "best": "slide",
-   "off": 46.1,
-   "lead": 5.7,
-   "pairs": "20/20",
-   "walls": {
-    "grip": 4.8,
-    "on": [
-     0,
-     0.05
-    ],
-    "off": [
-     0,
-     0.9
-    ]
-   },
-   "boost": 3.2,
-   "top": 173
+   "boost": 4.6,
+   "top": 175
   },
   {
    "track": 17,
    "name": "Knot yard",
    "laps": 2,
-   "grip": 55.6,
-   "slide": 44.2,
-   "mixed": 44.2,
+   "grip": 62.2,
+   "slide": 42.7,
+   "mixed": 43.6,
    "best": "slide",
-   "off": 49.6,
-   "lead": 11.3,
+   "off": 47.2,
+   "lead": 19.6,
    "pairs": "20/20",
    "walls": {
-    "grip": 18.9,
+    "grip": 26.7,
     "on": [
      0,
-     0.5
+     0
     ],
     "off": [
-     6,
-     7.15
+     3,
+     3.15
     ]
    },
-   "boost": 6.1,
-   "top": 169
+   "boost": 6.6,
+   "top": 170
+  },
+  {
+   "track": 19,
+   "name": "High wire",
+   "laps": 2,
+   "grip": 55.9,
+   "slide": 46.9,
+   "mixed": 49.9,
+   "best": "slide",
+   "off": 52,
+   "lead": 8.9,
+   "pairs": "20/20",
+   "walls": {
+    "grip": 17.3,
+    "on": [
+     12,
+     12.7
+    ],
+    "off": [
+     16.5,
+     16.3
+    ]
+   },
+   "boost": 7.9,
+   "top": 179
+  },
+  {
+   "track": 21,
+   "name": "Endless eight",
+   "laps": 2,
+   "grip": 57,
+   "slide": 47.3,
+   "mixed": 52,
+   "best": "slide",
+   "off": 54.3,
+   "lead": 9.4,
+   "pairs": "20/20",
+   "walls": {
+    "grip": 14.7,
+    "on": [
+     10,
+     11.1
+    ],
+    "off": [
+     32.5,
+     32.3
+    ]
+   },
+   "boost": 9.2,
+   "top": 186
   },
   {
    "track": 23,
    "name": "The vice",
    "laps": 2,
-   "grip": 56.4,
-   "slide": 46.9,
-   "mixed": 46.9,
+   "grip": 54.4,
+   "slide": 44.5,
+   "mixed": 45.4,
    "best": "slide",
-   "off": 51.6,
-   "lead": 9.4,
+   "off": 46.9,
+   "lead": 9.9,
    "pairs": "20/20",
    "walls": {
-    "grip": 16.9,
+    "grip": 31.9,
     "on": [
-     4,
-     5.2
+     2.5,
+     2.5
     ],
     "off": [
-     9,
-     9.55
+     3,
+     3.05
     ]
    },
-   "boost": 5.5,
-   "top": 169
+   "boost": 7.5,
+   "top": 167
   }
  ],
  "newcomers": [
   {
    "track": 1,
    "hands": "the slider alone",
-   "seconds": 57.5,
-   "slowest": 70,
+   "seconds": 57.3,
+   "slowest": 68,
    "walls": {
-    "on": 5.6,
-    "off": 5.6,
+    "on": 6.2,
+    "off": 5.7,
     "pair": 0,
-    "more": -0.06,
-    "se": 0.14
+    "more": 0.48,
+    "se": 0.32
    },
-   "boost": 0.3,
+   "boost": 0.5,
    "put": 0
   },
   {
    "track": 1,
    "hands": "holds GO",
-   "seconds": 53.8,
+   "seconds": 53.6,
    "slowest": 68,
    "walls": {
-    "on": 28.3,
-    "off": 27.9,
+    "on": 29.3,
+    "off": 29,
     "pair": 0,
-    "more": 0.4,
-    "se": 0.25
-   },
-   "boost": 0.2,
-   "put": 0
-  },
-  {
-   "track": 3,
-   "hands": "the slider alone",
-   "seconds": 65.6,
-   "slowest": 81,
-   "walls": {
-    "on": 17.9,
-    "off": 17.7,
-    "pair": 0,
-    "more": 0.17,
+    "more": 0.29,
     "se": 0.29
    },
-   "boost": 0.4,
-   "put": 4
+   "boost": 0.5,
+   "put": 0
+  },
+  {
+   "track": 3,
+   "hands": "the slider alone",
+   "seconds": 65.5,
+   "slowest": 81,
+   "walls": {
+    "on": 18.6,
+    "off": 17.7,
+    "pair": 0,
+    "more": 0.88,
+    "se": 0.37
+   },
+   "boost": 0.8,
+   "put": 2
   },
   {
    "track": 3,
    "hands": "holds GO",
-   "seconds": 64.7,
-   "slowest": 75,
+   "seconds": 64.2,
+   "slowest": 80,
    "walls": {
-    "on": 35.6,
-    "off": 35.3,
+    "on": 35.4,
+    "off": 35.1,
     "pair": 0,
-    "more": 0.34,
-    "se": 0.28
+    "more": 0.3,
+    "se": 0.33
    },
-   "boost": 0.3,
+   "boost": 0.8,
    "put": 0
-  },
-  {
-   "track": 9,
-   "hands": "the slider alone",
-   "seconds": 65.6,
-   "slowest": 87,
-   "walls": {
-    "on": 14.1,
-    "off": 14.1,
-    "pair": 0,
-    "more": -0.05,
-    "se": 0.25
-   },
-   "boost": 0.3,
-   "put": 6
-  },
-  {
-   "track": 9,
-   "hands": "holds GO",
-   "seconds": 63.4,
-   "slowest": 83,
-   "walls": {
-    "on": 41.3,
-    "off": 41,
-    "pair": 0,
-    "more": 0.24,
-    "se": 0.3
-   },
-   "boost": 0.2,
-   "put": 8
   },
   {
    "track": 17,
    "hands": "the slider alone",
-   "seconds": 66.5,
+   "seconds": 66.1,
+   "slowest": 78,
+   "walls": {
+    "on": 20.9,
+    "off": 21.2,
+    "pair": 0,
+    "more": -0.32,
+    "se": 0.36
+   },
+   "boost": 0.8,
+   "put": 0
+  },
+  {
+   "track": 17,
+   "hands": "holds GO",
+   "seconds": 65.7,
+   "slowest": 80,
+   "walls": {
+    "on": 37.8,
+    "off": 37.8,
+    "pair": 0,
+    "more": -0.04,
+    "se": 0.37
+   },
+   "boost": 0.9,
+   "put": 0
+  },
+  {
+   "track": 19,
+   "hands": "the slider alone",
+   "seconds": 65.1,
+   "slowest": 80,
+   "walls": {
+    "on": 18.9,
+    "off": 18.3,
+    "pair": 0,
+    "more": 0.55,
+    "se": 0.42
+   },
+   "boost": 0.9,
+   "put": 2
+  },
+  {
+   "track": 19,
+   "hands": "holds GO",
+   "seconds": 61,
+   "slowest": 75,
+   "walls": {
+    "on": 38.9,
+    "off": 38.9,
+    "pair": 0,
+    "more": -0.02,
+    "se": 0.49
+   },
+   "boost": 0.6,
+   "put": 2
+  },
+  {
+   "track": 21,
+   "hands": "the slider alone",
+   "seconds": 67.4,
+   "slowest": 78,
+   "walls": {
+    "on": 17.2,
+    "off": 17.1,
+    "pair": 0,
+    "more": 0.06,
+    "se": 0.44
+   },
+   "boost": 1.4,
+   "put": 1
+  },
+  {
+   "track": 21,
+   "hands": "holds GO",
+   "seconds": 62.5,
+   "slowest": 74,
+   "walls": {
+    "on": 38.8,
+    "off": 38.1,
+    "pair": 0,
+    "more": 0.73,
+    "se": 0.64
+   },
+   "boost": 0.9,
+   "put": 2
+  },
+  {
+   "track": 23,
+   "hands": "the slider alone",
+   "seconds": 67.6,
    "slowest": 82,
    "walls": {
-    "on": 20.7,
-    "off": 20.5,
+    "on": 23.2,
+    "off": 23.5,
     "pair": 0,
-    "more": 0.17,
-    "se": 0.22
+    "more": -0.32,
+    "se": 0.43
    },
-   "boost": 0.4,
+   "boost": 1,
    "put": 3
   },
   {
-   "track": 17,
+   "track": 23,
    "hands": "holds GO",
-   "seconds": 66,
-   "slowest": 88,
+   "seconds": 65.7,
+   "slowest": 80,
    "walls": {
-    "on": 38.3,
-    "off": 38,
+    "on": 39.2,
+    "off": 38.9,
     "pair": 0,
-    "more": 0.3,
-    "se": 0.28
+    "more": 0.35,
+    "se": 0.43
    },
-   "boost": 0.3,
+   "boost": 0.9,
    "put": 0
-  },
-  {
-   "track": 23,
-   "hands": "the slider alone",
-   "seconds": 67.8,
-   "slowest": 81,
-   "walls": {
-    "on": 22.9,
-    "off": 23.3,
-    "pair": 0,
-    "more": -0.41,
-    "se": 0.25
-   },
-   "boost": 0.5,
-   "put": 1
-  },
-  {
-   "track": 23,
-   "hands": "holds GO",
-   "seconds": 66.2,
-   "slowest": 77,
-   "walls": {
-    "on": 39.7,
-    "off": 39.7,
-    "pair": 0,
-    "more": -0.03,
-    "se": 0.28
-   },
-   "boost": 0.4,
-   "put": 1
   }
  ],
  "cheats": [
   {
    "track": 1,
    "good": {
-    "t": 40.6,
-    "earned": 6.9
+    "t": 39.9,
+    "earned": 6.4
    },
    "cheats": {
     "flat out at everything": {
-     "t": 51.4,
+     "t": 51.7,
      "earned": 0
     },
     "flat out, wiggling on BRAKE down the straights": {
-     "t": 62.2,
+     "t": 63,
      "earned": 0
     },
     "sliding the wrong way round the bends": {
-     "t": 69.2,
-     "earned": 0.15
+     "t": 67.1,
+     "earned": 0.13
     }
    },
    "donut": 0
@@ -337,43 +395,21 @@
   {
    "track": 3,
    "good": {
-    "t": 43.4,
-    "earned": 9
+    "t": 42.1,
+    "earned": 7.6
    },
    "cheats": {
     "flat out at everything": {
-     "t": 61.8,
+     "t": 53.1,
      "earned": 0
     },
     "flat out, wiggling on BRAKE down the straights": {
-     "t": 79.6,
-     "earned": 0
+     "t": 66.5,
+     "earned": 1.2
     },
     "sliding the wrong way round the bends": {
-     "t": 76.9,
-     "earned": 1.18
-    }
-   },
-   "donut": 0
-  },
-  {
-   "track": 9,
-   "good": {
-    "t": 44.9,
-    "earned": 6.4
-   },
-   "cheats": {
-    "flat out at everything": {
-     "t": 53.7,
-     "earned": 0
-    },
-    "flat out, wiggling on BRAKE down the straights": {
-     "t": 62.1,
-     "earned": 0
-    },
-    "sliding the wrong way round the bends": {
-     "t": 81.7,
-     "earned": 0.31
+     "t": 72.7,
+     "earned": 0.19
     }
    },
    "donut": 0
@@ -381,21 +417,65 @@
   {
    "track": 17,
    "good": {
-    "t": 44.3,
-    "earned": 9
+    "t": 42.6,
+    "earned": 9.6
    },
    "cheats": {
     "flat out at everything": {
-     "t": 62.3,
+     "t": 62.4,
      "earned": 0
     },
     "flat out, wiggling on BRAKE down the straights": {
-     "t": 86.2,
+     "t": 83.5,
      "earned": 0
     },
     "sliding the wrong way round the bends": {
-     "t": 72,
-     "earned": 1.15
+     "t": 69.9,
+     "earned": 2.1
+    }
+   },
+   "donut": 0
+  },
+  {
+   "track": 19,
+   "good": {
+    "t": 46.8,
+    "earned": 14.9
+   },
+   "cheats": {
+    "flat out at everything": {
+     "t": 56.1,
+     "earned": 0
+    },
+    "flat out, wiggling on BRAKE down the straights": {
+     "t": 77.8,
+     "earned": 0.01
+    },
+    "sliding the wrong way round the bends": {
+     "t": 69.8,
+     "earned": 3.95
+    }
+   },
+   "donut": 0
+  },
+  {
+   "track": 21,
+   "good": {
+    "t": 47.3,
+    "earned": 15.8
+   },
+   "cheats": {
+    "flat out at everything": {
+     "t": 56.9,
+     "earned": 0
+    },
+    "flat out, wiggling on BRAKE down the straights": {
+     "t": 85.3,
+     "earned": 0
+    },
+    "sliding the wrong way round the bends": {
+     "t": 70.1,
+     "earned": 2.84
     }
    },
    "donut": 0
@@ -403,32 +483,32 @@
   {
    "track": 23,
    "good": {
-    "t": 46.5,
-    "earned": 13.8
+    "t": 44.1,
+    "earned": 10.6
    },
    "cheats": {
     "flat out at everything": {
-     "t": 62.1,
+     "t": 54.9,
      "earned": 0
     },
     "flat out, wiggling on BRAKE down the straights": {
-     "t": 86,
+     "t": 77.6,
      "earned": 0
     },
     "sliding the wrong way round the bends": {
-     "t": 68.3,
-     "earned": 3.17
+     "t": 66,
+     "earned": 1.46
     }
    },
    "donut": 0
   }
  ],
  "newcomerSum": {
-  "more": 0.11,
-  "of": 26.3
+  "more": 0.25,
+  "of": 26.8
  },
  "career": {
-  "grip": 48.4,
-  "slide": 51.8
+  "grip": 47.8,
+  "slide": 51.5
  }
 }

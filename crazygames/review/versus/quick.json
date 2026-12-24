@@ -1,16 +1,16 @@
 {
  "probe": "../versus/quick",
- "when": "2026-12-24T01:16:43.067Z",
+ "when": "2026-12-24T15:57:20.044Z",
  "pass": true,
  "rows": [
   {
-   "what": "A driving 3.2 s after the tap, against Kestrow, a rival of the game by his own name: \"KESTROWRIVAL\"",
+   "what": "A driving 3.2 s after the tap, against Kestrow, a rival of the game by his own name: \"KESTROWCOMPUTER\"",
    "ok": true,
    "detail": {
     "state": "drive",
     "name": "Kestrow",
     "rival": "r1",
-    "tag": "KESTROWRIVAL",
+    "tag": "KESTROWCOMPUTER",
     "vs": true,
     "total": "none"
    }
@@ -20,28 +20,28 @@
    "ok": true
   },
   {
-   "what": "A the results: \"FIRST SLIDE · 3 LAPS YOU WIN By 15.49 s YOU 43.67 s KESTROW rival 59.16 s\"; next: \"NEXT OPPONENT On the next track\"",
+   "what": "A the results: \"FIRST SLIDE · 3 LAPS YOU WIN By 19.79 s YOU 39.82 s KESTROW computer rival 59.61 s\"; next: \"NEXT OPPONENT On the next track\"",
    "ok": true,
    "detail": {
-    "coins": 565,
+    "coins": 798,
     "bonus": 30
    }
   },
   {
-   "what": "A the run is kept, under a made up name: Solar Gecko 58, 43671 ms, the time on the results",
+   "what": "A the run is kept, under a made up name: Coral Owl 93, 39822 ms, the time on the results",
    "ok": true,
    "detail": {
-    "mine": 43671
+    "mine": 39822
    }
   },
   {
-   "what": "B races the recorded run, called one: \"First slide · 3 lapsAgainst a recorded run by Solar Gecko 58\", \"SOLAR GECKO 58RECORDED\"",
+   "what": "B races the recorded run, called one: \"First slide · 3 lapsAgainst a recorded run by Coral Owl 93\", \"CORAL OWL 93RECORDED\"",
    "ok": true,
    "detail": {
-    "name": "Solar Gecko 58",
+    "name": "Coral Owl 93",
     "rec": true,
-    "tag": "SOLAR GECKO 58RECORDED",
-    "head": "First slide · 3 lapsAgainst a recorded run by Solar Gecko 58"
+    "tag": "CORAL OWL 93RECORDED",
+    "head": "First slide · 3 lapsAgainst a recorded run by Coral Owl 93"
    }
   },
   {
@@ -49,7 +49,7 @@
    "ok": true
   },
   {
-   "what": "B the results say it was recorded, with its own time: \"FIRST SLIDE · 3 LAPS SOLAR GECKO 58 WINS 4.13 s behind SOLAR GECKO 58 recorded run 43.67 s YOU 47.80 s\"",
+   "what": "B the results say it was recorded, with its own time: \"FIRST SLIDE · 3 LAPS CORAL OWL 93 WINS 12.14 s behind CORAL OWL 93 recorded run 39.82 s YOU 51.96 s\"",
    "ok": true
   },
   {
@@ -64,15 +64,15 @@
    "what": "C with POST MY SCORES off nothing is posted",
    "ok": true,
    "detail": [
-    "GET /live/run?t=2&near=62984"
+    "GET /live/run?t=2&near=67054"
    ]
   },
   {
-   "what": "D both are offered the race, still driving: \"Rocket Tiger 84 is here to race RACE ✕\" and \"Solar Gecko 58 is here to race RACE ✕\"",
+   "what": "D both are offered the race, still driving: \"Minty Bilby 29 is here to race RACE ✕\" and \"Coral Owl 93 is here to race RACE ✕\"",
    "ok": true
   },
   {
-   "what": "D one yes stops nobody: \"Rocket Tiger 84 asking... ✕\", and the other reads \"Solar Gecko 58 is ready to race you RACE ✕\"",
+   "what": "D one yes stops nobody: \"Minty Bilby 29 has been asked... ✕\", and the other reads \"Coral Owl 93 is ready to race you RACE ✕\"",
    "ok": true
   },
   {
@@ -86,7 +86,7 @@
      "gap": null,
      "dist": 0,
      "lost": 0,
-     "name": "Rocket Tiger 84"
+     "name": "Minty Bilby 29"
     },
     {
      "kind": "live",
@@ -95,7 +95,7 @@
      "gap": null,
      "dist": 0,
      "lost": 0,
-     "name": "Solar Gecko 58"
+     "name": "Coral Owl 93"
     }
    ]
   },
@@ -104,15 +104,15 @@
    "ok": true
   },
   {
-   "what": "E heard on the title: \"Coral Panda 32 wants a race RACE ✕\"",
+   "what": "E heard on the title: \"Jolly Puma 31 wants a race RACE ✕\"",
    "ok": true
   },
   {
-   "what": "E taken up, the caller is asked: \"Solar Gecko 58 is ready to race you RACE ✕\"; both on one grid",
+   "what": "E taken up, the caller is asked: \"Coral Owl 93 is ready to race you RACE ✕\"; both on one grid",
    "ok": true
   },
   {
-   "what": "F known answer: on the title \"Lucky Gecko 25 wants a race RACE ✕\"",
+   "what": "F known answer: on the title \"Rapid Raven 22 wants a race RACE ✕\"",
    "ok": true
   },
   {
@@ -132,7 +132,7 @@
    "ok": true
   },
   {
-   "what": "F in the stunt park, a quiet line: \"Indigo Wolf 92 wants a race RACE ✕\"",
+   "what": "F in the stunt park, a quiet line: \"Rapid Otter 10 wants a race RACE ✕\"",
    "ok": true
   },
   {

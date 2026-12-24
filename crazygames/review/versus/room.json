@@ -1,12 +1,12 @@
 {
  "probe": "../versus/room",
- "when": "2026-12-24T01:09:18.893Z",
+ "when": "2026-12-24T15:33:42.602Z",
  "pass": true,
  "rows": [
   {
    "what": "A a code is 10 of 32 letters and figures, 50 bits",
    "ok": true,
-   "detail": "2MP4HQH2BE"
+   "detail": "RFMYG9PUJG"
   },
   {
    "what": "A a place there and back",
@@ -29,23 +29,23 @@
    }
   },
   {
-   "what": "A a claim before the car can have been there (10 m in 20 ms) counts from when it came",
+   "what": "A a claim before the car can have been there (10 m in 20 ms) counts from when it could have been",
    "ok": true,
    "detail": {
-    "ms": 50420,
+    "ms": 50117,
     "ok": false
    }
   },
   {
-   "what": "A a claim three seconds ago counts from when it came",
+   "what": "A a claim from three seconds ago, of a phone that was talking all along, counts from one second ago",
    "ok": true,
    "detail": {
-    "ms": 50620,
+    "ms": 49620,
     "ok": false
    }
   },
   {
-   "what": "A a claim quicker than the track counts from when it came",
+   "what": "A a claim quicker than the track counts as the quickest",
    "ok": true,
    "detail": {
     "ms": 28000,
@@ -53,7 +53,7 @@
    }
   },
   {
-   "what": "A a claim not a number counts from when it came",
+   "what": "A a claim that is not a number counts from when it came",
    "ok": true,
    "detail": {
     "ms": 50420,
@@ -61,7 +61,29 @@
    }
   },
   {
-   "what": "A after 4 s away the same claim from 3 s ago stands",
+   "what": "A a claim with the last place 90 m short 50 ms ago is no finish at all, and with it 40 m short counts from when it could be",
+   "ok": true,
+   "detail": [
+    {
+     "ms": null,
+     "ok": false
+    },
+    {
+     "ms": 50840,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "what": "A the same claim from three seconds ago stands when the phone fell quiet four seconds ago",
+   "ok": true
+  },
+  {
+   "what": "A and one from two seconds ago when its every word comes 1.9 s late, but not three",
+   "ok": true
+  },
+  {
+   "what": "A a place is believed as far on as a car goes, and no further: 90 m in a second is one, 110 m is not, nor one before the last",
    "ok": true
   },
   {
@@ -105,7 +127,7 @@
    "ok": true,
    "detail": [
     {
-     "name": "Zippy Shark 98",
+     "name": "Stormy Hawk 28",
      "look": [
       1,
       2,
@@ -117,10 +139,11 @@
      "ready": false,
      "again": false,
      "ms": null,
-     "out": null
+     "out": null,
+     "left": false
     },
     {
-     "name": "Sunny Fox 38",
+     "name": "Neon Tiger 86",
      "look": [
       1,
       2,
@@ -141,7 +164,7 @@
   {
    "what": "C both are given the same track, one of the set",
    "ok": true,
-   "detail": 3
+   "detail": 1
   },
   {
    "what": "C a third is told it is full",
@@ -149,9 +172,12 @@
    "detail": "full"
   },
   {
-   "what": "C one's own link, opened by oneself, is said to be that",
+   "what": "C one's own link, opened by oneself in another window, is one's own seat, and the older window is told",
    "ok": true,
-   "detail": "own"
+   "detail": [
+    0,
+    "moved"
+   ]
   },
   {
    "what": "C a code nobody made is gone",
@@ -161,7 +187,7 @@
   {
    "what": "C a wrong token gets no seat",
    "ok": true,
-   "detail": "gone"
+   "detail": "full"
   },
   {
    "what": "C \"\" is no code (400)",
@@ -184,6 +210,21 @@
    "detail": 400
   },
   {
+   "what": "C a page of https://example.com asking: 403",
+   "ok": true,
+   "detail": 403
+  },
+  {
+   "what": "C a page of null asking: 403",
+   "ok": true,
+   "detail": 403
+  },
+  {
+   "what": "C a page of http://127.0.0.1:8862 asking: 101",
+   "ok": true,
+   "detail": 101
+  },
+  {
    "what": "C only a WebSocket",
    "ok": true,
    "detail": 426
@@ -201,11 +242,11 @@
    "detail": "left"
   },
   {
-   "what": "D 0 ms each way with 30% jitter: the far phone reads the room's clock within 4 ms (0.7, round trip 1), and the two start within the same (0.2 ms)",
+   "what": "D 0 ms each way with 30% jitter: the far phone reads the room's clock within 4 ms (0.3, round trip 2), and the two start within the same (0.2 ms)",
    "ok": true,
    "detail": {
-    "off": 0.717529296875,
-    "gap": 0.190185546875
+    "off": 0.34375,
+    "gap": 0.20703125
    }
   },
   {
@@ -213,11 +254,11 @@
    "ok": true
   },
   {
-   "what": "D 80 ms each way with 30% jitter: the far phone reads the room's clock within 18 ms (-6.0, round trip 180), and the two start within the same (7.0 ms)",
+   "what": "D 80 ms each way with 30% jitter: the far phone reads the room's clock within 18 ms (4.7, round trip 172), and the two start within the same (5.4 ms)",
    "ok": true,
    "detail": {
-    "off": -6.008544921875,
-    "gap": 7.0078125
+    "off": 4.727294921875,
+    "gap": 5.429931640625
    }
   },
   {
@@ -225,11 +266,11 @@
    "ok": true
   },
   {
-   "what": "D 200 ms each way with 30% jitter: the far phone reads the room's clock within 36 ms (4.0, round trip 439), and the two start within the same (3.1 ms)",
+   "what": "D 200 ms each way with 30% jitter: the far phone reads the room's clock within 36 ms (-5.5, round trip 430), and the two start within the same (5.2 ms)",
    "ok": true,
    "detail": {
-    "off": 4.04833984375,
-    "gap": 3.111572265625
+    "off": -5.501953125,
+    "gap": 5.248779296875
    }
   },
   {
@@ -254,21 +295,22 @@
   },
   {
    "what": "G somebody with another token does not get the seat",
-   "ok": true
+   "ok": true,
+   "detail": "full"
   },
   {
    "what": "G the token gives the seat back, in the same race",
    "ok": true
   },
   {
-   "what": "G and the start is the same instant (1.4 ms apart)",
+   "what": "G and the start is the same instant (3.8 ms apart)",
    "ok": true
   },
   {
    "what": "G back after more than 10 s: the seat is there and the race is lost",
    "ok": true,
    "detail": {
-    "name": "Golden Wombat 99",
+    "name": "Frosty Dingo 42",
     "look": [
      1,
      2,
@@ -276,28 +318,17 @@
      4,
      5
     ],
-    "here": false,
+    "here": true,
     "ready": false,
     "again": false,
     "ms": null,
-    "out": "left"
+    "out": "left",
+    "left": false
    }
   },
   {
-   "what": "F one falls silent: lost after 10.0 s (the rule is 10)",
+   "what": "F one falls silent: lost after 9.9 s (the rule is 10)",
    "ok": true
-  },
-  {
-   "what": "E a claim from the future (10 s ahead) is counted from when it came",
-   "ok": true,
-   "detail": {
-    "claim": 43000,
-    "ms": [
-     32998,
-     null
-    ],
-    "win": 0
-   }
   },
   {
    "what": "E the first home wins, on both, said 20 ms after the claim",
@@ -447,15 +478,25 @@
    }
   },
   {
-   "what": "E a claim of nothing is counted from when it came, which was first",
+   "what": "E a claim from the future (10 s ahead), three seconds short of the line is no finish",
+   "ok": true,
+   "detail": {
+    "claim": 43000,
+    "ms": [
+     null,
+     35000
+    ]
+   }
+  },
+  {
+   "what": "E a claim of nothing, a second short of it is no finish",
    "ok": true,
    "detail": {
     "claim": 0,
     "ms": [
-     34897,
-     null
-    ],
-    "win": 0
+     null,
+     35000
+    ]
    }
   },
   {
@@ -507,15 +548,14 @@
    "ok": true
   },
   {
-   "what": "E a claim a second before the car was there, with places sent all along is counted from when it came",
+   "what": "E a claim a second before the car was there, with places sent all along counts from the earliest its own places allow",
    "ok": true,
    "detail": {
     "claim": 34900,
     "ms": [
-     35998,
-     35000
-    ],
-    "win": 1
+     35997,
+     35002
+    ]
    }
   },
   {
@@ -576,7 +616,7 @@
    "detail": {
     "code": 4009,
     "reason": "too big",
-    "at": 1798074480533
+    "at": 1798126280459
    }
   },
   {
@@ -585,17 +625,22 @@
    "detail": {
     "code": 4009,
     "reason": "too big",
-    "at": 1798074480569
+    "at": 1798126280507
    }
   },
   {
-   "what": "I 47 messages in a second closes it (4008)",
+   "what": "I 169 messages at once closes it (4008)",
    "ok": true,
    "detail": {
     "code": 4008,
     "reason": "too fast",
-    "at": 1798074480652
+    "at": 1798126280698
    }
+  },
+  {
+   "what": "I a hundred at once, as from a phone back in touch after some seconds, do not",
+   "ok": true,
+   "detail": null
   },
   {
    "what": "I no hello, or a bad one, gets no seat and no answer",
@@ -612,26 +657,27 @@
    "detail": 1
   },
   {
-   "what": "I 100 races open at once, and no more: 96 in, 7 turned away",
+   "what": "I 500 races open at once, and no more: 496 in, 7 turned away",
    "ok": true,
    "detail": {
-    "inn": 96,
+    "inn": 496,
     "no": 7
    }
   },
   {
    "what": "I and room again once they are over",
-   "ok": true
+   "ok": true,
+   "detail": null
   },
   {
    "what": "K one looks for a race: everybody else hears it once, by a made up name, and it does not hear itself",
    "ok": true,
    "detail": [
     {
-     "at": 1798074487133,
+     "at": 1798126306327,
      "type": "call",
-     "id": 2,
-     "name": "Dusty Shark 80"
+     "id": 1,
+     "name": "Golden Gecko 36"
     }
    ]
   },
@@ -651,13 +697,13 @@
    "what": "K a call answered: the caller is asked, with the other's yes already given",
    "ok": true,
    "detail": {
-    "at": 1798074487595,
+    "at": 1798126306796,
     "type": "offer",
     "id": 4,
-    "name": "Turbo Wombat 35",
+    "name": "Lucky Galah 71",
     "me": false,
     "them": true,
-    "until": 140456.30135999998
+    "until": 160454.682492
    }
   },
   {
@@ -676,10 +722,10 @@
    "what": "K two make a race: the same code, each other's name",
    "ok": true,
    "detail": {
-    "at": 1798074487680,
+    "at": 1798126306882,
     "type": "match",
-    "code": "NK3K58Z6ES",
-    "name": "Lucky Magpie 82"
+    "code": "RRAZQJAEDV",
+    "name": "Solar Galah 26"
    }
   },
   {
@@ -687,16 +733,51 @@
    "ok": true
   },
   {
+   "what": "K somebody looking and not looking fifty times is heard once: 2 messages",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "what": "K twenty names calling within a second or two are one call",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "what": "K an offer that ran out is told, and is not made again in that run",
+   "ok": true,
+   "detail": [
+    1,
+    1
+   ]
+  },
+  {
+   "what": "K once both their runs have ended it is made again",
+   "ok": true,
+   "detail": [
+    1,
+    2
+   ]
+  },
+  {
+   "what": "K but a no is a no, however many runs end",
+   "ok": true
+  },
+  {
    "what": "K one person on two pages is not offered to themselves, nor called",
    "ok": true
   },
   {
-   "what": "I at most 400 pages listening: 400 of 425 let in",
+   "what": "I at most 1000 pages at the place people are found: 1000 of 1025 that say nothing are there",
    "ok": true,
-   "detail": 400
+   "detail": 1000
   },
   {
-   "what": "H down for 2.2 s, both back in their seats by themselves, the race and its start as they were",
+   "what": "I and after ten seconds of saying nothing they make room for a page that does",
+   "ok": true,
+   "detail": "in"
+  },
+  {
+   "what": "H down for 2.6 s, both back in their seats by themselves, the race and its start as they were",
    "ok": true,
    "detail": {
     "a": "in",
@@ -748,6 +829,31 @@
    }
   },
   {
+   "what": "H the room is kept for them all the same, and they hear it when they do come back",
+   "ok": true,
+   "detail": {
+    "kept": 1,
+    "verdict": {
+     "n": 0,
+     "win": -2,
+     "why": "cut",
+     "photo": false,
+     "margin": null,
+     "ms": [
+      45700,
+      null
+     ],
+     "out": [
+      null,
+      "cut"
+     ],
+     "me": 1,
+     "won": null,
+     "tie": false
+    }
+   }
+  },
+  {
    "what": "H nothing left on the disk",
    "ok": true,
    "detail": {
@@ -755,6 +861,28 @@
     "races": 0,
     "open": 0,
     "alarms": 0
+   }
+  },
+  {
+   "what": "H race 3000 of a day opens and the next is told that was all for today",
+   "ok": true,
+   "detail": [
+    "in",
+    "day"
+   ]
+  },
+  {
+   "what": "H and so when the day's seconds of racing are spent",
+   "ok": true,
+   "detail": "day"
+  },
+  {
+   "what": "H a race adds the seconds it was driven for: 7",
+   "ok": true,
+   "detail": {
+    "day": 20811,
+    "n": 6,
+    "secs": 107
    }
   }
  ]

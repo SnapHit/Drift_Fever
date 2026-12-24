@@ -40,7 +40,7 @@ driftfever.com before the next begins.
    the week from players' codes.
 
 **Put before round 4 on 24 December 2026, by his word: racing another
-person** (`briefs/VERSUS.md`, `review/versus/REPORT.md`). Done 24
+person** (`briefs/VERSUS.md`, `review/versus/REPORT.md`). Done 25
 December: a friend by a link, a quick race against a recorded run while
 a person is looked for, and a call to everybody free. The first across
 the line wins, whatever the points say, and drifting earns the boost that
