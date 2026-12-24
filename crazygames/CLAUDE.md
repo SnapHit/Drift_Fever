@@ -3192,4 +3192,17 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   - The frame loop asks for its next frame before it draws this one, so a
     fault costs a frame and not the game (a posted run with a car nobody
     has froze it). Posted runs are held to `garage/ids.js`.
+  - **What is drawn is tested by looking at what is drawn.** Until the
+    pictures of the second independent test a person's car was never on
+    the screen, only its smoke, lights and name: one frame without a
+    rival hid him in `render/scene.js` and only a change in his fade
+    showed him again. Every probe had read where the car was.
+    `test/versus/seen.js` asks whether it is drawn, on four screens.
+  - **The camera** (`camera/director.js`, drawn only, every mode): over
+    the count both cars are in the picture (`versus.beside()`), from
+    further off on a screen held upright; and after the line it goes
+    round the end of the car to the other side when the car slides up
+    against the wall it would look through (`clear`).
+  - Nothing nudges in a race of two (`hud.quiet`), the other's name is
+    never over the count, and a computer rival is called one.
   Not seen on a real phone, a real network, or with two real people.

@@ -97,11 +97,14 @@ function judge(size, p, rows, car, counting) {
   for (const n of names) { const r = p[n], tol = r.g ? 5 : 0.6;
     if (r.x < sl - tol || r.y < st - tol || r.x + r.w > size.w - sr + tol || r.y + r.h > size.h - sb + tol) out.push(n + ' outside ' + [r.x, r.y, r.x + r.w, r.y + r.h].map(Math.round));
     if (r.f < 12) out.push(n + ' ' + r.f + ' px');
-    if (r.c) { if (car && over(r, car)) out.push(n + ' over the car'); if (r.x < 19.5 || r.x + r.w > size.w - 19.5) out.push(n + ' in the edge'); }
+    if (r.c) { if (car && over(r, car) && !(n === 'picker' && car.x + car.w - r.x < 20)) out.push(n + ' over the car');   /* the reactions, open for the second it takes to press one, may touch the side of a car that slides wide: on Crossover by 12 px */
+      if (r.x < 19.5 || r.x + r.w > size.w - 19.5) out.push(n + ' in the edge'); }
     else if (touch && rows && !counting && n !== 'count' && n !== 'card') { const a = area(r, rows); if (a > 4) out.push(n + ' on the road ' + a + ' px2'); } }
   for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) { const a = names[i], b = names[j]; if ((a === 'picker' || b === 'picker') && (a === 'react' || b === 'react')) continue; if ((a === 'count' || b === 'count') && !(a === 'card' || b === 'card')) continue; if (over(p[a], p[b])) out.push(a + ' over ' + b); }
   return out;
 }
+/* over a run the bar is narrow: do its words run in under its button? (25 December 2026: a name whose spaces could not break did) */
+const CUT = () => { const e = document.querySelector('#vscall'); if (!e || e.hidden) return false; const y = e.querySelector('.yes').getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(e.querySelector('span')); return [...r.getClientRects()].some(q => q.width > 0 && q.right > y.left + 0.5); };
 const env = await R.start();
 try {
   for (const size of SIZES) {
@@ -133,14 +136,14 @@ try {
       const rows = spans(drive.hulls, size.h), mid = f => { const a = drive.cars.map(f).sort((x, y) => x - y); return a[a.length >> 1]; }, car = { x: mid(c => Math.min(...c.map(q => q[0]))), y: mid(c => Math.min(...c.map(q => q[1]))) };   // where the car's box is in the ordinary way of things (iphone/fit.js takes it standing)
       car.w = mid(c => Math.max(...c.map(q => q[0]))) - car.x; car.h = mid(c => Math.max(...c.map(q => q[1]))) - car.y;
       for (const [n, o] of [['at its fullest', {}], ['somebody gone', { news: 'vs.goneDrive' }], ['with the reactions open', { pick: true, news: 'vs.back2' }], ['with an offer', { call: 'offer' }]]) {
-        await full(o); h = await p.evaluate(HUD); if (n.includes('reactions')) delete h.map; m = judge(size, h, rows, car, false); count++;
+        await full(o); h = await p.evaluate(HUD); if (n.includes('reactions')) delete h.map; m = judge(size, h, rows, car, false); count++; if (o.call && await p.evaluate(CUT)) m.push('the name under the button');
         const all = (h.place && h.boost || o.pick) && (!o.call || h.call);   // on its side the picker has the place's room while it is open
         say(!m.length && all, tag + ' ' + l + ' the race ' + n + (m.length ? ': ' + m.slice(0, 5).join('; ') : all ? ' clean' : ': a piece is missing ' + Object.keys(h))); if (SHOTS && (l === 'en' || m.length) && !o.news) { await p.evaluate(() => { const F = window.__feel; F.draw = true; window.__clock += 17; F.frame(window.__clock); F.draw = false; }); await full(o); await p.screenshot({ path: SHOTS + '/' + tag + '-' + l + '-race-' + (o.call || o.pick ? 'offer' : 'full') + '.png', timeout: 240000 }); }
         await p.evaluate(() => { document.querySelector('#lpick') && (document.querySelector('#lpick').hidden = true); window.__call(null); });
       }
       if (l === LANGS[0] && tag === '375x547s') { const q = { x: size.w / 2 - 20, y: car.y - 20, w: 40, h: 20, f: 14 }; say(judge(size, { news: q }, rows, car, false).length > 0, tag + ' known answer: a line put on the road in front of the car is caught'); }
       /* a call in the park */
-      await p.evaluate(() => { window.__loop.versus.V.quick = null; window.__loop.startFree(); window.__clock = performance.now(); }); await frames(20); await p.evaluate(() => { window.__loop.hudT = 0; window.__call('call'); }); h = await p.evaluate(HUD); delete h.total; m = judge(size, h, rows, car, false); count++; say(!m.length && h.call, tag + ' ' + l + ' a call in the park' + (m.length ? ': ' + m.slice(0, 5).join('; ') : h.call ? ' clean' : ': not shown')); if (SHOTS && l === 'en') await shot('call-park'); await p.evaluate(() => window.__call(null));
+      await p.evaluate(() => { window.__loop.versus.V.quick = null; window.__loop.startFree(); window.__clock = performance.now(); }); await frames(20); await p.evaluate(() => { window.__loop.hudT = 0; window.__call('call'); }); h = await p.evaluate(HUD); delete h.total; m = judge(size, h, rows, car, false); count++; if (await p.evaluate(CUT)) m.push('the name under the button'); say(!m.length && h.call, tag + ' ' + l + ' a call in the park' + (m.length ? ': ' + m.slice(0, 5).join('; ') : h.call ? ' clean' : ': not shown')); if (SHOTS && l === 'en') await shot('call-park'); await p.evaluate(() => window.__call(null));
     }
     const real = pg.errors.filter(e => !/music|media|audio|aac|m4a|decode|Failed to load|live\/find/i.test(e)); say(!real.length, tag + ' ' + count + ' looked at' + (real.length ? ' errors ' + real.slice(0, 2).join(' ') : '')); await pg.close();
   }

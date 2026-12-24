@@ -1,0 +1,246 @@
+{
+ "probe": "../versus/seen",
+ "when": "2026-12-24T14:54:51.690Z",
+ "pass": false,
+ "rows": [
+  {
+   "what": "A upright: the other car is drawn, and solid, in each of 215 frames from the grid until 1.6 s after GO",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "A upright: its name is up in 3 of them, never over the count",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "A upright: both cars wholly in the picture for the last second of the count and at GO",
+   "ok": false,
+   "detail": []
+  },
+  {
+   "what": "A upright: two of the same car are in two paints",
+   "ok": true,
+   "detail": {
+    "me": 1693951,
+    "him": 15222060
+   }
+  },
+  {
+   "what": "A upright, small: the other car is drawn, and solid, in each of 219 frames from the grid until 1.6 s after GO",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "A upright, small: its name is up in 10 of them, never over the count",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "A upright, small: both cars wholly in the picture for the last second of the count and at GO",
+   "ok": true,
+   "detail": [
+    {
+     "over": false,
+     "tag": false,
+     "state": "countdown",
+     "left": 0.04230009765625073,
+     "t": -20.20009765587747,
+     "shown": true,
+     "solid": true,
+     "me": [
+      101,
+      162
+     ],
+     "him": [
+      213,
+      274
+     ],
+     "W": 375,
+     "paint": 15222060
+    }
+   ]
+  },
+  {
+   "what": "A upright, small: two of the same car are in two paints",
+   "ok": true,
+   "detail": {
+    "me": 1693951,
+    "him": 15222060
+   }
+  },
+  {
+   "what": "A on its side: the other car is drawn, and solid, in each of 187 frames from the grid until 1.6 s after GO",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "A on its side: its name is up in 5 of them, never over the count",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "A on its side: both cars wholly in the picture for the last second of the count and at GO",
+   "ok": false,
+   "detail": [
+    {
+     "over": false,
+     "tag": false,
+     "state": "countdown",
+     "left": 0.04909995117187645,
+     "t": 25.100048828404397,
+     "shown": true,
+     "solid": true,
+     "me": [
+      250,
+      377
+     ],
+     "him": [
+      467,
+      594
+     ],
+     "W": 844,
+     "paint": 15222060
+    }
+   ]
+  },
+  {
+   "what": "A on its side: two of the same car are in two paints",
+   "ok": true,
+   "detail": {
+    "me": 1693951,
+    "him": 15222060
+   }
+  },
+  {
+   "what": "A a desktop: the other car is drawn, and solid, in each of 204 frames from the grid until 1.6 s after GO",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "A a desktop: its name is up in 60 of them, never over the count",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "A a desktop: both cars wholly in the picture for the last second of the count and at GO",
+   "ok": false,
+   "detail": [
+    {
+     "over": false,
+     "tag": false,
+     "state": "countdown",
+     "left": 0.5190999023437507,
+     "t": -463.79990234365687,
+     "shown": true,
+     "solid": true,
+     "me": [
+      380,
+      572
+     ],
+     "him": [
+      708,
+      900
+     ],
+     "W": 1280,
+     "paint": 15222060
+    }
+   ]
+  },
+  {
+   "what": "A a desktop: two of the same car are in two paints",
+   "ok": true,
+   "detail": {
+    "me": 1693951,
+    "him": 15222060
+   }
+  },
+  {
+   "what": "A known answer: without the pair's own camera one of them is cut, upright, in 60 frames of 60",
+   "ok": true,
+   "detail": {
+    "over": false,
+    "tag": false,
+    "state": "countdown",
+    "left": 0.015150195312500728,
+    "t": -12.050195312593132,
+    "shown": true,
+    "solid": true,
+    "me": [
+     151,
+     239
+    ],
+    "him": [
+     304,
+     445
+    ],
+    "W": 390,
+    "paint": 15222060
+   }
+  },
+  {
+   "what": "B track 1: at rest -2.19 m from the middle of a road 16.7 m wide, seen from 4.54 m",
+   "ok": true,
+   "detail": {
+    "cam": 4.54,
+    "car": -2.19,
+    "half": 8.365,
+    "speed": 30.2
+   }
+  },
+  {
+   "what": "B track 3: at rest 2.02 m from the middle of a road 21.8 m wide, seen from -4.87 m",
+   "ok": true,
+   "detail": {
+    "cam": -4.87,
+    "car": 2.02,
+    "half": 10.885,
+    "speed": 26.1
+   }
+  },
+  {
+   "what": "B track 17: at rest -3.64 m from the middle of a road 18.1 m wide, seen from 2.96 m",
+   "ok": true,
+   "detail": {
+    "cam": 2.96,
+    "car": -3.64,
+    "half": 9.07,
+    "speed": 30.5
+   }
+  },
+  {
+   "what": "B track 19: at rest 2.53 m from the middle of a road 13.8 m wide, seen from -4.15 m",
+   "ok": true,
+   "detail": {
+    "cam": -4.15,
+    "car": 2.53,
+    "half": 6.9,
+    "speed": 33.4
+   }
+  },
+  {
+   "what": "B track 21: at rest 3.03 m from the middle of a road 13.7 m wide, seen from -2.8 m",
+   "ok": true,
+   "detail": {
+    "cam": -2.8,
+    "car": 3.03,
+    "half": 6.86,
+    "speed": 14.2
+   }
+  },
+  {
+   "what": "B track 23: at rest -6.07 m from the middle of a road 15.2 m wide, seen from 0.48 m",
+   "ok": true,
+   "detail": {
+    "cam": 0.48,
+    "car": -6.07,
+    "half": 7.6,
+    "speed": 26.4
+   }
+  },
+  {
+   "what": "no throw: page.waitForFunction: Target page, context or browser has been closed\n    at P.until (/home/claude/wt-race/crazygames/game/test/versus/pages.js:37:32)\n    at race (/home/claude/wt-race/crazygames/game/test/versus/seen.js:58:68)\n    at async run (/home/claude/wt-race/crazygames/game/test/versus/seen.js:61:101)\n    at async file:///home/claude/wt-race/crazygames/game/test/versus/seen.js:63:15",
+   "ok": false
+  }
+ ]
+}

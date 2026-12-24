@@ -118,14 +118,14 @@ export class Races extends DurableObject {
     await this.load(now);
     return this.raceSays(ws, a, b, now, q);
   }
-  async drop(ws, code, why, now) { const a = ws.deserializeAttachment(); this.shut(ws, code, why); if (a.r === 'race') { await this.load(now); if (a.seat < 0) this.never(a); else this.away(a.seat, now); } else this.findGone(ws, a); }
+  async drop(ws, code, why, now) { const a = ws.deserializeAttachment(); this.shut(ws, code, why); if (a.r === 'race') { await this.went(a, now); if (a.seat < 0) this.never(a); else this.away(a.seat, now); } else this.findGone(ws, a); }
   async webSocketClose(ws, code) {
     const now = Date.now(), a = ws.deserializeAttachment();
     this.rate.delete(ws);
     try { ws.serializeAttachment({ ...a, r: 'shut' }); ws.close(code === 1005 || code === 1006 || !code ? 1000 : code, 'bye'); } catch (e) { /* closed already */ }
     if (!a || a.r === 'shut') return undefined;
     if (a.r === 'find') return this.findGone(ws, a);
-    await this.load(now);
+    await this.went(a, now);
     if (a.seat < 0) return this.never(a);
     return this.away(a.seat, now);
   }
@@ -135,6 +135,8 @@ export class Races extends DurableObject {
   never(a) { if (!this.R && a && a.r === 'race' && a.seat < 0 && (a.as === 'host' || a.as === 'match')) this.ctx.waitUntil(finder(this.env).release(a.code).catch(() => { /* it runs out by itself */ })); }
 
   /* ---- ONE RACE ---- */
+  /* the record read, for a socket that has just gone (a: what it carried). An object woken by that very news finds no socket for the seat, and would have it gone long since and never tell the other (25 December 2026) */
+  async went(a, now) { const woken = !this.read; await this.load(now); if (woken && this.R && a.seat >= 0) Object.assign(this.P[a.seat], { gone: a.hid || 0, page: a.page || '', turn: a.turn || 0 }); }
   async load(now) {
     if (this.read) return;
     this.R = (await this.ctx.storage.get('race')) || null; this.read = true; this.woke = now;

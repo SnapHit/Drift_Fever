@@ -69,10 +69,11 @@ const { createRace, createFind } = await import('../../src/versus/client.js');
 const W = { objs: new Map(), faults: [], up: true, writes: 0 };
 let story = null; const tell = s => { if (story) story.push((T.now - story.t0).toFixed(0).padStart(7) + '  ' + s); };
 class End {   // the server's end of a socket
-  constructor() { this.att = null; this.open = true; this.peer = null; this.ping = null; }
+  constructor() { this.att = null; this.open = true; this.peer = null; this.ping = null; this.early = []; }   // early: said before the phone was on the other end, and kept for it
+  join(p) { this.peer = p; for (const f of this.early) f(); this.early = []; }
   serializeAttachment(a) { this.att = JSON.stringify(a); } deserializeAttachment() { return this.att === null ? null : JSON.parse(this.att); }
-  send(d) { if (!this.open) throw new Error('closed'); if (story && typeof d === 'string' && d !== 'pong') tell('   room to ' + (this.peer ? this.peer.phone.name : '?') + ' ' + d.slice(0, 150)); if (this.peer) this.peer.fromServer(typeof d === 'string' ? d : d.slice().buffer); }
-  close(code, why) { if (!this.open) return; if (KNOWN === 'turn' && why === 'again') code = 4001; this.open = false; if (this.peer) this.peer.closedByServer(code, why); }
+  send(d) { if (!this.open) throw new Error('closed'); if (story && typeof d === 'string' && d !== 'pong') tell('   room to ' + (this.peer ? this.peer.phone.name : '?') + ' ' + d.slice(0, 150)); const f = () => this.peer.fromServer(typeof d === 'string' ? d : d.slice().buffer); if (this.peer) f(); else this.early.push(f); }
+  close(code, why) { if (!this.open) return; if (KNOWN === 'turn' && why === 'again') code = 4001; this.open = false; const f = () => this.peer.closedByServer(code, why); if (this.peer) f(); else this.early.push(f); }
 }
 globalThis.WebSocketPair = class { constructor() { this[0] = {}; this[1] = new End(); this[0].end = this[1]; } };
 function object(name) {
@@ -101,18 +102,30 @@ function restart(ms) { tell('THE ROOM RESTARTED, down ' + ms.toFixed(0) + ' ms')
 function network(d, j) { return { d, j, out: 0, holdUp: 0, holdDown: 0, socks: new Set() }; }
 class Sock {   // the phone's end
   constructor(url) {
-    this.phone = T.owner; this.net = this.phone.net; this.readyState = 0; this.end = null; this.upAt = 0; this.downAt = 0; this.frozen = false; this.url = url; const N = this.net; N.socks.add(this); this.lag = N.lagNext || 0; N.lagNext = 0;
+    this.phone = T.owner; this.net = this.phone.net; this.readyState = 0; this.end = null; this.up = []; this.down = []; this.frozen = false; this.url = url; const N = this.net; N.socks.add(this); this.lag = N.lagNext || 0; N.lagNext = 0;
     const go = async () => {
       if (this.readyState !== 0) return; if (this.frozen) return; if (T.now < N.out || !W.up) { this.gone(1006); return; }
       const u = new URL(url), q = { headers: { get: k => (k === 'Upgrade' ? 'websocket' : k === 'Origin' ? 'https://driftfever.com' : null) } }, r = await races(q, env, u, true); await flush();
-      if (!r || !r.webSocket) { this.gone(1006); return; } this.end = r.webSocket.end; this.end.peer = this;
+      if (!r || !r.webSocket) { this.gone(1006); return; } this.end = r.webSocket.end;
       this.later('down', () => { if (this.readyState !== 0) return; this.readyState = 1; this.run(() => this.onopen && this.onopen({})); });
+      this.end.join(this);
     };
     at(T.now + 3 * this.trip(), go);   // the phone calls out: a name, a greeting, a key
   }
   trip() { return this.net.d + rnd() * this.net.j; }
   run(f) { const p = this.phone; if (p.asleep) { p.held.push(() => this.run(f)); return undefined; } const was = T.owner; T.owner = p; try { return f(); } catch (e) { W.faults.push(e); tell('THROWN on ' + p.name + ': ' + (e.stack || e).toString().split('\n').slice(0, 3).join(' ')); return undefined; } finally { T.owner = was; } }
-  later(way, f) { const N = this.net, k = way === 'up' ? 'upAt' : 'downAt', hold = way === 'up' ? N.holdUp : N.holdDown; this[k] = Math.max(this[k] + 0.01, (hold > T.now ? hold + rnd() : T.now + this.trip()) + (way === 'up' ? this.lag : 0)); at(Math.max(this[k], T.now), () => { const h = way === 'up' ? N.holdUp : N.holdDown; if (this.frozen) return undefined; if (h > T.now) { if (this.held !== h) { this.held = h; this.back = h + (chance(0.5) ? rnd() * Math.min(6000, h - T.now) : 0); } this.rel = Math.max((this.rel || 0) + 0.01, this.back); at(this.rel, f); return undefined; }   /* an old socket tries again less and less often, so it may come back later than the network does; a new one does not wait */  return f(); }); }
+later(way, f) {   // one after another, whatever the network does to them, as a socket has it
+    const Q = this[way]; Q.push({ f, at: T.now + this.trip() + (way === 'up' ? this.lag : 0) }); if (Q.length === 1) at(Q[0].at, () => this.pump(way)); }
+  async pump(way) {
+    const Q = this[way], N = this.net;
+    while (Q.length) {
+      if (this.frozen) { Q.length = 0; return; }
+      const h = way === 'up' ? N.holdUp : N.holdDown;
+      if (h > T.now) { at(h + this.trip() + (chance(0.5) ? rnd() * Math.min(6000, h - T.now) : 0), () => this.pump(way)); return; }   // an old socket tries again less and less often, so it may come back later than the network does; a new one does not wait
+      if (Q[0].at > T.now) { at(Q[0].at, () => this.pump(way)); return; }
+      const e = Q[0]; await e.f(); Q.shift();
+    }
+  }
   send(d) { if (this.readyState !== 1) throw new Error('not open'); const e = this.end; if (KNOWN === 'turn' && typeof d === 'string') d = d.replace(/"turn":\d+/, '"turn":0'); if (this.frozen) return; this.later('up', () => { if (!e.open || !e.obj) return undefined; if (d === 'ping') { e.ping = T.now; this.fromServer('pong'); return undefined; } this.phone.heardAt.push(T.now); return call(e.obj, i => i.webSocketMessage(e, typeof d === 'string' ? d : d.slice().buffer)); }); }
   fromServer(d) { this.later('down', () => { if (this.readyState === 1 || this.readyState === 0) { if (this.readyState === 0) { this.readyState = 1; this.run(() => this.onopen && this.onopen({})); } this.run(() => this.onmessage && this.onmessage({ data: d })); } }); }
   closedByServer(code, why) { const e = this.end; this.later('down', () => { this.gone(code, why); if (e && e.obj) { e.obj.socks.delete(e); } }); }
@@ -136,6 +149,7 @@ function phone(name, o) {
   P.heard = e => {
     const R = P.r.S; tell(name + ' hears ' + e.type + ' ' + JSON.stringify({ why: e.why, me: e.me, back: e.back, state: e.state, i: e.i, here: e.here, ms: e.ms }));
     if (e.type === 'hi') { P.token = R.token; P.seat = R.seat; if (!e.back && R.start && !R.verdict) { P.reason = 'reloaded'; P.r.leave(); P.gone = true; return; } if (R.verdict) note(); }
+    if (e.type === 'go' && story) tell('   ' + name + '\'s clock is ' + (R.clock.off - (1 * P.base)).toFixed(0) + ' ms out, by a round trip of ' + R.clock.rtt.toFixed(0) + ', ' + R.clock.samples + ' asked');
     if (e.type === 'off') { P.begun = 0; P.run = null; }
     if (e.type === 'next') { P.begun = 0; P.run = null; P.f = o.time(); P.again = null; }
     if (e.type === 'verdict' || e.type === 'home') note();
@@ -226,12 +240,12 @@ async function one(n, luck) {
   for (const v of B.verdicts) if (!A.verdicts.some(x => x.n === v.n)) judge(v);
   function judge(v) {
     const [X, Y] = A.seat === 1 || B.seat === 0 ? [B, A] : [A, B], a = X.line && X.line[v.n], b = Y.line && Y.line[v.n];   // by seat: two strangers sit down in the order they come
-    if (v.why !== 'line' && v.win !== -2) { /* a walkover: the other must have been gone, by its own will or for long */ const P = v.win === 0 ? Y : X; if (!P.left && P.reason !== 'reloaded' && !P.reloaded && covered(P, 0, 9e15) < VS.KEEP_MS - 1500) fault('3', 'a walkover against ' + P.name + ', who was away ' + covered(P, 0, 9e15).toFixed(0) + ' ms in all'); return; }
+    if (v.why !== 'line' && v.win !== -2) { /* a walkover: the other must have been gone, by its own will or for long */ const P = v.win === 0 ? Y : X; let most = 0; P.heardAt.filter(h => h < v.at).concat(v.at).reduce((a, b) => { most = Math.max(most, b - a); return b; }); if (!P.left && P.reason !== 'reloaded' && !P.reloaded && most < VS.KEEP_MS - 800) fault('3', 'a walkover against ' + P.name + ', whom the room had never missed for more than ' + most.toFixed(0) + ' ms'); return; }
     if (v.win === -2) { if (!W.cut && !A.left && !B.left && !A.reloaded && !B.reloaded && Math.max(covered(A, 0, 9e15), covered(B, 0, 9e15)) < VS.KEEP_MS - 1500) fault('3', 'called off for nothing'); return; }
     if (!a || !b) return;
     const first = a.true < b.true ? 0 : 1, by = Math.abs(a.true - b.true), slack = 12 + Math.max(A.net.j, B.net.j) / 2 + 6;   // half the difference of a round trip's two halves: what two clocks can be wrong by
     const P = first ? Y : X, t = Math.min(a.true, b.true), s = P.lineStart[v.n];
-    if (v.win !== first && v.win !== -1 && by > slack) { let away = 0, was = s + t - 2000; for (const h of P.heardAt.filter(h => h >= s + t - 2000 && h <= s + t + 15000).concat(s + t + 15000)) { if (h - was > 400 && was < s + Math.max(a.true, b.true) + 1500) away = Math.max(away, h - was); was = h; } (away <= 6500 ? fault : note)('3', P.name + ' was first by ' + by.toFixed(1) + ' ms and lost (the room heard nothing of it for ' + away.toFixed(0) + ' ms at the line; clocks ' + slack.toFixed(0) + ')'); }
+    if (v.win !== first && v.win !== -1 && by > slack && !(P.left && v.ms[P.seat] === null)) { let away = 0, was = s + t - 2000; for (const h of P.heardAt.filter(h => h >= s + t - 2000 && h <= s + t + 15000).concat(s + t + 15000)) { if (h - was > 400 && was < s + Math.max(a.true, b.true) + 1500) away = Math.max(away, h - was); was = h; } (away <= 6500 ? fault : note)('3', P.name + ' was first by ' + by.toFixed(1) + ' ms and lost (the room heard nothing of it for ' + away.toFixed(0) + ' ms at the line; clocks ' + slack.toFixed(0) + ')'); }
   }
   function note(k, s) { tell('(allowed) ' + s); tally.lateLost++; }
   if (A.changed || B.changed) fault('2', 'the verdict changed: ' + JSON.stringify(A.changed || B.changed));
@@ -295,7 +309,7 @@ async function crowd(n) {
   /* two who are looking, free and in touch for a while are offered each other, unless one has turned the other down or let them go by; one who has just let somebody go by in a run (tired) is left alone till its end */
   let waited = 0; for (let t = 0; t < 180; t++) {
     await until(null, 1000);
-    const free = P.filter(p => !p.gone && !p.matched && !p.tired && p.f.S.seeking && p.f.S.state === 'in' && !p.f.S.offer), names = new Set(free.map(p => p.f.S.name)), o = W.objs.get('find');
+    const free = P.filter(p => !p.gone && !p.matched && !p.tired && T.now > p.net.out && T.now > p.net.holdUp && [...p.net.socks].some(s => s.readyState === 1 && !s.frozen && s.end && s.end.open) && p.f.S.seeking && p.f.S.state === 'in' && !p.f.S.offer), names = new Set(free.map(p => p.f.S.name)), o = W.objs.get('find');
     const seen = o ? [...o.socks].map(s => s.deserializeAttachment()).filter(a => a && a.r === 'find' && a.said && a.seek && names.has(a.name) && !(a.with && T.now < a.until)) : [];
     const pairs = seen.some((a, i) => seen.some((b, j) => j > i && ![a.no, a.by].some(l => l.includes(b.who)) && ![b.no, b.by].some(l => l.includes(a.who)) && a.who !== b.who));
     waited = free.length >= 2 && pairs ? waited + 1 : 0; if (waited === 12) { bad.push('two were looking, free, for 12 s and were not offered each other'); tell('NOT OFFERED: ' + JSON.stringify(seen.map(a => [a.name, 'last ' + Math.round((T.now - a.at) / 1000) + ' s', a.no.length, a.by.length]))); }

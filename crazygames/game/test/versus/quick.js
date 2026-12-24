@@ -53,7 +53,7 @@ try {
   console.log('\nB  the next player');
   const B = await page(); await menu(B); await quick(B, 0);
   const hb = await B.ev(() => ({ name: window.__loop.versus.V.run.name, rec: window.__loop.versus.V.run.recorded, tag: document.querySelector('#tag').textContent, head: document.querySelector('#missions').innerText.replace(/\s+/g, ' ') }));
-  C.check('B races the recorded run, called one: "' + hb.head + '", "' + hb.tag + '"', hb.rec === true && hb.name === k0.run.name && /RECORDED/.test(hb.tag) && /recorded/.test(hb.head), hb);
+  C.check('B races the recorded run, called one: "' + hb.head + '", "' + hb.tag + '"', hb.rec === true && hb.name.replace(/\u00a0/g, ' ') === k0.run.name && /RECORDED/.test(hb.tag) && /recorded/.test(hb.head), hb);
   /* the path the car drives, against the one that was kept */
   const path = Buffer.from(k0.run.path, 'base64'), v = new DataView(path.buffer, path.byteOffset, path.length);
   await drive(B, 'grip'); if (SHOTS) { await sleep(6000); await B.shot(SHOTS + '/race-recorded.png'); }
@@ -77,7 +77,7 @@ try {
   const sa = await A.state(), sb = await B.state(); C.check('D both are offered the race, still driving: "' + oa.replace(/\s+/g, ' ') + '" and "' + ob.replace(/\s+/g, ' ') + '"', sa.app === 'drive' && sb.app === 'drive' && /RACE/.test(oa) && /RACE/.test(ob));
   if (SHOTS) await A.shot(SHOTS + '/offer-in-a-run.png');
   await A.tap('#vscall .yes'); const asking = await bar(A), them = await B.until(() => { const e = document.querySelector('#vscall'); return /ready/.test(e.innerText) && e.innerText; }, 8000);
-  C.check('D one yes stops nobody: "' + asking.text + '", and the other reads "' + them.replace(/\s+/g, ' ') + '"', (await A.state()).app !== 'versus' && (await B.state()).app !== 'versus' && /asking/.test(asking.text));
+  C.check('D one yes stops nobody: "' + asking.text + '", and the other reads "' + them.replace(/\s+/g, ' ') + '"', (await A.state()).app !== 'versus' && (await B.state()).app !== 'versus' && /has been asked/.test(asking.text));
   await B.tap('#vscall .yes');
   for (const P of [A, B]) await P.until(() => { const V = window.__loop.versus.V; return V.run && V.run.kind === 'live'; }, 30000);
   const [ga, gb] = [await A.state(), await B.state()]; C.check('D both on one grid, on one track', ga.race.code === gb.race.code && ga.race.track === gb.race.track && ga.run.name !== gb.run.name, [ga.run, gb.run]);

@@ -1,0 +1,182 @@
+{
+ "probe": "../versus/deadends",
+ "when": "2026-12-24T15:25:39.222Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "1a out of touch at the line for six seconds: \"FIRST SLIDE · 3 LAPS AT THE LINE Finding the race again... YOU 39.79 s TURBO SHARK 78 ...\", then \"FIRST SLIDE · 3 LAPS YOU WIN By 12.18 s YOU 39.79 s TURBO SHARK 78 51.97 s\", never the grid again; the other reads \"FIRST SLIDE · 3 LAPS COPPER HAWK 66 WINS 12.18 s behind COPPER HAWK 66 39.79 s YOU 51.97 s\"",
+   "ok": true,
+   "detail": {
+    "grids": [
+     0,
+     0
+    ],
+    "errors": []
+   }
+  },
+  {
+   "what": "1b the one who crossed it: \"FIRST SLIDE · 3 LAPS YOU WIN Rapid Owl 94 left the race YOU 40.03 s RAPID OWL 94 no time\", still on the results, next \"QUICK RACE Rapid Owl 94 has gone\"",
+   "ok": true,
+   "detail": {
+    "grids": 0,
+    "state": "results"
+   }
+  },
+  {
+   "what": "1c the guest reads \"You stepped away, so the start waited for you \", the other \"Jolly Otter 68 has stepped away\", and both race from one new start",
+   "ok": true,
+   "detail": {
+    "starts": [
+     2963,
+     2963
+    ],
+    "gap": 7
+   }
+  },
+  {
+   "what": "1c the host reads \"You stepped away, so the start waited for you \", the other \"Brave Galah 89 has stepped away\", and both race from one new start",
+   "ok": true,
+   "detail": {
+    "starts": [
+     3794,
+     3794
+    ],
+    "gap": 4
+   }
+  },
+  {
+   "what": "2a the second window is the race: \"HEAD TO HEAD Swift Galah 10 wants to race you Crossover, 2 laps First across the line wins. Drifting earns the boost that gets you there. Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Race\"; the first says so: \"HEAD TO HEAD This race is open in another window Go on there, or race here instead. Race here instead\"",
+   "ok": true,
+   "detail": {
+    "tb": [
+     "vs-accept"
+    ],
+    "gb": [
+     "vs-here"
+    ]
+   }
+  },
+  {
+   "what": "2a and it goes to the grid",
+   "ok": true
+  },
+  {
+   "what": "2b they are the host still: \"RACE A FRIEND Waiting for your friend Crossover, 2 laps The race stays open while you are away sending it. Then come back here. 127.0.0.1:8872/?vs=AHVYP3QZQV Practise the track Send the link again\"",
+   "ok": true
+  },
+  {
+   "what": "2b the first window: \"HEAD TO HEAD This race is open in another window Go on there, or race here instead. Race here instead\"",
+   "ok": true
+  },
+  {
+   "what": "2b and takes it back when asked: \"RACE A FRIEND Waiting for your friend Crossover, 2 laps The race stays open while you are away sending it. Then come back here. 127.0.0.1:8872/?vs=AHVYP3QZQV Practise the track Send the link again\"; the other: \"HEAD TO HEAD This race is open in another window Go on there, or race here instead. Race here instead\"",
+   "ok": true
+  },
+  {
+   "what": "2b the friend comes and they race",
+   "ok": true
+  },
+  {
+   "what": "2c the page loaded again on the results: \"HEAD TO HEAD That race is over You won Amber Lynx 74 is here Race again\"",
+   "ok": true,
+   "detail": [
+    "vs-again"
+   ]
+  },
+  {
+   "what": "2c the link tapped again: \"HEAD TO HEAD That race is over You won Amber Lynx 74 is here Race again\"",
+   "ok": true
+  },
+  {
+   "what": "2c Race again: \"HEAD TO HEAD That race is over You won Waiting for Amber Lynx 74\"; the other reads \"REMATCH Minty Kiwi 72 wants one too\", and both are on the next grid",
+   "ok": true
+  },
+  {
+   "what": "2c loaded again when the race has gone too: the title",
+   "ok": true,
+   "detail": {
+    "state": "title",
+    "kept": "{\"code\":\"QX65K8BH9M\",\"token\":\"1133434459e757d18fdb4ad7a401a0f3\",\"as\":\"guest\",\"at\":1798125713170,\"shared\":false,\"go\":true,\"over\":true}"
+   }
+  },
+  {
+   "what": "3a \"HEAD TO HEAD Your friend is getting ready First across the line wins. Drifting earns the boost that gets you there.\", and after 20 s \"HEAD TO HEAD Mellow Crab 78 did not make it The race never began, so nobody lost. Quick race race now Race a friend send a link\", with somewhere to go",
+   "ok": true,
+   "detail": [
+    "vs-quick",
+    "vs-friend"
+   ]
+  },
+  {
+   "what": "3b it asks, with a button for each answer: \"RACE A FRIEND Close this race? Crossover, 2 laps The link you sent will stop working. Keep waiting Close the race\"",
+   "ok": true,
+   "detail": [
+    "vs-stay",
+    "vs-leave"
+   ]
+  },
+  {
+   "what": "3b Keep waiting is the wait again",
+   "ok": true
+  },
+  {
+   "what": "3b the friend comes while it is asking: that is what is said, \"RACE A FRIEND Minty Crab 43 is here Crossover, 2 laps The race starts as soon as they press Race. Practise the track Race you! LOL 🔥 Too slow!\"",
+   "ok": true,
+   "detail": "RACE A FRIEND Minty Crab 43 is here Crossover, 2 laps The race starts as soon as they press Race. Practise the track Race you! LOL 🔥 Too slow!"
+  },
+  {
+   "what": "3b Close the race closes it",
+   "ok": true
+  },
+  {
+   "what": "3c \"HEAD TO HEAD Sunny Bilby 88 has gone They closed the race before it began. Race a friend send a link Quick race race now\", and nothing of the road on the screen",
+   "ok": true,
+   "detail": {
+    "state": "versus",
+    "hud": [],
+    "run": false
+   }
+  },
+  {
+   "what": "3d one asks for a rematch: the other's button calls for the answer",
+   "ok": true
+  },
+  {
+   "what": "3d the other goes instead: \"QUICK RACE Fizzy Quokka 66 has gone\", and the button works",
+   "ok": true,
+   "detail": {
+    "text": "QUICK RACE Fizzy Quokka 66 has gone",
+    "dead": false
+   }
+  },
+  {
+   "what": "4a offered once in the run (drive, countdown) and again on the results: \"Minty Magpie 81 is here to race RACE ✕\"",
+   "ok": true,
+   "detail": {
+    "a": [
+     "drive",
+     "results"
+    ],
+    "g": [
+     "countdown",
+     "results"
+    ]
+   }
+  },
+  {
+   "what": "4a and from there they race",
+   "ok": true
+  },
+  {
+   "what": "4b the answer is taken back: the caller hears it (no) and the run goes on",
+   "ok": true,
+   "detail": {
+    "app": "drive",
+    "screen": null,
+    "open": true,
+    "race": null,
+    "run": null
+   }
+  }
+ ]
+}

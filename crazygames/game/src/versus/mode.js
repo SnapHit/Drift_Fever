@@ -454,7 +454,7 @@ export function createVersus(H) {
     if (!ok) return;
     if (c && !c.asked) V.heard.add(c.name);   // told of this caller once
     bar.className = (driving ? 'drive' : 'menu') + (l ? ' line' : '');
-    bar.querySelector('b').textContent = o || c ? whole((o || c).name) : l.text;
+    bar.querySelector('b').textContent = o || c ? (driving ? (o || c).name.replace(/ (?=\d+$)/, '\u00a0') : whole((o || c).name)) : l.text;   // over a run the bar is narrow, and the name takes two lines
     bar.querySelector('small').textContent = l ? '' : waiting ? t('vs.asking') : o ? t(o.them ? 'vs.isReady' : 'vs.found') : t('vs.wantsRace');
     const yes = bar.querySelector('.yes'), no = bar.querySelector('.nope'); yes.hidden = !!l || !!waiting; yes.textContent = t('vs.RACE'); no.hidden = !!l; no.setAttribute('aria-label', t('bd.notNow'));
   }
