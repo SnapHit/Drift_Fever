@@ -3160,11 +3160,13 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
     change to the car, the boost or a track of the set: `search.js` (the
     scripted drivers' numbers), then `boost.js`, `people.js`,
     `rivals.js --write` and `--join`, and raise `VS.REV`.
-  - **The set is career tracks 1, 3, 17, 19, 21 and 23**, easiest first; a
+  - **The set is career tracks 1, 3, 17, 19 and 23**, easiest first; a
     rematch takes the next. Two friends begin on one of the first two and
     a player's first quick race is on the first, as they may never have
     driven. Track 9 went: its bends of 45 to 54 m are wider than a slide
     goes, and sliding there lost to steering with every number tried.
+    Track 21 went too: it paid good hands and cost clumsy ones seven
+    seconds (the independent test's own model).
   - **The room alone says who won**; the phone shows what it said and
     never claims a win first. The other car is drawn where it is now
     (`versus/ahead.js`), not 100 ms ago as in the park, and place and

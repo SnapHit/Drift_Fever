@@ -18,7 +18,7 @@ export function createVersusHud(hud) {
   hud.el.appendChild(el);
   const bub = document.createElement('div'); bub.className = 'lbubble vrbub'; bub.hidden = true; hud.el.appendChild(bub);
   const mine = document.createElement('div'); mine.className = 'lbubble vrbub own'; mine.hidden = true; hud.el.appendChild(mine);
-  const q = s => hud.el.querySelector(s), place = q('#vrPlace'), gap = q('#vrGap'), box = q('#vrBoost'), bar = q('#vrBoost i'), word = q('#vrBoost b'), say = q('#vrSay'), tag = q('#tag'), tagName = q('#tagName'), tagMore = q('#tagMult'), arrow = q('#arrow'), arrowD = q('#arrowD');
+  const q = s => hud.el.querySelector(s), place = q('#vrPlace'), gap = q('#vrGap'), box = q('#vrBoost'), bar = q('#vrBoost i'), word = q('#vrBoost b'), say = q('#vrSay'), tag = q('#tag'), tagName = q('#tagName'), tagMore = q('#tagMult'), arrow = q('#arrow'), arrowD = q('#arrowD'), count = q('#count');
   const S = { on: false, place: '', gap: '', k: -1, mode: '', sayT: 0, hold: false, tag: null, arrow: null, name: '', bubT: 0, mineT: 0, gapT: 0, half: 0 };
   const label = () => { word.textContent = t('hud.boost'); S.place = ''; S.gap = ''; };
   label(); onLang(label);
@@ -58,10 +58,14 @@ export function createVersusHud(hud) {
       const o = at(F.pose, TAG_UP), low = f.view.h * 0.6;
       if (S.bubT > 0) S.bubT -= f.dt * 1000;
       if (o.in) {
-        if (tag.hidden) tag.hidden = false; if (!arrow.hidden) arrow.hidden = true;
+        if (!arrow.hidden) arrow.hidden = true;
         tag.style.opacity = F.fade > 0.2 ? '0.5' : '';
-        if (!S.half) S.half = tag.offsetWidth / 2 + 6;   // measured once a name
-        put(tag, Math.max(S.half, Math.min(f.view.w - S.half, o.x)), o.y);
+        if (!S.half) { tag.hidden = false; S.half = tag.offsetWidth / 2 + 6; }   // measured once a name
+        const tx = Math.max(S.half, Math.min(f.view.w - S.half, o.x));
+        /* never over the count or the GO, which stand above the road on a phone upright: the name waits till they have gone (the card has said it) */
+        let over = false; if (count && count.textContent) { const c = count.getBoundingClientRect(); over = c.width > 0 && tx + S.half > c.left && tx - S.half < c.right && o.y > c.top && o.y - 26 < c.bottom; }
+        if (tag.hidden !== over) tag.hidden = over;
+        put(tag, tx, o.y);
         if (S.bubT > 0) { bub.hidden = false; put(bub, Math.max(70, Math.min(f.view.w - 70, o.x)), o.y - 26); } else bub.hidden = true;
         return;
       }

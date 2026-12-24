@@ -193,6 +193,7 @@ export function createHud(root) {
   }
   const busy = () => cardUp() || (dock && (!prompt1.hidden || callouts.childElementCount > 0));
   function nudge(dt) {
+    if (nd.quiet) { if (nd.fsOn) { nd.fsOn = false; fs.classList.remove('nudge'); } orientEl.hidden = true; return; }   // against another car nothing asks for anything (25 December 2026: the button lit up yellow in the middle of a player's first race)
     if (!el.classList.contains('hidden') && mq('(pointer: fine)')) {   /* a desktop: the full screen button pulses until the game is full screen, from the first frame (8 December 2026, the author: "a pulsing nudge to make the game fullscreen as soon as it loads") */
       const on = !fs.hidden && !isFullscreen() && nudgeAllowed();   // and only for its allowance (ui/nudge.js, 9 December 2026)
       if (on !== nd.fsOn) { nd.fsOn = on; fs.classList.toggle('nudge', on); }
@@ -219,6 +220,8 @@ export function createHud(root) {
   const pk = { goal: null, goalKey: '', goalAng: null, on: false, text: '', pips: '', won: '', wonT: 0, wonId: null, tipT: 0, tally: '', shown: false, idle: null, idleOn: false };
   return {
     el, exit, fs, snd, plist, goal: parkBox,
+    /* no nudges while on: a race of two (versus/mode.js) */
+    quiet(on) { nd.quiet = !!on; },
     /* the park's HUD on or off: the list button with its tally ("7/24") and the readout */
     /* idle: [what, where] the readout says while no challenge is live (6 December 2026: a new player did not see the park's purpose), or null */
     setPark(on, tally, idle) {

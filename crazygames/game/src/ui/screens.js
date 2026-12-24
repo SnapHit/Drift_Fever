@@ -705,10 +705,12 @@ export function createScreens(root, onAction) {
     const mine = `<div class="side2 you${r.won ? ' first' : ''}"><span class="nm">${t('rs.YOU')}</span><span class="n">${time(r.mine, t('vs.dnf'))}</span></div>`, his = `<div class="side2 him${r.won === false ? ' first' : ''}"><span class="nm">${N}${mark}</span><span class="n">${time(r.theirs, r.wait ? '...' : r.driving ? t('vs.driving') : t('vs.dnf'))}</span></div>`;
     const coinsN = FX_ON ? `<b class="coinsN" data-to="${Math.round(r.coins)}">+${fmt(r.coins)}</b>` : `<b>+${fmt(r.coins)}</b>`;
     /* THE NEXT STEP, one: the race again while the other is there to have it; otherwise somebody else */
-    const live = r.kind === 'live', again = r.asked ? { action: 'none', icon: 'again', label: t('vs.WAITING'), sub: t('vs.waitFor', { name: esc(r.name) }), cls: 'asked' } : { action: 'vs-again', icon: 'again', label: t('rs.REMATCH'), sub: r.away ? t('vs.awayBefore', { name: esc(r.name) }) : r.theyAsk ? t('vs.isReady2', { name: esc(r.name) }) : t('vs.nextTrack') };
+    const live = r.kind === 'live', again = r.asked ? { action: 'none', icon: 'again', label: t('vs.WAITING'), sub: t('vs.waitFor', { name: esc(r.name) }), cls: 'asked' } : { action: 'vs-again', icon: 'again', label: t('rs.REMATCH'), sub: r.away ? t('vs.awayBefore', { name: esc(r.name) }) : r.theyAsk ? t('vs.isReady2', { name: esc(r.name) }) : t('vs.nextTrack'), want: !!r.theyAsk && !r.away };
     const other = { action: 'vs-quick', icon: 'versus', label: t(live ? 'vs.QUICK' : 'vs.NEXTOPP'), short: t('vs.QUICKS'), sub: live && !r.off && !r.moved ? t('vs.hasGone', { name: esc(r.name) }) : t('vs.nextTrack') };
     const friend = { action: 'vs-friend', icon: 'share', label: t('vs.FRIEND') };
-    const main = live && r.can ? again : other, rest = r.stars === 0 ? [{ action: 'first', icon: 'career', label: t('ti.CAREER') }] : live && r.can ? [{ ...other, sub: '' }] : [friend];
+    /* what the coins are for: a loser who slid can be paid more than a winner who did not, and it looked like a mistake */
+    const slid = r.coins - r.bonus, paid = r.bonus ? (slid > 0 ? t('vs.drifts', { n: fmt(slid) }) + ' &middot; ' : '') + t('vs.bonus', { n: r.bonus }) : slid > 0 ? t('vs.forDrifting') : '';
+    const main = live && r.can ? again : other, rest = r.stars === 0 ? [{ action: 'first', icon: 'career', label: t('vs.CAREER') }] : live && r.can ? [{ ...other, sub: '' }] : [friend];
     show('results', `
       <div class="card battle versusr${r.wait || r.off || r.tie ? ' even' : r.won ? ' won' : ' lost'}"><div class="rsview"></div>
         <section class="hero">
@@ -717,11 +719,11 @@ export function createScreens(root, onAction) {
           <div class="duel">${r.won === false ? his + mine : mine + his}</div>
           ${r.improved ? `<p class="unlock done">${t('vs.best')}</p>` : ''}
         </section>
-        <section class="extras"><p class="strip plain"><span class="pay"><span class="coin">&#9679;</span>${coinsN}</span>${r.bonus ? `<small>${t('vs.bonus', { n: r.bonus })}</small>` : ''}</p>${live && r.can ? chips(CHIPS_AFTER) : ''}</section>
+        <section class="extras"><p class="strip plain"><span class="pay"><span class="coin">&#9679;</span>${coinsN}</span>${paid ? `<small>${paid}</small>` : ''}</p>${live && r.can ? chips(CHIPS_AFTER) : ''}</section>
         ${acts(main, rest)}
       </div>
       ${legend([L_SELECT, ['AGAIN', ['R'], []], ['MENU', ['ESC'], ['B']]])}`);
-    if (r.asked) { const b = el.querySelector('.nxt'); if (b) { b.disabled = true; b.classList.add('asked'); } }
+    { const b = el.querySelector('.nxt'); if (b && r.asked && main === again) { b.disabled = true; b.classList.add('asked'); } else if (b && main.want) b.classList.add('want'); }
     fitResults();
   }
 

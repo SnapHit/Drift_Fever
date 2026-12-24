@@ -12,8 +12,9 @@
       loaded again on the results, and the link tapped again after the
       race: how it went, and the race again from there
    3  waiting: 3a a stranger who never comes; 3b the way back from a link
-      just sent asks first; 3c the race gone while practising: nothing of
-      the road left on the screen
+      just sent asks first, with two plain answers; 3c the race gone while
+      practising: nothing of the road left on the screen; 3d a rematch
+      asked for and the other gone: the next step is alive
    4  finding: 4a an offer run out in the middle of a run is made again on
       the results; 4b a call answered and then a career run begun: the run
       is left alone
@@ -87,15 +88,23 @@ try {
     C.check('3a "' + m + '", and after ' + s.toFixed(0) + ' s "' + d + '", with somewhere to go', /getting ready/.test(m) && /did not make it/.test(d) && b[0] === 'vs-quick' && s < VS.MEET_MS / 1000 + 4, b); await shot(P, '3a-no-show'); await P.ctx.close();
   });
   await step('3b', 'back from a link just sent', async () => {
-    const A = await host(browser, O), c = await codeOf(A); await A.until(() => window.__loop.versus.V.shared, 5000); await A.tap('.versus .back'); await sleep(300); const a = await card(A), st = await A.ev(() => window.__loop.versus.V.screen); C.check('3b it asks first: "' + a + '"', st === 'wait' && /link you sent stops working/.test(a)); await shot(A, '3b-sure');
-    await sleep(6500); const later = await card(A), G = await guest(browser, O, c); C.check('3b left alone the question goes and the race is still there for the friend', !/stops working/.test(later) && /wants to race you/.test(await card(G)), later); await G.ctx.close(); await sleep(500);
-    await A.tap('.versus .back'); await sleep(200); await A.tap('.versus .back'); await sleep(500); C.check('3b pressed twice it goes', (await A.ev(() => window.__loop.versus.V.screen)) === 'menu' && !(await A.state()).race); await A.ctx.close();
+    const A = await host(browser, O), c = await codeOf(A); await A.until(() => window.__loop.versus.V.shared, 5000); await A.tap('.versus .back'); await sleep(300);
+    const a = await card(A), b = await buttons(A); C.check('3b it asks, with a button for each answer: "' + a + '"', /Close this race/.test(a) && /link you sent will stop working/.test(a) && b.join() === 'vs-stay,vs-leave' && !!(await A.state()).race, b); await shot(A, '3b-sure');
+    await A.tap('[data-action="vs-stay"]'); await sleep(200); C.check('3b Keep waiting is the wait again', /Waiting for your friend/.test(await card(A))); await A.tap('.versus .back'); await sleep(200);
+    const G = await guest(browser, O, c); await sleep(600); const here = await card(A); C.check('3b the friend comes while it is asking: that is what is said, "' + here + '"', /is here/.test(here) && /wants to race you/.test(await card(G)), here); await G.ctx.close(); await A.until(() => { const S = window.__loop.versus.V.race.S; return !S.seats[1] || !S.seats[1].here; }, 8000);
+    await A.tap('.versus .back'); await sleep(200); await A.tap('[data-action="vs-leave"]'); await sleep(500); C.check('3b Close the race closes it', (await A.ev(() => window.__loop.versus.V.screen)) === 'menu' && !(await A.state()).race); await A.ctx.close();
   });
   await step('3c', 'the race gone while practising', async () => {
     const c = 'PRACTGNE22', h = raw(O, { code: c, as: 'host' }); await h.wait('hi'); const G = await guest(browser, O, c, { save: undefined }); await G.tap('[data-action="vs-accept"]'); h.close(); await sleep(600); await G.tap('[data-action="vs-practise"]'); await G.until(() => window.__loop.app.state === 'drive', 15000);
     const h2 = raw(O, { code: c, token: h.token, key: h.key }); await h2.wait('hi'); h2.send([6]); await G.until(() => window.__loop.versus.V.screen === 'dead', 8000); await sleep(400);
     const g = await card(G), left = await G.ev(() => ({ state: window.__loop.app.state, hud: [...document.querySelectorAll('#hud *')].filter(e => e.children.length === 0 && e.textContent.trim() && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > 0).map(e => e.textContent.trim()).slice(0, 5), run: !!window.__loop.versus.V.run }));
     C.check('3c "' + g + '", and nothing of the road on the screen', /has gone/.test(g) && left.state === 'versus' && !left.run && !left.hud.length, left); await shot(G, '3c-gone'); h2.close(); await G.ctx.close();
+  });
+  await step('3d', 'a rematch asked for, and the other gone', async () => {
+    const [A, G] = await friends(browser, O); await A.until(counting, 30000); await G.until(counting, 30000); await wheels(A, 'slide'); await wheels(G, 'grip'); await A.until(over, 120000); await G.until(over, 30000); await sleep(900);
+    await G.tap('.nxt'); await G.until(() => /WAITING/.test(document.querySelector('.nxt').innerText), 5000); const calls = await A.until(() => document.querySelector('.nxt').classList.contains('want'), 5000).catch(() => false); C.check('3d one asks for a rematch: the other\'s button calls for the answer', calls === true);
+    await A.tap('[data-action="title"]'); const b = await G.until(() => { const e = document.querySelector('.nxt'); return e && /QUICK RACE/.test(e.innerText) ? { text: e.innerText.replace(/\s+/g, ' '), dead: e.disabled || e.classList.contains('asked') } : null; }, 8000);
+    await G.tap('.nxt'); const goes = await G.until(() => window.__loop.app.state === 'countdown', 8000).catch(() => false); C.check('3d the other goes instead: "' + b.text + '", and the button works', !b.dead && !!goes, b); await A.ctx.close(); await G.ctx.close();
   });
   await step('4a', 'an offer nobody had a hand free for', async () => {
     const mk = async () => { const P = await openPage(browser, O, { q: 'live=on' }); await P.until(() => window.__loop.versus.V.open === true, 30000); await P.tap('[data-action="vs"]'); await P.tap('[data-action="vs-quick"]'); await P.ev(() => { window.__off = []; const V = window.__loop.versus.V; let was = null; setInterval(() => { if (V.offer && V.offer !== was) window.__off.push(window.__loop.app.state); was = V.offer; }, 50); }); return P; };

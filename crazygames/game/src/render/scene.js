@@ -810,6 +810,7 @@ export function createScene(canvas, opts) {
     rivalRoot.position.set(p.x, p.y || 0, p.z);
     rivalRoot.rotation.set(c.pitch || 0, p.yaw, c.roll || 0, 'YXZ');
     fadeRival(Math.max(0, 1 - (rv.fade || 0)));
+    rivalRoot.visible = rivalFaded > 0.01;   // one frame without him hides him, and nothing but a change in his fade showed him again: a person raced was smoke, lights and a name with no car (25 December 2026)
     poseWheels(rivalModel, c);
     if (rivalFaded <= 0.01) return;
     skids(p, c, rivalRig, 'rl2', 'rr2');

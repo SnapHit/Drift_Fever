@@ -41,7 +41,7 @@ try {
   console.log('\nA  nobody has raced it yet');
   const A = await page(); await menu(A);
   const took = await quick(A, 0), head = await A.ev(() => ({ state: window.__loop.app.state, name: window.__loop.versus.V.run.name, rival: window.__loop.versus.V.run.rival, tag: document.querySelector('#tag').textContent, vs: document.querySelector('#hud').classList.contains('versus'), total: getComputedStyle(document.querySelector('#total')).display }));
-  C.check('A driving ' + (took / 1000).toFixed(1) + ' s after the tap, against ' + head.name + ', a rival of the game by his own name: "' + head.tag + '"', took < 6000 && RIVALS.some(r => r.name === head.name) && /RIVAL/.test(head.tag) && head.name.toUpperCase() === head.tag.replace('RIVAL', ''), head);
+  C.check('A driving ' + (took / 1000).toFixed(1) + ' s after the tap, against ' + head.name + ', a rival of the game by his own name: "' + head.tag + '"', took < 6000 && RIVALS.some(r => r.name === head.name) && /COMPUTER/.test(head.tag) && head.name.toUpperCase() === head.tag.replace('COMPUTER', ''), head);
   C.check('A no points on the screen', head.vs && head.total === 'none');
   await drive(A, 'slide'); await A.until(over, 120000); await sleep(900);
   const ra = await A.text('.results .hero'), na = await A.text('.nxt'), k0 = await kept(0), res = await A.ev(() => window.__loop.results());

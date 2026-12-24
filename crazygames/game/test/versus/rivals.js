@@ -18,7 +18,7 @@ import { rivalFoe } from '../../src/versus/foe.js';
 const HERE = new URL('.', import.meta.url), OUT = new URL('../../src/versus/drivers.js', HERE), P = JSON.parse(fs.readFileSync(new URL('players.json', HERE)));
 const arg = n => { const i = process.argv.indexOf('--' + n); return i < 0 ? null : process.argv[i + 1]; };
 /* the times aimed at, s: one a newcomer who only steers can beat (test/versus/boost.js's and people.js's strangers), one about an ordinary person who slides, one a good one has to work for */
-const GOALS = [[60, 51, 45], [67, 57, 49], [67, 57, 49], [68, 58, 49], [70, 60, 51], [68, 59, 51]], WHO = [['r1', 'r3', 'r6'], ['r2', 'r4', 'r5'], ['r2', 'r3', 'r6'], ['r1', 'r4', 'r5'], ['r1', 'r3', 'r5'], ['r1', 'r4', 'r6']];
+const GOALS = [[60, 51, 45], [67, 57, 49], [67, 57, 49], [68, 58, 49], [68, 59, 51]], WHO = [['r1', 'r3', 'r6'], ['r2', 'r4', 'r5'], ['r2', 'r3', 'r6'], ['r1', 'r4', 'r5'], ['r1', 'r4', 'r6']];
 export function drive(k, D) {
   const T = SET[k], f = rivalFoe(D, trackFor(careerSpec(T.index)), 1, T.laps, T.metres);
   let n = 0, sl = 0; while (f.home() === null && n < 110 * 120) { f.step(); n++; if (f.world.car.drifting) sl++; }

@@ -131,6 +131,7 @@ const versus = createVersus({
   title() { menuGround(); showMenu('title'); },
   backdrop(index) { endLoan(); app.spec = careerSpec(index); app.track = trackFor(app.spec); setGround(app.track, save.state.car, save.state.cars[save.state.car].paint); app.progress = null; app.race = null; app.ghost = null; app.missions = null; scene.setGhost(null); resetRun(); app.driver = null; },
   stars: () => careerStars(save.state),
+  fresh() { if (CLEAN && newStarter(save.state)) save.setPaint('starter', NEWPLAY.STARTER_PAINT); },   // a new player who came by a friend's link: the starter in the loan's colour from here, as their first career run would have it, or it changed colour between the two
   menus: s => s === 'title' || s === 'career' || s === 'rivals' || s === 'garage' || s === 'lab' || s === 'board' || s === 'challenge' || (s === 'park' && !app.inPark),
   dress: (car, paint, look) => scene.setRival(car, paint, look), how: () => screens.how(inputSource()), score: () => scoring.state.total, finish: () => finishVersus(),
   results(r) { app.results = r; screens.versusResults(r); },
@@ -344,7 +345,10 @@ function frame(t) {
   app.liveMate = livePark.enabled && livePark.U.active && S === 'free' && app.park ? livePark.tandem(world.car) : null;
   /* after the line, time slows (the director's beat): the same physics steps, drawn over more frames */
   const finishing = !!director && ((S === 'drive' && app.settle > 0) || (S === 'results' && app.results && app.results.finished));
-  if (finishing && director.state.finishT < 0) director.finish(world.lateral > 0 ? -1 : 1);
+  if (finishing) {
+    if (director.state.finishT < 0) director.finish(world.lateral > 0 ? -1 : 1);
+    else if (app.track && app.track.centre) { const h = (app.track.centre[world.centreIndex] || { heading: 0 }).heading, d = world.car.yaw - h; director.clear(world.lateral, Math.cos(d), Math.sin(d), world.halfWidth || 7); }   // the car's own left against the road's, and its nose
+  }
   const ts = finishing ? director.timeScale : 1;
   if (stepping) {
     if (S === 'drive' && app.goShown > 0) { app.goShown -= dt; if (app.goShown <= 0) hud.setCount('', false); }
@@ -396,7 +400,7 @@ function frame(t) {
   else if (menu) { app.menuT += dt; chase.orbit(pose, app.menuT, scene.camera, view.w / view.h); }
   else {
     chase.update(pose, dt, scene.camera, view.w / view.h);
-    if (director) director.apply(S === 'countdown' ? 'countdown' : finishing ? 'finish' : 'drive', pose, scene.camera, dt, S === 'countdown' ? 1 - Math.max(0, app.countdown) / LOOP.COUNTDOWN : 0, chase.state, app.rival && (S === 'countdown' || S === 'drive') ? app.rival.world.car : null);
+    if (director) director.apply(S === 'countdown' ? 'countdown' : finishing ? 'finish' : 'drive', pose, scene.camera, dt, S === 'countdown' ? 1 - Math.max(0, app.countdown) / LOOP.COUNTDOWN : 0, chase.state, S === 'countdown' || S === 'drive' ? (app.rival ? app.rival.world.car : app.vs ? versus.beside() : null) : null);
   }
   if (director) director.room(scene.camera, view, S === 'results' ? screens.clearRoom() : null, dt);
   const g = app.ghost && (S === 'drive' || S === 'results') ? app.ghost.pose(alpha, ghostPose) : null;
