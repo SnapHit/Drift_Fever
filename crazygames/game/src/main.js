@@ -77,6 +77,7 @@ import { createPlayer } from './rivals/players.js';
 import { runBench, BENCH } from './bench.js';
 import { createParkJudge, restandCones, challengeById, parkTally, sayValue, LEVELS } from './park/challenges.js';
 import { PARK_TWO } from './park/layout.js';
+import { keyLabel } from './input/layout.js';
 import { loanTune } from './park/loan.js';
 import { nudgeTick, nudgeTaken } from './ui/nudge.js';
 import { createLiveUi, liveConfig, lookIndexes } from './live/ui.js';
@@ -1184,11 +1185,13 @@ function parkGuide(dt) {
   app.guideGap = sliding ? 0 : app.guideGap + dt;
   if (app.guideDoneT > 0) {   /* DONE, and how long it was held */
     app.guideDoneT -= dt;
+    /* NOW HOLD IT means the drift the player is in (25 December 2026): its seconds go on while DONE shows, and only its end starts the count again. The count had wanted a drift begun after the words came up, so whoever did as told and held on read 0.0 s for as long as he held */
+    if (step.id === 'hold') { if (sliding && app.guideArmed) app.guideSlide += dt; else if (app.guideGap >= GD.GRACE) { app.guideSlide = 0; app.guideArmed = true; } }
     hud.parkGoal({ done: true, held: app.guideHeld, coins: GD.COINS }); if (pk) pk.setGuide(null);
     return;
   }
   app.guideHeld = 0;
-  if (!sliding && app.guideGap >= GD.GRACE) app.guideArmed = true;   // a step counts only a slide begun after it showed, never one carried over
+  if (!sliding && app.guideGap >= GD.GRACE) app.guideArmed = true;   // the first step counts only a slide begun after it showed; the hold goes on with the first step's own (below)
   const tg = step.target === 'exit' ? P.exit : null;
   let dist = null, angle = null, done = false;
   if (tg) {
@@ -1208,7 +1211,8 @@ function parkGuide(dt) {
   if (done) {
     countOnce(step.id === 'slide' ? 'first.drift' : 'first.hold');
     app.guideHeld = step.id === 'hold' ? app.guideSlide : 0;
-    save.setCourse(n + 1); save.addCoins(GD.COINS); app.guideDoneT = app.guideHeld ? GD.HELD_SHOWN : GD.DONE_SHOWN; app.guideSlide = 0; app.guideLong = false; app.guideArmed = false; app.guideIntroT = 0;
+    save.setCourse(n + 1); save.addCoins(GD.COINS); app.guideDoneT = app.guideHeld ? GD.HELD_SHOWN : GD.DONE_SHOWN; app.guideLong = false; app.guideIntroT = 0;
+    app.guideArmed = step.id === 'slide'; if (!app.guideArmed) app.guideSlide = 0;   // the drift that did the first step is the one the next asks to be held
     sound.ui('coin', 0, 0); if (FX_ON && step.id === 'slide') scene.fireworks(1);
     hud.parkGoal({ done: true, held: app.guideHeld, coins: GD.COINS }); if (pk) pk.setGuide(null);
     return;
@@ -1222,7 +1226,8 @@ function parkGuide(dt) {
   }
   /* the race, one press from the readout: by the input in use, or the arch alone on a gamepad */
   const press = step.id === 'arch' ? ({ touch: 'tap', keys: 'enter' })[inputSource()] || '' : '';
-  const text = press ? tr('guide.arch.' + press) : step.text;
+  /* on a keyboard the drift needs W as well: its words alone, HOLD SPACE AND STEER, done from a standstill as they said, sent the car backwards in circles for as long as they were kept (25 December 2026; on touch the slider drives) */
+  const text = press ? tr('guide.arch.' + press) : step.id === 'slide' && KEYS_PEDALS && P.brakeWord === 'SPACE' ? tr('guide.slide.keys', { w: keyLabel('KeyW', 'W') }) : step.text;
   hud.parkGoal({ n: n + 1, of: GD.STEPS.length, word: GD.WORD, text: text.replace('{brake}', tr('bw.' + (P.brakeWord || 'BRAKE'))).replace('{s}', String(step.seconds || '')), angle, dist, held: step.id === 'hold' ? app.guideSlide : null, tap: !!press, free: step.id === 'arch' });
 }
 /* the last step's readout pressed: the race starts as if the arch had been driven through (at the next frame's start) */
@@ -1407,10 +1412,10 @@ if (query.has('vs')) { try { const u = new URL(location.href); u.searchParams.de
 const versusFirst = !devGround && query.get('bench') !== '1' && !query.has('track') && versus.wants(vsAsked);
 const playFirst = !devGround && query.get('bench') !== '1' && !query.has('track') && raceAsked === null && !versusFirst && ((START_PARK && (untouched(save.state) || (CLEAN && parkOnly(save.state)))) || !!(liveCfg.on && liveCfg.code));   // an invite (?live=CODE, live/ui.js) lands in the park too
 if (!devGround && query.get('bench') !== '1' && !query.has('track') && !playFirst && !versusFirst) {
-  try { screens.title(save.state, titleInfo()); } catch (e) { screens.hide(); }   // the title comes with the game if it cannot come sooner
+  try { screens.title(save.state, titleInfo()); lifted(); } catch (e) { screens.hide(); }   // the title comes with the game if it cannot come sooner
 }
-/* playing first, the wordmark alone on the dark ground until the park's first frame (it was the bare dark ground for up to 3 s on WebGPU in the sandbox), never the title's buttons */
-const splash = playFirst || versusFirst ? (() => { try { const d = document.createElement('div'); d.id = 'splash'; d.innerHTML = '<img src="assets/brand/drift-fever-wordmark.svg" alt="Drift Fever">'; document.body.appendChild(d); return d; } catch (e) { return null; } })() : null;
+/* THE WORDMARK (index.html #splash) stands alone on the dark ground from the page's first paint: until the title is drawn, or, playing first, until the park's or the race's first frame, never with the title's buttons. It was made here until 25 December 2026, so all the time the game's files took to come (seconds, on a slow line) the page was empty */
+function lifted() { const el = document.getElementById('splash'); if (el) el.remove(); try { sessionStorage.removeItem('driftfever.cg.again'); } catch (e) { /* no storage */ } }
 function loop(t) { requestAnimationFrame(loop); frame(t); }   // the next frame asked for first: a fault in one costs that frame, not the game
 scene.ready.then(() => {
   resize();
@@ -1454,10 +1459,8 @@ scene.ready.then(() => {
     showMenu('lab');
   } else if (versusFirst) {
     versus.boot(vsAsked);
-    if (splash) splash.remove();
   } else if (playFirst) {
     startFree({ loan: true });
-    if (splash) splash.remove();
   } else {
     /* every visit opens on the title, the first one too (the author's
        decision, 15 November 2026, after a friend played one track and one
@@ -1469,7 +1472,7 @@ scene.ready.then(() => {
     /* a link to somebody's run: it is offered once it is here, if the player has not gone elsewhere */
     if (raceAsked !== null) { const n = ++boardAsk; getRun(raceAsked).then(run => { if (n !== boardAsk || app.state !== 'title') return; const why = run ? duelSpec(run).why : tr('bd.gone'); if (why) { showBoard(todayBoard(), why); return; } app.board = { b: run.board, run }; showMenu('challenge'); }); }
   }
-  running = true;
+  running = true; lifted();
   if (!devGround && query.get('bench') !== '1') countVisit(hadSave);
   frame(performance.now());
   requestAnimationFrame(loop);
@@ -1477,7 +1480,7 @@ scene.ready.then(() => {
   if (pendingAction) { const [a, g] = pendingAction; pendingAction = null; onAction(a, g); }
 }).catch(e => {
   screens.hide();   // the early title would stand over the message
-  if (splash) splash.remove();
+  lifted();
   const el = document.getElementById('fail');
   el.textContent = tr('fail.renderer') + (e && e.message || e);
   el.hidden = false;

@@ -15,6 +15,17 @@
       so does the arch, and on a keyboard Enter (which does nothing on the
       steps before); a slide steered without BRAKE is no step;
    6. a drift that never ends is counted to HOLD_MAX and no further.
+   7. ONE DRIFT, HELD ON (25 December 2026): a player who does as told goes
+      on holding BRAKE when step 2 says NOW HOLD IT. The count is then the
+      drift's own length from the moment it shows, never nought, and the
+      one drift does both steps. Until then it wanted a new drift and read
+      0.0 s for as long as he held; this probe had always let go first.
+      Known answer: made to want a new one again, it reads 0.0 s for 6 s.
+   8. A KEYBOARD'S FIRST STEP NAMES W (25 December 2026): HOLD W, THEN
+      SPACE AND STEER TO DRIFT, done from a standstill just as it says,
+      does the step in 8 s, with W kept or let go as SPACE is pressed.
+      Known answer: the words it had, HOLD SPACE AND STEER, done as they
+      say, drive the car backwards and never do it.
    Known answers: ?clean=1, the game before the clean first minute, shows
    no step; the readout on the steps before the last takes no touch.
 
@@ -69,6 +80,13 @@ try {
   say(arch.state === 'countdown' && arch.key === 'career:0' && arch.course === 3, '   through the arch: ' + arch.state + ' ' + arch.key);
   const max = await page.evaluate(LIB + `(() => { const L = window.__loop, I = window.__feel.input.touch; L.save.state.career = {}; L.save.state.park.course = 1; L.startFree(); __run(); I.slide(1); I.press('hb', true); let t = 0; while (__read().course < 2 && t++ < 1500) __s(1); const o = __read(); o.t = t / 60; I.press('hb', false); I.slide(null); return o; })()`);
   say(max.course === 2 && parseFloat((/FOR ([\d.]+) S/.exec(max.text) || [])[1]) <= 10.1, '6. a drift that never ends stops counting: "' + max.text + '" after ' + max.t.toFixed(1) + ' s');
+  const HELD = old => LIB + `(() => { const L = window.__loop, I = window.__feel.input.touch, seen = []; L.save.state.career = {}; L.save.state.park.course = 0; L.startFree(); __s(215); __run(); I.slide(-1); I.press('hb', true); let t = 0;
+    while (__read().course < 1 && t++ < 400) __s(1); const at = t;
+    for (let i = 0; i < 360 && __read().course < 2; i++) { __s(1); if (${old}) { L.app.guideArmed = false; L.app.guideSlide = 0; } const o = __read(); if (/^STEP 2/.test(o.text)) { seen.push(parseFloat(o.what)); if (!${old} && seen[seen.length - 1] >= 3.6) break; } }
+    I.press('hb', false); I.slide(0); __s(25); const end = __read(); I.slide(null); return { at, first: seen[0], least: Math.min(...seen), last: seen[seen.length - 1], n: seen.length, end }; })()`;
+  const on = await page.evaluate(HELD(false)), was = await page.evaluate(HELD(true));
+  say(on.first > 2 && on.least > 2 && on.last >= 3.5 && on.end.course === 2 && parseFloat((/FOR ([\d.]+) S/.exec(on.end.text) || [])[1]) >= 3.5, '7. one drift held on: step 2 shows it at ' + on.first + ' s, and runs on to ' + on.last + '; let go: "' + on.end.text + '"');
+  say(was.last === 0 && was.end.course === 1 && was.n > 200, '   known answer: made to want a new drift, as it did, the count reads ' + was.last + ' s after ' + (was.n / 60).toFixed(1) + ' s of holding: ' + (was.last === 0 && was.end.course === 1 ? 'CAUGHT' : 'MISSED'));
   say(r.tap1 === 'none', 'known answer: the readout takes no touch before the last step (' + r.tap1 + ')');
   say(!pg.errors.length, 'no page errors ' + pg.errors.slice(0, 2).join(' | '));
   await pg.close();
@@ -82,6 +100,15 @@ try {
   await kb.page.keyboard.press('Enter');
   const yes = await kb.page.evaluate(`(() => { __s(3); return __read(); })()`);
   say(no.state === 'free' && /PRESS ENTER/.test(key.text) && yes.state === 'countdown' && yes.key === 'career:0', '5. a keyboard: "' + key.text + '", Enter starts ' + yes.key + '; on step 2 it does nothing (' + no.state + ')');
+  /* 8. as the words say, by real keys, from a standstill */
+  const says = async (w, both) => { const P = kb.page; await P.evaluate(`(() => { const L = window.__loop; L.save.state.career = {}; L.save.state.park.course = 0; L.startFree(); __s(230); __put(0, 0, 0); __s(5); })()`); const text = (await P.evaluate('__read()')).text;
+    if (w) { await P.keyboard.down('KeyW'); await P.evaluate('__s(120)'); } if (w && !both) await P.keyboard.up('KeyW'); await P.keyboard.down('Space'); await P.keyboard.down('ArrowRight');
+    const o = await P.evaluate(`(() => { const c = window.__feel.world.car; let t = 0, back = 0; while (__read().course < 1 && t++ < 480) { __s(1); if (-Math.sin(c.yaw) * c.wvx - Math.cos(c.yaw) * c.wvz < -2) back++; } return { t: t / 60, back: back / 60, course: __read().course }; })()`);
+    for (const k of ['KeyW', 'Space', 'ArrowRight']) await P.keyboard.up(k); return { text, ...o }; };
+  const kept = await says(true, true), gone = await says(true, false), bad = await says(false);
+  say(kept.text === 'STEP 1 OF 3 · HOLD W, THEN SPACE AND STEER TO DRIFT', '8. a keyboard: "' + kept.text + '"');
+  say(kept.course === 1 && gone.course === 1, '   done as it says, from a standstill: the step done after ' + kept.t.toFixed(1) + ' s of SPACE with W kept, ' + gone.t.toFixed(1) + ' s with W let go');
+  say(bad.course === 0 && bad.back > 5, '   known answer: SPACE and steer alone, as it used to say: ' + bad.back.toFixed(1) + ' s of 8 going backwards, the step never done: ' + (bad.course === 0 && bad.back > 5 ? 'CAUGHT' : 'MISSED'));
   say(!kb.errors.length, 'no page errors ' + kb.errors.slice(0, 2).join(' | '));
   await kb.close();
   const old = await open(Q.replace('clean=2', 'clean=1'), true);

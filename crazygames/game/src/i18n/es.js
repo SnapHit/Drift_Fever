@@ -272,6 +272,7 @@ export const ES = {
   'park.purpose1': 'HAZ TRUCOS Y GANA MONEDAS',
   'park.purpose2': 'CRUZA EL PORTAL PARA COMPETIR',
   'guide.slide': 'MANTÉN {brake} Y GIRA PARA DERRAPAR',
+  'guide.slide.keys': 'MANTÉN {w}, LUEGO ESPACIO, Y GIRA PARA DERRAPAR',
   'guide.hold': 'AHORA AGUANTA {s} SEGUNDOS',
   'guide.arch': 'A COMPETIR: CRUZA EL PORTAL',
   'guide.arch.tap': 'A COMPETIR: TOCA AQUÍ O CRUZA EL PORTAL',

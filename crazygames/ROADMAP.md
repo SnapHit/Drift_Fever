@@ -51,14 +51,18 @@ by: races a day between two people, links opened out of links sent,
 rematches. None of those is counted yet: the counts it needs are proposed
 in the report and wait on his word.
 
-**Next, agreed with him the same day: why about half of new visitors
-never start a race.** A first look at the counts of the seven days to 24
-December (39 new players, some of them perhaps ours or robots): 21 held
-a first drift, 17 began a race, 8 finished one and 8 won a star, two of
-them inside two minutes; 27 of 52 visits lasted a minute and none ten.
-The biggest loss is before the first drift, in the first minute in the
-park. A finer count of that minute (a first touch, a first turn) needs
-his word.
+**Agreed with him the same day: why about half of new visitors never
+start a race** (`review/newvisitors/REPORT.md`, also
+`claude/NEW-VISITORS.md` in the project). Looked into on 25 December.
+Desktop visitors go before their first drift (10 of 18), Chinese phone
+players at the three second hold (6 of 13), and whoever gets past the
+steps races. Four faults found and fixed: the keyboard's first step sent
+people backwards, NOW HOLD IT did not count the drift being held, the
+page was empty until its last file came, and one lost file left it empty
+for good. **Waiting on his word:** offer the race from the first second
+(recommended), and four more anonymous counts. Then, with no decision in
+it: the game as one file instead of 120, a third off the wait on a slow
+line.
 
 **Waiting on his word after he has played it:** the rival races of the
 career have the fault he would not have here: the first home can lose on

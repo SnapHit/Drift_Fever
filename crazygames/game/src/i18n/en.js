@@ -240,6 +240,7 @@ export const EN = {
   'park.purpose1': 'WIN STUNTS FOR COINS',
   'park.purpose2': 'THE CAREER ARCH STARTS THE RACING',
   'guide.slide': 'HOLD {brake} AND STEER TO DRIFT',
+  'guide.slide.keys': 'HOLD {w}, THEN SPACE AND STEER TO DRIFT',
   'guide.hold': 'NOW HOLD IT FOR {s} SECONDS',
   'guide.arch': 'NOW RACE: DRIVE THROUGH THE CAREER ARCH',
   'guide.arch.tap': 'NOW RACE: TAP HERE OR TAKE THE ARCH',

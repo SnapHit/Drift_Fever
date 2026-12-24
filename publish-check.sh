@@ -92,6 +92,8 @@ if [ "$LIVEB" = "$HEAD7" ]; then ok "the live build label names this commit"; el
 FRONT=$(curl -sS --compressed "$BASE/")
 case "$FRONT" in *'src="src/main.js"'*) ok "the front page is the 3D game" ;; *) bad "the front page is not the 3D game" ;; esac
 case "$FRONT" in *noindex*) bad "the front page says noindex" ;; *) ok "the front page may be indexed" ;; esac
+# the wordmark and the way back from a lost file are in the page itself (25 December 2026)
+case "$FRONT" in *'<div id="splash"><img'*'onerror="__lost()"'*) ok "the front page has its wordmark, and asks again for a lost file" ;; *) bad "the front page has no wordmark of its own, or no way back from a lost file" ;; esac
 
 # WHO IS ANSWERING, printed rather than asserted. The whole of this
 # session was caused by nobody knowing which host was serving the
