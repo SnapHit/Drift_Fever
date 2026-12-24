@@ -58,12 +58,12 @@ export async function races(request, env, url, open) {
   if (!isCode(code)) return json({ ok: false, error: 'code' }, 400);
   const makes = as === 'host' || as === 'match';
   /* only a phone asking for a race may open one, and only while there is room */
-  const mode = makes ? (await finder(env).admit(code) ? as : 'busy') : 'guest';
+  const no = makes ? await finder(env).admit(code) : '', mode = no || (makes ? as : 'guest');
   return env.RACES.get(env.RACES.idFromName('race-' + code)).fetch(inner('/race?code=' + code + '&as=' + mode));
 }
 
-/* what the room knows of a seat's phone, in memory only. All on the room's clock, ms: seen: when anything last came from it; gone: since when it has been out of touch (its page put away, or no socket), 0 in touch; cut: out of touch because the room itself was restarted; on: when it last came into touch; from, to: its last silence; lag: how late its last place came; pose: its last place short of the line */
-const phone = () => ({ seen: 0, gone: 0, cut: false, on: 0, from: 0, to: 0, lag: 0, pose: null });
+/* what the room knows of a seat's phone, in memory only. All on the room's clock, ms: seen: when anything last came from it; gone: since when it has been out of touch (its page put away, or no socket), 0 in touch; cut: out of touch because the room itself was restarted; on: when it last came into touch; from, to: its last silence; lag: how late its last place came; pose: its last place short of the line; page: which page of the player's has the seat, socket or no */
+const phone = () => ({ seen: 0, gone: 0, cut: false, on: 0, from: 0, to: 0, lag: 0, pose: null, page: '' });
 const LAST_MOMENT = 1500;   // ms before the start: from here on it is a race, and no longer a count that can be called off
 
 export class Races extends DurableObject {
@@ -82,7 +82,7 @@ export class Races extends DurableObject {
     await this.load(now);
     const code = url.searchParams.get('code'), as = url.searchParams.get('as'), pair = new WebSocketPair(), server = pair[1];
     this.ctx.acceptWebSocket(server);
-    const no = as === 'busy' ? 'busy' : !this.R && as === 'guest' ? 'gone' : null;
+    const no = as === 'busy' || as === 'day' ? as : !this.R && as === 'guest' ? 'gone' : null;
     server.serializeAttachment({ r: 'race', seat: -1, as, code, at: now });
     if (!this.R && !no) this.wake(now + 20000);   // one who asks for a race and never says hello does not hold its place among the open ones
     if (no) this.refuse(server, no);
@@ -140,7 +140,7 @@ export class Races extends DurableObject {
     this.R = (await this.ctx.storage.get('race')) || null; this.read = true; this.woke = now;
     const R = this.R;
     if (!R) return;
-    R.seats.forEach((s, i) => { const ws = this.sock(i); this.P[i].gone = ws ? ws.deserializeAttachment().hid || 0 : now; });
+    R.seats.forEach((s, i) => { const ws = this.sock(i), a = ws && ws.deserializeAttachment(); this.P[i].gone = a ? a.hid || 0 : Math.min(now, R.idle || now); this.P[i].page = a ? a.page : ''; });
     if (!R.start || R.over) return;
     /* woken with a race under way and a seat's socket gone: the room itself was restarted (a deploy), and not the player who left. A player alone in a race keeps the object awake, so nothing else ends here but two who had both gone */
     if (this.racing(now)) { let cut = false; R.seats.forEach((s, i) => { if (!this.sock(i) && !s.out && s.ms === null) { this.P[i].cut = true; cut = true; } }); if (cut) this.wake(now + VS.KEEP_CUT_MS + 500); }
@@ -183,9 +183,10 @@ export class Races extends DurableObject {
       if (h.token) i = R.seats.findIndex(s => s.token === h.token);
       if (i < 0) i = R.seats.findIndex(s => s.who === who);
       if (i >= 0) {
-        /* the same player in another window. Before a race and after it the newest window has the seat, and the other is told (4001). During one the car is in the other window, so that is where they are sent */
-        const old = this.sock(i), s = R.seats[i];
-        if (old && old.deserializeAttachment().page !== h.page && this.racing(now) && s.ms === null && !s.out) return this.refuse(ws, 'playing');
+        /* the same player in another window. Before a race and after it the newest window has the seat, and the other is told (4001), or told now if its line was down then. During one the car is in the other window, so that is where they are sent, also while that one's line is down; but a page loaded again (it has the seat's token) has lost its car, and says so */
+        const s = R.seats[i], had = this.P[i].page;
+        if (had && h.page < had) return this.refuse(ws, 'moved');
+        if (had && h.page !== had && this.racing(now) && s.ms === null && !s.out && (this.sock(i) || !h.token)) return this.refuse(ws, 'playing');
       } else if (R.start || R.over || R.verdict) return this.refuse(ws, R.over || R.verdict ? 'over' : 'full');
       else if (R.seats.length < 2) i = R.seats.length;
       else if (R.kind === 'friend' && !R.n && !this.here(1) && now - this.P[1].gone >= VS.STAND_IN_MS) { const old = this.sock(1); if (old) this.refuse(old, 'full'); R.seats.length = 1; i = 1; }
@@ -198,8 +199,9 @@ export class Races extends DurableObject {
     const here_ = s && s.left && !this.racing(now), dressed = s && s.look.join() !== h.look.join();
     if (here_) s.left = false;
     if (dressed) s.look = h.look;
-    if (!back || here_ || dressed) this.save();
-    this.heard(i, now); p.gone = 0; p.cut = false; p.on = now;
+    const idle = !!R.idle; R.idle = 0;
+    if (!back || here_ || dressed || idle) this.save();
+    this.heard(i, now); p.gone = 0; p.cut = false; p.on = now; p.page = h.page;
     ws.serializeAttachment({ ...a, seat: i, said: true, page: h.page, ready: false, hid: 0 });
     this.send(ws, { t: 'hi', seat: i, token: R.seats[i].token, code: R.code, kind: R.kind, n: R.n, track: R.track, start: R.start, over: !!R.over, verdict: R.verdict, seats: [this.seat(0), this.seat(1)], now });
     this.tell(1 - i, { t: 'seat', i, ...this.seat(i), back });
@@ -313,7 +315,7 @@ export class Races extends DurableObject {
     if (!R.start) {
       const until = this.until(now);
       if (now >= until - 50) return this.end(R.kind === 'match' || R.n ? 'noshow' : 'nobody');
-      if (slow) this.wake(until);
+      if (slow) { if (!R.idle && this.nobody()) { R.idle = now; this.save(); } this.wake(until); }   // idle: found with nobody here. The object sleeps and forgets when they went, and each look would start the wait again
       return undefined;
     }
     if (!R.over && now >= R.start) this.judge(now);
@@ -370,16 +372,17 @@ export class Races extends DurableObject {
 
   /* ---- FINDING SOMEBODY ---- */
   open() { const sql = this.ctx.storage.sql; if (!this.made) { sql.exec('CREATE TABLE IF NOT EXISTS open (code TEXT PRIMARY KEY, until INTEGER) WITHOUT ROWID'); sql.exec('CREATE TABLE IF NOT EXISTS tally (day INTEGER PRIMARY KEY, n INTEGER, secs INTEGER) WITHOUT ROWID'); this.made = true; } return sql; }
+  /* a race asked for: '' if it may be opened, 'busy' while too many are, 'day' when the day's are spent */
   admit(code) {
     const sql = this.open(), now = Date.now(), day = Math.floor(now / 86400000);
-    if (sql.exec('SELECT 1 FROM open WHERE code = ? AND until > ?', code, now).toArray().length) return true;   // the other of two, or the host back
-    if (sql.exec('SELECT COUNT(*) AS n FROM open WHERE until > ?', now).one().n >= VS.RACES_MAX) return false;
+    if (sql.exec('SELECT 1 FROM open WHERE code = ? AND until > ?', code, now).toArray().length) return '';   // the other of two, or the host back
+    if (sql.exec('SELECT COUNT(*) AS n FROM open WHERE until > ?', now).one().n >= VS.RACES_MAX) return 'busy';
     const today = sql.exec('SELECT n, secs FROM tally WHERE day = ?', day).toArray()[0];
-    if (today && (today.n >= VS.RACES_DAY || today.secs >= VS.DAY_SECS)) return false;
+    if (today && (today.n >= VS.RACES_DAY || today.secs >= VS.DAY_SECS)) return 'day';
     if (today) sql.exec('UPDATE tally SET n = n + 1 WHERE day = ?', day); else { sql.exec('DELETE FROM tally'); sql.exec('INSERT INTO tally (day, n, secs) VALUES (?, 1, 0)', day); }
     sql.exec('DELETE FROM open WHERE until <= ?', now);
     sql.exec('INSERT OR REPLACE INTO open (code, until) VALUES (?, ?)', code, now + VS.WAIT_MS * 2);
-    return true;
+    return '';
   }
   /* a race over: its place given back, and the seconds it was driven for added to the day's */
   release(code, secs) { const sql = this.open(); sql.exec('DELETE FROM open WHERE code = ?', code); if (secs > 0) sql.exec('UPDATE tally SET secs = secs + ? WHERE day = ?', Math.min(secs, VS.LIFE_MS / 1000), Math.floor(Date.now() / 86400000)); }
@@ -460,7 +463,7 @@ export class Races extends DurableObject {
   async match(ws, a, o) {
     const code = makeCode(random);
     this.set(ws, { with: 0, yes: false, until: 0, seek: 0 }); this.set(o.ws, { with: 0, yes: false, until: 0, seek: 0 });
-    if (!this.admit(code)) { for (const w of [ws, o.ws]) this.send(w, { t: 'no', id: 0, why: 'busy' }); return; }
+    if (this.admit(code)) { for (const w of [ws, o.ws]) this.send(w, { t: 'no', id: 0, why: 'busy' }); return; }
     this.send(ws, { t: 'match', code, name: o.a.name }); this.send(o.ws, { t: 'match', code, name: a.name });
   }
   findGone(ws, a) { if (!a.said) return; this.let(ws, a, 'gone'); if (a.called) for (const p of this.people(ws)) this.send(p.ws, { t: 'gone', id: a.id }); }

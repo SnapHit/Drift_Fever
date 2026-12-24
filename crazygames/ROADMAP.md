@@ -29,23 +29,37 @@ driftfever.com before the next begins.
    all 24 career tracks, any run on them to race, generated names, and a
    link that challenges a friend to beat your run. Judged by: daily
    players who return.
-4. **Back to the portals.** CrazyGames and Poki, with rounds 1 to 3 in
-   and measured. Ads: he accepts them on the portals, "part of the
-   normal experience for players on portals" (23 December); driftfever.com
-   keeps its "no ads". Upright play, which Poki asks for, is done.
+4. **Back to the portals. Postponed by his word on 24 December 2026**,
+   "until we have a half decent regular player count and have
+   incorporated more objective feedback". CrazyGames and Poki, with
+   rounds 1 to 3 in and measured. Ads: he accepts them on the portals,
+   "part of the normal experience for players on portals" (23 December);
+   driftfever.com keeps its "no ads". Upright play, which Poki asks for,
+   is done.
 5. **Shared tracks.** A board for every Track Lab code and a track of
    the week from players' codes.
 
 **Put before round 4 on 24 December 2026, by his word: racing another
-person** (he postpones the portals until there is a decent regular
-player count). Built on the local branch `race-live`
-(`briefs/VERSUS.md`, `review/versus/REPORT.md`): a friend by a link, a
-quick race against a recorded run while a person is looked for, and a
-call to everybody free. The first across the line wins, and drifting
-earns the boost that gets there. Judged by: races a day between two
-people, links opened out of links sent, rematches. None of those is
-counted yet: the counts it needs are proposed in the report and wait on
+person** (`briefs/VERSUS.md`, `review/versus/REPORT.md`). Done 24
+December: a friend by a link, a quick race against a recorded run while
+a person is looked for, and a call to everybody free. The first across
+the line wins, whatever the points say, and drifting earns the boost that
+gets there. Judged by: races a day between two people, links opened out
+of links sent, rematches. None of those is counted yet: the counts it
+needs are proposed in the report and wait on his word.
+
+**Next, agreed with him the same day: why about half of new visitors
+never start a race.** A first look at the counts of the seven days to 24
+December (39 new players, some of them perhaps ours or robots): 21 held
+a first drift, 17 began a race, 8 finished one and 8 won a star, two of
+them inside two minutes; 27 of 52 visits lasted a minute and none ten.
+The biggest loss is before the first drift, in the first minute in the
+park. A finer count of that minute (a first touch, a first turn) needs
 his word.
+
+**Waiting on his word after he has played it:** the rival races of the
+career have the fault he would not have here: the first home can lose on
+points.
 
 ## What the evidence says
 

@@ -677,7 +677,7 @@ export const EN = {
   /* racing another person (versus/mode.js, versus/hud.js, ui/screens.js versus) */
   'ti.vs': 'Head to head',
   'ti.vsV': 'race a friend',
-  'ti.vsP': 'Two players, the same car, the same track. Send a friend a link, or race right now.',
+  'ti.vsP': 'Two players, equal cars, the same track. Send a friend a link, or race right now.',
   'vs.TITLE': 'HEAD TO HEAD',
   'vs.rule': 'First across the line wins. Drifting earns the boost that gets you there.',
   'vs.record': 'Won {w} of {n}',
@@ -784,6 +784,8 @@ export const EN = {
   'vs.no.old': 'Close the game, open it again and try the link once more.',
   'vs.no.busyT': 'No room for another race',
   'vs.no.busy': 'Try again in a few minutes.',
+  'vs.no.dayT': 'That is all the races for today',
+  'vs.no.day': 'Races with a friend open again tomorrow. Quick race still works.',
   'vs.no.shutT': 'Races are closed right now',
   'vs.no.shut': 'The rest of the game is open.',
   'vs.no.netT': 'The race cannot be reached',

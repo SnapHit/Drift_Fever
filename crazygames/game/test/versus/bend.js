@@ -11,10 +11,12 @@ import net from 'node:net';
 import { code, key, until, VS, SET } from './lib.js';
 import * as R from '../../src/versus/rules.js';
 
+/* which page a phone is, as the game's client says it: the time it joined, so the later of two is the newer window */
+let lastPage = 0; const stamp = () => { lastPage = Math.max(lastPage + 1, Date.now()); return lastPage.toString(36).padStart(8, '0').slice(-8); };
 export function raw(origin, o) {
-  const P = { key: o.key || key('raw'), msgs: [], closed: null, seat: -1, token: o.token || null, start: 0, track: 0, n: 0 };
+  const P = { page: o.page || stamp(), key: o.key || key('raw'), msgs: [], closed: null, seat: -1, token: o.token || null, start: 0, track: 0, n: 0 };
   const ws = new WebSocket(origin.replace(/^http/, 'ws') + VS.RACE + '?code=' + o.code + '&as=' + (o.as || 'guest')); ws.binaryType = 'arraybuffer'; P.ws = ws;
-  ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', v: VS.REV, key: P.key, look: [0, 0, 0, 0, 0], page: o.page || Math.random().toString(36).slice(2).padEnd(8, 'x').slice(0, 8), ...(P.token ? { token: P.token } : {}) }));
+  ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', v: VS.REV, key: P.key, look: [0, 0, 0, 0, 0], page: P.page, ...(P.token ? { token: P.token } : {}) }));
   ws.onmessage = e => {
     const at = Date.now();
     if (typeof e.data !== 'string') { P.msgs.push({ at, t: 'bin', b: new Uint8Array(e.data) }); return; }

@@ -691,7 +691,7 @@ export const ZH = {
   /* racing another person (versus/mode.js, versus/hud.js, ui/screens.js versus) */
   'ti.vs': '真人对战',
   'ti.vsV': '一对一',
-  'ti.vsP': '两名玩家，同样的车，同一条赛道。给朋友发个链接，或者马上开赛。',
+  'ti.vsP': '两名玩家，车辆性能相同，同一条赛道。给朋友发个链接，或者马上开赛。',
   'vs.TITLE': '真人对战',
   'vs.rule': '先冲线者胜。漂移攒加速，帮你先到终点。',
   'vs.record': '{n} 场赢 {w} 场',
@@ -798,6 +798,8 @@ export const ZH = {
   'vs.no.old': '关闭游戏重新打开，再点一次链接。',
   'vs.no.busyT': '暂时开不了新比赛',
   'vs.no.busy': '请过几分钟再试。',
+  'vs.no.dayT': '今天的对战名额用完了',
+  'vs.no.day': '和朋友的比赛明天再开放，快速比赛照常。',
   'vs.no.shutT': '对战暂时关闭',
   'vs.no.shut': '游戏的其他部分照常开放。',
   'vs.no.netT': '连接不上比赛',

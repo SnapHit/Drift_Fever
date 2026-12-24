@@ -105,8 +105,27 @@ try {
     const b5 = player(O, { code: c, key: b.key }); await b5.wait('hi'); C.check('G after it the newer window hears how it went', b5.S.over && b5.S.verdict && b5.S.verdict.won === false && b5.S.verdict.margin === 300, b5.S.verdict);
     b5.r.again(); a2.r.again(); await b5.wait('next', 4000); await a2.wait('next', 4000); C.check('G and may race again from there', b5.S.n === 1 && a2.S.n === 1 && b5.S.track === a2.S.track); b5.bye(); a2.bye();
   });
+  /* a window whose line was down when another took its place was never told so */
+  job('G', async () => {
+    const p = await proxy({ up: 5, down: 5 }), x = await pair(O, { ready: false, originB: p.origin }), { a, b, code: c } = x;
+    p.refuse = true; p.cut(); await sleep(600); const b2 = player(O, { code: c, key: b.key }); await b2.wait('hi'); p.refuse = false; await b.wait('no', 12000);
+    C.check('G an older window, its line down while a newer one took the seat, comes back: told it moved, and the newer one keeps the seat', b.S.why === 'moved' && b2.S.state === 'in' && b2.got('no').length === 0 && a.S.seats[1].here === true, [b.S.why, b2.S.state]);
+    /* and it may take the race back, as RACE HERE INSTEAD does: a new page */
+    const b3 = player(O, { code: c, key: b.key, token: b.S.token }); await b3.wait('hi'); await b2.wait('no'); C.check('G and it has it back by asking', b3.S.seat === 1 && b2.S.why === 'moved', b2.S.why); a.bye(); b3.bye();
+  });
+  job('G', async () => {
+    const p = await proxy({ up: 5, down: 5 }), x = await pair(O, { originB: p.origin }), { a, b, code: c } = x; runTo(a, F0 + 400); runTo(b, F0); await at2(b, 6000);
+    p.refuse = true; p.cut(); await sleep(500); const b2 = player(O, { code: c, key: b.key }); await b2.wait('no'); await sleep(1500); p.refuse = false; await b.wait('hi', 9000, 2);
+    C.check('G the link opened again while the car\'s own line is down: sent back to it, and the race goes on', b2.S.why === 'playing' && b.S.state === 'in' && !a.got('out').length, [b2.S.why, b.S.state]);
+    await at2(b, F0); b.r.finish(F0); await at2(a, F0 + 400); a.r.finish(F0 + 400); await a.wait('verdict', 9000); C.check('G and it wins from there', a.S.verdict && a.S.verdict.won === false && b.S.verdict && b.S.verdict.won === true, a.S.verdict); a.bye(); b.bye();
+  });
+  /* a page loaded again in the middle of the race has no car: it says so, and the other wins at the line */
+  job('G', async () => {
+    const x = await pair(O), { a, b, code: c } = x; runTo(a, F0); runTo(b, F0 + 400); await at2(b, 5000); b.r.drop(); await sleep(800);
+    const b2 = player(O, { code: c, key: b.key, token: b.S.token }); await b2.wait('hi'); C.check('G the page loaded again in the race: let in, with a race under way', !!b2.S.start, b2.S.why); b2.r.leave(); await a.wait('out', 4000); C.check('G and it goes: the other is told', a.got('out').length === 1, a.S.why); a.bye();
+  });
   job('H', async () => {
-    const x = await pair(O, { ready: false }), { a, b, code: c } = x, first = a.S.seats[1].name; b.r.hide(); await sleep(1500);
+    const x = await pair(O, { ready: false }), { a, b, code: c } = x; await until(() => a.S.seats[1]); const first = a.S.seats[1].name; b.r.hide(); await sleep(1500);
     const early = player(O, { code: c }); await early.wait('no'); C.check('H a friend looks away for a second and a half: the seat is still theirs', early.S.why === 'full', early.S.why);
     await sleep(VS.STAND_IN_MS); const third = player(O, { code: c }); await third.wait('hi'); await b.wait('no'); await until(() => a.S.seats[1] && a.S.seats[1].name !== first);
     C.check('H after ' + VS.STAND_IN_MS / 1000 + ' s the next to open the link has it: the host hears the new name, and the one who went that it is full', third.S.seat === 1 && a.S.seats[1].name === third.S.seats[1].name && b.S.why === 'full', [a.S.seats[1].name, b.S.why]);

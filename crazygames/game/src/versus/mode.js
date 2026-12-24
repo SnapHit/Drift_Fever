@@ -63,7 +63,7 @@ const session = (() => { try { return window.sessionStorage; } catch (e) { retur
 const local = (() => { try { return window.localStorage; } catch (e) { return { getItem: () => null, setItem() {}, removeItem() {} }; } })();
 
 export function createVersus(H) {
-  const V = { on: !!mode, open: null, asked: false, race: null, find: null, as: null, screen: null, drawn: 0, run: null, offer: null, call: null, heard: new Set(), quick: null, msg: '', shared: false, joining: false, met: null, name: '', leaveT: 0, sureT: 0, visT: null, begun: 0, kept: null, quiet: false, down: false, rest: 0, restT: 0 };
+  const V = { on: !!mode, open: null, asked: false, race: null, find: null, as: null, screen: null, drawn: 0, run: null, offer: null, call: null, heard: new Set(), quick: null, msg: '', shared: false, joining: false, met: null, name: '', leaveT: 0, sureT: 0, visT: null, begun: 0, kept: null, quiet: false, down: false, rest: 0, restT: 0, fulls: 0, fullT: null };
   const hud = createVersusHud(H.hud);
   const now = () => performance.now();
   const calls = () => box.get(local, CALLS) !== '0';
@@ -108,7 +108,9 @@ export function createVersus(H) {
 
   /* ---- a race's room ---- */
   function enter(code, as, token) {
-    drop(true); stand();
+    drop(true); stand(); V.fulls = 0; join(code, as, token);
+  }
+  function join(code, as, token) {
     V.as = as; V.shared = false; V.joining = as === 'guest'; V.msg = ''; V.begun = 0; V.sureT = 0; V.kept = null; V.down = false;
     if (V.find) { V.find.stop(); V.offer = null; V.call = null; }
     V.race = createRace({ origin: location.origin, code, as, key: playerKey(), look: mineLook(), token, on: heard, fault: e => console.error(e) });
@@ -120,7 +122,7 @@ export function createVersus(H) {
   function remember() { const R = V.race; if (R && R.S.token) box.set(session, KEPT, JSON.stringify({ code: R.S.code, token: R.S.token, as: V.as, at: Date.now(), shared: V.shared, go: !V.joining, over: !!R.S.verdict })); }
   function forget() { box.set(session, KEPT, null); }
   /* the race let go: gone: said to the room; else the socket is only closed */
-  function drop(gone) { const R = V.race; if (!R) return; V.race = null; if (gone) R.leave(); else R.drop(); forget(); V.met = null; listen(); }
+  function drop(gone) { const R = V.race; clearTimeout(V.fullT); if (!R) return; V.race = null; if (gone) R.leave(); else R.drop(); forget(); V.met = null; listen(); }
 
   function heard(e) {
     const R = V.race; if (!R) return;
@@ -139,6 +141,8 @@ export function createVersus(H) {
     } else if (e.type === 'no') {
       const why = e.why, was = { code: S.code, as: V.as, token: S.token, shared: V.shared, joining: V.joining }, U = V.run; V.race = null; forget();
       if (V.quiet) { V.quiet = false; H.title(); return; }   // only this page's own memory of a race that has ended since: nothing the player asked about
+      /* the friend's own link, opened from a message and a moment later in the browser proper: the room keeps the first one's seat a few seconds (VS.STAND_IN_MS), so ask again before saying it is full */
+      if (why === 'full' && was.as === 'guest' && !U && V.fulls < 2) { V.fulls++; V.fullT = setTimeout(() => join(was.code, 'guest'), 2600); redraw(); return; }
       if (why === 'moved') { V.kept = was; if (U && U.kind === 'live' && U.result) { U.ended = U.moved = true; redraw(); return; } }
       else if (U && U.kind === 'live' && H.app.state !== 'countdown') return lost();
       dead(why);
@@ -194,10 +198,10 @@ export function createVersus(H) {
         { action: 'vs-quick', icon: 'versus', label: t('vs.quick'), v: t('vs.quickV') }, sw] };
     }
     /* one next step: a new player goes to the game (they cannot make a race yet, so they are told to ask for one); anybody else makes a race of their own, or looks for another stranger where it was a stranger who went */
-    const fresh = H.stars() === 0 || !V.open, onward = () => { const f = { action: 'vs-friend', icon: 'share', label: t('vs.friend'), v: t('vs.friendV') }, q = { action: 'vs-quick', icon: 'versus', label: t('vs.quick'), v: t('vs.quickV') }, two = V.as === 'match' ? [q, f] : [f, q]; two[0].cls = 'primary'; return fresh ? [{ action: 'vs-play', cls: 'primary', icon: 'drive', label: t('vs.play') }] : two; };
+    const fresh = H.stars() === 0 || !V.open, onward = why => { const f = { action: 'vs-friend', icon: 'share', label: t('vs.friend'), v: t('vs.friendV') }, q = { action: 'vs-quick', icon: 'versus', label: t('vs.quick'), v: t('vs.quickV') }, two = why === 'day' ? [q] : V.as === 'match' || why === 'busy' ? [q, f] : [f, q]; two[0].cls = 'primary'; return fresh ? [{ action: 'vs-play', cls: 'primary', icon: 'drive', label: t('vs.play') }] : two; };
     if (V.screen === 'dead') {
       const why = V.why || 'gone', nm = { name: V.met || t('vs.aFriend') };
-      const rows = why === 'moved' && V.kept ? [{ action: 'vs-here', cls: 'primary', icon: 'drive', label: t('vs.here2') }] : why === 'playing' ? [{ action: 'vs-play', cls: 'primary', icon: 'drive', label: t('vs.play') }] : onward();
+      const rows = why === 'moved' && V.kept ? [{ action: 'vs-here', cls: 'primary', icon: 'drive', label: t('vs.here2') }] : why === 'playing' ? [{ action: 'vs-play', cls: 'primary', icon: 'drive', label: t('vs.play') }] : onward(why);
       return { name: 'dead', title: t('vs.TITLE'), who: t('vs.no.' + why + 'T', nm), lines: [t(fresh && (why === 'gone' || why === 'over') ? 'vs.no.ask' : 'vs.no.' + why, nm)].concat(V.msg ? [V.msg] : []), back: 'title', rows };
     }
     /* the link opened again after its race, or the page loaded again on the results: how it went, and the race again while the other is there */
@@ -487,7 +491,7 @@ export function createVersus(H) {
   }
   /* the player has gone to another part of the game. driving: to a run or to the park, and then a yes given to a call is taken back, or its race would come and pull them off the road */
   function left(driving) {
-    if (V.race) drop(true);
+    clearTimeout(V.fullT); if (V.race) drop(true);
     if (V.quick) { V.quick = null; if (V.find) V.find.seek(false); V.offer = null; }
     if (driving && V.find) { if (V.offer) V.find.no(V.offer.id); if (V.call && V.call.asked) { V.find.no(V.call.id); V.call = null; } V.offer = null; }
     if (V.run) stand(); listen(); toast();

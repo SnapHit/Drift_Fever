@@ -34,7 +34,7 @@ const RETRY = [400, 900, 1600, 2500, 4000, 6000], QUICK = [150, 400, 700, 1000];
 const ROUNDS = 8, ROUND_GAP = 90, SEND_MS = 100, LOOK_MS = 250, OPEN_MS = 9000, OPEN_QUICK_MS = 3000, STEADY_MS = 8000;
 const BEAT = { RACE: { every: 1000, wait: 1800 }, WAIT: { every: 8000, wait: 5000 }, FIND: { every: 50000, wait: 10000 } };   // ms between pings, and how long an answer may take. FIND: often enough that no network drops the line (Cloudflare lets go of a silent one after 100 s), and that is all a page only listening ever sends
 
-/* what both share: a socket that says hello and comes back by itself. o: { url () => address, hello () => object, WebSocket, now, on (message, sent as an object or bytes), state (word), again (tries) => should it come back, beat () => one of BEAT, quick () => a race is on } */
+/* what both share: a socket that says hello and comes back by itself. o: { url () => address, hello () => object, WebSocket, now, on (message, sent as an object or bytes), state (word), again (tries) => should it come back, beat () => one of BEAT, quick () => a race is on, far () => ms a new line may need where this one is slow } */
 function link(o) {
   const WS = o.WebSocket || WebSocket, L = { ws: null, tries: 0, timer: null, want: false, up: false, lastSent: 0, watch: null, looked: 0, asked: 0, pinged: 0, dead: 0, since: 0 };
   const later = (f, ms) => { clearTimeout(L.timer); L.timer = setTimeout(f, ms); };
@@ -42,7 +42,7 @@ function link(o) {
     if (!L.want) return;
     let ws; try { ws = new WS(o.url()); } catch (e) { drop(null); return; }
     ws.binaryType = 'arraybuffer'; L.ws = ws; L.up = false; L.asked = 0; L.pinged = o.now();
-    const slow = setTimeout(() => { if (ws === L.ws && !L.up) { try { ws.close(); } catch (e) { /* never opened */ } drop(ws); } }, o.quick() ? OPEN_QUICK_MS : OPEN_MS);
+    const slow = setTimeout(() => { if (ws === L.ws && !L.up) { try { ws.close(); } catch (e) { /* never opened */ } drop(ws); } }, o.quick() ? Math.min(OPEN_MS, Math.max(OPEN_QUICK_MS, o.far())) : OPEN_MS);
     ws.onopen = () => { if (ws !== L.ws) return; try { ws.send(JSON.stringify(o.hello())); } catch (e) { /* closing */ } };
     ws.onmessage = e => { if (ws !== L.ws) return; if (!L.up) { L.up = true; clearTimeout(slow); } if (typeof e.data === 'string') { if (e.data === 'pong') { L.asked = 0; return; } let m = null; try { m = JSON.parse(e.data); } catch (x) { m = null; } if (m) { if (m.t === 'hi') L.since = o.now(); o.on(m, null); } } else o.on(null, new Uint8Array(e.data)); };
     ws.onclose = e => { clearTimeout(slow); if (ws === L.ws && e && e.code === 4001) { L.stop(); o.state('moved'); } else drop(ws); };
@@ -88,7 +88,7 @@ export function createRace(o) {
     clock: { off: 0, rtt: Infinity, at: -1e9, samples: 0 },
     them: null, sent: { poses: 0, msgs: 0 }, got: 0, lastPose: -1e9, stop: 0,
   };
-  const page = o.page || Array.from({ length: 8 }, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');   // which page this is, for the room to know it again on a new socket
+  const page = o.page || Math.floor(wall()).toString(36).padStart(8, '0').slice(-8);   // which page this is, for the room to know it again on a new socket, and to know the newer of two (rules.js readHello)
   const racing = () => S.startAt !== null && !S.over;   // from the count until both are home
   const L = link({
     url: () => o.origin.replace(/^http/, 'ws') + VS.RACE + '?code=' + encodeURIComponent(S.code) + '&as=' + o.as,
@@ -100,7 +100,7 @@ export function createRace(o) {
       S.state = s === 'lost' ? 'lost' : S.seat >= 0 && s !== 'open' ? 'retry' : 'open'; emit('state', { state: S.state });
     },
     again: tries => S.state !== 'over' && tries < (S.seat >= 0 ? 60 : 4),
-    quick: racing,
+    quick: racing, far: () => (Number.isFinite(S.clock.rtt) ? 5 * S.clock.rtt + 500 : 0),   // four times there and back to open one and be greeted
     beat: () => { const B = racing() ? BEAT.RACE : BEAT.WAIT; return { every: B.every, wait: B.wait + 2 * Math.min(1500, S.clock.rtt) }; },
   });
   const send = d => { const ok = L.send(d); if (ok) S.sent.msgs++; return ok; };

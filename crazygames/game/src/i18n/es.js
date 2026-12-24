@@ -709,7 +709,7 @@ export const ES = {
   /* racing another person (versus/mode.js, versus/hud.js, ui/screens.js versus) */
   'ti.vs': 'Mano a mano',
   'ti.vsV': 'reta a un amigo',
-  'ti.vsP': 'Dos jugadores, el mismo auto y la misma pista. Mándale un enlace a un amigo o corre ya mismo.',
+  'ti.vsP': 'Dos jugadores, autos iguales y la misma pista. Mándale un enlace a un amigo o corre ya mismo.',
   'vs.TITLE': 'MANO A MANO',
   'vs.rule': 'Gana quien cruza primero la meta. Derrapar te da el turbo para lograrlo.',
   'vs.record': 'Ganaste {w} de {n}',
@@ -816,6 +816,8 @@ export const ES = {
   'vs.no.old': 'Cierra el juego, ábrelo de nuevo y prueba el enlace otra vez.',
   'vs.no.busyT': 'No hay lugar para otra carrera',
   'vs.no.busy': 'Inténtalo de nuevo en unos minutos.',
+  'vs.no.dayT': 'No quedan más carreras por hoy',
+  'vs.no.day': 'Las carreras con amigos vuelven mañana. La carrera rápida sigue abierta.',
   'vs.no.shutT': 'Las carreras están cerradas por ahora',
   'vs.no.shut': 'El resto del juego está abierto.',
   'vs.no.netT': 'No se puede llegar a la carrera',
