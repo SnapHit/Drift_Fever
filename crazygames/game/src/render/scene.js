@@ -551,6 +551,7 @@ export function createScene(canvas, opts) {
   function setGhost(id, paintId, look) {
     if (ghostModel) { ghostRoot.remove(ghostModel.group); ghostModel.dispose(); ghostModel = null; }
     if (!id) { ghostRoot.visible = false; return; }
+    id = carById(id).id;   // a car this build does not have (a run from elsewhere) is the starter
     looks.ghost = lookOf(look);
     ghostModel = mount(ghostRoot, id, paintById(paintId || carById(id).paint).hex, true, looks.ghost).model;
     carLights(ghostModel);
@@ -560,6 +561,7 @@ export function createScene(canvas, opts) {
     if (rivalModel) { rivalRoot.remove(rivalModel.group); rivalModel.dispose(); rivalModel = null; }
     rivalFaded = 1;
     if (!id) { rivalRoot.visible = false; return; }
+    id = carById(id).id;
     looks.rival = lookOf(look);
     const r = mount(rivalRoot, id, paintById(paintId || carById(id).paint).hex, false, looks.rival);
     rivalModel = r.model; rivalRig.bRear = r.bRear; rivalRig.half = r.half; rivalRoot.visible = true;

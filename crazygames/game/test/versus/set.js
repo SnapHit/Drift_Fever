@@ -1,10 +1,12 @@
 /* THE TRACKS OF THE SET (briefs/VERSUS.md): src/versus/set.js carries a
    few numbers of each track so the Worker can judge a run without
-   building the track. This writes them from the generator, and as a check
-   says whether they still are the generator's.
+   building the track, and src/garage/ids.js the ids of the cars and what
+   they wear so it need not build the garage. This writes both from the
+   generator and the roster, and as a check says whether they still are
+   theirs.
 
    node game/test/versus/set.js            checks (known answer: a gate moved 12 m is caught)
-   node game/test/versus/set.js --write    writes src/versus/set.js */
+   node game/test/versus/set.js --write    writes src/versus/set.js, and the lists in src/garage/ids.js */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +27,7 @@ export function measure([index, laps, floor]) {
 }
 /* what a car may be and wear, by id, so that a recorded run is of a car there is */
 export const looks = () => { const ids = l => l.map(x => x.id).join(' '); return { car: ids(ROSTER), paint: ids(PAINTS), wheels: ids(ITEMS.wheels), glow: ids(ITEMS.glow), smoke: ids(ITEMS.smoke) }; };
-const text = (s, l) => `/* THE TRACKS TWO PEOPLE RACE ON (briefs/VERSUS.md). Career tracks, all
+const text = s => `/* THE TRACKS TWO PEOPLE RACE ON (briefs/VERSUS.md). Career tracks, all
    circuits, that passed the bar of test/versus/boost.js: a driver who
    slides beats one who never does. Shared with the Worker, which judges a
    finish and a recorded run by these few numbers and never builds a
@@ -34,20 +36,19 @@ const text = (s, l) => `/* THE TRACKS TWO PEOPLE RACE ON (briefs/VERSUS.md). Car
    index: the career track. metres: from the grid to the end of the last
    lap. floor: the quickest a run may claim, ms. wide: half the road at its
    widest, m. gates: the centre line's points, about ${GATE_M} m apart (x, z and
-   the height), which a recorded run must pass in order, every lap.
-   LOOKS: the cars there are and what they may wear. */
+   the height), which a recorded run must pass in order, every lap. */
 export const SET = [
 ${s.map(x => '  ' + JSON.stringify(x).replace(/"(\w+)":/g, '$1: ').replace(/,(\w+: )/g, ', $1')).join(',\n')},
 ];
-export const LOOKS = {
-${Object.keys(l).map(k => '  ' + k + ": '" + l[k] + "'.split(' ')").join(',\n')},
-};
 `;
+const ids = path.resolve(path.dirname(file), '..', 'garage', 'ids.js'), lists = l => `export const LOOKS = {
+${Object.keys(l).map(k => '  ' + k + ": '" + l[k] + "'.split(' ')").join(',\n')},
+};`;
 if (process.argv[1] && process.argv[1].endsWith('versus/set.js')) {
   const want = LIST.map(measure);
-  if (process.argv.includes('--write')) { fs.writeFileSync(file, text(want, looks())); console.log('written ' + want.length); }
+  if (process.argv.includes('--write')) { fs.writeFileSync(file, text(want)); fs.writeFileSync(ids, fs.readFileSync(ids, 'utf8').replace(/export const LOOKS = \{[\s\S]*?\n\};/, lists(looks()))); console.log('written ' + want.length); }
   else {
-    const { SET, LOOKS } = await import(file), l = looks(), same = JSON.stringify(SET) === JSON.stringify(want) && Object.keys(l).every(k => LOOKS[k].join(' ') === l[k]);
+    const { SET } = await import(file), { LOOKS } = await import(ids), l = looks(), same = JSON.stringify(SET) === JSON.stringify(want) && Object.keys(l).every(k => LOOKS[k].join(' ') === l[k]);
     const moved = JSON.parse(JSON.stringify(SET)); moved[0].gates[0][0] += 12;
     const caught = JSON.stringify(moved) !== JSON.stringify(want);
     console.log((same ? 'PASS' : 'FAIL') + ' the set\'s numbers are the generator\'s (' + SET.length + ' tracks), and the cars and what they wear the garage\'s');

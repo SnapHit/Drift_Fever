@@ -17,6 +17,8 @@
    speeds the cars do not have, a total that only climbs, and enough
    sliding along it. That stops made up numbers, not a determined cheat;
    the author can take a run off the board (worker/boards.js). */
+import { isLook } from '../garage/ids.js';
+
 export const BOARD = {
   PATH: '/live/board', GHOST: '/live/ghost',
   REV: 1,             // raise it when a track, its laps, the scoring or the handling changes enough that old runs are unfair: the career boards start again
@@ -64,7 +66,6 @@ export function readSample(view, i, out) {
 export function toBase64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 4096) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 4096)); return btoa(s); }
 export function fromBase64(s) { try { const b = atob(s), out = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) out[i] = b.charCodeAt(i); return out; } catch (e) { return null; } }
 
-const WORD = /^[a-z0-9][a-z0-9_-]{0,19}$/i;
 export const PLAYER = /^[a-z0-9]{24}$/;
 
 /* a posted run, checked: { ok, run } or { error }. body is the parsed message. The scoring's numbers are TUNE.SCORING's (checked against it by test/board/board.js) */
@@ -83,8 +84,8 @@ export function checkRun(body, now) {
   if (!Number.isInteger(score) || score < 1 || score > BOARD.SCORE_MAX) return bad('score');
   if (typeof seconds !== 'number' || !(seconds >= BOARD.SECONDS_MIN) || seconds > BOARD.SAMPLES_MAX / BOARD.HZ) return bad('seconds');
   if (!Number.isInteger(stars) || stars < 0 || stars > 3) return bad('stars');
-  const L = body.look && typeof body.look === 'object' ? body.look : {}, word = v => typeof v === 'string' && WORD.test(v);
-  if (!word(body.car) || !word(body.paint) || !['wheels', 'glow', 'smoke'].every(k => L[k] === undefined || word(L[k]))) return bad('look');
+  const L = body.look && typeof body.look === 'object' ? body.look : {};
+  if (!isLook(body.car, body.paint, L)) return bad('look');   // a car, a paint and extras the garage has: a run that named another stopped the game of whoever raced it
   const path = typeof body.path === 'string' && body.path.length < BOARD.BODY_MAX ? fromBase64(body.path) : null;
   if (!path || path.length < BOARD.BYTES * 2 || path.length % BOARD.BYTES) return bad('path');
   const n = path.length / BOARD.BYTES;

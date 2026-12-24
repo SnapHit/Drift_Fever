@@ -269,7 +269,8 @@ if (on('H')) {
     C.check('H and it is decided as if nothing had happened', won(a) === true && won(b) === false && a.S.verdict.margin === 600, a.S.verdict);
     lone.a.r.finish(F0 + 700); await lone.a.wait('verdict', 8000);
     C.check('H the one whose opponent never came back: called off, nobody given a loss', lone.a.S.verdict.win === -2 && lone.a.S.verdict.why === 'cut', lone.a.S.verdict);
-    a.bye(); b.bye(); lone.a.bye(); await sleep(VS.KEEP_MS + 2500); const s = stored(store); C.check('H nothing left on the disk', s.races === 0 && s.open === 0, s);
+    a.bye(); b.bye(); lone.a.bye(); await sleep(1500); const kept = stored(store).races, late = player(d.origin, { code: lone.code, token: lone.b.S.token, key: lone.b.key }); await late.wait('hi');
+    C.check('H the room is kept for them all the same, and they hear it when they do come back', kept === 1 && late.S.over && late.S.verdict && late.S.verdict.win === -2 && late.S.verdict.why === 'cut', { kept, verdict: late.S.verdict }); late.bye(); await sleep(1500); const s = stored(store); C.check('H nothing left on the disk', s.races === 0 && s.open === 0, s);
     /* a day's races are spent */
     await d.stop(); const wrote = setTally(store, VS.RACES_DAY - 1); d = await startDev(8863, { ROOMS_OPEN: 'true' }, { persist: store });
     const last = player(d.origin, { code: code(), as: 'host' }); await last.wait('hi'); const more = player(d.origin, { code: code(), as: 'host' }); await more.wait('no'); C.check('H race ' + VS.RACES_DAY + ' of a day opens and the next is told there is no room', wrote && last.S.state === 'in' && more.S.why === 'busy', [last.S.state, more.S.why]); last.bye(); more.stop();

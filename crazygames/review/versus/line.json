@@ -1,0 +1,97 @@
+{
+ "probe": "../versus/line",
+ "when": "2026-12-24T08:19:48.428Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "G before the race a newer window has the seat, whoever's it is, and the older one is told it moved",
+   "ok": true,
+   "detail": [
+    1,
+    "moved"
+   ]
+  },
+  {
+   "what": "G two windows with one token: the older stops for good, nobody throws anybody out again",
+   "ok": true,
+   "detail": [
+    1,
+    1
+   ]
+  },
+  {
+   "what": "G in the count: the same, and the count is called off",
+   "ok": true
+  },
+  {
+   "what": "G in the race the newer window is told it is on in the other, which races on",
+   "ok": true,
+   "detail": "playing"
+  },
+  {
+   "what": "G after it the newer window hears how it went",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": 0,
+    "why": "line",
+    "photo": false,
+    "margin": 300,
+    "ms": [
+     35000,
+     35300
+    ],
+    "out": [
+     null,
+     null
+    ],
+    "me": 1,
+    "won": false,
+    "tie": false
+   }
+  },
+  {
+   "what": "G and may race again from there",
+   "ok": true
+  },
+  {
+   "what": "D the room restarted between the finishes, the one truly first by 60 ms back at once: wins, on both",
+   "ok": true,
+   "detail": {
+    "a": {
+     "win": 1,
+     "why": "line"
+    },
+    "b": {
+     "win": 1,
+     "why": "line"
+    }
+   }
+  },
+  {
+   "what": "D the room restarted between the finishes, the one truly first by 60 ms back 3 s after the room is up again: wins, on both",
+   "ok": true,
+   "detail": {
+    "a": {
+     "win": 1,
+     "why": "line"
+    },
+    "b": {
+     "win": 1,
+     "why": "line"
+    }
+   }
+  },
+  {
+   "what": "D the room restarted between the finishes, the one truly first by 60 ms never back: nobody has lost",
+   "ok": true,
+   "detail": {
+    "a": {
+     "win": -2,
+     "why": "cut"
+    },
+    "b": null
+   }
+  }
+ ]
+}

@@ -12,7 +12,8 @@
    made up numbers and not a determined cheat. */
 import { BOARD, PLAYER, fromBase64, readSample, packSample } from '../board/rules.js';
 import { VS } from './rules.js';
-import { SET, LOOKS } from './set.js';
+import { SET } from './set.js';
+import { isLook } from '../garage/ids.js';
 
 export const RUNS = { KEEP: 60, EACH: 3, BODY_MAX: 44000, JUMPS_MAX: 12, OFF_ROAD: 7, HIGH: 6, FILL: 12, GAP_MS: 60000 };   // kept a track; one player's of them; characters; samples too far apart (put back on the road); m past the road's edge a point may be passed at; m over or under it (5.5 is the most the road itself is within that reach). A track with FILL of them takes one new one every GAP_MS, so no script can put its own in the place of everybody's in a second
 /* metres into the run, in the slot a leaderboard's path keeps its points in: to 4 cm, up to 2,600 m */
@@ -28,8 +29,8 @@ export function checkRaced(body) {
   if (typeof body.player !== 'string' || !PLAYER.test(body.player)) return bad('player');
   const ms = body.ms;
   if (!Number.isInteger(ms) || ms < T.floor || ms > VS.RACE_MS) return bad('time');
-  const L = body.look && typeof body.look === 'object' ? body.look : {}, worn = k => L[k] === undefined || L[k] === '' || LOOKS[k].includes(L[k]);
-  if (!LOOKS.car.includes(body.car) || !LOOKS.paint.includes(body.paint) || !['wheels', 'glow', 'smoke'].every(worn)) return bad('look');
+  const L = body.look && typeof body.look === 'object' ? body.look : {};
+  if (!isLook(body.car, body.paint, L)) return bad('look');
   const path = typeof body.path === 'string' && body.path.length < RUNS.BODY_MAX ? fromBase64(body.path) : null;
   if (!path || path.length < BOARD.BYTES * 2 || path.length % BOARD.BYTES) return bad('path');
   const n = path.length / BOARD.BYTES;
