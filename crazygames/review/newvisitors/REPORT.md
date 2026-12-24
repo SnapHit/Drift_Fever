@@ -6,7 +6,7 @@ Drift Fever, 25 December 2026. Agreed on 24 December, to follow racing another p
 
 Two groups are lost in two places, and the game had a hand in both. Desktop visitors go before their first drift. Chinese phone players drift, then go at the step that asks them to hold one for three seconds. Nearly everybody who gets past the opening steps does race: 17 did the last step, 18 began a race.
 
-Four faults were found on the way and are fixed. Whether the race should wait for the steps at all is the author's call, below.
+Four faults were found on the way and are fixed in the build after 4611dbb. Whether the race should wait for the steps at all is the author's call, below.
 
 ## Who is lost, and where
 
