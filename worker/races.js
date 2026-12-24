@@ -385,7 +385,10 @@ export class Races extends DurableObject {
   by(id) { return this.people().find(p => p.a.id === id) || null; }
   set(ws, more) { const a = { ...ws.deserializeAttachment(), ...more }; try { ws.serializeAttachment(a); } catch (e) { /* closing */ } return a; }
   findIn(now) {
-    if (this.ctx.getWebSockets().length >= VS.FIND_MAX) return json({ ok: false, full: true }, 503);
+    /* full, or getting there: those who never said hello, and those not heard from (a page pings every 50 s), are let go first */
+    let n = this.ctx.getWebSockets().length;
+    if (n >= VS.FIND_MAX / 2) for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment(), ping = this.ctx.getWebSocketAutoResponseTimestamp(ws), last = Math.max(a.at, ping ? ping.getTime() : 0); if (a.r === 'shut' || now - last > (a.said ? VS.FIND_STALE_MS : 10000)) { if (a.r !== 'shut') { this.shut(ws, 4000, 'silent'); this.findGone(ws, a); } n--; } }
+    if (n >= VS.FIND_MAX) return json({ ok: false, full: true }, 503);
     const pair = new WebSocketPair();
     this.ctx.acceptWebSocket(pair[1]);
     pair[1].serializeAttachment({ r: 'find', at: now });
@@ -397,7 +400,7 @@ export class Races extends DurableObject {
     this.set(ws, { said: true, id, name: nameOf(pid), who: pid.slice(0, 20), seek: 0, call: 0, with: 0, yes: false, until: 0, no: [], by: [] });
     this.send(ws, { t: 'hi', id, name: nameOf(pid) });
     const w = this.people(ws).find(p => p.a.seek && !this.held(p.a, now) && p.a.who !== pid.slice(0, 20));   // somebody already waiting
-    if (w) this.send(ws, { t: 'call', id: w.a.id, name: w.a.name });
+    if (w) { this.send(ws, { t: 'call', id: w.a.id, name: w.a.name }); if (!w.a.called) this.set(w.ws, { called: true }); }
   }
   held(a, now) { return !!a.with && now < a.until; }
   findSays(ws, a, b, now) {
@@ -405,7 +408,7 @@ export class Races extends DurableObject {
     if (type === VMSG.SEEK) {
       if (!a.seek || b[1] === 1) a = this.set(ws, { seek: a.seek || now, ...(b[1] === 1 ? { by: [] } : {}) });   // a 1: a run of theirs has ended, so whoever they let go by during it may be offered again
       this.pair(ws, a, now);
-    } else if (type === VMSG.STOP) { this.let(ws, a, 'stop'); this.set(ws, { seek: 0 }); this.tellFree(ws, { t: 'gone', id: a.id }); }
+    } else if (type === VMSG.STOP) { this.let(ws, a, 'stop'); this.set(ws, { seek: 0 }); this.unsay(ws); }
     else if (type === VMSG.YES) {
       const o = this.by(id);
       if (!o || o.ws === ws) return this.send(ws, { t: 'no', id, why: 'gone' });
@@ -422,15 +425,17 @@ export class Races extends DurableObject {
     this.set(ws, { with: o.a.id, yes: !!asked, until }); this.set(o.ws, { with: a.id, yes: false, until });
     this.send(ws, { t: 'offer', id: o.a.id, name: o.a.name, me: !!asked, them: false, ms: OFFER_MS });
     this.send(o.ws, { t: 'offer', id: a.id, name: a.name, me: false, them: !!asked, ms: OFFER_MS });
-    this.tellFree(o.ws, { t: 'gone', id: o.a.id }); this.tellFree(ws, { t: 'gone', id: a.id });
+    this.unsay(o.ws); this.unsay(ws);
   }
+  /* a call taken back, where one had been made: at most one of each a minute from anybody, so that looking and not looking in turn tells nobody anything */
+  unsay(ws) { const a = ws.deserializeAttachment(); if (!a.called) return; this.set(ws, { called: false }); this.tellFree(ws, { t: 'gone', id: a.id }); }
   /* a seeker: another one free, not turned down by either, nor let go by since either's last run ended; else a call to everybody else */
   pair(ws, a, now) {
     if (this.held(a, now)) return;
     const free = this.people(ws).filter(p => p.a.seek && !this.held(p.a, now) && p.a.who !== a.who && ![a.no, a.by].some(l => l.includes(p.a.who)) && ![p.a.no, p.a.by].some(l => l.includes(a.who))).sort((x, y) => x.a.seek - y.a.seek)[0];
     if (free) return this.hold(ws, a, free, now, false);
     if (now - (a.call || 0) < CALL_GAP_MS) return;
-    this.set(ws, { call: now });
+    this.set(ws, { call: now, called: true });
     this.tellFree(ws, { t: 'call', id: a.id, name: a.name });
   }
   /* to everybody not looking for a race themselves */
@@ -450,6 +455,6 @@ export class Races extends DurableObject {
     if (!this.admit(code)) { for (const w of [ws, o.ws]) this.send(w, { t: 'no', id: 0, why: 'busy' }); return; }
     this.send(ws, { t: 'match', code, name: o.a.name }); this.send(o.ws, { t: 'match', code, name: a.name });
   }
-  findGone(ws, a) { if (!a.said) return; this.let(ws, a, 'gone'); if (a.seek) for (const p of this.people(ws)) this.send(p.ws, { t: 'gone', id: a.id }); }
+  findGone(ws, a) { if (!a.said) return; this.let(ws, a, 'gone'); if (a.called) for (const p of this.people(ws)) this.send(p.ws, { t: 'gone', id: a.id }); }
 }
 const OFFER_MS = 20000, CALL_GAP_MS = 60000;

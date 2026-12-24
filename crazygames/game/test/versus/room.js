@@ -234,6 +234,8 @@ if ([...'CDEFGIJK'].some(on)) {
       w.f.yes(x.S.id); await x.wait('yes'); C.check('K one yes is told and starts nothing', !w.got('match').length); x.f.yes(w.S.id); await w.wait('match'); await x.wait('match');
       const m = w.got('match')[0]; C.check('K two make a race: the same code, each other\'s name', m.code === x.got('match')[0].code && m.name === x.S.name && R.isCode(m.code), m);
       const a = player(d.origin, { code: m.code, as: 'match', key: w.key }), b = player(d.origin, { code: m.code, as: 'match', key: x.key }); await a.wait('hi'); await b.wait('hi'); a.r.ready(); b.r.ready(); await a.wait('go'); await b.wait('go'); C.check('K and both are in it, under those names', a.S.start === b.S.start && a.S.kind === 'match' && [a, b].every(P => P.S.seats.every(Boolean)) && a.S.seats[1 - a.S.seat].name === x.S.name); a.bye(); b.bye();
+      /* looking and not looking, over and over */
+      { const loud = finder(d.origin), ear = finder(d.origin); await sleep(700); for (let i = 0; i < 25; i++) { loud.f.seek(true); loud.f.seek(false); } await sleep(700); const n = ear.got('call').length + ear.got('gone').length; C.check('K somebody looking and not looking fifty times is heard once: ' + n + ' messages', n === 2, n); loud.stop(); ear.stop(); await sleep(300); }
       /* an offer let go by, with nobody's hand free to press it */
       const p1 = finder(d.origin), p2 = finder(d.origin); await sleep(700); p1.f.seek(true); p2.f.seek(true); await p1.wait('offer'); await p2.wait('offer'); p1.f.later(p2.S.id); await p2.wait('no'); await sleep(900);
       C.check('K an offer that ran out is told, and is not made again in that run', p2.got('no')[0].why === 'late' && p1.got('offer').length === 1 && p2.got('offer').length === 1, [p1.got('offer').length, p2.got('offer').length]);
@@ -242,7 +244,11 @@ if ([...'CDEFGIJK'].some(on)) {
       /* the same person twice */
       const s1 = finder(d.origin, { key: w.key }), s2 = finder(d.origin, { key: w.key }); await sleep(800); s1.f.seek(true); s2.f.seek(true); await sleep(700); C.check('K one person on two pages is not offered to themselves, nor called', !s1.got('offer').some(o => o.id === s2.S.id) && !s2.got('offer').some(o => o.id === s1.S.id) && !s2.got('call').some(o => o.id === s1.S.id));
       for (const q of [w, x, y, z, s1, s2]) q.stop();
-      if (on('I')) { const crowd = []; for (let i = 0; i < VS.FIND_MAX + 5; i += 25) crowd.push(...await Promise.all(Array.from({ length: 25 }, () => connect(d.origin.replace('http', 'ws') + VS.FIND)))); const inn = crowd.filter(s => s.opened).length; C.check('I at most ' + VS.FIND_MAX + ' pages listening: ' + inn + ' of ' + crowd.length + ' let in', inn <= VS.FIND_MAX && inn > VS.FIND_MAX - 12, inn); for (const s of crowd) s.close(); }
+      if (on('I')) {
+        const crowd = []; for (let i = 0; i < VS.FIND_MAX + 25; i += 25) crowd.push(...await Promise.all(Array.from({ length: 25 }, () => connect(d.origin.replace('http', 'ws') + VS.FIND))));
+        const inn = crowd.filter(s => s.opened && !s.closed).length; C.check('I at most ' + VS.FIND_MAX + ' pages at the place people are found: ' + inn + ' of ' + crowd.length + ' that say nothing are there', inn <= VS.FIND_MAX && inn > VS.FIND_MAX / 2, inn);
+        await sleep(10500); const honest = finder(d.origin); await until(() => honest.S.state === 'in', 8000); C.check('I and after ten seconds of saying nothing they make room for a page that does', honest.S.state === 'in', honest.S.state); honest.stop(); for (const s of crowd) s.close();
+      }
     }
   } catch (e) { C.check('no throw: ' + (e.stack || e).toString().slice(0, 500), false); } finally { for (const p of all) p.cut(); await d.stop(); fs.rmSync(store, { recursive: true, force: true }); }
 }

@@ -51,7 +51,8 @@ export const VS = {
   RACES_DAY: 3000,        // and opened in a day: a race writes about 16 rows, so a flood of them cannot spend the free day's 100,000, which the other game shares
   RUNS_MAX: 40,           // races two people may have one after another in one room
   OFFS_MAX: 20,           // starts called off, one after another, before the room gives up
-  FIND_MAX: 400,          // pages listening for calls or waiting for a race at once
+  FIND_MAX: 1000,         // pages listening for calls or waiting for a race at once
+  FIND_STALE_MS: 150000,  // one that has sent nothing for this long, not even a ping, is let go when room is short
   HELLO_MAX: 260,         // bytes in the hello, the only text a phone sends
   MSG_MAX: 64,            // and in anything else
   RATE: 30,               // messages a second for as long as one likes: twelve is a race's own rate
