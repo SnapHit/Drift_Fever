@@ -3206,3 +3206,30 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   - Nothing nudges in a race of two (`hud.quiet`), the other's name is
     never over the count, and a computer rival is called one.
   Not seen on a real phone, a real network, or with two real people.
+- 25 December 2026, **why new visitors never start a race**
+  (`review/newvisitors/REPORT.md`, by the author's agreement of 24
+  December). The counts split by device and language
+  (`/live/stats?json=1` has both): desktop visitors go before their first
+  drift, Chinese phone players at the three second hold, and whoever gets
+  past the steps races. Four faults, fixed, each with a known answer:
+  (1) **NOW HOLD IT counts the drift the player is in** (`parkGuide`):
+  the drift that did the first step goes on being counted while DONE
+  shows. It had wanted a new one and read 0.0 s for as long as an
+  obedient player held on. `park2/guide.js` had always let go first, so
+  it never saw it: **a probe of words on the screen does what the words
+  say, to the letter, from a standstill** (checks 7 and 8).
+  (2) **A keyboard's first step names W** (`guide.slide.keys`): HOLD
+  SPACE AND STEER alone, from a standstill, drives the car backwards in
+  circles.
+  (3) **The wordmark is in `index.html` itself** (`#splash`), with a line
+  moving under it after a second; `lifted()` in `main.js` takes it away.
+  The game is 120 files, and the last of them used to draw it.
+  (4) **A file that does not come** (`__lost` in `index.html`, the
+  `onerror` of the one module script) loads the page again, twice,
+  counted in the visit's `sessionStorage`, then says so with a button; a
+  wait of 20 s is said too. Its words are in the page, as the tables are
+  among the files waited for: a new language adds its three there.
+  `start/wait.js` is the measure of (3) and (4).
+  Chromium's own slow line emulation stalls now and then with this many
+  files at once: a page stuck in a probe that uses it is the tool's
+  doing (48 of 48 loads came without it, and 24 of 24 of the live site).
