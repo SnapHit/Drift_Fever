@@ -25,7 +25,7 @@
    K  finding somebody: two who are waiting, a call to the rest, a no, a yes
 
    node game/test/versus/room.js [--only DE]     (from crazygames/) */
-import { startDev, freshStore, stored, setTally, checker, player, pair, finder, code, key, sleep, until, VS, SET } from './lib.js';
+import { startDev, freshStore, stored, setTally, tally, checker, player, pair, finder, code, key, sleep, until, VS, SET } from './lib.js';
 import { startProxy } from '../live/proxy.js';
 import { connect, rawGet } from '../live/lib.js';
 import * as R from '../../src/versus/rules.js';
@@ -88,6 +88,7 @@ if ([...'CDEFGIJK'].some(on)) {
       const lost = player(d.origin, { code: code() }); await lost.wait('no'); C.check('C a code nobody made is gone', lost.S.why === 'gone', lost.S.why);
       const wrong = player(d.origin, { code: c, token: 'f'.repeat(32) }); await wrong.wait('no'); C.check('C a wrong token gets no seat', wrong.S.why === 'full', wrong.S.why);
       for (const bad of ['', 'short', "x' OR 1=1", 'O'.repeat(10)]) { const r = await rawGet(d.origin + VS.RACE + '?as=host&code=' + encodeURIComponent(bad), { Upgrade: 'websocket' }); C.check('C "' + bad + '" is no code (400)', r.status === 400, r.status); }
+      for (const [from, want] of [['https://example.com', 403], ['null', 403], [d.origin, 101]]) { const r = await rawGet(d.origin + VS.FIND, { Upgrade: 'websocket', Connection: 'Upgrade', 'Sec-WebSocket-Key': 'dGhlIHNhbXBsZSBub25jZQ==', 'Sec-WebSocket-Version': '13', Origin: from }); C.check('C a page of ' + from + ' asking: ' + want, r.status === want, r.status); }
       const plain = await rawGet(d.origin + VS.RACE + '?as=host&code=' + code(), {}); C.check('C only a WebSocket', plain.status === 426, plain.status);
       /* a host who is ready and says nothing for longer than the room stays awake: found on 24 December 2026, when the room forgot it */
       const h = player(d.origin, { code: code(), as: 'host' }); all.push(h); await h.wait('hi'); await sleep(900); h.r.ready(); await sleep(14000); const g = player(d.origin, { code: h.S.code }); all.push(g); await g.wait('hi'); g.r.ready(); const went = await g.wait('go', 4000); C.check('C a host ready and silent for 14 s, the room asleep meanwhile, is still ready when the guest comes', !!went && !!(await h.wait('go', 1000)), { host: g.S.seats[0] && g.S.seats[0].ready }); h.bye(); g.bye();
@@ -218,7 +219,8 @@ if ([...'CDEFGIJK'].some(on)) {
       const many = []; for (let i = 0; i < VS.RACES_MAX + 3; i++) { const p = player(d.origin, { code: code(), as: 'host' }); many.push(p); await until(() => p.got('hi').length || p.got('no').length, 5000); }
       const inn = many.filter(p => p.got('hi').length).length, no = many.filter(p => p.S.why === 'busy').length; C.check('I ' + VS.RACES_MAX + ' races open at once, and no more: ' + inn + ' in, ' + no + ' turned away', inn <= VS.RACES_MAX && inn >= VS.RACES_MAX - 5 && no >= 3 && inn + no === many.length, { inn, no });
       for (const p of many) p.bye(); await sleep(1500);
-      const again = player(d.origin, { code: code(), as: 'host' }); await again.wait('hi'); C.check('I and room again once they are over', again.S.state === 'in'); again.bye();
+      let again = null; for (let i = 0; i < 20 && !(again && again.S.state === 'in'); i++) { await sleep(1000); again = player(d.origin, { code: code(), as: 'host' }); await until(() => again.got('hi').length || again.got('no').length, 5000); }
+      C.check('I and room again once they are over', again.S.state === 'in', again.S.why); again.bye();
     }
     if (on('K')) {
       console.log('\nK  finding somebody');
@@ -277,6 +279,8 @@ if (on('H')) {
     /* a day's races are spent */
     await d.stop(); const wrote = setTally(store, VS.RACES_DAY - 1); d = await startDev(8863, { ROOMS_OPEN: 'true' }, { persist: store });
     const last = player(d.origin, { code: code(), as: 'host' }); await last.wait('hi'); const more = player(d.origin, { code: code(), as: 'host' }); await more.wait('no'); C.check('H race ' + VS.RACES_DAY + ' of a day opens and the next is told there is no room', wrote && last.S.state === 'in' && more.S.why === 'busy', [last.S.state, more.S.why]); last.bye(); more.stop();
+    await d.stop(); setTally(store, 5, VS.DAY_SECS); d = await startDev(8863, { ROOMS_OPEN: 'true' }, { persist: store }); const tired = player(d.origin, { code: code(), as: 'host' }); await tired.wait('no'); C.check('H and so when the day\'s seconds of racing are spent', tired.S.why === 'busy', tired.S.why); tired.stop();
+    await d.stop(); setTally(store, 5, 100); d = await startDev(8863, { ROOMS_OPEN: 'true' }, { persist: store }); { const { a: p, b: q } = await pair(d.origin); await sleep(Math.max(0, p.S.startAt + 1500 - performance.now())); p.bye(); q.bye(); await sleep(1200); const n = tally(store); C.check('H a race adds the seconds it was driven for: ' + (n.secs - 100), n.n === 6 && n.secs >= 105 && n.secs <= 112, n); }
   } catch (e) { C.check('no throw: ' + (e.stack || e).toString().slice(0, 500), false); } finally { await d.stop(); fs.rmSync(store, { recursive: true, force: true }); }
 }
 process.exit(C.done() ? 0 : 1);

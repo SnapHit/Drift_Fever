@@ -3145,19 +3145,26 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   - **The first across the line wins and nothing else counts.** No
     points on the screen; they are added up out of sight for the coins.
     By his word ("it'll only confuse and annoy them").
-  - **Drifting must pay, and `test/versus/boost.js` is the bar.** Boost
-    is earned by the degrees of road a slide carries round (after the
-    first 20) and fires by itself on the straight (`versus/boost.js`).
-    It and the mode's one car (`VERSUS` in `tune.js`, `versus/car.js`)
-    exist nowhere else: `baseline/handling.js` and `park/same.js` pass
-    unchanged. In the career's own car sliding does not beat grip at any
-    boost tried, so the mode's slide keeps its speed. Any change to the
-    car, the boost or a track of the set: run `boost.js`, regenerate
-    `drivers.js` (`test/versus/rivals.js --write`, then `--join`) and
-    raise `VS.REV`.
-  - **The set is career tracks 1, 3, 9, 17 and 23.** Track 13 beat the
-    bar for a good driver and was left out: a newcomer met one more wall
-    a run there with the boost.
+  - **Drifting must pay, for ordinary hands as well as good ones.** Two
+    bars: `test/versus/boost.js` (scripted drivers who slide well,
+    newcomers' walls, cheats) and `test/versus/people.js` (the same
+    ordinary person, once only steering and once sliding too). As first
+    built the mode passed the first and failed the second: sliding cost
+    most people half a second to six a race. Boost is earned by the
+    degrees of road a slide carries round (after the first 20), fires by
+    itself on the straight, and a hard hit leaves three quarters of it
+    (`versus/boost.js`). A slide goes from 16 degrees at a light touch to
+    40 at a full push, not the career's 30 to 46. The boost and the
+    mode's one car (`VERSUS` in `tune.js`, `versus/car.js`) exist nowhere
+    else: `baseline/handling.js` and `park/same.js` pass unchanged. Any
+    change to the car, the boost or a track of the set: `search.js` (the
+    scripted drivers' numbers), then `boost.js`, `people.js`,
+    `rivals.js --write` and `--join`, and raise `VS.REV`.
+  - **The set is career tracks 1, 3, 17, 19, 21 and 23**, easiest first; a
+    rematch takes the next. Two friends begin on one of the first two and
+    a player's first quick race is on the first, as they may never have
+    driven. Track 9 went: its bends of 45 to 54 m are wider than a slide
+    goes, and sliding there lost to steering with every number tried.
   - **The room alone says who won**; the phone shows what it said and
     never claims a win first. The other car is drawn where it is now
     (`versus/ahead.js`), not 100 ms ago as in the park, and place and
@@ -3172,6 +3179,15 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
     visit is still a newcomer's: `parkOnly` in `loop/save.js` does not
     count a race as having played. The save gains `versus`
     (added on the first race; `RESET.GEN` unchanged).
+  - **One start is one run** (`V.begun` in `mode.js`). Whatever happens to
+    the line, nobody is put back on the grid of a race they have driven;
+    until 24 December 2026 a winner whose phone dropped out at the line
+    was. Every way of being left standing that the independent test found
+    is walked in `test/versus/deadends.js`: a new screen or a new answer
+    from the room gets its way out there.
   - `mode.js` runs the mode, `main.js` only the frame. The probes set
     `window.__vsTest`; `fit.js` shows every screen without a server.
+  - The frame loop asks for its next frame before it draws this one, so a
+    fault costs a frame and not the game (a posted run with a car nobody
+    has froze it). Posted runs are held to `garage/ids.js`.
   Not seen on a real phone, a real network, or with two real people.

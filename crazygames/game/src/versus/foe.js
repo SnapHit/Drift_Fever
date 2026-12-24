@@ -20,6 +20,7 @@ import { createAhead, createRoad } from './ahead.js';
 import { createBoost } from './boost.js';
 import { versusTune } from './car.js';
 import { distAt } from './runs.js';
+import { VERSUS } from '../tune.js';
 
 const TURN = Math.PI * 2, near = a => Math.atan2(Math.sin(a), Math.cos(a));
 /* a car the scene can draw from a few numbers: wheels, lights, marks and smoke read these */
@@ -84,9 +85,9 @@ export function recordedFoe(run, track, along0, metres) {
   };
 }
 
-/* one of the game's rivals, driving the mode's car: D is how he drives this track (versus/drivers.js): drive, his driver's numbers, and the pace he keeps to, m/s, on grip (cap) and in a slide (st). Over it he lifts, as a newcomer does; the boost he has earned is spent at full throttle like anybody's */
+/* one of the game's rivals, driving the mode's car: D is how he drives this track (versus/drivers.js): drive, his driver's numbers; the pace he keeps to, m/s, on grip (cap) and in a slide (st), over which he lifts, as a newcomer does; and how much of the boost in a corner he makes (per: a poorer driver earns less), which is spent at full throttle like anybody's */
 export function rivalFoe(D, track, side, laps, metres) {
-  const start = gridStart(track, side), ground = Object.assign({}, track, { start }), world = createWorld(ground, { tune: versusTune() }), boost = createBoost(track), progress = createProgress(track, laps);
+  const start = gridStart(track, side), ground = Object.assign({}, track, { start }), world = createWorld(ground, { tune: versusTune() }), boost = createBoost(track, { PER_CORNER: VERSUS.BOOST.PER_CORNER * D.per }), progress = createProgress(track, laps);
   const driver = createPlayer(ground, 'slide', D.drive), q = r => ({ steer: Math.round(r.steer * 1000) / 1000, throttle: Math.round(r.throttle * 100) / 100, brake: 0, handbrake: r.handbrake ? 1 : 0 }), STOP = { steer: 0, throttle: 0, brake: 0, handbrake: 1 };
   const prev = {}, pose = { x: 0, y: 0, z: 0, yaw: 0, car: world.car }, out = { pose, world, mult: 1, fade: 0, dist: 0, speed: 0, age: 0 }, c = world.car;
   let dist = 0, along = world.along, steps = 0, home = null;

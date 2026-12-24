@@ -742,6 +742,7 @@ export const ES = {
   'vs.ready': '{name} se está preparando',
   'vs.onWay': '{name} ya vuelve',
   'vs.meeting': '{name} se está preparando',
+  'vs.tellThem': 'Mándale un mensaje para decirle que ya llegaste.',
   'vs.startsIn': 'Empieza en {s}',
   'vs.reaching': 'Reconectando...',
   'vs.back2': '{name} volvió',

@@ -28,16 +28,19 @@
    J  no store is worn out: a socket that says AWAY and BACK as fast as it
       may writes nothing
    K  claims made up by a phone whose places are honest never win
+   L  one who was looking for a race and went without a word (no ping since)
+      is offered to nobody. Known answer: one who still pings is
 
    node game/test/versus/line.js [--only BC]     (from crazygames/) */
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { startDev, freshStore, checker, player, pair, code, sleep, until, VS, SET } from './lib.js';
+import { startDev, freshStore, checker, player, pair, finder, code, key, sleep, until, VS, SET } from './lib.js';
+import { connect } from '../live/lib.js';
 import { raw, rawPair, bendProxy } from './bend.js';
 import * as R from '../../src/versus/rules.js';
 
-const args = process.argv.slice(2), ONLY = args.includes('--only') ? args[args.indexOf('--only') + 1] : 'ABCDEFGHIJK', on = l => ONLY.includes(l);
+const args = process.argv.slice(2), ONLY = args.includes('--only') ? args[args.indexOf('--only') + 1] : 'ABCDEFGHIJKL', on = l => ONLY.includes(l);
 const C = checker('line'), PORT = 8871, F0 = 35000, store = freshStore(), px = [], jobs = [];
 let d = await startDev(PORT, { ROOMS_OPEN: 'true' }, { persist: store }), nextPort = 9001;
 const O = 'http://127.0.0.1:' + PORT, proxy = async o => { const p = await bendProxy(nextPort++, PORT, o); px.push(p); return p; };
@@ -115,6 +118,15 @@ try {
     ['the same, having said AWAY and BACK all race to be believed late', async a => { a.drive(F0 + 2000); await at(a, 500); const id = setInterval(() => { a.send([R.VMSG.AWAY]); a.send([R.VMSG.BACK]); }, 400); await until(() => a.got('bin').some(m => { const p = R.decodeVPose(m.b); return p && p.dist >= SET[a.track].metres; }), 60000); clearInterval(id); a.fin(SET[a.track].floor); }],
     ['claims the quickest time there is before the other is home', async a => { a.drive(F0 + 2000); await at(a, SET[a.track].floor); a.fin(SET[a.track].floor); }],
   ]) job('K', async () => { const { a, b } = await rawPair(O); b.drive(F0); f(a, b); await at(b, F0); b.fin(F0); await b.wait('verdict', 12000); const v = b.last('verdict'); C.check('K a phone ' + what + ': does not win', v && v.win === 1, v && v.ms); a.close(); b.close(); });
+  job('L', async () => {
+    const quiet = async ping => { const s = await connect(O.replace('http', 'ws') + VS.FIND); s.send(JSON.stringify({ t: 'hello', v: VS.REV, key: key('gone') })); await until(() => s.json('hi').length); s.send(new Uint8Array([R.VMSG.SEEK])); if (ping) s.timer = setInterval(() => s.send('ping'), 40000); return s; };
+    const gone = await quiet(false); await sleep(VS.FIND_STALE_MS + 1500); const a = finder(O); await a.wait('state', 5000, 2); a.f.seek(true); await sleep(1200); C.check('L gone without a word ' + Math.round(VS.FIND_STALE_MS / 1000) + ' s ago: not offered, nor called', !a.got('offer').length && !a.got('call').length && !gone.closed, [a.got('offer').length, a.got('call').length]); a.stop(); gone.close();
+  });
+  job('L', async () => {
+    if (ONLY !== 'L') await sleep(VS.FIND_STALE_MS + 9000);   // after the other: the two would find each other
+    else await sleep(4000);
+    const s = await connect(O.replace('http', 'ws') + VS.FIND); s.send(JSON.stringify({ t: 'hello', v: VS.REV, key: key('here') })); await until(() => s.json('hi').length); s.send(new Uint8Array([R.VMSG.SEEK])); const b = finder(O); await b.wait('state', 5000, 2); b.f.seek(true); await b.wait('offer', 3000); C.check('L known answer: one who is there is offered', b.got('offer').length === 1); b.stop(); s.close();
+  });
   await flush();
   if (on('J')) {
     const { a, b, code: c } = await rawPair(O, { ready: false }); await sleep(500);

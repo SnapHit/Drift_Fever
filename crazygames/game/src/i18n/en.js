@@ -710,6 +710,7 @@ export const EN = {
   'vs.ready': '{name} is getting ready',
   'vs.onWay': '{name} is on the way back',
   'vs.meeting': '{name} is getting ready',
+  'vs.tellThem': 'Send them a message to say you are here.',
   'vs.startsIn': 'Starts in {s}',
   'vs.reaching': 'Finding the race again...',
   'vs.back2': '{name} is back',

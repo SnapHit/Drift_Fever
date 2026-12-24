@@ -50,7 +50,7 @@ export function createBoost(track, tuning) {
     if (track.kind === 'circuit') { if (d < -L / 2) d += L; else if (d > L / 2) d -= L; }
     along = world.along;
     S.filling = false;
-    if (world.respawned || (world.hit && world.hit.hard)) { S.lost += S.tank; S.tank = 0; }
+    if (world.respawned || (world.hit && world.hit.hard)) { const left = world.respawned ? 0 : S.tank * B.KEEP; S.lost += S.tank - left; S.tank = left; }   // put back on the road, it is gone; a hard hit leaves most of it
     const slip = Math.abs(c.slip) * DEG, bend = road.bend[i];
     /* sliding the corner's own way: a right hand bend (bend < 0) with the nose right of the travel (slip > 0) */
     const slide = c.drifting && slip >= B.MIN_ANGLE && c.speed >= B.MIN_SPEED && c.vx > 0 && !world.touching;

@@ -676,12 +676,20 @@ export const TURN = {
    that no boost gives back on straights of 36 to 90 m (measured: the best
    sliding driver level with the best that never slides at any boost
    tried). So here a slide keeps its speed (DRIFT_CRUISE, DRIFT_SCRUB) and
-   bends as tightly as the paid cars' do (DRIFT_CARVE), and the held
-   turn's help is a little less, with the speed the slider holds by itself
-   (CRUISE, in place of TURN.CRUISE) lower to match, so a newcomer who
-   only steers stays on the road as in the career.
+   bends a little tighter than the paid cars' do (DRIFT_CARVE), and the
+   held turn's help is a little less, with the speed the slider holds by
+   itself (CRUISE, in place of TURN.CRUISE) lower to match, so a newcomer
+   who only steers stays on the road as in the career.
+   THE ANGLE IS THE PLAYER'S (DRIFT_ANGLE, DRIFT_RANGE). As first built, a
+   slide was 30 degrees at the lightest touch and 46 at the most, too far
+   round for the wider bends, and a hard hit emptied the tank: it paid the
+   scripted driver well, and cost ordinary hands half a second to six a
+   race (the independent test, 24 December 2026: the same person, with the
+   same mistakes, once only steering and once sliding too). From 16 to 40,
+   with most of the tank kept through a hit, the same people are one to
+   five seconds quicker by sliding, on every track of the set.
    BOOST is what a slide earns (versus/boost.js). game/test/versus/boost.js
-   is the measure of all of it. */
+   and people.js are the measure of all of it. */
 export const VERSUS = {
   CAR: {
     VEHICLE: {
@@ -693,7 +701,9 @@ export const VERSUS = {
     ASSIST: {
       DRIFT_CRUISE:  33,     // m/s a slide settles to (24)
       DRIFT_SCRUB:   7,      // m/s^2 it slows at above that (9)
-      DRIFT_CARVE:   1.0,    // rad/s its path bends per radian of slide (0.55; the paid cars 0.9)
+      DRIFT_CARVE:   1.1,    // rad/s its path bends per radian of slide (0.55; the paid cars 0.9)
+      DRIFT_ANGLE:   16,     // degrees a slide holds at a light touch (30)
+      DRIFT_RANGE:   24,     // and how many more at a full push (16)
     },
     SCALE: {},
   },
@@ -704,6 +714,7 @@ export const VERSUS = {
     SLIDE_MIN:  20,          // degrees of road a slide has carried round before it counts: a newcomer's odd twitch earns nothing, which kept them off the walls it was pushing them into
     MIN_ANGLE:  12,          // degrees of slide before it fills (as the score's)
     MIN_SPEED:  8,           // m/s
+    KEEP:       0.75,        // of the tank, after a hard hit: the wall has cost the time already
     BEND_NEAR:  8,           // m either side of the car the road's bend is read over
     STRAIGHT_R: 150,         // m: a road bending less than this counts as straight
     SEE:        160,         // m ahead the road is read

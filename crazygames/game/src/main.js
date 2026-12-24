@@ -1392,7 +1392,7 @@ if (!devGround && query.get('bench') !== '1' && !query.has('track') && !playFirs
 }
 /* playing first, the wordmark alone on the dark ground until the park's first frame (it was the bare dark ground for up to 3 s on WebGPU in the sandbox), never the title's buttons */
 const splash = playFirst || versusFirst ? (() => { try { const d = document.createElement('div'); d.id = 'splash'; d.innerHTML = '<img src="assets/brand/drift-fever-wordmark.svg" alt="Drift Fever">'; document.body.appendChild(d); return d; } catch (e) { return null; } })() : null;
-function loop(t) { frame(t); requestAnimationFrame(loop); }
+function loop(t) { requestAnimationFrame(loop); frame(t); }   // the next frame asked for first: a fault in one costs that frame, not the game
 scene.ready.then(() => {
   resize();
   if (FX_ON) {

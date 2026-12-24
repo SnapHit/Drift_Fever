@@ -213,7 +213,7 @@ export function createVersus(H) {
       if (!inn) return { name: 'join', title: t('vs.TITLE'), who: t('vs.opening'), lines: [], back: 'vs-leave', rows: [] };
       const how = [t('vs.rule'), H.how()];
       if (V.joining) return { name: 'join', title: t('vs.TITLE'), who: t('vs.wants', { name: nm }), sub: on, lines: lines(how), back: 'vs-leave', rows: [{ action: 'vs-accept', cls: 'primary', icon: 'drive', label: t('vs.raceNow') }] };
-      return { name: 'join', title: t('vs.TITLE'), who: soon ? t('vs.startsIn', { s: left }) : o && o.here ? t('vs.ready', { name: nm }) : t('vs.onWay', { name: nm }), sub: on, lines: lines(V.msg ? [V.msg] : how.slice(1)), back: 'vs-leave', chips: o && o.here ? CHIPS : null, rows: soon ? [] : [{ action: 'vs-practise', cls: 'primary', icon: 'track', label: t('vs.practise') }] };
+      return { name: 'join', title: t('vs.TITLE'), who: soon ? t('vs.startsIn', { s: left }) : o && o.here ? t('vs.ready', { name: nm }) : t('vs.onWay', { name: nm }), sub: on, lines: lines(V.msg ? [V.msg] : soon || (o && o.here) ? how.slice(1) : [t('vs.tellThem'), how[1]]), back: 'vs-leave', chips: o && o.here ? CHIPS : null, rows: soon ? [] : [{ action: 'vs-practise', cls: 'primary', icon: 'track', label: t('vs.practise') }] };
     }
     if (V.screen === 'meet') return { name: 'meet', title: t('vs.TITLE'), who: soon ? t('vs.startsIn', { s: left }) : t('vs.meeting', { name: otherName() }), sub: on, lines: lines([V.msg || t('vs.rule')]), back: 'vs-leave', chips: o && o.here ? CHIPS : null, rows: [] };
     /* the host, waiting */
@@ -242,7 +242,8 @@ export function createVersus(H) {
   }
   function quick() {
     drop(true); V.met = null;
-    const i = V.quick ? (V.quick.track + 1) % SET.length : Math.floor(Math.random() * SET.length), Q = V.quick = { track: i, run: undefined, at: 0 };
+    /* the first of all on the set's first and easiest track, then any, then the next */
+    const W = H.save.state.versus, i = V.quick ? (V.quick.track + 1) % SET.length : W && Object.keys(W.last || {}).length ? Math.floor(Math.random() * SET.length) : 0, Q = V.quick = { track: i, run: undefined, at: 0 };
     V.restT = 0; listen(); finder().start(); V.find.seek(true);
     ask(VS.RUN + '?t=' + i + '&near=' + near(i), { headers: { 'x-player': playerKey() } }).then(o => { const path = o && o.ok && o.run ? fromBase64(o.run.path) : null; Q.run = path && path.length >= BOARD.BYTES * 20 && path.length % BOARD.BYTES === 0 ? { ...o.run, path } : null; });
     begin({ kind: 'quick', track: i, side: -1 });

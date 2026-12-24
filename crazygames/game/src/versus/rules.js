@@ -49,12 +49,14 @@ export const VS = {
   /* the room's limits, which bound the cost */
   RACES_MAX: 500,         // races open at once. One nobody is in is asleep and costs nothing, so there is room for a script that makes them and goes
   RACES_DAY: 3000,        // and opened in a day: a race writes about 16 rows, so a flood of them cannot spend the free day's 100,000, which the other game shares
+  DAY_SECS: 60000,        // seconds of racing in a day, all races together: a race keeps its object awake, and the free plan's day (13,000 GB-s, shared with the stunt park and the other game) is 104,000 s of that. A thousand races of a minute. Raise it with the account's plan
   RUNS_MAX: 40,           // races two people may have one after another in one room
+  LIFE_MS: 7200000,       // and no room lives longer than this
   OFFS_MAX: 20,           // starts called off, one after another, before the room gives up
   FIND_MAX: 1000,         // pages listening for calls or waiting for a race at once
   CALL_GAP_MS: 60000,     // one player's calls to everybody
   CALLS_GAP_MS: 6000,     // and everybody's: a call is up twelve seconds, and forty names from one script are not forty calls
-  FIND_STALE_MS: 150000,  // one that has sent nothing for this long, not even a ping, is let go when room is short
+  FIND_STALE_MS: 110000,  // one that has sent nothing for this long, not even a ping (every 50 s), has gone without a word: it is offered to nobody
   HELLO_MAX: 260,         // bytes in the hello, the only text a phone sends
   MSG_MAX: 64,            // and in anything else
   RATE: 30,               // messages a second for as long as one likes: twelve is a race's own rate
@@ -81,7 +83,7 @@ export const VS = {
   HOLD_MS: 1500,          // how long the room waits for the other's claim before it speaks
   HOLD_GONE_MS: 7000,     // and when the other phone has fallen quiet and could still have been first, from when it was last heard: six seconds without a network at the line still end in the right winner
   HOME_MS: 25000,         // the other has this long to get home once the first is
-  RACE_MS: 240000,        // no race lasts longer
+  RACE_MS: 180000,        // no race lasts longer
   PHOTO_MS: 150,          // a margin under this is a photo finish: about a car's length, and what the picture can still be wrong about on an ordinary connection (test/versus/race.js, part A)
 };
 

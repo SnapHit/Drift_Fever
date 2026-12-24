@@ -50,6 +50,8 @@ const finder = env => env.RACES.get(env.RACES.idFromName('find'));
 export async function races(request, env, url, open) {
   if (!RACES_ON || !open) return json({ ok: false, open: false }, 503);
   if ((request.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return json({ ok: false, error: 'websocket only' }, 426);
+  const from = request.headers.get('Origin'); let host = ''; try { host = new URL(from).host; } catch (e) { host = ''; }
+  if (from !== null && host !== url.host) return json({ ok: false, error: 'refused' }, 403);   // a page of another site
   const inner = path => new Request('https://races' + path, { headers: { Upgrade: 'websocket' } });   // nothing of the visitor's own request goes in
   if (url.pathname === VS.FIND) return finder(env).fetch(inner('/find'));
   const code = url.searchParams.get('code'), as = url.searchParams.get('as');
@@ -174,7 +176,7 @@ export class Races extends DurableObject {
     let R = this.R, i = -1;
     if (!R) {
       if (a.as === 'guest' || h.token) return this.refuse(ws, 'gone');   // a seat in a race that has gone
-      R = this.R = { code: a.code, kind: a.as === 'match' ? 'match' : 'friend', made: now, met: now, n: 0, offs: 0, track: random(new Uint8Array(1))[0] % SET.length, start: 0, verdict: null, homeAt: 0, over: 0, seats: [] };
+      R = this.R = { code: a.code, kind: a.as === 'match' ? 'match' : 'friend', made: now, met: now, n: 0, offs: 0, secs: 0, track: random(new Uint8Array(1))[0] % (a.as === 'match' ? SET.length : Math.min(2, SET.length)), start: 0, verdict: null, homeAt: 0, over: 0, seats: [] };
       i = 0;
     } else {
       /* whose seat: the token's, or the same player's without it (the link tapped again, the browser that threw the page away) */
@@ -302,7 +304,7 @@ export class Races extends DurableObject {
     return this.all({ t: 'next', n: R.n, track: R.track });
   }
   /* before a race: until when it is waited for. Two who are both on its screen have a moment; a friend has as long as it takes to open a link, from when anybody was last here */
-  until(now) { const R = this.R; return R.kind === 'match' || R.n ? R.met + VS.MEET_MS : Math.max(R.made, ...R.seats.map((s, i) => (this.here(i) ? now : this.P[i].gone))) + VS.WAIT_MS; }
+  until(now) { const R = this.R; return Math.min(R.made + VS.LIFE_MS, R.kind === 'match' || R.n ? R.met + VS.MEET_MS : Math.max(R.made, ...R.seats.map((s, i) => (this.here(i) ? now : this.P[i].gone))) + VS.WAIT_MS); }
   /* what time alone decides, asked again with every message, by the quick timer and by the alarm (slow), which sets the next one */
   tick(now, slow) {
     const R = this.R;
@@ -346,7 +348,7 @@ export class Races extends DurableObject {
     if (R.verdict) {
       R.seats.forEach((s, i) => { if (s.ms !== null || s.out) return; if (now - R.homeAt >= VS.HOME_MS) { s.out = 'late'; this.all({ t: 'home', i, ms: null }); } else due = Math.min(due, R.homeAt + VS.HOME_MS); });
       if (R.seats.every(s => s.ms !== null || s.out)) {
-        R.over = now; this.save(); this.all({ t: 'over' });
+        R.over = now; R.secs = (R.secs || 0) + (now - R.start + VS.LEAD) / 1000; this.save(); this.all({ t: 'over' });
         /* nobody here: over at once if nobody got home, or both have said they were going; else kept a while for the one who dropped out and has yet to hear how it went */
         if (this.nobody() && (!R.seats.some(x => x.ms !== null) || R.seats.every(x => x.left))) return this.end('nobody');
         if (R.seats.every(x => x.again && !x.left)) return this.next(now);
@@ -359,36 +361,39 @@ export class Races extends DurableObject {
   }
   /* over, and nothing left behind */
   end(why) {
-    const code = this.R && this.R.code;
+    const code = this.R && this.R.code, secs = this.R ? Math.round(this.R.secs || 0) : 0;
     this.R = null; clearTimeout(this.timer); this.timer = null; this.P = [phone(), phone()]; this.alarmAt = 0;
     for (const ws of this.ctx.getWebSockets()) { this.send(ws, { t: 'end', why }); this.shut(ws, 1000, 'over'); }
     this.ctx.storage.deleteAlarm(); this.ctx.storage.deleteAll();
-    if (code) this.ctx.waitUntil(finder(this.env).release(code).catch(() => { /* it runs out by itself */ }));
+    if (code) this.ctx.waitUntil(finder(this.env).release(code, secs).catch(() => { /* it runs out by itself */ }));
   }
 
   /* ---- FINDING SOMEBODY ---- */
-  open() { const sql = this.ctx.storage.sql; if (!this.made) { sql.exec('CREATE TABLE IF NOT EXISTS open (code TEXT PRIMARY KEY, until INTEGER) WITHOUT ROWID'); sql.exec('CREATE TABLE IF NOT EXISTS tally (day INTEGER PRIMARY KEY, n INTEGER) WITHOUT ROWID'); this.made = true; } return sql; }
+  open() { const sql = this.ctx.storage.sql; if (!this.made) { sql.exec('CREATE TABLE IF NOT EXISTS open (code TEXT PRIMARY KEY, until INTEGER) WITHOUT ROWID'); sql.exec('CREATE TABLE IF NOT EXISTS tally (day INTEGER PRIMARY KEY, n INTEGER, secs INTEGER) WITHOUT ROWID'); this.made = true; } return sql; }
   admit(code) {
     const sql = this.open(), now = Date.now(), day = Math.floor(now / 86400000);
     if (sql.exec('SELECT 1 FROM open WHERE code = ? AND until > ?', code, now).toArray().length) return true;   // the other of two, or the host back
     if (sql.exec('SELECT COUNT(*) AS n FROM open WHERE until > ?', now).one().n >= VS.RACES_MAX) return false;
-    const today = sql.exec('SELECT n FROM tally WHERE day = ?', day).toArray()[0];
-    if (today && today.n >= VS.RACES_DAY) return false;
-    if (today) sql.exec('UPDATE tally SET n = n + 1 WHERE day = ?', day); else { sql.exec('DELETE FROM tally'); sql.exec('INSERT INTO tally (day, n) VALUES (?, 1)', day); }
+    const today = sql.exec('SELECT n, secs FROM tally WHERE day = ?', day).toArray()[0];
+    if (today && (today.n >= VS.RACES_DAY || today.secs >= VS.DAY_SECS)) return false;
+    if (today) sql.exec('UPDATE tally SET n = n + 1 WHERE day = ?', day); else { sql.exec('DELETE FROM tally'); sql.exec('INSERT INTO tally (day, n, secs) VALUES (?, 1, 0)', day); }
     sql.exec('DELETE FROM open WHERE until <= ?', now);
     sql.exec('INSERT OR REPLACE INTO open (code, until) VALUES (?, ?)', code, now + VS.WAIT_MS * 2);
     return true;
   }
-  release(code) { this.open().exec('DELETE FROM open WHERE code = ?', code); }
+  /* a race over: its place given back, and the seconds it was driven for added to the day's */
+  release(code, secs) { const sql = this.open(); sql.exec('DELETE FROM open WHERE code = ?', code); if (secs > 0) sql.exec('UPDATE tally SET secs = secs + ? WHERE day = ?', Math.min(secs, VS.LIFE_MS / 1000), Math.floor(Date.now() / 86400000)); }
   count() { return this.open().exec('SELECT COUNT(*) AS n FROM open WHERE until > ?', Date.now()).one().n; }
 
-  people(except) { const out = []; for (const ws of this.ctx.getWebSockets()) { if (ws === except) continue; const a = ws.deserializeAttachment(); if (a && a.r === 'find' && a.said) out.push({ ws, a }); } return out; }
+  /* those who are there: said hello, and heard from since (a phone can go without its socket closing) */
+  people(except) { const out = [], now = Date.now(); for (const ws of this.ctx.getWebSockets()) { if (ws === except) continue; const a = ws.deserializeAttachment(); if (a && a.r === 'find' && a.said && now - this.last(ws, a) <= VS.FIND_STALE_MS) out.push({ ws, a }); } return out; }
+  last(ws, a) { const ping = this.ctx.getWebSocketAutoResponseTimestamp(ws); return Math.max(a.at, ping ? ping.getTime() : 0); }
   by(id) { return this.people().find(p => p.a.id === id) || null; }
   set(ws, more) { const a = { ...ws.deserializeAttachment(), ...more }; try { ws.serializeAttachment(a); } catch (e) { /* closing */ } return a; }
   findIn(now) {
     /* full, or getting there: those who never said hello, and those not heard from (a page pings every 50 s), are let go first */
     let n = this.ctx.getWebSockets().length;
-    if (n >= VS.FIND_MAX / 2) for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment(), ping = this.ctx.getWebSocketAutoResponseTimestamp(ws), last = Math.max(a.at, ping ? ping.getTime() : 0); if (a.r === 'shut' || now - last > (a.said ? VS.FIND_STALE_MS : 10000)) { if (a.r !== 'shut') { this.shut(ws, 4000, 'silent'); this.findGone(ws, a); } n--; } }
+    if (n >= VS.FIND_MAX / 2) for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (a.r === 'shut' || now - this.last(ws, a) > (a.said ? VS.FIND_STALE_MS : 10000)) { if (a.r !== 'shut') { this.shut(ws, 4000, 'silent'); this.findGone(ws, a); } n--; } }
     if (n >= VS.FIND_MAX) return json({ ok: false, full: true }, 503);
     const pair = new WebSocketPair();
     this.ctx.acceptWebSocket(pair[1]);
@@ -406,6 +411,7 @@ export class Races extends DurableObject {
   held(a, now) { return !!a.with && now < a.until; }
   findSays(ws, a, b, now) {
     const type = b[0], id = b.length === 3 ? b[1] | b[2] << 8 : 0;
+    a = this.set(ws, { at: now });
     if (type === VMSG.SEEK) {
       if (!a.seek || b[1] === 1) a = this.set(ws, { seek: a.seek || now, ...(b[1] === 1 ? { by: [] } : {}) });   // a 1: a run of theirs has ended, so whoever they let go by during it may be offered again
       this.pair(ws, a, now);

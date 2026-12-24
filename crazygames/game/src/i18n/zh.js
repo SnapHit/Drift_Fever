@@ -724,6 +724,7 @@ export const ZH = {
   'vs.ready': '{name} 正在准备',
   'vs.onWay': '{name} 正在回来',
   'vs.meeting': '{name} 正在准备',
+  'vs.tellThem': '发条消息告诉对方你已经到了。',
   'vs.startsIn': '{s} 秒后开始',
   'vs.reaching': '正在重新连接……',
   'vs.back2': '{name} 回来了',
