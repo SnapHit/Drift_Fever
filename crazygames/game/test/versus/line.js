@@ -138,20 +138,20 @@ try {
     ['claims the quickest time there is before the other is home', async a => { a.drive(F0 + 2000); await at(a, SET[a.track].floor); a.fin(SET[a.track].floor); }],
   ]) job('K', async () => { const { a, b } = await rawPair(O); b.drive(F0); f(a, b); await at(b, F0); b.fin(F0); await b.wait('verdict', 12000); const v = b.last('verdict'); C.check('K a phone ' + what + ': does not win', v && v.win === 1, v && v.ms); a.close(); b.close(); });
   job('L', async () => {
-    const quiet = async ping => { const s = await connect(O.replace('http', 'ws') + VS.FIND); s.send(JSON.stringify({ t: 'hello', v: VS.REV, key: key('gone') })); await until(() => s.json('hi').length); s.send(new Uint8Array([R.VMSG.SEEK])); if (ping) s.timer = setInterval(() => s.send('ping'), 40000); return s; };
+    const quiet = async ping => { const s = await connect(O.replace('http', 'ws') + VS.FIND); s.send(JSON.stringify({ t: 'hello', v: VS.TALK, key: key('gone') })); await until(() => s.json('hi').length); s.send(new Uint8Array([R.VMSG.SEEK])); if (ping) s.timer = setInterval(() => s.send('ping'), 40000); return s; };
     const gone = await quiet(false); await sleep(VS.FIND_STALE_MS + 1500); const a = finder(O); await a.wait('state', 5000, 2); a.f.seek(true); await sleep(1200); C.check('L gone without a word ' + Math.round(VS.FIND_STALE_MS / 1000) + ' s ago: not offered, nor called', !a.got('offer').length && !a.got('call').length && !gone.closed, [a.got('offer').length, a.got('call').length]); a.stop(); gone.close();
   });
   job('L', async () => {
     if (ONLY !== 'L') await sleep(VS.FIND_STALE_MS + 9000);   // after the other: the two would find each other
     else await sleep(4000);
-    const s = await connect(O.replace('http', 'ws') + VS.FIND); s.send(JSON.stringify({ t: 'hello', v: VS.REV, key: key('here') })); await until(() => s.json('hi').length); s.send(new Uint8Array([R.VMSG.SEEK])); const b = finder(O); await b.wait('state', 5000, 2); b.f.seek(true); await b.wait('offer', 3000); C.check('L known answer: one who is there is offered', b.got('offer').length === 1); b.stop(); s.close();
+    const s = await connect(O.replace('http', 'ws') + VS.FIND); s.send(JSON.stringify({ t: 'hello', v: VS.TALK, key: key('here') })); await until(() => s.json('hi').length); s.send(new Uint8Array([R.VMSG.SEEK])); const b = finder(O); await b.wait('state', 5000, 2); b.f.seek(true); await b.wait('offer', 3000); C.check('L known answer: one who is there is offered', b.got('offer').length === 1); b.stop(); s.close();
   });
   await flush();
   if (on('J')) {
     const { a, b, code: c } = await rawPair(O, { ready: false }); await sleep(500);
     const file = () => { const root = path.join(store, 'v3', 'do'), { DatabaseSync } = createRequire(import.meta.url)('node:sqlite'); for (const dir of fs.readdirSync(root)) if (/Races/.test(dir)) for (const f of fs.readdirSync(path.join(root, dir))) if (f.endsWith('.sqlite')) { const db = new DatabaseSync(path.join(root, dir, f), { readOnly: true }), has = db.prepare("SELECT 1 FROM sqlite_master WHERE name = '_cf_KV'").get(), row = has && db.prepare('SELECT value FROM _cf_KV LIMIT 1').get(); db.close(); if (row && Buffer.from(row.value).includes(c)) return path.join(root, dir, f); } return null; };
     const f = file(), size = () => { const w = f + '-wal'; return (fs.existsSync(w) ? fs.statSync(w).size : 0) + fs.statSync(f).size; }, was = f && size();
-    for (let i = 0; i < 100; i++) { a.send([R.VMSG.AWAY]); a.send([R.VMSG.READY, 0]); a.send([R.VMSG.BACK]); if (i % 10 === 9) await sleep(1000); } await sleep(500);
+    for (let i = 0; i < 100; i++) { a.send([R.VMSG.AWAY]); a.send([R.VMSG.READY, 0, a.track]); a.send([R.VMSG.BACK]); if (i % 10 === 9) await sleep(1000); } await sleep(500);
     C.check('J three hundred times away, ready and back: the socket is still there and the store has not grown', !!f && !a.closed && size() === was, { was, now: f && size(), closed: a.closed });
     b.ready(); a.send([R.VMSG.BACK]); a.ready(); await a.wait('go'); await sleep(300); C.check('J known answer: a start is written', size() > was, { was, now: size() }); a.close(); b.close();
   }

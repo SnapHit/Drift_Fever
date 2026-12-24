@@ -75,24 +75,25 @@ function link(o) {
   return L;
 }
 
-/* A RACE. o: { origin, code, as ('host', 'match', 'guest'), key, look [5], token, WebSocket, now (the page's performance.now), wall (Date.now), on (event) }
-   Events: { type: 'state', state }, 'hi', 'no' (why; 'moved' when a newer window of this player's has the seat), 'seat', 'go', 'off' (me: by this phone's doing), 'out', 'verdict', 'home', 'again', 'next', 'end', 'react' */
+/* A RACE. o: { origin, code, as ('host', 'match', 'guest'), key, look [5], token, track (the one to make it on, for a host or two strangers), WebSocket, now (the page's performance.now), wall (Date.now), on (event) }
+   Events: { type: 'state', state }, 'hi', 'no' (why; 'moved' when a newer window of this player's has the seat), 'seat', 'go', 'off' (me: by this phone's doing), 'out', 'verdict', 'home', 'again', 'next', 'end', 'react', 'track' (the other has chosen another track) */
 export function createRace(o) {
   const now = o.now || (() => performance.now()), wall = o.wall || (() => Date.now());
   const emit = (type, more) => { try { o.on({ type, ...more }); } catch (e) { if (o.fault) o.fault(e); /* a listener's fault is not the race's */ } };
   const S = {
     state: 'off',            // off, open (joining), in, retry (dropped, coming back), lost, over (refused or ended)
-    seat: -1, token: o.token || null, code: o.code, kind: null, n: 0, track: 0, why: null,
+    seat: -1, token: o.token || null, code: o.code, kind: null, n: 0, track: Number.isInteger(o.track) ? o.track : 0, why: null,
     seats: [null, null], start: 0, startAt: null, verdict: null, over: false,   // start: the room's clock; startAt: this phone's
+    pick: Number.isInteger(o.track) ? o.track : null, after: null,   // pick: the track this player has asked for the first race to be on; after: the one the next race will be on, once either has asked for one
     ready: -1, fin: null, away: false, left: false, wants: -1, names: [null, null],   // wants: the race after which this player asked for another; names: kept after a seat has gone
     clock: { off: 0, rtt: Infinity, at: -1e9, samples: 0 },
-    them: null, sent: { poses: 0, msgs: 0 }, got: 0, lastPose: -1e9, turns: 0,
+    them: null, sent: { poses: 0, msgs: 0 }, got: 0, lastPose: -1e9, turns: 0, would: 255,
   };
   const page = o.page || Math.floor(wall()).toString(36).padStart(8, '0').slice(-8);   // which page this is, for the room to know it again on a new socket, and to know the newer of two (rules.js readHello)
   const racing = () => S.startAt !== null && !S.over;   // from the count until both are home
   const L = link({
     url: () => o.origin.replace(/^http/, 'ws') + VS.RACE + '?code=' + encodeURIComponent(S.code) + '&as=' + o.as,
-    hello: () => ({ t: 'hello', v: VS.REV, key: o.key, look: o.look || [0, 0, 0, 0, 0], page, turn: ++S.turns, ...(S.token ? { token: S.token } : {}) }),
+    hello: () => ({ t: 'hello', v: VS.TALK, key: o.key, look: o.look || [0, 0, 0, 0, 0], page, turn: ++S.turns, ...(S.token ? { token: S.token } : {}), ...(S.pick !== null && !S.n && !S.start ? { track: S.pick } : {}) }),   // the pick said again on every new line, as the room may have slept or been restarted since
     WebSocket: o.WebSocket, now, on: heard,
     state: s => {
       if (S.state === 'over') return;
@@ -131,12 +132,15 @@ export function createRace(o) {
       return;
     }
     if (m.t === 'hi') {
-      const back = S.seat >= 0, next = back && m.n !== S.n, called = back && !next && !!S.start && !m.start, was = S.seats.map(x => x && x.out);
+      const back = S.seat >= 0, next = back && m.n !== S.n, called = back && !next && !!S.start && !m.start, was = S.seats.map(x => x && x.out), on = S.track;
       S.state = 'in'; S.seat = m.seat; S.token = m.token; S.code = m.code; S.kind = m.kind; S.over = !!m.over; S.track = m.track;
       S.names = m.seats.map((x, i) => (x ? x.name : S.names[i])); S.seats = m.seats.map(x => (x && x.left ? null : x));
       if (!back || next) { S.n = m.n; S.fin = null; S.them = null; S.ready = -1; }
+      S.after = Number.isInteger(m.after) ? m.after : null;
+      if (back && S.track !== on && !m.start) S.ready = -1;   // another was chosen while the line was down
       S.verdict = m.verdict ? result(m.verdict, m.seats.map(x => x && x.ms), m.seats.map(x => x && x.out)) : null;
       begin(m.start);
+      if (S.pick !== null && S.pick !== S.track && S.seat === 0 && S.kind === 'friend' && !S.n && !S.start) { S.track = S.pick; S.ready = -1; send(new Uint8Array([VMSG.TRACK, 0, S.pick])); }   // chosen while this greeting was on its way
       measure();
       emit('state', { state: 'in' }); emit('hi', { back });
       /* what went by while the line was down */
@@ -144,7 +148,7 @@ export function createRace(o) {
       else if (called) { S.ready = -1; S.them = null; emit('off', { why: 'away', me: true }); }
       if (back && !m.verdict) m.seats.forEach((x, i) => { if (x && x.out && !was[i]) emit('out', { me: i === S.seat, why: x.out }); });
       if (S.away) send(new Uint8Array([VMSG.AWAY]));
-      else if (S.ready === S.n && !S.start) send(new Uint8Array([VMSG.READY, S.n & 255]));
+      else if (S.ready === S.n && !S.start) send(new Uint8Array([VMSG.READY, S.n & 255, S.track]));
       if (S.fin && S.fin.n === S.n && m.seats[S.seat].ms === null && !m.seats[S.seat].out) send(encodeFin(S.n, S.fin.ms));   // the line was crossed while the room could not be reached
       if (m.verdict) { emit('verdict', S.verdict); more(); }
     } else if (m.t === 'no') { S.state = 'over'; S.why = m.why; L.stop(); emit('no', { why: m.why }); }
@@ -155,12 +159,13 @@ export function createRace(o) {
     else if (m.t === 'verdict') { S.verdict = result(m, m.ms, m.out); emit('verdict', S.verdict); more(); }
     else if (m.t === 'home') { if (S.verdict) { S.verdict.ms[m.i] = m.ms; if (m.ms === null) S.verdict.out[m.i] = 'late'; const [a, c] = S.verdict.ms; if (a !== null && c !== null) { S.verdict.margin = Math.abs(a - c); S.verdict.photo = close(S.verdict); } } emit('home', { me: m.i === S.seat, ms: m.ms }); }
     else if (m.t === 'over') { S.over = true; emit('over', {}); }
-    else if (m.t === 'again') { if (S.seats[m.i]) S.seats[m.i].again = true; emit('again', { me: m.i === S.seat }); }
-    else if (m.t === 'next') { S.n = m.n; S.track = m.track; S.verdict = null; S.fin = null; S.them = null; S.ready = -1; S.over = false; begin(0); for (const s of S.seats) if (s) { s.again = false; s.ready = false; s.ms = null; s.out = null; } emit('next', {}); }
+    else if (m.t === 'again') { if (S.seats[m.i]) S.seats[m.i].again = true; S.after = m.track; emit('again', { me: m.i === S.seat }); }
+    else if (m.t === 'track') { if (m.i !== S.seat && !S.start) { S.track = m.track; S.ready = -1; emit('track', {}); } }   // the host has chosen another: this phone is ready again once it has built that one. A host knows their own already, and may have chosen again since
+    else if (m.t === 'next') { S.n = m.n; S.track = m.track; S.after = S.pick = null; S.verdict = null; S.fin = null; S.them = null; S.ready = -1; S.over = false; begin(0); for (const s of S.seats) if (s) { s.again = false; s.ready = false; s.ms = null; s.out = null; } emit('next', {}); }
     else if (m.t === 'end') { S.state = 'over'; S.why = m.why; if (!S.verdict) begin(0); L.stop(); emit('end', { why: m.why }); }
   }
   /* a race asked for before the room had said who won this one */
-  function more() { if (S.wants === S.n && !(S.seats[S.seat] && S.seats[S.seat].again)) send(new Uint8Array([VMSG.AGAIN])); }
+  function more() { if (S.wants === S.n && !(S.seats[S.seat] && S.seats[S.seat].again)) send(new Uint8Array([VMSG.AGAIN, S.would])); }
   /* the room's verdict as this player reads it: won is true, false, or null for a dead heat or a race called off */
   /* a photo finish: the room says so when it has both times; when it could speak on the first alone, the second comes a moment later (25 December 2026: 0.139 s was only "0.14 s behind") */
   const close = v => v.win !== -2 && v.why === 'line' && v.margin !== null && v.margin < VS.PHOTO_MS;
@@ -183,16 +188,19 @@ export function createRace(o) {
     nudge: () => L.nudge(),
     /* is it this phone's own line that has gone quiet? Then nothing is said of the other's */
     shaky: () => S.state !== 'in' || (!!L.asked && now() - L.asked > 600),
-    ready() { S.ready = S.n; if (!S.start && !S.away) { measure(6); send(new Uint8Array([VMSG.READY, S.n & 255])); } },
+    ready() { S.ready = S.n; if (!S.start && !S.away) { measure(6); send(new Uint8Array([VMSG.READY, S.n & 255, S.track])); } },   // ready for this track, and no other
+    /* the host's other choice, before the first race: both phones build it, and are ready again when they have */
+    choose(i) { if (S.seat > 0 || S.n || S.start || S.over || i === S.track) return false; S.pick = S.track = i; S.ready = -1; send(new Uint8Array([VMSG.TRACK, S.n & 255, i])); return true; },
     /* every frame of a race: { x, z, yaw, vx, vz, dist, slip, steer, flags }, at t on this phone's clock */
     pose(p, t) { if (S.state !== 'in' || S.startAt === null || t < S.startAt || t - S.lastPose < SEND_MS) return; S.lastPose = t; if (send(encodeVPose(p, t - S.startAt))) S.sent.poses++; },
     /* the line, at t ms on the race's clock */
     finish(ms) { if (S.fin) return; S.fin = { n: S.n, ms }; send(encodeFin(S.n, ms)); },
-    again() { S.wants = S.n; if (S.verdict) more(); },
+    /* another race, on track i if nobody has asked before: the first to ask chooses */
+    again(i) { S.wants = S.n; S.would = Number.isInteger(i) ? i : 255; if (S.verdict) more(); },
     react(n) { return n >= 0 && n < REACTIONS.length && send(new Uint8Array([VMSG.REACT + n])); },
     /* the page hidden, and seen again */
     hide() { if (S.away) return; S.away = true; send(new Uint8Array([VMSG.AWAY])); },
-    show() { if (!S.away) return; S.away = false; slept(); if (L.up) { send(new Uint8Array([VMSG.BACK])); measure(6); if (S.ready === S.n && !S.start) send(new Uint8Array([VMSG.READY, S.n & 255])); } L.nudge(); },
+    show() { if (!S.away) return; S.away = false; slept(); if (L.up) { send(new Uint8Array([VMSG.BACK])); measure(6); if (S.ready === S.n && !S.start) send(new Uint8Array([VMSG.READY, S.n & 255, S.track])); } L.nudge(); },
   };
 }
 
@@ -201,20 +209,21 @@ export function createRace(o) {
 export function createFind(o) {
   const now = o.now || (() => performance.now());
   const emit = (type, more) => { try { o.on({ type, ...more }); } catch (e) { if (o.fault) o.fault(e); } };
-  const S = { state: 'off', id: 0, name: '', seeking: false, offer: null, calls: new Map() };
+  const S = { state: 'off', id: 0, name: '', seeking: false, track: 255, offer: null, calls: new Map() };   // track: the one this player would race on (255: any)
+  const seek = again => L.send(new Uint8Array([VMSG.SEEK, again ? 1 : 0, S.track]));
   const L = link({
     url: () => o.origin.replace(/^http/, 'ws') + VS.FIND,
-    hello: () => ({ t: 'hello', v: VS.REV, key: o.key }),
+    hello: () => ({ t: 'hello', v: VS.TALK, key: o.key }),
     WebSocket: o.WebSocket, now,
     on(m) {
       if (!m) return;
-      if (m.t === 'hi') { S.state = 'in'; S.id = m.id; S.name = m.name; S.calls.clear(); if (S.offer) { S.offer = null; emit('no', { id: 0, why: 'gone' }); } if (S.seeking) L.send(new Uint8Array([VMSG.SEEK])); emit('state', { state: 'in' }); }
+      if (m.t === 'hi') { S.state = 'in'; S.id = m.id; S.name = m.name; S.calls.clear(); if (S.offer) { S.offer = null; emit('no', { id: 0, why: 'gone' }); } if (S.seeking) seek(); emit('state', { state: 'in' }); }
       else if (m.t === 'call') { S.calls.set(m.id, m.name); emit('call', { id: m.id, name: m.name }); }
       else if (m.t === 'gone') { S.calls.delete(m.id); emit('gone', { id: m.id }); }
       else if (m.t === 'offer') { S.offer = { id: m.id, name: m.name, me: m.me, them: m.them, until: now() + m.ms }; emit('offer', { ...S.offer }); }
       else if (m.t === 'yes') { if (S.offer && S.offer.id === m.id) { S.offer.them = true; emit('yes', { id: m.id, name: S.offer.name }); } }
-      else if (m.t === 'no') { const was = S.offer; if (was && (was.id === m.id || !m.id)) S.offer = null; emit('no', { id: m.id, why: m.why, name: was ? was.name : S.calls.get(m.id) }); if (S.seeking) L.send(new Uint8Array([VMSG.SEEK])); }
-      else if (m.t === 'match') { S.offer = null; S.seeking = false; emit('match', { code: m.code, name: m.name }); }
+      else if (m.t === 'no') { const was = S.offer; if (was && (was.id === m.id || !m.id)) S.offer = null; emit('no', { id: m.id, why: m.why, name: was ? was.name : S.calls.get(m.id) }); if (S.seeking) seek(); }
+      else if (m.t === 'match') { S.offer = null; S.seeking = false; emit('match', { code: m.code, name: m.name, track: m.track }); }
     },
     state: s => { S.state = s === 'open' ? 'open' : s === 'lost' ? 'lost' : 'retry'; emit('state', { state: S.state }); },
     again: tries => tries < 8, quick: () => false, beat: () => BEAT.FIND,
@@ -223,15 +232,15 @@ export function createFind(o) {
   return {
     S, link: L,
     start() { L.start(); }, stop() { L.stop(); S.state = 'off'; S.offer = null; S.seeking = false; S.calls.clear(); },
-    seek(on) { if (S.seeking === !!on) return; S.seeking = !!on; L.send(new Uint8Array([on ? VMSG.SEEK : VMSG.STOP])); },
+    seek(on, i) { const was = S.track; if (Number.isInteger(i)) S.track = i; if (S.seeking === !!on && (!on || S.track === was)) return; S.seeking = !!on; if (on) seek(); else L.send(new Uint8Array([VMSG.STOP])); },
     yes(id) { if (S.offer && S.offer.id === id) S.offer.me = true; return to(VMSG.YES, id); },
     no(id) { if (S.offer && S.offer.id === id) S.offer = null; return to(VMSG.NO, id); },
     /* an offer whose time ran out: nobody has said no, and it may come again after this run */
     later(id) { if (S.offer && S.offer.id === id) S.offer = null; return to(VMSG.LATER, id); },
     /* asked again at once: one was turned down with the hands free, and there may be another */
-    look() { if (S.seeking) L.send(new Uint8Array([VMSG.SEEK])); },
+    look() { if (S.seeking) seek(); },
     /* a run of this player's has ended: a good moment for whoever went by during it */
-    again() { if (S.seeking) L.send(new Uint8Array([VMSG.SEEK, 1])); },
+    again(i) { if (Number.isInteger(i)) S.track = i; if (S.seeking) seek(true); },
     nudge: () => L.nudge(),
   };
 }

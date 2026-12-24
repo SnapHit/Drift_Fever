@@ -563,7 +563,7 @@ export function createScreens(root, onAction) {
   function acts(main, rest) {
     const attrs = o => `data-action="${o.action}"${o.arg !== undefined ? ` data-arg="${esc(o.arg)}"` : ''}`;
     return `<div class="acts"><button type="button" class="nxt primary" ${attrs(main)}>${ic(main.icon)}<span><b>${main.label}</b>${main.sub ? `<small>${main.sub}</small>` : ''}</span><i class="arr" aria-hidden="true"></i></button>
-      <div class="row2">${[...rest, { action: 'title', icon: 'menu', label: t('rs.MENU') }].map(o => `<button type="button" class="sec" ${attrs(o)}>${ic(o.icon)}<b>${o.short || o.label}</b></button>`).join('')}</div></div>`;
+      <div class="row2">${[...rest, { action: 'title', icon: 'menu', label: t('rs.MENU') }].map(o => `<button type="button" class="sec" ${attrs(o)}${o.off ? ' disabled' : ''}>${ic(o.icon)}<b>${o.short || o.label}</b></button>`).join('')}</div></div>`;
   }
   /* what the run paid, and the way to its breakdown: one line, one button */
   const strip = (coins, more) => `<button type="button" class="strip" data-action="more" aria-expanded="false"><span class="pay"><span class="coin">&#9679;</span>${coins}</span>${more || ''}<span class="det">${t('rs.DETAILS')}${ic('next')}</span></button>`;
@@ -684,15 +684,24 @@ export function createScreens(root, onAction) {
 
   /* RACING ANOTHER PERSON (briefs/VERSUS.md; versus/mode.js card says what is on it): the menu, the wait, a friend's challenge, a link that is gone. One solid next step on each, or none while there is nothing to do but wait a moment */
   const chips = list => `<div class="chips">${list.map(n => `<button type="button" class="chip" data-action="vs-react" data-arg="${n}">${t('react.' + n)}</button>`).join('')}</div>`;
-  function versus(c) {
-    const was = el.querySelector('.versus .padfocus'), keep = was && was.dataset.action;
-    show('versus', `<aside class="side ${c.name}">${head(c.back, c.title, c.tally ? esc(c.tally) : '')}
-      <div class="vstext">${c.who ? `<p class="vswho">${esc(c.who)}</p>` : ''}${c.sub ? `<p class="vssub">${esc(c.sub)}</p>` : ''}
-      ${c.lines.filter(Boolean).map((l, i) => `<p class="vsl${i ? ' more' : ''}">${esc(l)}</p>`).join('')}
-      ${c.link ? `<p class="vslink">${esc(c.link)}</p>` : ''}</div>
-      <div class="list">${c.rows.map(r => row(r)).join('')}</div>${c.chips ? chips(c.chips) : ''}</aside>${legend([L_SELECT, L_BACK])}`);
-    if (keep) { const b = el.querySelector(`.versus [data-action="${keep}"]`); if (b) b.classList.add('padfocus'); }
+  /* THE TRACK, chosen (25 December 2026): its shape from above, its name and laps, and a way each side through the set. T: { name, laps, n, of, gates [x, z] } */
+  function outline(gates) {
+    const xs = gates.map(g => g[0]), zs = gates.map(g => g[1]), x0 = Math.min(...xs), z0 = Math.min(...zs), k = Math.min(56 / (Math.max(...xs) - x0), 36 / (Math.max(...zs) - z0)), w = (Math.max(...xs) - x0) * k, h = (Math.max(...zs) - z0) * k;
+    const P = gates.map(g => [(64 - w) / 2 + (g[0] - x0) * k, (44 - h) / 2 + (g[1] - z0) * k]), f = v => v.toFixed(1), mid = i => { const a = P[i % P.length], b = P[(i + 1) % P.length]; return f((a[0] + b[0]) / 2) + ' ' + f((a[1] + b[1]) / 2); };
+    return `<svg class="vmap" viewBox="0 0 64 44" aria-hidden="true"><path d="M${mid(0)}${P.map((p, i) => { const q = P[(i + 1) % P.length]; return 'Q' + f(q[0]) + ' ' + f(q[1]) + ' ' + mid(i + 1); }).join('')}Z"/><circle cx="${f(P[0][0])}" cy="${f(P[0][1])}" r="3"/></svg>`;   // the dot: the line
   }
+  const stepper = T => `<div class="vstep" role="group" aria-label="${t('vs.track')}"><button type="button" class="mini" data-action="vs-track" data-arg="-1" aria-label="${t('bd.prevAria')}">${ic('back')}</button><span class="vt" aria-live="polite">${outline(T.gates)}<span><b>${esc(T.name)}</b><small>${T.laps}</small></span></span><button type="button" class="mini nextb" data-action="vs-track" data-arg="1" aria-label="${t('bd.nextAria')}">${ic('back')}</button></div>`;
+  function versus(c) {
+    const was = el.querySelector('.versus .padfocus'), keep = was && was.dataset.action, side = was && was.dataset.arg;
+    show('versus', `<aside class="side ${c.name}">${head(c.back, c.title, c.tally ? esc(c.tally) : '')}
+      <div class="vsleft"><div class="vstext">${c.who ? `<p class="vswho">${esc(c.who)}</p>` : ''}${c.sub ? `<p class="vssub">${esc(c.sub)}</p>` : ''}
+      ${c.lines.filter(Boolean).map((l, i) => `<p class="vsl${i ? ' more' : ''}">${esc(l)}</p>`).join('')}
+      ${c.link ? `<p class="vslink">${esc(c.link)}</p>` : ''}</div>${c.step ? stepper(c.step) : ''}</div>
+      <div class="list">${c.rows.map(r => row(r)).join('')}</div>${c.chips ? chips(c.chips) : ''}</aside>${legend([L_SELECT, L_BACK])}`);
+    if (keep) { const b = el.querySelector(`.versus [data-action="${keep}"]${side ? `[data-arg="${side}"]` : ''}`); if (b) b.classList.add('padfocus'); }
+  }
+  /* the results' next step is on another track: its name alone changes, under the thumb that changed it */
+  function versusNext(track) { const s = el.querySelector('.versusr .nxt small'); if (!s) return; s.textContent = t('vs.onTrack', { track }); s.classList.remove('said'); void s.offsetWidth; s.classList.add('said'); }
   /* a race's time: seconds to the hundredth, as a stopwatch says it, or to the thousandth where a hundredth would not tell the two apart */
   const secs = (ms, fine) => { const n = fine ? ms / 1000 : Math.floor(ms / 10) / 100, m = Math.floor(n / 60); return m ? m + ':' + (n - m * 60).toFixed(fine ? 3 : 2).padStart(fine ? 6 : 5, '0') : n.toFixed(fine ? 3 : 2); };
   /* its results: who won, both times, the margin, the coins and the race again. r: versus/mode.js result() */
@@ -705,12 +714,14 @@ export function createScreens(root, onAction) {
     const mine = `<div class="side2 you${r.won ? ' first' : ''}"><span class="nm">${t('rs.YOU')}</span><span class="n">${time(r.mine, t('vs.dnf'))}</span></div>`, his = `<div class="side2 him${r.won === false ? ' first' : ''}"><span class="nm">${N}${mark}</span><span class="n">${time(r.theirs, r.wait ? '...' : r.driving ? t('vs.driving') : t('vs.dnf'))}</span></div>`;
     const coinsN = FX_ON ? `<b class="coinsN" data-to="${Math.round(r.coins)}">+${fmt(r.coins)}</b>` : `<b>+${fmt(r.coins)}</b>`;
     /* THE NEXT STEP, one: the race again while the other is there to have it; otherwise somebody else */
-    const live = r.kind === 'live', again = r.asked ? { action: 'none', icon: 'again', label: t('vs.WAITING'), sub: t('vs.waitFor', { name: esc(r.name) }), cls: 'asked' } : { action: 'vs-again', icon: 'again', label: t('rs.REMATCH'), sub: r.away ? t('vs.awayBefore', { name: esc(r.name) }) : r.theyAsk ? t('vs.isReady2', { name: esc(r.name) }) : t('vs.nextTrack'), want: !!r.theyAsk && !r.away };
-    const other = { action: 'vs-quick', icon: 'versus', label: t(live ? 'vs.QUICK' : 'vs.NEXTOPP'), short: t('vs.QUICKS'), sub: live && !r.off && !r.moved ? t('vs.hasGone', { name: esc(r.name) }) : t('vs.nextTrack') };
+    const live = r.kind === 'live', again = r.asked ? { action: 'none', icon: 'again', label: t('vs.WAITING'), sub: t('vs.waitFor', { name: esc(r.name) }), cls: 'asked' } : { action: 'vs-again', icon: 'again', label: t('rs.REMATCH'), sub: r.away ? t('vs.awayBefore', { name: esc(r.name) }) : r.theyAsk ? t('vs.wantsOn', { name: esc(r.name), track: esc(r.next) }) : t('vs.onTrack', { track: esc(r.next) }), want: !!r.theyAsk && !r.away };
+    const other = { action: 'vs-quick', icon: 'versus', label: t(live ? 'vs.QUICK' : 'vs.NEXTOPP'), short: t('vs.QUICKS'), sub: live && !r.off && !r.moved ? t('vs.hasGone', { name: esc(r.name) }) : t('vs.onTrack', { track: esc(r.next) }) };
     const friend = { action: 'vs-friend', icon: 'share', label: t('vs.FRIEND') };
     /* what the coins are for: a loser who slid can be paid more than a winner who did not, and it looked like a mistake */
     const slid = r.coins - r.bonus, paid = r.bonus ? (slid > 0 ? t('vs.drifts', { n: fmt(slid) }) + ' &middot; ' : '') + t('vs.bonus', { n: r.bonus }) : slid > 0 ? t('vs.forDrifting') : '';
-    const main = live && r.can ? again : other, rest = r.stars === 0 ? [{ action: 'first', icon: 'career', label: t('vs.CAREER') }] : live && r.can ? [{ ...other, sub: '' }] : [friend];
+    /* the track of the next one, a press at a time, until somebody has asked for it: then it is settled, and the button stays where it was, dead, so that a thumb on its way there does not land on the one that leaves the race */
+    const track = [{ action: 'vs-track', arg: 1, icon: 'track', label: t('vs.TRACK'), off: live && r.can && (r.asked || r.theyAsk) }];
+    const main = live && r.can ? again : other, rest = track.concat(r.stars === 0 ? [{ action: 'first', icon: 'career', label: t('vs.CAREER') }] : live && r.can ? [{ ...other, sub: '' }] : [friend]);
     show('results', `
       <div class="card battle versusr${r.wait || r.off || r.tie ? ' even' : r.won ? ' won' : ' lost'}"><div class="rsview"></div>
         <section class="hero">
@@ -727,7 +738,7 @@ export function createScreens(root, onAction) {
     fitResults();
   }
 
-  return { el, show, hide, title, career, rivals, park, garage, lab, results, clearRoom, board, boardLine, challenge, versus, versusResults, how: src => hintLine(src === 'touch' ? null : { pro: false, source: src }), get current() { return current; } };
+  return { el, show, hide, title, career, rivals, park, garage, lab, results, clearRoom, board, boardLine, challenge, versus, versusResults, versusNext, how: src => hintLine(src === 'touch' ? null : { pro: false, source: src }), get current() { return current; } };
 }
 
 export { fmt };

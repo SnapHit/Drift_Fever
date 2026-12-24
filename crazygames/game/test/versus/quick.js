@@ -6,10 +6,12 @@
       seconds; the run is kept for others
    B  the next player on that track races the recorded run, called
       recorded in the count, over the car and on the results; the car
-      drives where it drove; NEXT OPPONENT is the next track
+      drives where it drove; NEXT OPPONENT is on the next track, or the one
+      chosen there
    C  POST MY SCORES off: the run stays on the device
    D  two people in quick races at once find each other: both offered,
-      neither stopped; both say yes and are on one grid
+      neither stopped; both say yes and are on one grid, on the track of the
+      one who began to look first
    E  a call: heard on the title, with RACE; taken up, the caller is
       offered the race; yes, and both are on one grid
    F  where a call may be shown and where not: not in a career run, its
@@ -30,7 +32,7 @@ const browser = await openBrowser(), dev = await startDev(8866, { ROOMS_OPEN: 't
 const over = () => { const L = window.__loop; return L.app.state === 'results' && !L.results().wait; };
 const menu = async P => { await P.until(() => window.__loop.versus.V.open === true, 30000); await P.tap('[data-action="vs"]'); };
 /* a quick race from the button, on a given track of the set */
-const quick = async (P, track) => { await P.ev(k => { window.__loop.versus.V.quick = { track: k, run: undefined }; }, (track + SET.length - 1) % SET.length); const t = Date.now(); await P.tap('[data-action="vs-quick"]'); await P.until(() => window.__loop.app.state === 'drive', 20000); return Date.now() - t; };
+const quick = async (P, track) => { await P.ev(k => { window.__loop.versus.V.pick = k; }, track); const t = Date.now(); await P.tap('[data-action="vs-quick"]'); await P.until(() => window.__loop.app.state === 'drive', 20000); return Date.now() - t; };
 const drive = async (P, kind) => { const t = SET[await P.ev(() => window.__loop.versus.V.run.track)].index; await P.drive(kind, N[t][kind]); };
 const kept = async t => (await fetch(dev.origin + VS.RUN + '?t=' + t + '&near=50000')).json();
 const bar = P => P.ev(() => { const e = document.querySelector('#vscall'); return e.hidden ? null : { text: e.innerText.replace(/\s+/g, ' ').trim(), race: !e.querySelector('.yes').hidden, cls: e.className }; });
@@ -63,7 +65,9 @@ try {
   await B.until(over, 120000); const rb = await B.text('.results .hero'), rbr = await B.ev(() => window.__loop.results());
   C.check('B the results say it was recorded, with its own time: "' + rb + '"', /recorded run/.test(rb) && rbr.theirs === k0.run.ms && rbr.won === false && rbr.bonus === 0);
   if (SHOTS) await B.shot(SHOTS + '/results-recorded.png');
-  await B.tap('.nxt'); await B.until(() => window.__loop.app.state === 'drive', 20000); C.check('B NEXT OPPONENT is the next track', (await B.ev(() => window.__loop.versus.V.run.track)) === 1); await B.ev(() => document.querySelector('#exit').click());
+  const n1 = await B.text('.nxt'); await B.tap('.nxt'); await B.until(() => window.__loop.app.state === 'drive', 20000); C.check('B NEXT OPPONENT is on the next track: "' + n1 + '"', /On Crossover/.test(n1) && (await B.ev(() => window.__loop.versus.V.run.track)) === 1);
+  await drive(B, 'slide'); await B.until(over, 120000); await sleep(900); for (let i = 0; i < 3; i++) await B.tap('[data-action="vs-track"]'); const n2 = await B.text('.nxt'); await B.tap('.nxt'); await B.until(() => window.__loop.app.state === 'drive', 20000);
+  C.check('B or on the one chosen there: "' + n2 + '"', /On First slide/.test(n2) && (await B.ev(() => window.__loop.versus.V.run.track)) === 0); await B.ev(() => document.querySelector('#exit').click());
   C.check('B and X leaves a quick race at once', (await B.state()).app === 'title');
 
   console.log('\nC  scores not posted');
@@ -80,7 +84,7 @@ try {
   C.check('D one yes stops nobody: "' + asking.text + '", and the other reads "' + them.replace(/\s+/g, ' ') + '"', (await A.state()).app !== 'versus' && (await B.state()).app !== 'versus' && /has been asked/.test(asking.text));
   await B.tap('#vscall .yes');
   for (const P of [A, B]) await P.until(() => { const V = window.__loop.versus.V; return V.run && V.run.kind === 'live'; }, 30000);
-  const [ga, gb] = [await A.state(), await B.state()]; C.check('D both on one grid, on one track', ga.race.code === gb.race.code && ga.race.track === gb.race.track && ga.run.name !== gb.run.name, [ga.run, gb.run]);
+  const [ga, gb] = [await A.state(), await B.state()]; C.check('D both on one grid, on the track of the one who began to look first', ga.race.code === gb.race.code && ga.race.track === 3 && gb.race.track === 3 && ga.run.name !== gb.run.name, [ga.run, gb.run]);
   await A.until(() => window.__loop.app.state === 'drive', 20000); await A.ev(() => { const x = document.querySelector('#exit'); x.click(); x.click(); }); await sleep(400);
   await B.ev(() => { const x = document.querySelector('#exit'); x.click(); x.click(); }); await sleep(400);
 

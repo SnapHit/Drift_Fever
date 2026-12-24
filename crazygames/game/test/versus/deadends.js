@@ -10,7 +10,7 @@
    2  windows: 2a the friend taps the link twice; 2b the host taps the link
       they sent, then takes the race back to the first window; 2c the page
       loaded again on the results, and the link tapped again after the
-      race: how it went, and the race again from there
+      race: how it went, and the race again from there, on a track to choose
    3  waiting: 3a a stranger who never comes; 3b the way back from a link
       just sent asks first, with two plain answers; 3c the race gone while
       practising: nothing of the road left on the screen; 3d a rematch
@@ -75,8 +75,9 @@ try {
     const [A, G] = await friends(browser, O), c = await codeOf(A); for (const P of [A, G]) await P.until(counting, 40000); await wheels(A, 'slide'); await wheels(G, 'slide'); await A.until(over, 120000); await G.until(over, 60000); const won = await G.ev(() => window.__loop.results().won);
     await G.goto('live=on'); await G.until(inside, 20000); await sleep(500); const g = await card(G), gb = await buttons(G); C.check('2c the page loaded again on the results: "' + g + '"', /That race is over/.test(g) && (won ? /You won/ : /[A-Z][a-z]+ [A-Z][a-z]+ \d\d won/).test(g) && gb.join() === 'vs-again', gb); await shot(G, '2c-over');
     const T = await tab(browser, O, G, 'vs=' + c); await T.until(inside, 20000); await sleep(500); const t = await card(T); C.check('2c the link tapped again: "' + t + '"', /That race is over/.test(t));
-    await T.tap('[data-action="vs-again"]'); await sleep(400); const w = await card(T), ask = await A.until(() => { const e = document.querySelector('.nxt'); return e && /wants one too/.test(e.innerText) ? e.innerText.replace(/\s+/g, ' ') : null; }, 8000).catch(() => null); await A.tap('.nxt');
-    C.check('2c Race again: "' + w + '"; the other reads "' + ask + '", and both are on the next grid', /Waiting for/.test(w) && !!ask && !!(await A.until(counting, 40000)) && !!(await T.until(counting, 20000))); await A.ctx.close(); await G.ctx.close();
+    const t0 = await T.text('.versus .vt'); await T.tap('.versus .vstep .nextb'); const t1 = await T.text('.versus .vt');
+    await T.tap('[data-action="vs-again"]'); await sleep(400); const w = await card(T), ask = await A.until(() => { const e = document.querySelector('.nxt'); return e && /wants one on/.test(e.innerText) ? e.innerText.replace(/\s+/g, ' ') : null; }, 8000).catch(() => null); await A.tap('.nxt');
+    C.check('2c Race again, "' + t1 + '" chosen after "' + t0 + '": "' + w + '"; the other reads "' + ask + '", and both are on the next grid', /Waiting for/.test(w) && !!ask && t0 !== t1 && ask.includes(t1.replace(/ \d.*/, '')) && !!(await A.until(counting, 40000)) && !!(await T.until(counting, 20000))); await A.ctx.close(); await G.ctx.close();
     /* the race gone meanwhile: the title, and nothing said of a race nobody asked about */
     const c2 = await friends(browser, O), [X, Y] = c2; for (const P of c2) await P.until(counting, 40000); await wheels(X, 'slide'); await wheels(Y, 'slide'); await X.until(over, 120000); await Y.until(over, 60000); await X.tap('[data-action="title"]').catch(() => X.ev(() => window.__loop.action('title'))); await sleep(500);
     const code2 = await Y.ev(() => sessionStorage.getItem('driftfever.cg.vs')); await Y.ev(() => window.__loop.action('title')); await sleep(600); await Y.ev(k => sessionStorage.setItem('driftfever.cg.vs', k), code2); await Y.goto('live=on'); await Y.until(() => window.__loop.app.state === 'title', 15000).catch(() => null);
@@ -104,7 +105,7 @@ try {
     const [A, G] = await friends(browser, O); await A.until(counting, 30000); await G.until(counting, 30000); await wheels(A, 'slide'); await wheels(G, 'grip'); await A.until(over, 120000); await G.until(over, 30000); await sleep(900);
     await G.tap('.nxt'); await G.until(() => /WAITING/.test(document.querySelector('.nxt').innerText), 5000); const calls = await A.until(() => document.querySelector('.nxt').classList.contains('want'), 5000).catch(() => false); C.check('3d one asks for a rematch: the other\'s button calls for the answer', calls === true);
     await A.tap('[data-action="title"]'); const b = await G.until(() => { const e = document.querySelector('.nxt'); return e && /QUICK RACE/.test(e.innerText) ? { text: e.innerText.replace(/\s+/g, ' '), dead: e.disabled || e.classList.contains('asked') } : null; }, 8000);
-    await G.tap('.nxt'); const goes = await G.until(() => window.__loop.app.state === 'countdown', 8000).catch(() => false); C.check('3d the other goes instead: "' + b.text + '", and the button works', !b.dead && !!goes, b); await A.ctx.close(); await G.ctx.close();
+    await G.tap('[data-action="vs-track"]'); const on = await G.text('.nxt'); await G.tap('.nxt'); const goes = await G.until(() => window.__loop.app.state === 'countdown', 8000).catch(() => false); C.check('3d the other goes instead: "' + b.text + '", the track is there to choose again: "' + on + '", and the button works', !b.dead && !!goes && / On /.test(on), [b, on]); await A.ctx.close(); await G.ctx.close();
   });
   await step('4a', 'an offer nobody had a hand free for', async () => {
     const mk = async () => { const P = await openPage(browser, O, { q: 'live=on' }); await P.until(() => window.__loop.versus.V.open === true, 30000); await P.tap('[data-action="vs"]'); await P.tap('[data-action="vs-quick"]'); await P.ev(() => { window.__off = []; const V = window.__loop.versus.V; let was = null; setInterval(() => { if (V.offer && V.offer !== was) window.__off.push(window.__loop.app.state); was = V.offer; }, 50); }); return P; };

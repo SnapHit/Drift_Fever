@@ -54,7 +54,7 @@ try {
     const race = async (k, stay) => {
       const P = await openPage(browser, dev.origin, { q: 'live=on' }); pages.push(P); await P.until(() => window.__loop.versus.V.open === true, 30000);
       if (stay) await P.ev(async () => { const D = await import('/src/camera/director.js'); D.DIRECTOR.CROSS_MAX = 0; });
-      await P.ev(k => { window.__loop.versus.V.quick = { track: k, run: undefined }; }, (k + SET.length - 1) % SET.length); await P.tap('[data-action="vs"]'); await P.tap('[data-action="vs-quick"]'); await P.until(() => window.__loop.app.state === 'drive', 30000);
+      await P.ev(k => { window.__loop.versus.V.pick = k; }, k); await P.tap('[data-action="vs"]'); await P.tap('[data-action="vs-quick"]'); await P.until(() => window.__loop.app.state === 'drive', 30000);
       await P.drive('slide', NUMBERS[SET[k].index].slide); await P.until(() => { const L = window.__loop; return L.app.state === 'results' && !L.results().wait; }, 150000); await sleep(3500);
       const o = await P.ev(where); if (SHOTS) await P.shot(SHOTS + '/finish-' + (k + 1) + (stay ? '-stay' : '') + '.png'); await P.ctx.close(); return o;
     };

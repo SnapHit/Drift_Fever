@@ -16,7 +16,7 @@ let lastPage = 0; const stamp = () => { lastPage = Math.max(lastPage + 1, Date.n
 export function raw(origin, o) {
   const P = { page: o.page || stamp(), key: o.key || key('raw'), msgs: [], closed: null, seat: -1, token: o.token || null, start: 0, track: 0, n: 0 };
   const ws = new WebSocket(origin.replace(/^http/, 'ws') + VS.RACE + '?code=' + o.code + '&as=' + (o.as || 'guest')); ws.binaryType = 'arraybuffer'; P.ws = ws;
-  ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', v: VS.REV, key: P.key, look: [0, 0, 0, 0, 0], page: P.page, ...(P.token ? { token: P.token } : {}) }));
+  ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', v: VS.TALK, key: P.key, look: [0, 0, 0, 0, 0], page: P.page, ...(P.token ? { token: P.token } : {}) }));
   ws.onmessage = e => {
     const at = Date.now();
     if (typeof e.data !== 'string') { P.msgs.push({ at, t: 'bin', b: new Uint8Array(e.data) }); return; }
@@ -25,13 +25,14 @@ export function raw(origin, o) {
     if (m.t === 'hi') { P.seat = m.seat; P.token = m.token; P.start = m.start; P.track = m.track; P.n = m.n; }
     if (m.t === 'go') { P.start = m.start; P.track = m.track; P.n = m.n; }
     if (m.t === 'off') P.start = 0;
+    if (m.t === 'track') P.track = m.track;
     if (m.t === 'next') { P.start = 0; P.track = m.track; P.n = m.n; }
   };
   ws.onclose = e => { P.closed = { code: e.code, at: Date.now() }; }; ws.onerror = () => { P.closed = P.closed || { code: 0, at: Date.now() }; };
   P.got = t => P.msgs.filter(m => m.t === t); P.last = t => P.got(t).slice(-1)[0] || null;
   P.wait = (t, ms, n) => until(() => P.got(t).length >= (n || 1) && P.got(t)[(n || 1) - 1], ms || 6000);
   P.send = d => { try { ws.send(d instanceof Uint8Array ? d : new Uint8Array(d)); } catch (e) { /* closed */ } };
-  P.ready = () => P.send([R.VMSG.READY, P.n & 255]);
+  P.ready = () => P.send([R.VMSG.READY, P.n & 255, P.track]);
   P.pose = (t, dist) => P.send(R.encodeVPose({ x: 0, z: 0, yaw: 0, vx: 0, vz: -30, dist, slip: 0, steer: 0, flags: 0 }, t));
   P.fin = ms => P.send(R.encodeFin(P.n, ms));
   P.now = () => Date.now() - P.start;      // this machine's clock is the room's here

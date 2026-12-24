@@ -19,7 +19,10 @@
         start; a race that has begun has its verdict; a phone in touch
         hears it;
      5. no start is driven twice;
-     6. when all have gone, nothing is left: no storage, no alarm, no place
+     6. both drive the same track, and it is the one that was chosen: the
+        host's last choice before the start was called, two strangers' own,
+        and after that the one the first to ask for another race asked for;
+     7. when all have gone, nothing is left: no storage, no alarm, no place
         held among the open races, and few rows written.
    And the long waits at their full length: a friend's race nobody comes
    to, a host gone for good, a rematch nobody takes.
@@ -27,8 +30,9 @@
    changes its mind and drops out; whoever is matched is matched with
    somebody who was told the same, two who are free and looking are offered
    each other, and no offer outlives its time.
-   Known answers: a room that never waits for a silent phone, and one that
-   takes a page's own held up greeting for another window, are caught.
+   Known answers: a room that never waits for a silent phone, one that
+   takes a page's own held up greeting for another window, and one that
+   forgets the host's choice when their line goes, are caught.
 
    node game/test/versus/storm.js [--races 4000] [--seed 1] [--one 123 (one race, told)] [--crowd 12 (one crowd, told)]   (from crazygames/) */
 import { registerHooks } from 'node:module';
@@ -138,11 +142,11 @@ later(way, f) {   // one after another, whatever the network does to them, as a 
 /* ---- a phone, driven as versus/mode.js drives it ---- */
 let made = 0;
 function phone(name, o) {
-  const P = { name, net: o.net, asleep: false, held: [], timers: 0, key: ((name === 'host' ? 'h' : 'g') + (++made).toString(36)).padEnd(24, 'q').slice(0, 24), code: o.code, as: o.as, base: between(0, 1e6), wall: between(-5000, 5000), begun: 0, drove: [], run: null, token: null, willing: 0, gone: false, log: [], verdicts: [], page: 0, hidden: false, heardAt: [], f: 40000, out: [], again: null, asked: -1, track: -1, builtAt: 0, stuck: 0, wasOver: false, reason: null };
+  const P = { name, net: o.net, asleep: false, held: [], timers: 0, key: ((name === 'host' ? 'h' : 'g') + (++made).toString(36)).padEnd(24, 'q').slice(0, 24), code: o.code, as: o.as, base: between(0, 1e6), wall: between(-5000, 5000), begun: 0, drove: [], run: null, token: null, willing: 0, gone: false, log: [], verdicts: [], page: 0, hidden: false, heardAt: [], f: 40000, out: [], again: null, asked: -1, track: -1, builtAt: 0, stuck: 0, wasOver: false, reason: null, chose: [], tracks: {}, told: null };
   P.now = () => T.now - P.base; P.t1 = T.now;
   P.open = () => {
     P.page++; P.begun = 0; P.run = null;
-    let mine = null; P.as_(() => { mine = P.r = createRace({ origin: 'https://driftfever.com', code: P.code, as: P.as, key: P.key, look: [0, 0, 0, 0, 0], token: P.token, WebSocket: Sock, now: P.now, wall: () => Math.floor(T.now + P.wall), on: e => { if (P.r === mine || !mine) P.heard(e); }, fault: e => W.faults.push(e) }); P.r.start(); });
+    let mine = null; P.as_(() => { mine = P.r = createRace({ origin: 'https://driftfever.com', code: P.code, as: P.as, key: P.key, look: [0, 0, 0, 0, 0], token: P.token, track: P.page === 1 ? o.pick : undefined, WebSocket: Sock, now: P.now, wall: () => Math.floor(T.now + P.wall), on: e => { if (P.r === mine || !mine) P.heard(e); }, fault: e => W.faults.push(e) }); P.r.start(); });
     if (!P.ticking) { P.ticking = true; tick(); }
   };
   P.as_ = f => { const was = T.owner; T.owner = P; try { return f(); } catch (e) { W.faults.push(e); tell('THROWN on ' + name + ': ' + (e.stack || e).toString().split('\n').slice(0, 3).join(' ')); return undefined; } finally { T.owner = was; } };
@@ -151,7 +155,8 @@ function phone(name, o) {
     if (e.type === 'hi') { P.token = R.token; P.seat = R.seat; if (!e.back && R.start && !R.verdict) { P.reason = 'reloaded'; P.r.leave(); P.gone = true; return; } if (R.verdict) note(); }
     if (e.type === 'go' && story) tell('   ' + name + '\'s clock is ' + (R.clock.off - (1 * P.base)).toFixed(0) + ' ms out, by a round trip of ' + R.clock.rtt.toFixed(0) + ', ' + R.clock.samples + ' asked');
     if (e.type === 'off') { P.begun = 0; P.run = null; }
-    if (e.type === 'next') { P.begun = 0; P.run = null; P.f = o.time(); P.again = null; }
+    if (e.type === 'again') P.told = R.after;
+    if (e.type === 'next') { if (P.told !== null && P.told !== R.track) P.astray = 'told the next race was on ' + P.told + ', and it was on ' + R.track; P.told = null; P.begun = 0; P.run = null; P.f = o.time(); P.again = null; }
     if (e.type === 'verdict' || e.type === 'home') note();
     if (e.type === 'no') { P.reason = e.why; if (e.why === 'moved' || e.why === 'playing' || e.why === 'full' || e.why === 'gone' || e.why === 'busy' || e.why === 'over') P.gone = true; }
     if (e.type === 'end') { P.reason = e.why; P.gone = true; }
@@ -164,7 +169,7 @@ function phone(name, o) {
     if (R.state === 'in' && R.seat >= 0 && P.track !== R.track + ':' + R.n) { P.track = R.track + ':' + R.n; P.builtAt = T.now + between(300, 2500); }
     if (R.state === 'in' && R.ready !== R.n && !R.start && !R.over && T.now >= P.willing && T.now >= P.builtAt && !P.hidden) r.ready();
     const c = r.clock(t);
-    if (c !== null && c > -4200 && !R.verdict && R.start !== P.begun && R.state !== 'over') { P.begun = R.start; if (P.drove.includes(R.start)) P.twice = true; P.drove.push(R.start); P.run = { start: R.start, n: R.n, track: R.track, lost: 0, home: null, f: P.f, was: c }; tell(name + ' on the grid, ' + (-c).toFixed(0) + ' ms to go'); }
+    if (c !== null && c > -4200 && !R.verdict && R.start !== P.begun && R.state !== 'over') { P.begun = R.start; if (P.drove.includes(R.start)) P.twice = true; P.drove.push(R.start); P.tracks[R.start] = R.track; P.run = { start: R.start, n: R.n, track: R.track, lost: 0, home: null, f: P.f, was: c }; tell(name + ' on the grid, ' + (-c).toFixed(0) + ' ms to go'); }
     const U = P.run; if (!U || U.home !== null || c === null || U.start !== R.start) return;
     if (c > 0) {
       const step = c - Math.max(0, U.was); if (step > 600) U.lost += step - 300;   // what a page asleep did not drive (tune.js VERSUS.CATCH_UP)
@@ -179,6 +184,7 @@ function phone(name, o) {
   P.stall = (ms, way) => { tell(name + ': the line stalls ' + way + ' for ' + ms.toFixed(0) + ' ms'); P.out.push([T.now, T.now + ms]); if (way !== 'down') P.net.holdUp = Math.max(P.net.holdUp, T.now + ms); if (way !== 'up') P.net.holdDown = Math.max(P.net.holdDown, T.now + ms); };
   P.cut = (ms, known, seen) => { tell(name + ': the network gone for ' + ms.toFixed(0) + ' ms, the phone ' + (known ? 'knows' : 'does not know') + ', the room hears after ' + seen.toFixed(0)); P.out.push([T.now, T.now + ms]); P.net.out = T.now + ms; for (const s of [...P.net.socks]) s.tear(known, seen); at(T.now + ms, () => { if (!P.asleep && !P.gone && chance(0.7)) P.as_(() => P.r.nudge()); }); };
   P.silent = () => { tell(name + ' changes network: the old line silent for ever'); P.out.push([T.now, T.now + 3200]); for (const s of [...P.net.socks]) s.tear(false, between(15000, 90000)); };
+  P.choose = i => { if (P.gone || P.asleep || P.begun) return; if (P.as_(() => P.r.choose(i))) { P.chose.push([T.now, i]); tell(name + ' chooses track ' + i); } };
   P.leave = () => { if (P.gone) return; tell(name + ' leaves'); P.as_(() => P.r.leave()); P.gone = true; P.left = true; };
   P.reload = () => { if (P.gone) return; tell(name + ' loads the page again'); P.reloaded = (P.reloaded || 0) + 1; const n = P.reloaded; P.as_(() => P.r.drop()); P.run = null; P.begun = 0; P.hidden = true; at(T.now + between(1500, 5000), () => { if (n !== P.reloaded || P.gone) return; P.hidden = false; P.open(); }); };
   return P;
@@ -211,8 +217,10 @@ async function one(n, luck) {
   const bad = [], fault = (k, s) => bad.push(k + ' ' + s), kind = chance(0.25) ? 'match' : 'friend', slow = chance(0.15), net = () => network(slow ? between(150, 450) : between(5, 90), slow ? between(20, 300) : between(1, 60));
   const code = Array.from({ length: 10 }, () => pick([...'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'])).join(''), close = chance(0.6), base = between(34500, 60000), time = who => () => base + (who ? (close ? between(-400, 400) : between(-6000, 6000)) : 0);
   const rematches = chance(0.3) ? 1 + Math.floor(rnd() * 2) : 0, wants = { host: chance(0.9), guest: chance(0.9) };
-  const after = (P, v) => { if (v.n < rematches && wants[P.name]) at(T.now + between(300, 6000), () => { if (!P.gone) P.as_(() => { if (P.r.S.verdict) P.r.again(); }); }); else at(T.now + between(3000, 9000), () => P.leave()); };
-  const A = phone('host', { net: net(), as: kind === 'match' ? 'match' : 'host', code, time: time(0), after }), B = phone('guest', { net: net(), as: kind === 'match' ? 'match' : 'guest', code, time: time(1), after });
+  const after = (P, v) => { if (v.n < rematches && wants[P.name]) at(T.now + between(300, 6000), () => { if (!P.gone) P.as_(() => { if (P.r.S.verdict) P.r.again(chance(0.5) ? Math.floor(rnd() * SET.length) : undefined); }); }); else at(T.now + between(3000, 9000), () => P.leave()); };
+  const first = chance(0.6) || kind === 'match' ? Math.floor(rnd() * SET.length) : undefined;   // the track asked for
+  const A = phone('host', { net: net(), as: kind === 'match' ? 'match' : 'host', code, time: time(0), after, pick: first }), B = phone('guest', { net: net(), as: kind === 'match' ? 'match' : 'guest', code, time: time(1), after, pick: kind === 'match' ? first : undefined });
+  if (kind === 'friend' && chance(0.5)) for (let k = 1 + Math.floor(rnd() * 5); k; k--) at(T.now + between(0, 14000), () => A.choose(Math.floor(rnd() * SET.length)));   // and a host who cannot decide
   A.f = time(0)(); B.f = time(1)(); B.willing = T.now + (kind === 'match' ? 0 : between(2500, 9000));
   A.open(); await until(null, kind === 'match' ? between(0, 300) : between(1500, 6000)); if (kind === 'friend') await until(() => A.r.S.seat >= 0 || A.gone, 60000); if (A.gone) B.gone = true; else B.open();
   /* the mishaps: some at any time, most near a moment that matters */
@@ -248,21 +256,25 @@ async function one(n, luck) {
     if (v.win !== first && v.win !== -1 && by > slack && !(P.left && v.ms[P.seat] === null)) { let away = 0, was = s + t - 2000; for (const h of P.heardAt.filter(h => h >= s + t - 2000 && h <= s + t + 15000).concat(s + t + 15000)) { if (h - was > 400 && was < s + Math.max(a.true, b.true) + 1500) away = Math.max(away, h - was); was = h; } (away <= 6500 ? fault : note)('3', P.name + ' was first by ' + by.toFixed(1) + ' ms and lost (the room heard nothing of it for ' + away.toFixed(0) + ' ms at the line; clocks ' + slack.toFixed(0) + ')'); }
   }
   function note(k, s) { tell('(allowed) ' + s); tally.lateLost++; }
+  /* the track */
+  for (const s of Object.keys(A.tracks)) if (B.tracks[s] !== undefined && B.tracks[s] !== A.tracks[s]) fault('6', 'one drove track ' + A.tracks[s] + ' and the other ' + B.tracks[s]);
+  if (A.astray || B.astray) fault('6', A.astray || B.astray);
+  if (A.drove.length && A.page === 1 && !luck) { const go = A.drove[0] - (kind === 'match' ? VS.LEAD : VS.LEAD_FIRST), near = A.chose.filter(([t]) => Math.abs(t - go) < 1500).length, last = A.chose.filter(([t]) => t < go).pop(), want = last ? last[1] : first; if (!near && want !== undefined && A.tracks[A.drove[0]] !== want) fault('6', 'track ' + want + ' was chosen, and they raced on ' + A.tracks[A.drove[0]]); else if (!near && want !== undefined) tally.chosen++; }
   if (A.changed || B.changed) fault('2', 'the verdict changed: ' + JSON.stringify(A.changed || B.changed));
   if (A.twice || B.twice) fault('5', 'a start driven twice');
   if (!luck && !A.verdicts.length) fault('4', 'no mishap and no verdict');
   if (W.faults.length) fault('1', (W.faults[0].stack || W.faults[0]).toString().split('\n').slice(0, 4).join(' | '));
-  /* 6: and then nothing */
+  /* 7: and then nothing */
   const writes = W.writes; await until(null, VS.LIFE_MS + 3600000);
   const o = W.objs.get('race-' + code), f = W.objs.get('find');
-  if (o && (o.store.size || o.alarm)) fault('6', 'left behind: ' + JSON.stringify({ store: [...o.store.values()].map(x => x.slice(0, 200)), alarm: o.alarm }));
-  if (f && f.db && f.db.prepare('SELECT COUNT(*) AS n FROM open WHERE until > ?').get(T.now).n) fault('6', 'a place still held');
-  if (writes > 40 + 30 * (rematches + 1)) fault('6', writes + ' rows written');
+  if (o && (o.store.size || o.alarm)) fault('7', 'left behind: ' + JSON.stringify({ store: [...o.store.values()].map(x => x.slice(0, 200)), alarm: o.alarm }));
+  if (f && f.db && f.db.prepare('SELECT COUNT(*) AS n FROM open WHERE until > ?').get(T.now).n) fault('7', 'a place still held');
+  if (writes > 40 + 30 * (rematches + 1)) fault('7', writes + ' rows written');
   tally.writes += writes; tally.starts += started.length; tally.verdicts += A.verdicts.length; tally.races++;
   if (f && f.db) f.db.close();
   return bad;
 }
-const tally = { races: 0, starts: 0, verdicts: 0, writes: 0, lateLost: 0 };
+const tally = { races: 0, starts: 0, verdicts: 0, writes: 0, lateLost: 0, chosen: 0 };
 
 /* ---- the waits at their full length ---- */
 const fresh = () => { T.now += 1000; T.heap = []; T.dead = new Set(); W.objs = new Map(); W.faults = []; W.up = true; W.writes = 0; W.cut = null; };
@@ -275,6 +287,14 @@ async function heldUp() {
   B.net.lagNext = 4200; for (const s of [...B.net.socks]) s.tear(true, 200); await until(() => A.verdicts.length && (B.verdicts.length || B.gone), 3 * MIN);
   return B.gone ? B.reason : null;
 }
+/* a host who goes through the tracks and then loses the line for a minute, the page put away; the friend opens the link after half of it. seen: the track the friend is shown at first */
+async function chosen(deploy) {
+  seed(9); fresh(); const A = phone('host', { net: slowly.net(), as: 'host', code: CODE, time: slowly.time, pick: 1 }), B = phone('guest', { net: slowly.net(), as: 'guest', code: CODE, time: slowly.time });
+  A.open(); await until(null, 3000); A.choose(3); await until(null, 400); A.choose(4); await until(null, 600);
+  A.sleep(MIN, true); await until(null, 100); A.net.out = T.now + MIN; for (const s of [...A.net.socks]) s.tear(true, 200); await until(null, 20000); if (deploy) restart(1000); await until(null, 10000);
+  B.open(); await until(() => B.r.S.seat === 1, MIN); const seen = B.r.S.track; await until(() => A.begun && B.begun, 3 * MIN);
+  return { seen, drove: [A, B].map(p => p.tracks[p.begun]) };
+}
 async function waits() {
   const say = (ok, s) => { console.log((ok && !W.faults.length ? 'ok   ' : 'FAIL ') + s + (W.faults.length ? ': ' + W.faults[0] : '')); if (!ok || W.faults.length) failed++; };
   const host = (o) => phone('host', { net: slowly.net(), as: 'host', code: CODE, time: slowly.time, ...o }), guest = o => phone('guest', { net: slowly.net(), as: 'guest', code: CODE, time: slowly.time, ...o });
@@ -282,6 +302,8 @@ async function waits() {
   { fresh(); const A = host(); A.open(); await until(() => A.gone, 3 * 3600000); say(A.gone && A.reason === 'nobody' && Math.abs(T.now - A.t1 - VS.LIFE_MS) < 5000, 'a host who waits on the screen is told after ' + ((T.now - A.t1) / MIN).toFixed(0) + ' minutes that nobody came'); await until(null, MIN); say(empty(CODE), 'and nothing is left'); }
   { fresh(); const A = host(); A.open(); await until(null, 5000); for (const s of [...A.net.socks]) s.tear(true, 100); A.gone = true; A.closed = true; A.r.link.stop(); const from = T.now; await until(() => empty(CODE), 3 * 3600000); say(T.now - from < 65 * MIN, 'a host gone for good: the race is cleared after ' + ((T.now - from) / MIN).toFixed(0) + ' minutes'); }
   { fresh(); const A = host(), B = guest(); A.open(); await until(null, 5000); A.sleep(25 * MIN, true); await until(null, 27 * MIN); const here = A.r.S.state === 'in'; A.sleep(25 * MIN, true); await until(null, 20 * MIN); B.open(); await until(() => B.r.S.seat === 1, MIN); const seen = B.r.S.seats[0] && B.r.S.seats[0].here === false; await until(() => A.begun && B.begun, 20 * MIN); say(here && seen && A.begun > 0 && A.begun === B.begun, 'a host away twenty five minutes twice over, the friend there in between: told the host is on the way, and raced when they are both back'); A.leave(); B.leave(); await until(null, 40 * MIN); say(empty(CODE), 'and nothing is left'); }
+  { const r = await chosen(); say(r.seen === 4 && r.drove.every(t => t === 4), 'a host who chooses, and whose line goes: the friend who opens the link meanwhile, the room asleep since, sees that track (' + r.seen + '), and they race on it (' + r.drove.join(' and ') + ')'); }
+  { const r = await chosen(true); say(r.drove.every(t => t === 4), 'and with the room restarted in between, they race on it (' + r.drove.join(' and ') + ')'); }
   { fresh(); const A = phone('host', { net: slowly.net(), as: 'match', code: CODE, time: slowly.time }); A.open(); await until(() => A.gone, 5 * MIN); say(A.reason === 'noshow' && T.now - A.t1 < VS.MEET_MS + 2000, 'a stranger who never comes: over after ' + ((T.now - A.t1) / 1000).toFixed(0) + ' s'); }
   { fresh(); const A = host(), B = guest(); A.open(); await until(null, 2000); B.open(); await until(() => A.verdicts.length && B.verdicts.length, 3 * MIN); await until(null, 3000); const from = T.now; A.as_(() => A.r.again()); await until(() => A.gone, 10 * MIN); say(A.reason === 'nobody' && Math.abs(T.now - from - VS.AGAIN_MS) < 8000, 'a rematch nobody takes: over after ' + ((T.now - from) / 1000).toFixed(0) + ' s'); await until(null, MIN); say(empty(CODE), 'and nothing is left'); }
   { fresh(); const A = host(), B = guest(); A.open(); await until(null, 2000); B.open(); await until(() => A.verdicts.length && B.verdicts.length, 3 * MIN); await until(null, 1000); A.as_(() => A.r.again()); B.as_(() => B.r.again()); await until(() => A.r.S.n === 1, 5000); B.willing = 9e15; await until(() => A.gone, 5 * MIN); say(A.reason === 'noshow', 'one who asks for another and is never ready: the other is told after ' + VS.MEET_MS / 1000 + ' s (' + A.reason + ')'); }
@@ -292,18 +314,18 @@ async function crowd(n) {
   seed(SEED * 7 + n); fresh();
   const bad = [], N = 2 + Math.floor(rnd() * 14), P = [], codes = new Map();
   const add = i => {
-    const p = { name: 'p' + i, net: network(between(5, 120), between(1, 80)), asleep: false, held: [], timers: 0, heardAt: [], offer: null, matched: null, gone: false, busyT: 0, log: [], i }; P.push(p);
+    const p = { name: 'p' + i, pick: Math.floor(rnd() * SET.length), net: network(between(5, 120), between(1, 80)), asleep: false, held: [], timers: 0, heardAt: [], offer: null, matched: null, gone: false, busyT: 0, log: [], i }; P.push(p);
     p.as_ = f => { const was = T.owner; T.owner = p; try { return f(); } catch (e) { W.faults.push(e); return undefined; } finally { T.owner = was; } };
     const base = between(0, 1e6);
     p.as_(() => { p.f = createFind({ origin: 'https://driftfever.com', key: ('k' + i).padEnd(24, 'q'), WebSocket: Sock, now: () => T.now - base, fault: e => W.faults.push(e), on: e => {
       if (e.type === 'offer') { p.offer = { ...e, till: T.now + 20000 }; tell(p.name + ' is offered ' + e.name); const kind = rnd(); if (!e.me && kind < 0.55) at(T.now + between(200, 9000), () => { if (p.offer && p.offer.id === e.id) p.as_(() => p.f.yes(e.id)); }); else if (!e.me && kind < 0.7) at(T.now + between(200, 9000), () => { if (p.offer && p.offer.id === e.id) { p.as_(() => p.f.no(e.id)); p.offer = null; p.tired = T.now; if (chance(0.5)) { p.as_(() => p.f.look()); p.tired = 0; } } }); at(p.offer.till + 5, () => { if (p.offer && p.offer.id === e.id && T.now >= p.offer.till) { p.offer = null; p.tired = T.now; p.as_(() => p.f.later(e.id)); } }); }
       else if (e.type === 'no') p.offer = null;
-      else if (e.type === 'match') { tell(p.name + ' is matched, ' + e.code); p.offer = null; p.matched = e.code; const l = codes.get(e.code) || []; l.push([p.name, T.now, e.name]); codes.set(e.code, l); p.as_(() => p.f.stop()); at(T.now + between(20000, 60000), () => { p.matched = null; if (!p.gone) { p.as_(() => p.f.start()); if (chance(0.6)) seek(p); } }); }
+      else if (e.type === 'match') { tell(p.name + ' is matched, ' + e.code); p.offer = null; p.matched = e.code; const l = codes.get(e.code) || []; l.push([p.name, T.now, e.name, e.track, p.pick]); codes.set(e.code, l); p.as_(() => p.f.stop()); at(T.now + between(20000, 60000), () => { p.matched = null; if (!p.gone) { p.as_(() => p.f.start()); if (chance(0.6)) seek(p); } }); }
       else if (e.type === 'call' && !p.seeking && chance(0.3)) at(T.now + between(300, 6000), () => { if (!p.matched && !p.gone) p.as_(() => p.f.yes(e.id)); });
     } }); p.f.start(); });
     at(T.now + between(100, 20000), () => { if (chance(0.7)) seek(p); });
   };
-  const seek = p => { if (p.gone || p.matched) return; p.seeking = true; p.tired = 0; p.as_(() => p.f.seek(true)); tell(p.name + ' looks for a race'); at(T.now + between(8000, 90000), () => { if (!p.matched && !p.gone && chance(0.5)) { p.seeking = false; p.as_(() => p.f.seek(false)); p.offer = null; at(T.now + between(1000, 30000), () => seek(p)); } else if (!p.gone && !p.matched) { p.as_(() => p.f.again()); p.tired = 0; } }); };
+  const seek = p => { if (p.gone || p.matched) return; p.seeking = true; p.tired = 0; p.as_(() => p.f.seek(true, p.pick)); tell(p.name + ' looks for a race on ' + p.pick); at(T.now + between(8000, 90000), () => { if (!p.matched && !p.gone && chance(0.5)) { p.seeking = false; p.as_(() => p.f.seek(false)); p.offer = null; at(T.now + between(1000, 30000), () => seek(p)); } else if (!p.gone && !p.matched) { p.as_(() => p.f.again()); p.tired = 0; } }); };
   for (let i = 0; i < N; i++) at(T.now + between(0, 15000), () => add(i));
   for (let k = 0; k < N; k++) at(T.now + between(0, 150000), () => { const p = pick(P.filter(x => !x.gone)); if (!p) return; const r = rnd(); if (r < 0.3) { p.net.out = T.now + between(100, 8000); for (const s of [...p.net.socks]) s.tear(chance(0.5), between(0, 40000)); } else if (r < 0.5) p.net.holdUp = T.now + between(100, 4000); else if (r < 0.7) { p.gone = true; for (const s of [...p.net.socks]) s.tear(true, between(0, 60000)); p.f.stop(); } else if (r < 0.75) restart(between(200, 2000)); });
   /* two who are looking, free and in touch for a while are offered each other, unless one has turned the other down or let them go by; one who has just let somebody go by in a run (tired) is left alone till its end */
@@ -315,7 +337,7 @@ async function crowd(n) {
     waited = free.length >= 2 && pairs ? waited + 1 : 0; if (waited === 12) { bad.push('two were looking, free, for 12 s and were not offered each other'); tell('NOT OFFERED: ' + JSON.stringify(seen.map(a => [a.name, 'last ' + Math.round((T.now - a.at) / 1000) + ' s', a.no.length, a.by.length]))); }
     for (const p of P) if (!p.gone && p.f.S.offer && p.offer && T.now > p.offer.till + 3000) bad.push('an offer outlived its time');
   }
-  for (const [c, l] of codes) { if (l.length > 2) bad.push('three were given one race'); else if (l.length === 1) alone++; else { if (l[0][0] === l[1][0]) bad.push('somebody was matched with themselves'); met++; } }
+  for (const [c, l] of codes) { if (l.length > 2) bad.push('three were given one race'); else if (l.length === 1) alone++; else { if (l[0][0] === l[1][0]) bad.push('somebody was matched with themselves'); if (l[0][3] !== l[1][3]) bad.push('two were given different tracks'); else if (l[0][3] !== l[0][4] && l[0][3] !== l[1][4]) bad.push('the track was neither one\'s own'); met++; } }
   if (W.faults.length) bad.push((W.faults[0].stack || W.faults[0]).toString().split('\n').slice(0, 3).join(' | '));
   for (const p of P) p.f.stop();
   return bad;
@@ -332,10 +354,11 @@ async function many(n, f, what) {
 if (arg('--crowd', null) !== null) { story = []; story.t0 = T.now + 1000; const b = await crowd(+arg('--crowd', 0)); console.log(story.join('\n')); console.log(b.length ? 'FAIL ' + b.join('\n     ') : 'ok'); process.exit(b.length ? 1 : 0); }
 if (ONE !== null) { const b = await one(+ONE, +ONE % 10 !== 0); console.log(story.join('\n')); console.log(b.length ? 'FAIL ' + b.join('\n     ') : 'ok'); process.exit(b.length ? 1 : 0); }
 const wrong = await many(RACES_N, n => one(n, n % 10 !== 0), '--one'); failed += wrong;
-console.log((wrong ? 'FAIL ' : 'ok   ') + tally.races + ' pairs, ' + tally.starts + ' starts, ' + tally.verdicts + ' verdicts, ' + (tally.writes / tally.races).toFixed(1) + ' rows a pair, ' + tally.lateLost + ' first home but unheard for more than 6.5 s there, ' + wrong + ' wrong, in ' + ((realNow() - t0) / 1000).toFixed(0) + ' s');
+console.log((wrong ? 'FAIL ' : 'ok   ') + tally.races + ' pairs, ' + tally.starts + ' starts, ' + tally.verdicts + ' verdicts, ' + (tally.writes / tally.races).toFixed(1) + ' rows a pair, ' + tally.lateLost + ' first home but unheard for more than 6.5 s there, ' + tally.chosen + ' with nothing in the way on the very track chosen, ' + wrong + ' wrong, in ' + ((realNow() - t0) / 1000).toFixed(0) + ' s');
 await waits();
 { const w = await many(Math.ceil(RACES_N / 20), crowd, '--crowd'); failed += w; console.log((w ? 'FAIL ' : 'ok   ') + Math.ceil(RACES_N / 20) + ' crowds of 2 to 15 for three minutes each: ' + met + ' matches heard by both, ' + alone + ' by one alone (the other out of touch: that one is told after ' + VS.MEET_MS / 1000 + ' s), ' + w + ' wrong'); }
 { const was = VS.HOLD_GONE_MS; VS.HOLD_GONE_MS = 0; const w = await many(1500, n => one(n, true)); VS.HOLD_GONE_MS = was; if (!w) failed++; console.log((w ? 'ok   ' : 'FAIL ') + 'known answer: a room that does not wait for a phone that has gone quiet is caught, ' + w + ' in 1,500'); }
 { KNOWN = 'turn'; const w = await heldUp(); KNOWN = null; if (w !== 'moved') failed++; console.log((w === 'moved' ? 'ok   ' : 'FAIL ') + 'known answer: the room as it was took that greeting for another window, and is caught (' + w + ')'); }
+{ const was = Races.prototype.webSocketClose; Races.prototype.webSocketClose = function (...a) { if (this.R) this.kept = this.R.track; return was.apply(this, a); }; const r = await chosen(); Races.prototype.webSocketClose = was; if (r.seen === 4) failed++; console.log((r.seen !== 4 ? 'ok   ' : 'FAIL ') + 'known answer: a room that does not write the choice down when the line goes shows the friend another track (' + r.seen + ' for 4), and is caught'); }
 console.log(failed ? '\nFAIL ../versus/storm: ' + failed : '\nPASS ../versus/storm: ' + tally.races + ' pairs');
 process.exit(failed ? 1 : 0);

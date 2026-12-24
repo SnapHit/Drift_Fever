@@ -64,6 +64,7 @@ export async function races(request, env, url, open) {
 
 /* what the room knows of a seat's phone, in memory only. All on the room's clock, ms: seen: when anything last came from it; gone: since when it has been out of touch (its page put away, or no socket), 0 in touch; cut: out of touch because the room itself was restarted; on: when it last came into touch; from, to: its last silence; lag: how late its last place came; pose: its last place short of the line; page, turn: which page of the player's has the seat, socket or no, and which of that page's sockets */
 const phone = () => ({ seen: 0, gone: 0, cut: false, on: 0, from: 0, to: 0, lag: 0, pose: null, page: '', turn: 0 });
+const valid = t => Number.isInteger(t) && t >= 0 && t < SET.length;   // a track of the set
 const LAST_MOMENT = 1500;   // ms before the start: from here on it is a race, and no longer a count that can be called off
 
 export class Races extends DurableObject {
@@ -71,7 +72,7 @@ export class Races extends DurableObject {
     super(ctx, env);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     this.rate = new Map();        // per socket: what is left of its allowance, and the last reaction
-    this.R = null; this.read = false;   // the race's record, once read
+    this.R = null; this.read = false; this.kept = null;   // the race's record, once read; kept: the track as it is written there
     this.P = [phone(), phone()];
     this.woke = 0;                // when this object came to life: with a race under way, after a restart
     this.timer = null; this.timerAt = 0; this.alarmAt = 0;
@@ -105,7 +106,7 @@ export class Races extends DurableObject {
       if (a.said) return undefined;   // one hello a socket; 'ping' never gets here
       const h = readHello(msg, PLAYER);
       if (!h) return undefined;
-      if (h.v !== VS.REV) return this.refuse(ws, 'old');
+      if (h.v !== VS.TALK) return this.refuse(ws, 'old');
       const pid = await hash('player ' + h.key);
       if (a.r === 'find') return this.findHello(ws, pid, now);
       await this.load(now);
@@ -127,6 +128,7 @@ export class Races extends DurableObject {
     if (a.r === 'find') return this.findGone(ws, a);
     await this.went(a, now);
     if (a.seat < 0) return this.never(a);
+    if (this.choosing(a.seat) && this.R.track !== this.kept) this.save();   // the choice lived on the socket: written down once, as that goes, for a friend who opens the link meanwhile
     return this.away(a.seat, now);
   }
   async webSocketError(ws) { return this.webSocketClose(ws, 1006); }
@@ -136,19 +138,23 @@ export class Races extends DurableObject {
 
   /* ---- ONE RACE ---- */
   /* the record read, for a socket that has just gone (a: what it carried). An object woken by that very news finds no socket for the seat, and would have it gone long since and never tell the other (25 December 2026) */
-  async went(a, now) { const woken = !this.read; await this.load(now); if (woken && this.R && a.seat >= 0) Object.assign(this.P[a.seat], { gone: a.hid || 0, page: a.page || '', turn: a.turn || 0 }); }
+  async went(a, now) { const woken = !this.read; await this.load(now); if (woken && this.R && a.seat >= 0) { Object.assign(this.P[a.seat], { gone: a.hid || 0, page: a.page || '', turn: a.turn || 0 }); if (valid(a.track) && this.choosing(a.seat)) this.R.track = a.track; } }
   async load(now) {
     if (this.read) return;
     this.R = (await this.ctx.storage.get('race')) || null; this.read = true; this.woke = now;
     const R = this.R;
     if (!R) return;
+    this.kept = R.track;
+    { const ws = this.sock(0), a = ws && ws.deserializeAttachment(); if (a && valid(a.track) && this.choosing(0)) R.track = a.track; }   // chosen since it was last written
     R.seats.forEach((s, i) => { const ws = this.sock(i), a = ws && ws.deserializeAttachment(); this.P[i].gone = a ? a.hid || 0 : Math.min(now, R.idle || now); this.P[i].page = a ? a.page : ''; this.P[i].turn = a ? a.turn || 0 : 0; });
     if (!R.start || R.over) return;
     /* woken with a race under way and a seat's socket gone: the room itself was restarted (a deploy), and not the player who left. A player alone in a race keeps the object awake, so nothing else ends here but two who had both gone */
     if (this.racing(now)) { let cut = false; R.seats.forEach((s, i) => { if (!this.sock(i) && !s.out && s.ms === null) { this.P[i].cut = true; cut = true; } }); if (cut) this.wake(now + VS.KEEP_CUT_MS + 500); }
     else { const i = R.seats.findIndex((s, k) => !this.here(k)); if (i >= 0) this.off(i, 'away', now); }
   }
-  save() { this.ctx.storage.put('race', this.R); }
+  save() { this.kept = this.R.track; this.ctx.storage.put('race', this.R); }
+  /* may seat i choose the track now? The host of a friend's race, until its first start is called */
+  choosing(i) { const R = this.R; return !!R && i === 0 && R.kind === 'friend' && !R.n && !R.start && !R.over; }
   /* the slow clock, which outlives the object. Each setting is a row written, so an alarm that comes first is left to: it looks, and sets the next */
   wake(at) { if (this.alarmAt && this.alarmAt <= at) return; this.alarmAt = at; this.ctx.storage.setAlarm(at); }
   soon(at) { if (this.timer && this.timerAt <= at) return; clearTimeout(this.timer); this.timerAt = at; this.timer = setTimeout(() => { this.timer = null; if (this.R) this.tick(Date.now()); }, Math.max(0, at - Date.now()) + 5); }   // the quick one, only while a race is being decided
@@ -178,7 +184,7 @@ export class Races extends DurableObject {
     let R = this.R, i = -1;
     if (!R) {
       if (a.as === 'guest' || h.token) return this.refuse(ws, 'gone');   // a seat in a race that has gone
-      R = this.R = { code: a.code, kind: a.as === 'match' ? 'match' : 'friend', made: now, met: now, n: 0, offs: 0, secs: 0, track: random(new Uint8Array(1))[0] % (a.as === 'match' ? SET.length : Math.min(2, SET.length)), start: 0, verdict: null, homeAt: 0, over: 0, seats: [] };
+      R = this.R = { code: a.code, kind: a.as === 'match' ? 'match' : 'friend', made: now, met: now, n: 0, offs: 0, secs: 0, track: valid(h.track) ? h.track : random(new Uint8Array(1))[0] % (a.as === 'match' ? SET.length : Math.min(2, SET.length)), after: null, start: 0, verdict: null, homeAt: 0, over: 0, seats: [] };
       i = 0;
     } else {
       /* whose seat: the token's, or the same player's without it (the link tapped again, the browser that threw the page away) */
@@ -202,11 +208,13 @@ export class Races extends DurableObject {
     const here_ = s && s.left && !this.racing(now), dressed = s && s.look.join() !== h.look.join();
     if (here_) s.left = false;
     if (dressed) s.look = h.look;
-    const idle = !!R.idle; R.idle = 0;
-    if (!back || here_ || dressed || idle) this.save();
+    const idle = !!R.idle, chose = back && this.choosing(i) && valid(h.track) && h.track !== R.track; R.idle = 0;
+    if (chose) R.track = h.track;
+    if (!back || here_ || dressed || idle || chose) this.save();
     this.heard(i, now); p.gone = 0; p.cut = false; p.on = now; p.page = h.page; p.turn = h.turn;
-    ws.serializeAttachment({ ...a, seat: i, said: true, page: h.page, turn: h.turn, ready: false, hid: 0 });
-    this.send(ws, { t: 'hi', seat: i, token: R.seats[i].token, code: R.code, kind: R.kind, n: R.n, track: R.track, start: R.start, over: !!R.over, verdict: R.verdict, seats: [this.seat(0), this.seat(1)], now });
+    ws.serializeAttachment({ ...a, seat: i, said: true, page: h.page, turn: h.turn, ready: false, hid: 0, ...(this.choosing(i) ? { track: R.track } : {}) });
+    this.send(ws, { t: 'hi', seat: i, token: R.seats[i].token, code: R.code, kind: R.kind, n: R.n, track: R.track, after: valid(R.after) ? R.after : null, start: R.start, over: !!R.over, verdict: R.verdict, seats: [this.seat(0), this.seat(1)], now });
+    if (chose) this.chosen(i);
     this.tell(1 - i, { t: 'seat', i, ...this.seat(i), back });
     if (!R.start) this.wake(this.until(now));
     return this.tick(now);
@@ -226,8 +234,8 @@ export class Races extends DurableObject {
       /* kept to judge a finish by: the last place short of the line. One from the future, behind the last, or further on than any car goes is no place */
       if (o.t <= el + VS.EARLY_MS && o.dist < this.metres() && follows(p.pose, o)) p.pose = { t: o.t, dist: o.dist };
       this.tell(1 - i, b);
-    } else if (type === VMSG.READY && b.length === 2) {
-      if (b[1] !== (R.n & 255) || R.start || this.isReady(i)) return undefined;
+    } else if (type === VMSG.READY && b.length === 3) {
+      if (b[1] !== (R.n & 255) || b[2] !== R.track || R.start || this.isReady(i)) return undefined;   // ready for another track than the one it is on now is not ready
       p.gone = 0; this.note(i, { ready: true, hid: 0 });
       this.tell(1 - i, { t: 'seat', i, ...this.seat(i) });
       if (R.seats.length === 2 && [0, 1].every(k => this.isReady(k) && this.here(k))) {
@@ -247,8 +255,13 @@ export class Races extends DurableObject {
       if (R.verdict) this.all({ t: 'home', i, ms: s.ms });
     } else if (type === VMSG.AGAIN) {
       if (!R.verdict || s.left || s.again) return undefined;
-      s.again = true; this.save(); this.all({ t: 'again', i });
+      if (!valid(R.after)) R.after = valid(b[1]) ? b[1] : (R.track + 1) % SET.length;   // the first to ask chooses; whoever says yes, says yes to that
+      s.again = true; this.save(); this.all({ t: 'again', i, track: R.after });
       if (R.over && R.seats.every(x => x.again && !x.left)) this.next(now);
+      return undefined;
+    } else if (type === VMSG.TRACK) {
+      if (b.length !== 3 || b[1] !== (R.n & 255) || !this.choosing(i) || !valid(b[2]) || b[2] === R.track) return undefined;
+      R.track = b[2]; this.note(i, { track: b[2] }); this.chosen(i);   // kept on the socket and not written: a thumb goes through the five as fast as it likes
       return undefined;
     } else if (type === VMSG.BYE) return this.leave(i, now);
     else if (type === VMSG.AWAY) { this.note(i, { hid: now }); return this.away(i, now); }
@@ -256,6 +269,8 @@ export class Races extends DurableObject {
     else if (type >= VMSG.REACT && type < VMSG.REACT + REACTIONS.length && b.length === 1) { if (now - q.react < VS.REACT_GAP) return undefined; q.react = now; this.tell(1 - i, b); return undefined; }
     return this.tick(now);
   }
+  /* another track: both are told, and neither is ready until it has built it */
+  chosen(i) { for (const k of [0, 1]) this.note(k, { ready: false }); this.all({ t: 'track', i, track: this.R.track }); }
   /* a phone out of touch: its page put away, or its socket gone. Before the start the count is called off and it may come back; during the race it has VS.KEEP_MS */
   away(i, now) {
     const R = this.R, p = this.P[i];
@@ -302,7 +317,7 @@ export class Races extends DurableObject {
   next(now) {
     const R = this.R;
     if (R.n + 1 >= VS.RUNS_MAX) return this.end('nobody');
-    R.n++; R.offs = 0; R.track = (R.track + 1) % SET.length; R.start = 0; R.verdict = null; R.over = 0; R.homeAt = 0; R.met = now;
+    R.n++; R.offs = 0; R.track = valid(R.after) ? R.after : (R.track + 1) % SET.length; R.after = null; R.start = 0; R.verdict = null; R.over = 0; R.homeAt = 0; R.met = now;
     for (const s of R.seats) Object.assign(s, { again: false, ms: null, at: 0, out: null, left: false });
     for (const k of [0, 1]) { this.note(k, { ready: false }); Object.assign(this.P[k], { pose: null, cut: false }); }
     this.save(); this.wake(now + VS.MEET_MS);
@@ -409,7 +424,7 @@ export class Races extends DurableObject {
   findHello(ws, pid, now) {
     const used = new Set(this.people().map(p => p.a.id));
     let id = 1; while (used.has(id)) id++;
-    this.set(ws, { said: true, id, name: nameOf(pid), who: pid.slice(0, 20), seek: 0, call: 0, with: 0, yes: false, until: 0, no: [], by: [] });
+    this.set(ws, { said: true, id, name: nameOf(pid), who: pid.slice(0, 20), seek: 0, track: 255, call: 0, with: 0, yes: false, until: 0, no: [], by: [] });
     this.send(ws, { t: 'hi', id, name: nameOf(pid) });
     const w = this.people(ws).find(p => p.a.seek && !this.held(p.a, now) && p.a.who !== pid.slice(0, 20));   // somebody already waiting
     if (w) { this.send(ws, { t: 'call', id: w.a.id, name: w.a.name }); if (!w.a.called) this.set(w.ws, { called: true }); }
@@ -419,7 +434,7 @@ export class Races extends DurableObject {
     const type = b[0], id = b.length === 3 ? b[1] | b[2] << 8 : 0;
     a = this.set(ws, { at: now });
     if (type === VMSG.SEEK) {
-      if (!a.seek || b[1] === 1) a = this.set(ws, { seek: a.seek || now, ...(b[1] === 1 ? { by: [] } : {}) });   // a 1: a run of theirs has ended, so whoever they let go by during it may be offered again
+      if (!a.seek || b[1] === 1 || (b.length === 3 && b[2] !== a.track)) a = this.set(ws, { seek: a.seek || now, ...(b.length === 3 ? { track: b[2] } : {}), ...(b[1] === 1 ? { by: [] } : {}) });   // a 1: a run of theirs has ended, so whoever they let go by during it may be offered again
       this.pair(ws, a, now);
     } else if (type === VMSG.STOP) { this.let(ws, a, 'stop'); this.set(ws, { seek: 0 }); this.unsay(ws); }
     else if (type === VMSG.YES) {
@@ -464,10 +479,12 @@ export class Races extends DurableObject {
     this.send(o.ws, { t: 'no', id: a.id, why });
   }
   async match(ws, a, o) {
+    /* on the track of whoever has been looking longer (one who only answered a call was not looking) */
+    const since = x => x.seek || Infinity, first = since(a) < since(o.a) ? a : o.a, track = valid(first.track) ? first.track : random(new Uint8Array(1))[0] % SET.length;
     const code = makeCode(random);
     this.set(ws, { with: 0, yes: false, until: 0, seek: 0 }); this.set(o.ws, { with: 0, yes: false, until: 0, seek: 0 });
     if (this.admit(code)) { for (const w of [ws, o.ws]) this.send(w, { t: 'no', id: 0, why: 'busy' }); return; }
-    this.send(ws, { t: 'match', code, name: o.a.name }); this.send(o.ws, { t: 'match', code, name: a.name });
+    this.send(ws, { t: 'match', code, name: o.a.name, track }); this.send(o.ws, { t: 'match', code, name: a.name, track });
   }
   findGone(ws, a) { if (!a.said) return; this.let(ws, a, 'gone'); if (a.called) for (const p of this.people(ws)) this.send(p.ws, { t: 'gone', id: a.id }); }
 }

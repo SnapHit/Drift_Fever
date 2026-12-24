@@ -4,7 +4,7 @@ Built 24 December 2026 to `crazygames/briefs/VERSUS.md`, tested by an independen
 
 ## What is built
 
-- **Race a friend**: one tap makes the race and opens the share sheet (or copies). The host may be away for up to 30 minutes and gets the seat back; the friend goes straight to one card with one button, is told the host is on the way back, and may practise. A race, the results, a rematch on the next track.
+- **Race a friend**: one tap makes the race and opens the share sheet (or copies). The host may be away for up to 30 minutes and gets the seat back; the friend goes straight to one card with one button, is told the host is on the way back, and may practise. A race, the results, a rematch on whichever track the first to ask for it chose.
 - **Quick race**: racing about 3 s after the tap, against a recorded run near the player's level, called recorded, or one of the game's rivals by his own name, called a computer rival. Meanwhile the player is in line; two people are offered each other and neither is stopped.
 - **Calls** to everybody free, on the menus, the results and in the park. One switch, on the race's own menu.
 - The title's row, the HUD, the results, English, Spanish and Chinese.
@@ -12,13 +12,24 @@ Built 24 December 2026 to `crazygames/briefs/VERSUS.md`, tested by an independen
 ## Choices made
 
 - **The first across the line wins and nothing else counts.** No points on the screen; they make coins, and the results say what the coins are for.
-- **The tracks**: career 1 (3 laps), 3, 17, 19 and 23 (2 laps), easiest first. A player's first quick race is on track 1, a friend's first on 1 or 3. Track 9 went because its bends are wider than a slide goes, and 21 because clumsy hands lost seven seconds by sliding there.
+- **The tracks**: career 1 (3 laps), 3, 17, 19 and 23 (2 laps), easiest first, and the players choose from them (below). Track 9 went because its bends are wider than a slide goes, and 21 because clumsy hands lost seven seconds by sliding there.
 - **The car**: the starter as a phone drives it in the career, with a slide that keeps its speed, bends tighter and answers a light touch: 16 degrees to 40, not the career's 30 to 46. Everybody drives the same one, whatever is in the garage. In the career's own car no boost tried made sliding pay.
 - **The boost** fills by the degrees of road a slide carries round, after the first 20, so wiggling and donuts earn nothing. It fires by itself on the straight and stops before the bend. A hard hit leaves three quarters of it.
 - **The finish**: each phone claims an instant on the room's clock; the room checks it against its arrival, the places seen, and when that phone last fell quiet, waits at most 1.5 s for a phone that is talking and 7 s for one that is not, and speaks once. An exact tie, to the millisecond, is a dead heat and both win. Under 150 ms is a photo finish, with the margin.
 - **Dropouts**: 10 s gone is a loss; 20 s, and nobody's loss, when it was the room that restarted. The other has 25 s to get home after the winner.
 - **One player, one window**, and one start is one run.
 - **Coins**: the career's rate on the hidden points, plus 60 for beating a person (both, in a dead heat) and 30 for a recording or a computer rival. No bonus for a walkover, nothing for a race not finished.
+
+## Choosing the track, 25 December
+
+Asked for by the author after he had raced. One chooser (the track's shape from above, its name and its laps, a way each side) on the race's menu, and on the host's wait until the start is called; on the results a TRACK button changes the line under REMATCH or NEXT OPPONENT.
+
+- **A friend's race**: the host chooses, before the link goes and after. The friend reads the track on the card before pressing Race, and is told when it changes. If they were ready, or out practising, they are taken to the new one and are ready again once their phone has built it.
+- **A rematch**: whoever asks first has chosen; the other reads "wants one on The vice" and says yes to that or goes. Left alone it is the next of the set.
+- **Quick race**: the same choice. Two strangers race on the track of whoever had been looking longer.
+- The choice is kept on the device, begins on the first and easiest, and moves on to the next by itself as a race begins.
+- Only the five that passed the bar below are offered, not the career's 24.
+- `storm.js` now changes the track at random moments in most races, asks for rematches on random tracks and lets lines, pages and rooms fail in between: 9,500 pairs of phones, none on two different tracks, none decided wrongly, nobody left standing. Known answer: a room that does not write the choice down when the host's line goes shows the friend another track, and is caught.
 
 ## Drifting pays
 

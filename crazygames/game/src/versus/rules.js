@@ -43,6 +43,7 @@
    (they can only be the other's), SYNC. */
 export const VS = {
   REV: 1,                 // raise it when a track of the set, its laps, the car or the boost changes: two builds never race each other, and recorded runs from before are not raced
+  TALK: 2,                // the messages below, between a phone and the room: raise it when one is added or changed, and two builds that would misunderstand each other are told so. 2: the track is chosen (25 December 2026)
   RACE: '/live/race', FIND: '/live/find', RUN: '/live/run',
   /* a race's code: 10 of 32 letters and figures, 50 bits, made by the phone that asks for the race (so the share sheet can open in the same tap) */
   CODE: 10,
@@ -87,7 +88,7 @@ export const VS = {
   PHOTO_MS: 150,          // a margin under this is a photo finish: about a car's length, and what the picture can still be wrong about on an ordinary connection (test/versus/race.js, part A)
 };
 
-export const VMSG = { POSE: 1, SYNC: 2, READY: 3, FIN: 4, AGAIN: 5, BYE: 6, AWAY: 7, BACK: 8, SEEK: 9, STOP: 10, YES: 11, NO: 12, LATER: 13, REACT: 0x10 };
+export const VMSG = { POSE: 1, SYNC: 2, READY: 3, FIN: 4, AGAIN: 5, BYE: 6, AWAY: 7, BACK: 8, SEEK: 9, STOP: 10, YES: 11, NO: 12, LATER: 13, TRACK: 14, REACT: 0x10 };
 export const VPOSE_BYTES = 26;
 export const VFLAG = { SLIDING: 1, BRAKING: 2, DRIFTING: 4, SPINNING: 8, BOOST: 16, HANDBRAKE: 32 };
 
@@ -118,14 +119,14 @@ export function decodeSync(b) { if (!b || b[0] !== VMSG.SYNC || (b.length !== 9 
 export function encodeFin(n, ms) { const b = new Uint8Array(6); b[0] = VMSG.FIN; b[1] = n & 255; new DataView(b.buffer).setUint32(2, int(ms * 10, 0, 4e9), true); return b; }
 export function decodeFin(b) { return b && b.length === 6 && b[0] === VMSG.FIN ? { n: b[1], ms: new DataView(b.buffer, b.byteOffset, 6).getUint32(2, true) / 10 } : null; }
 
-/* the hello, checked: { v, key, look, page, turn, token } or null. page: when that page joined this race, by its own clock (8 letters and figures, base 36, so the later is the greater), which tells the same page back on a new socket from the same player in another window, and the newer of two windows from the older; turn: which of that page's sockets this is, counted up, as the greeting of one held up on a stalled line can come after its successor's. Everything a phone sends is untrusted */
+/* the hello, checked: { v, key, look, page, turn, token, track } or null. track: the one this player wants the race on, a number of the set, or null (the room says whether it is theirs to choose). page: when that page joined this race, by its own clock (8 letters and figures, base 36, so the later is the greater), which tells the same page back on a new socket from the same player in another window, and the newer of two windows from the older; turn: which of that page's sockets this is, counted up, as the greeting of one held up on a stalled line can come after its successor's. Everything a phone sends is untrusted */
 export function readHello(text, KEY) {
   if (typeof text !== 'string' || text.length > VS.HELLO_MAX) return null;
   let m = null; try { m = JSON.parse(text); } catch (e) { return null; }
   if (!m || m.t !== 'hello' || typeof m.key !== 'string' || !KEY.test(m.key)) return null;
   const look = Array.isArray(m.look) ? m.look.slice(0, 5).map(x => (Number.isInteger(x) && x >= 0 && x <= 63 ? x : 0)) : [];
   while (look.length < 5) look.push(0);
-  return { v: m.v, key: m.key, look, page: typeof m.page === 'string' && /^[a-z0-9]{8}$/.test(m.page) ? m.page : '', turn: Number.isInteger(m.turn) && m.turn > 0 && m.turn < 1e6 ? m.turn : 0, token: typeof m.token === 'string' && /^[a-f0-9]{32}$/.test(m.token) ? m.token : null };
+  return { v: m.v, key: m.key, look, page: typeof m.page === 'string' && /^[a-z0-9]{8}$/.test(m.page) ? m.page : '', turn: Number.isInteger(m.turn) && m.turn > 0 && m.turn < 1e6 ? m.turn : 0, token: typeof m.token === 'string' && /^[a-f0-9]{32}$/.test(m.token) ? m.token : null, track: Number.isInteger(m.track) && m.track >= 0 && m.track < 64 ? m.track : null };
 }
 
 /* THE FINISH ---------------------------------------------------------- */

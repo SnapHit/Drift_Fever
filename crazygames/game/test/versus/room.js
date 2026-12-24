@@ -21,7 +21,7 @@
    H  the room restarted in the middle of a race: both come back and it is
       decided; one who never does is not given a loss
    I  limits: sizes, rates, the hello, races open at once, pages listening
-   J  a rematch, on the next track
+   J  a rematch, on the track the first to ask asked for
    K  finding somebody: two who are waiting, a call to the rest, a no, a yes
 
    node game/test/versus/room.js [--only DE]     (from crazygames/) */
@@ -32,7 +32,7 @@ import * as R from '../../src/versus/rules.js';
 import { surplus } from '../../src/versus/runs.js';
 import fs from 'node:fs';
 
-const C = checker('room'), args = process.argv.slice(2), ONLY = args.includes('--only') ? args[args.indexOf('--only') + 1] : 'ABCDEFGHIJK';
+const C = checker('room'), args = process.argv.slice(2), ONLY = args.includes('--only') ? args[args.indexOf('--only') + 1] : 'ABCDEFGHIJKN';
 const on = l => ONLY.includes(l);
 const won = P => P.S.verdict && P.S.verdict.won;
 const VMSG = R.VMSG;
@@ -191,9 +191,10 @@ if ([...'CDEFGIJK'].some(on)) {
     });
     if (on('J')) console.log('\nJ  a rematch');
     job('J', async () => {
-      const x = await race(F0, F0 + 300), { a, b } = x, was = a.S.track; await x.at(a, F0); a.r.finish(F0); a.r.again(); await x.at(b, F0 + 300); b.r.finish(F0 + 300); await b.wait('again', 4000);
+      const x = await race(F0, F0 + 300), { a, b } = x, was = a.S.track; await x.at(a, F0); a.r.finish(F0); a.r.again((was + 3) % SET.length); await x.at(b, F0 + 300); b.r.finish(F0 + 300); await b.wait('again', 4000);
       C.check('J one asks: the other is told, and nothing starts', b.S.seats[0].again === true && !b.got('next').length);
-      b.r.again(); await a.wait('next'); await b.wait('next'); C.check('J both ask: the next track, for both', a.S.track === (was + 1) % SET.length && b.S.track === a.S.track && a.S.n === 1 && !a.S.verdict && a.S.startAt === null);
+      C.check('J and hears which track was asked for', b.S.after === (was + 3) % SET.length && a.S.after === b.S.after, [was, b.S.after]);
+      b.r.again((was + 1) % SET.length); await a.wait('next'); await b.wait('next'); C.check('J both ask, for two tracks: it is the first one\'s, for both', a.S.track === (was + 3) % SET.length && b.S.track === a.S.track && a.S.n === 1 && !a.S.verdict && a.S.startAt === null);
       a.r.ready(); b.r.ready(); await a.wait('go', 4000, 2); C.check('J and a start of its own, ' + VS.LEAD / 1000 + ' s off', b.S.start === a.S.start && a.S.startAt - performance.now() > VS.LEAD - 900 && a.S.startAt - performance.now() < VS.LEAD + 100);
       a.bye(); await b.wait('end', 3000); C.check('J one gone before it starts: the other is told, the count stops and nobody has lost', b.S.startAt === null && !b.S.verdict && b.S.why === 'left', b.S.why); b.bye();
     });
@@ -206,13 +207,13 @@ if ([...'CDEFGIJK'].some(on)) {
     }
     if (on('I')) {
       console.log('\nI  limits');
-      const url = (c, as) => d.origin.replace('http', 'ws') + VS.RACE + '?as=' + as + '&code=' + c, hello = k => JSON.stringify({ t: 'hello', v: VS.REV, key: k, look: [0, 0, 0, 0, 0] });
+      const url = (c, as) => d.origin.replace('http', 'ws') + VS.RACE + '?as=' + as + '&code=' + c, hello = k => JSON.stringify({ t: 'hello', v: VS.TALK, key: k, look: [0, 0, 0, 0, 0] });
       const raw = async f => { const s = await connect(url(code(), 'host')); await f(s); return s; };
       const big = await raw(async s => { s.send(hello(key())); await until(() => s.json('hi').length); s.send(new Uint8Array(VS.MSG_MAX + 1)); await until(() => s.closed, 3000); }); C.check('I ' + (VS.MSG_MAX + 1) + ' bytes closes the socket (4009)', big.closed && big.closed.code === 4009, big.closed);
       const long = await raw(async s => { s.send('x'.repeat(VS.HELLO_MAX + 1)); await until(() => s.closed, 3000); }); C.check('I a hello too long closes it (4009)', long.closed && long.closed.code === 4009, long.closed);
       const fast = await raw(async s => { s.send(hello(key())); await until(() => s.json('hi').length); for (let i = 0; i < VS.BURST + 9; i++) s.send(R.encodeSync(i)); await until(() => s.closed, 3000); }); C.check('I ' + (VS.BURST + 9) + ' messages at once closes it (4008)', fast.closed && fast.closed.code === 4008, fast.closed);
       const burst = await raw(async s => { s.send(hello(key())); await until(() => s.json('hi').length); for (let i = 0; i < 100; i++) s.send(R.encodeSync(i)); await until(() => s.bin(VMSG.SYNC).length === 100, 3000); await sleep(300); }); C.check('I a hundred at once, as from a phone back in touch after some seconds, do not', !burst.closed && burst.bin(VMSG.SYNC).length === 100, burst.closed); burst.close();
-      const odd = await raw(async s => { s.send('{"t":"hello"}'); s.send('{'); s.send(JSON.stringify({ t: 'hello', v: VS.REV, key: '<b>' })); s.send(new Uint8Array([VMSG.READY, 0])); await sleep(500); }); C.check('I no hello, or a bad one, gets no seat and no answer', !odd.msgs.length && !odd.closed, odd.msgs.slice(0, 2)); odd.close();
+      const odd = await raw(async s => { s.send('{"t":"hello"}'); s.send('{'); s.send(JSON.stringify({ t: 'hello', v: VS.TALK, key: '<b>' })); s.send(new Uint8Array([VMSG.READY, 0])); await sleep(500); }); C.check('I no hello, or a bad one, gets no seat and no answer', !odd.msgs.length && !odd.closed, odd.msgs.slice(0, 2)); odd.close();
       const old = await raw(async s => { s.send(JSON.stringify({ t: 'hello', v: 999, key: key() })); await until(() => s.json('no').length); }); C.check('I a page of another build is told so', old.json('no')[0].why === 'old');
       const junk = await raw(async s => { s.send(hello(key())); await until(() => s.json('hi').length); for (const m of [[99], [VMSG.POSE, 1, 2], [VMSG.READY], [VMSG.FIN, 0], [VMSG.REACT + 15], [VMSG.AGAIN], [0]]) s.send(new Uint8Array(m)); await sleep(500); }); C.check('I malformed messages are dropped and the socket lives', !junk.closed && junk.msgs.length === 1, junk.msgs.length); junk.close();
       /* races open at once */
@@ -221,6 +222,22 @@ if ([...'CDEFGIJK'].some(on)) {
       for (const p of many) p.bye(); await sleep(1500);
       let again = null; for (let i = 0; i < 20 && !(again && again.S.state === 'in'); i++) { await sleep(1000); again = player(d.origin, { code: code(), as: 'host' }); await until(() => again.got('hi').length || again.got('no').length, 5000); }
       C.check('I and room again once they are over', again.S.state === 'in', again.S.why); again.bye();
+    }
+    if (on('N')) {
+      console.log('\nN  the track is chosen');
+      const c = code(), say = (P, ...m) => P.r.link.send(new Uint8Array(m)), join = async (o, w) => { const p = player(d.origin, o); all.push(p); await p.wait(w || 'hi'); return p; };
+      const h = await join({ code: c, as: 'host', track: 3 }), g = await join({ code: c }); C.check('N a host asks for a track with the greeting and has it, and the friend is told the same', h.S.track === 3 && g.S.track === 3, [h.S.track, g.S.track]);
+      say(g, VMSG.TRACK, 0, 1); for (const m of [[], [0], [1, 2], [0, SET.length], [0, 255], [0, 3], [0, 1, 1]]) say(h, VMSG.TRACK, ...m); await sleep(500); C.check('N a friend may not choose, and nonsense chooses nothing', !g.got('track').length && !h.got('track').length && !h.S.start);
+      g.r.ready(); await sleep(300); h.r.choose(4); await g.wait('track'); C.check('N the host chooses another: the friend is told, and is ready no more', g.S.track === 4 && g.S.ready === -1 && h.S.track === 4);
+      say(g, VMSG.READY, 0, 3); h.r.ready(); await sleep(700); C.check('N ready for the track it was is not ready for the one it is', !h.S.start && !g.S.start);
+      g.r.ready(); await h.wait('go'); await g.wait('go'); C.check('N both ready for it: the start, on that track', h.S.track === 4 && g.S.track === 4 && h.S.start === g.S.start);
+      say(h, VMSG.TRACK, 0, 1); await sleep(400); C.check('N once the start is called it is too late', g.got('track').length === 1 && g.S.track === 4); h.bye(); g.bye();
+      /* asleep, and gone */
+      const c2 = code(), h2 = await join({ code: c2, as: 'host' }); h2.r.choose((h2.S.track + 2) % SET.length); h2.r.choose((h2.S.track + 1) % SET.length); const want = h2.S.track; await sleep(13500);
+      const g2 = await join({ code: c2 }); C.check('N chosen, and then thirteen silent seconds, the room asleep: the friend is shown it', g2.S.track === want, [want, g2.S.track]); g2.bye(); await sleep(300);
+      h2.r.choose((want + 1) % SET.length); await sleep(200); h2.cut(); await sleep(13500); const g3 = await join({ code: c2 }), next = (want + 1) % SET.length; C.check('N chosen, and then the line gone and the room asleep: shown it too, the host away', g3.S.track === next && g3.S.seats[0].here === false, [next, g3.S.track]);
+      const h3 = await join({ code: c2, key: h2.key, token: h2.S.token, as: 'host' }); C.check('N and the host\'s page, loaded again, has it back', h3.S.seat === 0 && h3.S.track === next, h3.S.track); h3.bye(); g3.bye();
+      const old = await connect(d.origin.replace('http', 'ws') + VS.RACE + '?as=host&code=' + code()); old.send(JSON.stringify({ t: 'hello', v: 1, key: key() })); await until(() => old.json('no').length, 3000); C.check('N a page from before the track could be chosen is told that it is old', old.json('no').length === 1 && old.json('no')[0].why === 'old'); old.close();
     }
     if (on('K')) {
       console.log('\nK  finding somebody');
@@ -232,12 +249,13 @@ if ([...'CDEFGIJK'].some(on)) {
       const z = finder(d.origin); await z.wait('call'); C.check('K a page opened meanwhile hears who is waiting', z.got('call')[0].name === w.S.name);
       /* z answers: w is asked, says no */
       z.f.yes(z.got('call')[0].id); await w.wait('offer'); await z.wait('offer'); C.check('K a call answered: the caller is asked, with the other\'s yes already given', w.got('offer')[0].name === z.S.name && w.got('offer')[0].them === true && z.got('offer')[0].me === true, w.got('offer')[0]);
-      w.f.no(z.S.id); await z.wait('no'); C.check('K a no is told', z.got('no')[0].why === 'no');
+      w.f.seek(true, 4); w.f.no(z.S.id); await z.wait('no'); C.check('K a no is told', z.got('no')[0].why === 'no');
       /* x looks too: the two who are waiting are offered each other, once */
-      x.f.seek(true); await x.wait('offer'); await w.wait('offer', 4000, 2); C.check('K two looking at once are offered each other', w.got('offer')[1].id === x.S.id && x.got('offer')[0].id === w.S.id && !x.got('offer')[0].them);
+      x.f.seek(true, 1); await x.wait('offer'); await w.wait('offer', 4000, 2); C.check('K two looking at once are offered each other', w.got('offer')[1].id === x.S.id && x.got('offer')[0].id === w.S.id && !x.got('offer')[0].them);
       w.f.yes(x.S.id); await x.wait('yes'); C.check('K one yes is told and starts nothing', !w.got('match').length); x.f.yes(w.S.id); await w.wait('match'); await x.wait('match');
       const m = w.got('match')[0]; C.check('K two make a race: the same code, each other\'s name', m.code === x.got('match')[0].code && m.name === x.S.name && R.isCode(m.code), m);
-      const a = player(d.origin, { code: m.code, as: 'match', key: w.key }), b = player(d.origin, { code: m.code, as: 'match', key: x.key }); await a.wait('hi'); await b.wait('hi'); a.r.ready(); b.r.ready(); await a.wait('go'); await b.wait('go'); C.check('K and both are in it, under those names', a.S.start === b.S.start && a.S.kind === 'match' && [a, b].every(P => P.S.seats.every(Boolean)) && a.S.seats[1 - a.S.seat].name === x.S.name); a.bye(); b.bye();
+      C.check('K on the track of the one who has been looking longer, for both', m.track === 4 && x.got('match')[0].track === 4, [m.track, x.got('match')[0].track]);
+      const a = player(d.origin, { code: m.code, as: 'match', key: w.key, track: m.track }), b = player(d.origin, { code: m.code, as: 'match', key: x.key, track: m.track }); await a.wait('hi'); await b.wait('hi'); a.r.ready(); b.r.ready(); await a.wait('go'); await b.wait('go'); C.check('K and both are in it, under those names, on that track', a.S.start === b.S.start && a.S.track === 4 && b.S.track === 4 && a.S.kind === 'match' && [a, b].every(P => P.S.seats.every(Boolean)) && a.S.seats[1 - a.S.seat].name === x.S.name); a.bye(); b.bye();
       /* looking and not looking, over and over */
       { await quiet(); const loud = finder(d.origin), ear = finder(d.origin); await sleep(700); for (let i = 0; i < 25; i++) { loud.f.seek(true); loud.f.seek(false); } await sleep(700); const n = ear.got('call').length + ear.got('gone').length; C.check('K somebody looking and not looking fifty times is heard once: ' + n + ' messages', n === 2, n); loud.stop(); await sleep(300);
         /* one script under many names */

@@ -134,7 +134,7 @@ const versus = createVersus({
   fresh() { if (CLEAN && newStarter(save.state)) save.setPaint('starter', NEWPLAY.STARTER_PAINT); },   // a new player who came by a friend's link: the starter in the loan's colour from here, as their first career run would have it, or it changed colour between the two
   menus: s => s === 'title' || s === 'career' || s === 'rivals' || s === 'garage' || s === 'lab' || s === 'board' || s === 'challenge' || (s === 'park' && !app.inPark),
   dress: (car, paint, look) => scene.setRival(car, paint, look), how: () => screens.how(inputSource()), score: () => scoring.state.total, finish: () => finishVersus(),
-  results(r) { app.results = r; screens.versusResults(r); },
+  results(r) { app.results = r; screens.versusResults(r); }, next(track) { if (app.results) app.results.next = track; screens.versusNext(track); },
   verdict(won) { if (won) { if (FX_ON) scene.fireworks(3); for (let i = 0; i < 3; i++) sound.ui('star', i + 1, 0.2 + i * 0.28); } },
   lend: fn => { if (livePark.lend) livePark.lend(fn); },
 });

@@ -16,7 +16,7 @@ The facts it is designed for: about 30 visits a day. Two strangers will almost n
 2. **Drifting earns boost.** A slide fills the boost; it fires by itself once the slide is over and the road ahead is straight enough, never in the middle of a corner. No new button. The fill and the firing must be plain to see and feel (meter, the speed lines and field of view that exist, a sound from what the game has).
 3. **Equal cars.** Both drive the same tune (choose one the tracks suit, and say why). Each keeps their own model, paint, wheels, glow and smoke for looks.
 4. **Cars pass through each other.** Nothing the other phone does ever moves your car or waits your car on the network.
-5. **The same track for both**, from a fixed set (see "Drifting must pay"), 45 to 80 seconds for a newcomer. The room picks it; a rematch takes the next one.
+5. **The same track for both**, from a fixed set (see "Drifting must pay"), 45 to 80 seconds for a newcomer. The room picks it; a rematch takes the next one. (Since 25 December 2026 the players choose it, by his word after he had raced: the host of a friend's race, the first to ask for a rematch, and between strangers whoever has been looking longer. The set is the same five.)
 6. **Names are the generated ones** the leaderboards already give a player (`Solar Fox 61`, made in the Worker from the device's key). Never typed, never sent as text. The existing reactions work before, during and after the race. No chat.
 7. **A player who quits loses; the other drives on to the line and wins.**
 8. **Honest always.** A recorded run is called recorded, everywhere it appears. A computer driver is never passed off as a person. Never say how many people are online or waiting: the number would be nought.

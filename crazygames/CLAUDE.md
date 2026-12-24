@@ -3160,10 +3160,15 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
     change to the car, the boost or a track of the set: `search.js` (the
     scripted drivers' numbers), then `boost.js`, `people.js`,
     `rivals.js --write` and `--join`, and raise `VS.REV`.
-  - **The set is career tracks 1, 3, 17, 19 and 23**, easiest first; a
-    rematch takes the next. Two friends begin on one of the first two and
-    a player's first quick race is on the first, as they may never have
-    driven. Track 9 went: its bends of 45 to 54 m are wider than a slide
+  - **The set is career tracks 1, 3, 17, 19 and 23**, easiest first, and
+    since 25 December 2026 **the players choose from it** (his word after
+    he had raced; "Racing another person" in the root `CLAUDE.md` has who
+    chooses when). One pick (`V.pick`, kept as `driftfever.cg.vstrack` by
+    career number) is always the next race's: it is on the menu, the
+    host's wait and the results, it begins on the first and easiest, and
+    it moves on to the next as a race begins. All 24 are not offered:
+    these five have passed the bar above, and another joins once it has.
+    Track 9 went: its bends of 45 to 54 m are wider than a slide
     goes, and sliding there lost to steering with every number tried.
     Track 21 went too: it paid good hands and cost clumsy ones seven
     seconds (the independent test's own model).
