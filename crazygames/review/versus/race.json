@@ -1,14 +1,60 @@
 {
  "probe": "../versus/race",
- "when": "2026-12-24T15:52:57.531Z",
+ "when": "2026-12-24T20:02:16.987Z",
  "pass": true,
  "rows": [
   {
-   "what": "B 0 ms: the same winner, the same times on both: guest by 2788 ms (44379 / 41591), the two clocks 0.4 ms apart",
+   "what": "A at 0 and 80 ms each way the picture never says the wrong one with 120 ms or more in it",
+   "ok": true,
+   "detail": [
+    0,
+    0
+   ]
+  },
+  {
+   "what": "A at 200 ms each way, in under 1 finish in 20 with 120 ms or more in it",
+   "ok": true,
+   "detail": 0.03333333333333333
+  },
+  {
+   "what": "A the drawn car is where it is, to under half a car (2 m) at the 95th at 80 ms and about a car (5 m) at 200 ms",
+   "ok": true,
+   "detail": [
+    1.5176859968578356,
+    4.581575770973814
+   ]
+  },
+  {
+   "what": "A known answer: the park's way is wrong far more often (29% at 80 ms with 120 ms or more in it)",
+   "ok": true
+  },
+  {
+   "what": "B 0 ms: the same winner, the same times on both: guest by 238 ms (40035 / 39797), the two clocks 0.7 ms apart",
    "ok": true,
    "detail": {
-    "a": "CROSSOVER · 2 LAPS MISTY GECKO 35 WINS 2.79 s behind MISTY GECKO 35 41.59 s YOU 44.37 s",
-    "b": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s LUCKY EMU 98 44.37 s"
+    "a": "FIRST SLIDE · 3 LAPS SILVER GECKO 88 WINS 0.24 s behind SILVER GECKO 88 39.79 s YOU 40.03 s",
+    "b": "FIRST SLIDE · 3 LAPS YOU WIN By 0.24 s YOU 39.79 s JOLLY PANDA 14 40.03 s"
+   }
+  },
+  {
+   "what": "B 0 ms: under 150 ms, and only then, both call it a photo finish",
+   "ok": true,
+   "detail": [
+    false,
+    false,
+    238
+   ]
+  },
+  {
+   "what": "B 0 ms: what was seen agrees with what was said, or it was a photo finish",
+   "ok": true
+  },
+  {
+   "what": "B 0 ms: the same winner, the same times on both: guest by 2788 ms (44379 / 41591), the two clocks 0.7 ms apart",
+   "ok": true,
+   "detail": {
+    "a": "CROSSOVER · 2 LAPS SILVER GECKO 88 WINS 2.79 s behind SILVER GECKO 88 41.59 s YOU 44.37 s",
+    "b": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s JOLLY PANDA 14 44.37 s"
    }
   },
   {
@@ -25,37 +71,16 @@
    "ok": true
   },
   {
-   "what": "B 0 ms: the same winner, the same times on both: guest by 139 ms (42626 / 42487), the two clocks 0.5 ms apart",
-   "ok": true,
-   "detail": {
-    "a": "KNOT YARD · 2 LAPS MISTY GECKO 35 WINS Photo finish, 0.139 s behind MISTY GECKO 35 42.487 s YOU 42.626 s",
-    "b": "KNOT YARD · 2 LAPS YOU WIN Photo finish, by 0.139 s YOU 42.487 s LUCKY EMU 98 42.626 s"
-   }
-  },
-  {
-   "what": "B 0 ms: under 150 ms, and only then, both call it a photo finish",
-   "ok": true,
-   "detail": [
-    true,
-    true,
-    139
-   ]
-  },
-  {
-   "what": "B 0 ms: what was seen agrees with what was said, or it was a photo finish",
-   "ok": true
-  },
-  {
    "what": "B 0 ms: no fault in either page",
    "ok": true,
    "detail": []
   },
   {
-   "what": "B 80 ms: the same winner, the same times on both: guest by 238 ms (40035 / 39797), the two clocks 4.9 ms apart",
+   "what": "B 80 ms: the same winner, the same times on both: guest by 238 ms (40035 / 39797), the two clocks 5.9 ms apart",
    "ok": true,
    "detail": {
-    "a": "FIRST SLIDE · 3 LAPS STORMY SHARK 69 WINS 0.24 s behind STORMY SHARK 69 39.79 s YOU 40.03 s",
-    "b": "FIRST SLIDE · 3 LAPS YOU WIN By 0.24 s YOU 39.79 s GOLDEN BILBY 23 40.03 s"
+    "a": "FIRST SLIDE · 3 LAPS SUNNY QUOKKA 79 WINS 0.24 s behind SUNNY QUOKKA 79 39.79 s YOU 40.03 s",
+    "b": "FIRST SLIDE · 3 LAPS YOU WIN By 0.24 s YOU 39.79 s SUNNY PUMA 91 40.03 s"
    }
   },
   {
@@ -72,11 +97,11 @@
    "ok": true
   },
   {
-   "what": "B 80 ms: the same winner, the same times on both: guest by 2788 ms (44379 / 41591), the two clocks 7.2 ms apart",
+   "what": "B 80 ms: the same winner, the same times on both: guest by 2788 ms (44379 / 41591), the two clocks 4.1 ms apart",
    "ok": true,
    "detail": {
-    "a": "CROSSOVER · 2 LAPS STORMY SHARK 69 WINS 2.79 s behind STORMY SHARK 69 41.59 s YOU 44.37 s",
-    "b": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s GOLDEN BILBY 23 44.37 s"
+    "a": "CROSSOVER · 2 LAPS SUNNY QUOKKA 79 WINS 2.79 s behind SUNNY QUOKKA 79 41.59 s YOU 44.37 s",
+    "b": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s SUNNY PUMA 91 44.37 s"
    }
   },
   {
@@ -98,11 +123,32 @@
    "detail": []
   },
   {
-   "what": "B 200 ms: the same winner, the same times on both: guest by 2788 ms (44379 / 41591), the two clocks 14.5 ms apart",
+   "what": "B 200 ms: the same winner, the same times on both: guest by 238 ms (40035 / 39797), the two clocks 18.6 ms apart",
    "ok": true,
    "detail": {
-    "a": "CROSSOVER · 2 LAPS MINTY NUMBAT 33 WINS 2.79 s behind MINTY NUMBAT 33 41.59 s YOU 44.37 s",
-    "b": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s MINTY EMU 24 44.37 s"
+    "a": "FIRST SLIDE · 3 LAPS LUCKY LIZARD 98 WINS 0.24 s behind LUCKY LIZARD 98 39.79 s YOU 40.03 s",
+    "b": "FIRST SLIDE · 3 LAPS YOU WIN By 0.24 s YOU 39.79 s SILVER PUMA 32 40.03 s"
+   }
+  },
+  {
+   "what": "B 200 ms: under 150 ms, and only then, both call it a photo finish",
+   "ok": true,
+   "detail": [
+    false,
+    false,
+    238
+   ]
+  },
+  {
+   "what": "B 200 ms: what was seen agrees with what was said, or it was a photo finish",
+   "ok": true
+  },
+  {
+   "what": "B 200 ms: the same winner, the same times on both: guest by 2788 ms (44379 / 41591), the two clocks 18.6 ms apart",
+   "ok": true,
+   "detail": {
+    "a": "CROSSOVER · 2 LAPS LUCKY LIZARD 98 WINS 2.79 s behind LUCKY LIZARD 98 41.59 s YOU 44.37 s",
+    "b": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s SILVER PUMA 32 44.37 s"
    }
   },
   {
@@ -119,33 +165,390 @@
    "ok": true
   },
   {
-   "what": "B 200 ms: the same winner, the same times on both: guest by 139 ms (42626 / 42487), the two clocks 10.1 ms apart",
+   "what": "B 200 ms: no fault in either page",
    "ok": true,
-   "detail": {
-    "a": "KNOT YARD · 2 LAPS MINTY NUMBAT 33 WINS Photo finish, 0.139 s behind MINTY NUMBAT 33 42.487 s YOU 42.626 s",
-    "b": "KNOT YARD · 2 LAPS YOU WIN Photo finish, by 0.139 s YOU 42.487 s MINTY EMU 24 42.626 s"
-   }
+   "detail": []
   },
   {
-   "what": "B 200 ms: under 150 ms, and only then, both call it a photo finish",
-   "ok": true,
-   "detail": [
-    true,
-    true,
-    139
-   ]
-  },
-  {
-   "what": "B 200 ms: what was seen agrees with what was said, or it was a photo finish",
+   "what": "C a page that stalls 3 s twice loses that time (5.4 s) and no more: host by 5194 ms (40035 / 45229)",
    "ok": true
   },
   {
-   "what": "B 200 ms: no fault in either page",
+   "what": "C six frames a second costs a phone nothing on the clock (0.00 s lost) and it can win: guest by 12265 ms (53856 / 41591)",
+   "ok": true
+  },
+  {
+   "what": "C a page put away for 5 s keeps its seat: the other is told \"Fizzy Orca 22 has lost the signal\", then \"Fizzy Orca 22 is back\"; host by 4565 ms (42626 / 47191)",
+   "ok": true
+  },
+  {
+   "what": "C a page put away for longer has lost: \"Fizzy Orca 22 has gone. Get to the line and win\" while the other drives on (drive), and it wins at the line: \"HIGH WIRE · 2 LAPS YOU WIN Fizzy Orca 22 left the race YOU 46.91 s FIZZY ORCA 22 no time\"",
+   "ok": true
+  },
+  {
+   "what": "C and it is told so when it comes back: \"HIGH WIRE · 2 LAPS CLEVER PUMA 43 WINS You were gone too long CLEVER PUMA 43 46.91 s YOU no time\"",
+   "ok": true,
+   "detail": "left"
+  },
+  {
+   "what": "C no fault in either page",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "C a page closed mid race: the other wins at the line, with no bonus: \"FIRST SLIDE · 3 LAPS YOU WIN Misty Yak 87 left the race YOU 40.03 s MISTY YAK 87 no time\"",
+   "ok": true
+  },
+  {
+   "what": "C and no fault",
    "ok": true,
    "detail": []
   }
  ],
+ "picture": {
+  "margins": [
+   10,
+   20,
+   40,
+   60,
+   80,
+   120,
+   200,
+   300,
+   500
+  ],
+  "table": {
+   "0": [
+    [
+     32,
+     120
+    ],
+    [
+     5,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ]
+   ],
+   "80": [
+    [
+     43,
+     120
+    ],
+    [
+     24,
+     120
+    ],
+    [
+     4,
+     120
+    ],
+    [
+     4,
+     120
+    ],
+    [
+     2,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ]
+   ],
+   "200": [
+    [
+     59,
+     120
+    ],
+    [
+     53,
+     120
+    ],
+    [
+     38,
+     120
+    ],
+    [
+     28,
+     120
+    ],
+    [
+     23,
+     120
+    ],
+    [
+     13,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     3,
+     120
+    ],
+    [
+     0,
+     120
+    ]
+   ]
+  },
+  "park": {
+   "0": [
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     2,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ]
+   ],
+   "80": [
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     19,
+     120
+    ],
+    [
+     0,
+     120
+    ]
+   ],
+   "200": [
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ]
+   ]
+  },
+  "places": {
+   "0": [
+    14,
+    39076,
+    0.927946443659863,
+    0
+   ],
+   "80": [
+    69,
+    39076,
+    2.1327202287106672,
+    0
+   ],
+   "200": [
+    319,
+    39058,
+    6.03752745652082,
+    0
+   ]
+  },
+  "drawn": {
+   "0": {
+    "median": 0.13018892249692726,
+    "p95": 0.463063616254658
+   },
+   "80": {
+    "median": 0.36089841321222593,
+    "p95": 1.5176859968578356
+   },
+   "200": {
+    "median": 1.1614930054358865,
+    "p95": 4.581575770973814
+   }
+  },
+  "crossing": {
+   "0": {
+    "median": 10.594069722530548,
+    "p95": 20.222276842330757
+   },
+   "80": {
+    "median": 15.924143582073157,
+    "p95": 84.02172679503565
+   },
+   "200": {
+    "median": 56.54129117280536,
+    "p95": 169.16980160200183
+   }
+  }
+ },
  "pages": [
+  {
+   "each": 0,
+   "a": {
+    "won": false,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 40035,
+    "theirs": 39797,
+    "margin": 238,
+    "photo": false,
+    "name": "Silver Gecko 88",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 0,
+    "coins": 718,
+    "saw": {
+     "place": 2,
+     "foe": 1567.7654801217166,
+     "metres": 1560,
+     "age": 0.12274990234374855
+    },
+    "lost": 0,
+    "words": "FIRST SLIDE · 3 LAPS SILVER GECKO 88 WINS 0.24 s behind SILVER GECKO 88 39.79 s YOU 40.03 s"
+   },
+   "b": {
+    "won": true,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 39797,
+    "theirs": 40035,
+    "margin": 238,
+    "photo": false,
+    "name": "Jolly Panda 14",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 60,
+    "coins": 829,
+    "saw": {
+     "place": 1,
+     "foe": 1551.4849188269582,
+     "metres": 1560,
+     "age": 0.016599999999998546
+    },
+    "lost": 0,
+    "words": "FIRST SLIDE · 3 LAPS YOU WIN By 0.24 s YOU 39.79 s JOLLY PANDA 14 40.03 s"
+   },
+   "clocks": 0.749755859375
+  },
   {
    "each": 0,
    "a": {
@@ -157,19 +560,19 @@
     "theirs": 41591,
     "margin": 2788,
     "photo": false,
-    "name": "Misty Gecko 35",
+    "name": "Silver Gecko 88",
     "gone": false,
     "meLeft": false,
     "bonus": 0,
     "coins": 624,
     "saw": {
      "place": 2,
-     "foe": 1704.756220519469,
+     "foe": 1704.6125948926922,
      "metres": 1650,
-     "age": 1.9529500488281264
+     "age": 1.88464990234375
     },
     "lost": 0,
-    "words": "CROSSOVER · 2 LAPS MISTY GECKO 35 WINS 2.79 s behind MISTY GECKO 35 41.59 s YOU 44.37 s"
+    "words": "CROSSOVER · 2 LAPS SILVER GECKO 88 WINS 2.79 s behind SILVER GECKO 88 41.59 s YOU 44.37 s"
    },
    "b": {
     "won": true,
@@ -180,71 +583,21 @@
     "theirs": 44379,
     "margin": 2788,
     "photo": false,
-    "name": "Lucky Emu 98",
+    "name": "Jolly Panda 14",
     "gone": false,
     "meLeft": false,
     "bonus": 60,
     "coins": 1060,
     "saw": {
      "place": 1,
-     "foe": 1525.2077721788487,
+     "foe": 1525.571317037448,
      "metres": 1650,
-     "age": 0.10165000000000146
+     "age": 0.08569999999999708
     },
     "lost": 0,
-    "words": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s LUCKY EMU 98 44.37 s"
+    "words": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s JOLLY PANDA 14 44.37 s"
    },
-   "clocks": 0.39990234375
-  },
-  {
-   "each": 0,
-   "a": {
-    "won": false,
-    "tie": false,
-    "off": false,
-    "why": "line",
-    "mine": 42626,
-    "theirs": 42487,
-    "margin": 139,
-    "photo": true,
-    "name": "Misty Gecko 35",
-    "gone": false,
-    "meLeft": false,
-    "bonus": 0,
-    "coins": 1048,
-    "saw": {
-     "place": 2,
-     "foe": 1675.2153778384354,
-     "metres": 1670,
-     "age": 0.03695004882811918
-    },
-    "lost": 0,
-    "words": "KNOT YARD · 2 LAPS MISTY GECKO 35 WINS Photo finish, 0.139 s behind MISTY GECKO 35 42.487 s YOU 42.626 s"
-   },
-   "b": {
-    "won": true,
-    "tie": false,
-    "off": false,
-    "why": "line",
-    "mine": 42487,
-    "theirs": 42626,
-    "margin": 139,
-    "photo": true,
-    "name": "Lucky Emu 98",
-    "gone": false,
-    "meLeft": false,
-    "bonus": 60,
-    "coins": 1142,
-    "saw": {
-     "place": 1,
-     "foe": 1665.6602284356848,
-     "metres": 1670,
-     "age": 0.05645014648437791
-    },
-    "lost": 0,
-    "words": "KNOT YARD · 2 LAPS YOU WIN Photo finish, by 0.139 s YOU 42.487 s LUCKY EMU 98 42.626 s"
-   },
-   "clocks": 0.500244140625
+   "clocks": 0.749755859375
   },
   {
    "each": 80,
@@ -257,19 +610,19 @@
     "theirs": 39797,
     "margin": 238,
     "photo": false,
-    "name": "Stormy Shark 69",
+    "name": "Sunny Quokka 79",
     "gone": false,
     "meLeft": false,
     "bonus": 0,
     "coins": 718,
     "saw": {
      "place": 2,
-     "foe": 1569.6316302770483,
+     "foe": 1569.6212299850101,
      "metres": 1560,
-     "age": 0.23010009765625
+     "age": 0.295949951171875
     },
     "lost": 0,
-    "words": "FIRST SLIDE · 3 LAPS STORMY SHARK 69 WINS 0.24 s behind STORMY SHARK 69 39.79 s YOU 40.03 s"
+    "words": "FIRST SLIDE · 3 LAPS SUNNY QUOKKA 79 WINS 0.24 s behind SUNNY QUOKKA 79 39.79 s YOU 40.03 s"
    },
    "b": {
     "won": true,
@@ -280,21 +633,21 @@
     "theirs": 40035,
     "margin": 238,
     "photo": false,
-    "name": "Golden Bilby 23",
+    "name": "Sunny Puma 91",
     "gone": false,
     "meLeft": false,
     "bonus": 60,
     "coins": 829,
     "saw": {
      "place": 1,
-     "foe": 1551.260071258324,
+     "foe": 1551.5041510077058,
      "metres": 1560,
-     "age": 0.310050048828125
+     "age": 0.2817500976562515
     },
     "lost": 0,
-    "words": "FIRST SLIDE · 3 LAPS YOU WIN By 0.24 s YOU 39.79 s GOLDEN BILBY 23 40.03 s"
+    "words": "FIRST SLIDE · 3 LAPS YOU WIN By 0.24 s YOU 39.79 s SUNNY PUMA 91 40.03 s"
    },
-   "clocks": 4.85009765625
+   "clocks": 5.89990234375
   },
   {
    "each": 80,
@@ -307,19 +660,19 @@
     "theirs": 41591,
     "margin": 2788,
     "photo": false,
-    "name": "Stormy Shark 69",
+    "name": "Sunny Quokka 79",
     "gone": false,
     "meLeft": false,
     "bonus": 0,
     "coins": 624,
     "saw": {
      "place": 2,
-     "foe": 1704.1920921640751,
+     "foe": 1704.4298639066674,
      "metres": 1650,
-     "age": 1.85975
+     "age": 1.879
     },
     "lost": 0,
-    "words": "CROSSOVER · 2 LAPS STORMY SHARK 69 WINS 2.79 s behind STORMY SHARK 69 41.59 s YOU 44.37 s"
+    "words": "CROSSOVER · 2 LAPS SUNNY QUOKKA 79 WINS 2.79 s behind SUNNY QUOKKA 79 41.59 s YOU 44.37 s"
    },
    "b": {
     "won": true,
@@ -330,21 +683,71 @@
     "theirs": 44379,
     "margin": 2788,
     "photo": false,
-    "name": "Golden Bilby 23",
+    "name": "Sunny Puma 91",
     "gone": false,
     "meLeft": false,
     "bonus": 60,
     "coins": 1060,
     "saw": {
      "place": 1,
-     "foe": 1523.9612388044811,
+     "foe": 1524.821645239103,
      "metres": 1650,
-     "age": 0.3259500488281192
+     "age": 0.2306499999999942
     },
     "lost": 0,
-    "words": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s GOLDEN BILBY 23 44.37 s"
+    "words": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s SUNNY PUMA 91 44.37 s"
    },
-   "clocks": 7.2001953125
+   "clocks": 4.050048828125
+  },
+  {
+   "each": 200,
+   "a": {
+    "won": false,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 40035,
+    "theirs": 39797,
+    "margin": 238,
+    "photo": false,
+    "name": "Lucky Lizard 98",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 0,
+    "coins": 718,
+    "saw": {
+     "place": 2,
+     "foe": 1569.4883251923698,
+     "metres": 1560,
+     "age": 0.6899500976562558
+    },
+    "lost": 0,
+    "words": "FIRST SLIDE · 3 LAPS LUCKY LIZARD 98 WINS 0.24 s behind LUCKY LIZARD 98 39.79 s YOU 40.03 s"
+   },
+   "b": {
+    "won": true,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 39797,
+    "theirs": 40035,
+    "margin": 238,
+    "photo": false,
+    "name": "Silver Puma 32",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 60,
+    "coins": 829,
+    "saw": {
+     "place": 1,
+     "foe": 1550.9147582819246,
+     "metres": 1560,
+     "age": 0.5379999023437485
+    },
+    "lost": 0,
+    "words": "FIRST SLIDE · 3 LAPS YOU WIN By 0.24 s YOU 39.79 s SILVER PUMA 32 40.03 s"
+   },
+   "clocks": 18.550048828125
   },
   {
    "each": 200,
@@ -357,19 +760,19 @@
     "theirs": 41591,
     "margin": 2788,
     "photo": false,
-    "name": "Minty Numbat 33",
+    "name": "Lucky Lizard 98",
     "gone": false,
     "meLeft": false,
     "bonus": 0,
     "coins": 624,
     "saw": {
      "place": 2,
-     "foe": 1704.9796266979781,
+     "foe": 1704.3356863386896,
      "metres": 1650,
-     "age": 1.947350000000006
+     "age": 1.8769500976562559
     },
     "lost": 0,
-    "words": "CROSSOVER · 2 LAPS MINTY NUMBAT 33 WINS 2.79 s behind MINTY NUMBAT 33 41.59 s YOU 44.37 s"
+    "words": "CROSSOVER · 2 LAPS LUCKY LIZARD 98 WINS 2.79 s behind LUCKY LIZARD 98 41.59 s YOU 44.37 s"
    },
    "b": {
     "won": true,
@@ -380,71 +783,216 @@
     "theirs": 44379,
     "margin": 2788,
     "photo": false,
-    "name": "Minty Emu 24",
+    "name": "Silver Puma 32",
     "gone": false,
     "meLeft": false,
     "bonus": 60,
     "coins": 1060,
     "saw": {
      "place": 1,
-     "foe": 1525.1289629733499,
+     "foe": 1524.8045212647155,
      "metres": 1650,
-     "age": 0.52475
+     "age": 0.5385999023437471
     },
     "lost": 0,
-    "words": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s MINTY EMU 24 44.37 s"
+    "words": "CROSSOVER · 2 LAPS YOU WIN By 2.79 s YOU 41.59 s SILVER PUMA 32 44.37 s"
    },
-   "clocks": 14.5
-  },
-  {
-   "each": 200,
-   "a": {
-    "won": false,
-    "tie": false,
-    "off": false,
-    "why": "line",
-    "mine": 42626,
-    "theirs": 42487,
-    "margin": 139,
-    "photo": true,
-    "name": "Minty Numbat 33",
-    "gone": false,
-    "meLeft": false,
-    "bonus": 0,
-    "coins": 1048,
-    "saw": {
-     "place": 2,
-     "foe": 1676.2256781774188,
-     "metres": 1670,
-     "age": 0.464199951171875
-    },
-    "lost": 0,
-    "words": "KNOT YARD · 2 LAPS MINTY NUMBAT 33 WINS Photo finish, 0.139 s behind MINTY NUMBAT 33 42.487 s YOU 42.626 s"
-   },
-   "b": {
-    "won": true,
-    "tie": false,
-    "off": false,
-    "why": "line",
-    "mine": 42487,
-    "theirs": 42626,
-    "margin": 139,
-    "photo": true,
-    "name": "Minty Emu 24",
-    "gone": false,
-    "meLeft": false,
-    "bonus": 60,
-    "coins": 1142,
-    "saw": {
-     "place": 2,
-     "foe": 1672.787901725106,
-     "metres": 1670,
-     "age": 0.61525
-    },
-    "lost": 0,
-    "words": "KNOT YARD · 2 LAPS YOU WIN Photo finish, by 0.139 s YOU 42.487 s MINTY EMU 24 42.626 s"
-   },
-   "clocks": 10.050048828125
+   "clocks": 18.550048828125
   }
- ]
+ ],
+ "stalled": {
+  "a": {
+   "won": true,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 40035,
+   "theirs": 45229,
+   "margin": 5194,
+   "photo": false,
+   "name": "Fizzy Orca 22",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 60,
+   "coins": 778,
+   "saw": {
+    "place": 1,
+    "foe": 1351.273630078544,
+    "metres": 1560,
+    "age": 0.042300048828125
+   },
+   "lost": 0,
+   "words": "FIRST SLIDE · 3 LAPS YOU WIN By 5.19 s YOU 40.03 s FIZZY ORCA 22 45.22 s"
+  },
+  "b": {
+   "won": false,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 45229,
+   "theirs": 40035,
+   "margin": 5194,
+   "photo": false,
+   "name": "Clever Puma 43",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 0,
+   "coins": 769,
+   "saw": {
+    "place": 2,
+    "foe": 1631.1161232256818,
+    "metres": 1560,
+    "age": 4.300050146484376
+   },
+   "lost": 5.431916813151223,
+   "words": "FIRST SLIDE · 3 LAPS CLEVER PUMA 43 WINS 5.19 s behind CLEVER PUMA 43 40.03 s YOU 45.22 s"
+  }
+ },
+ "slow": {
+  "a": {
+   "won": false,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 53856,
+   "theirs": 41591,
+   "margin": 12265,
+   "photo": false,
+   "name": "Fizzy Orca 22",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 0,
+   "coins": 33,
+   "saw": {
+    "place": 2,
+    "foe": 1710.0912967186864,
+    "metres": 1650,
+    "age": 11.267100048828128
+   },
+   "lost": 0,
+   "words": "CROSSOVER · 2 LAPS FIZZY ORCA 22 WINS 12.27 s behind FIZZY ORCA 22 41.59 s YOU 53.85 s"
+  },
+  "b": {
+   "won": true,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 41591,
+   "theirs": 53856,
+   "margin": 12265,
+   "photo": false,
+   "name": "Clever Puma 43",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 60,
+   "coins": 1060,
+   "saw": {
+    "place": 1,
+    "foe": 1251.5036483060778,
+    "metres": 1650,
+    "age": 0.18905014648436919
+   },
+   "lost": 0,
+   "words": "CROSSOVER · 2 LAPS YOU WIN By 12.27 s YOU 41.59 s CLEVER PUMA 43 53.85 s"
+  }
+ },
+ "hidden": {
+  "a": {
+   "won": true,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 42626,
+   "theirs": 47191,
+   "margin": 4565,
+   "photo": false,
+   "name": "Fizzy Orca 22",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 60,
+   "coins": 1108,
+   "saw": {
+    "place": 1,
+    "foe": 1485.0311263866356,
+    "metres": 1670,
+    "age": 0.10710014648438664
+   },
+   "lost": 0,
+   "words": "KNOT YARD · 2 LAPS YOU WIN By 4.57 s YOU 42.62 s FIZZY ORCA 22 47.19 s"
+  },
+  "b": {
+   "won": false,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 47191,
+   "theirs": 42626,
+   "margin": 4565,
+   "photo": false,
+   "name": "Clever Puma 43",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 0,
+   "coins": 1082,
+   "saw": {
+    "place": 2,
+    "foe": 1740.124491594807,
+    "metres": 1670,
+    "age": 3.699250097656244
+   },
+   "lost": 4.704283430989471,
+   "words": "KNOT YARD · 2 LAPS CLEVER PUMA 43 WINS 4.57 s behind CLEVER PUMA 43 42.62 s YOU 47.19 s"
+  },
+  "told": "Fizzy Orca 22 has lost the signal",
+  "backAgain": "Fizzy Orca 22 is back"
+ },
+ "gone": {
+  "a": {
+   "won": true,
+   "tie": false,
+   "off": false,
+   "why": "left",
+   "mine": 46918,
+   "theirs": null,
+   "margin": null,
+   "photo": false,
+   "name": "Fizzy Orca 22",
+   "gone": true,
+   "meLeft": false,
+   "bonus": 0,
+   "coins": 117,
+   "saw": {
+    "place": 1,
+    "foe": 385.89691800398947,
+    "metres": 1614,
+    "age": 35.953700146484366
+   },
+   "lost": 0,
+   "words": "HIGH WIRE · 2 LAPS YOU WIN Fizzy Orca 22 left the race YOU 46.91 s FIZZY ORCA 22 no time"
+  },
+  "drive": "Fizzy Orca 22 has gone. Get to the line and win"
+ },
+ "closed": {
+  "won": true,
+  "tie": false,
+  "off": false,
+  "why": "left",
+  "mine": 40035,
+  "theirs": null,
+  "margin": null,
+  "photo": false,
+  "name": "Misty Yak 87",
+  "gone": true,
+  "meLeft": false,
+  "bonus": 0,
+  "coins": 718,
+  "saw": {
+   "place": 1,
+   "foe": 292.953982581886,
+   "metres": 1560,
+   "age": 32.93379985351562
+  },
+  "lost": 0,
+  "words": "FIRST SLIDE · 3 LAPS YOU WIN Misty Yak 87 left the race YOU 40.03 s MISTY YAK 87 no time"
+ }
 }
