@@ -63,7 +63,7 @@ const session = (() => { try { return window.sessionStorage; } catch (e) { retur
 const local = (() => { try { return window.localStorage; } catch (e) { return { getItem: () => null, setItem() {}, removeItem() {} }; } })();
 
 export function createVersus(H) {
-  const V = { on: !!mode, open: null, asked: false, race: null, find: null, as: null, screen: null, drawn: 0, run: null, offer: null, call: null, heard: new Set(), quick: null, msg: '', shared: false, joining: false, met: null, name: '', leaveT: 0, sureT: 0, visT: null, begun: 0, kept: null, quiet: false, rest: 0, restT: 0 };
+  const V = { on: !!mode, open: null, asked: false, race: null, find: null, as: null, screen: null, drawn: 0, run: null, offer: null, call: null, heard: new Set(), quick: null, msg: '', shared: false, joining: false, met: null, name: '', leaveT: 0, sureT: 0, visT: null, begun: 0, kept: null, quiet: false, down: false, rest: 0, restT: 0 };
   const hud = createVersusHud(H.hud);
   const now = () => performance.now();
   const calls = () => box.get(local, CALLS) !== '0';
@@ -109,7 +109,7 @@ export function createVersus(H) {
   /* ---- a race's room ---- */
   function enter(code, as, token) {
     drop(true); stand();
-    V.as = as; V.shared = false; V.joining = as === 'guest'; V.msg = ''; V.begun = 0; V.sureT = 0; V.kept = null;
+    V.as = as; V.shared = false; V.joining = as === 'guest'; V.msg = ''; V.begun = 0; V.sureT = 0; V.kept = null; V.down = false;
     if (V.find) { V.find.stop(); V.offer = null; V.call = null; }
     V.race = createRace({ origin: location.origin, code, as, key: playerKey(), look: mineLook(), token, on: heard, fault: e => console.error(e) });
     V.race.start();
@@ -128,9 +128,10 @@ export function createVersus(H) {
     if (e.type === 'hi') {
       V.quiet = false;
       if (other()) V.met = other().name; else if (S.names[1 - S.seat]) V.met = S.names[1 - S.seat];
-      if (e.back) { if (inRace() && !V.run.out && !V.run.foeOut) hud.say(''); redraw(); return; }
+      if (e.back) { if (inRace()) hud.say(standsAt(V.run), true); redraw(); return; }
       /* which of the two this player is, the room says: the host who tapped the link they sent is the host still, and it has been sent */
       if (S.kind === 'friend') { const host = S.seat === 0; if (host && V.as !== 'host') { V.shared = true; V.joining = false; } V.as = host ? 'host' : 'guest'; } else { V.as = 'match'; V.joining = false; }
+      if (S.n) V.joining = false;   // between two races of one pair there is no invitation left to take up
       remember();
       if (S.over || S.verdict) { V.begun = S.start; prepare(); screen('done'); return; }   // the link tapped again after its race, or the page loaded again on the results
       if (S.start) { drop(true); dead('left'); return; }   // the page was thrown away in the middle of a race: nothing is left of the car to go on with
@@ -139,11 +140,11 @@ export function createVersus(H) {
       const why = e.why, was = { code: S.code, as: V.as, token: S.token }, U = V.run; V.race = null; forget();
       if (V.quiet) { V.quiet = false; H.title(); return; }   // only this page's own memory of a race that has ended since: nothing the player asked about
       if (why === 'moved') { V.kept = was; if (U && U.kind === 'live' && U.result) { U.ended = U.moved = true; redraw(); return; } }
-      else if (U && U.kind === 'live') return lost();
+      else if (U && U.kind === 'live' && H.app.state !== 'countdown') return lost();
       dead(why);
     } else if (e.type === 'state') {
       if (e.state === 'lost') { if (V.run && V.run.kind === 'live') return lost(); V.race = null; forget(); if (V.quiet) { V.quiet = false; H.title(); return; } dead('net'); }
-      else { if (e.state === 'retry' && inRace()) hud.say(t('vs.reaching'), true); redraw(); }
+      else { const down = e.state === 'retry'; if (down && inRace() && !V.run.out) hud.say(t('vs.reaching'), true); if (down !== V.down) { V.down = down; redraw(); } }
     } else if (e.type === 'seat') {
       const nm = e.name || otherName(); if (e.name && e.i !== S.seat) V.met = e.name;   // kept after the seat has gone, for the words that say so
       if (inRace()) { if (e.back) hud.say(t('vs.back2', { name: nm })); else if (!e.here && !e.left && !V.run.foeOut && !V.run.verdict) hud.say(t('vs.outOfTouch', { name: nm }), true); }
@@ -168,6 +169,8 @@ export function createVersus(H) {
       dead(e.why === 'noshow' && V.met ? 'noShow' : e.why === 'left' && V.met ? 'theyLeft' : 'gone');
     } else if (e.type === 'react') { H.sound.ui('clean'); if (V.run && H.app.vs === V.run && (H.app.state === 'drive' || H.app.state === 'countdown')) hud.bubble(e.n, false); else tellLine(otherName() + ': ' + reactionWord(e.n), 3000); }
   }
+  /* what stands to be said over the road once this phone's own line is back: nothing, as a rule */
+  const standsAt = R => (R.out ? t('vs.youLeft') : R.verdict || !R.foeOut ? '' : t(R.foeOut === 'cut' ? 'vs.cutOff' : 'vs.goneDrive', { name: R.name }));
   /* the room lost for good in the middle of a race: said, and the player goes on to the results with nobody's loss */
   function lost() { const R = V.run; V.race = null; forget(); if (!R) return; if (!R.verdict) { R.verdict = { win: -2, why: 'cut', ms: [null, null], out: [null, null], me: 0, won: null, margin: null }; if (H.app.vs === R && !R.result) hud.say(t('vs.cutOff', { name: R.name }), true); } R.ended = true; if (R.result) settle(); }
 

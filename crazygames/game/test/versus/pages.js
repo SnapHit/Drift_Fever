@@ -45,3 +45,31 @@ export async function openPage(browser, origin, o) {
   if (x.q !== null) await P.goto(x.q);
   return P;
 }
+
+/* ---- two friends, and a phone put away (the independent tester's helpers, 24 December 2026) ---- */
+export const NUMBERS = JSON.parse(fs.readFileSync(new URL('players.json', import.meta.url)));
+export const inside = () => { const R = window.__loop.versus.V.race; return R && R.S.state === 'in' && R.S.seat >= 0; };
+export const counting = () => { const V = window.__loop.versus.V; return V.run && V.run.kind === 'live' && !V.run.verdict && window.__loop.app.state === 'countdown'; };
+export const over = () => { const L = window.__loop; return L.app.state === 'results' && !L.results().wait && !L.results().driving; };
+/* put away, its frames stopped as a hidden page's are, and brought back; the socket is left as it is */
+export const hide = (P, on) => P.ev(on => {
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => on }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (on ? 'hidden' : 'visible') });
+  if (on) { window.__rafReal = window.__rafReal || window.requestAnimationFrame; window.requestAnimationFrame = f => { window.__held = f; return 0; }; }
+  document.dispatchEvent(new Event('visibilitychange'));
+  if (!on) { window.requestAnimationFrame = window.__rafReal; if (window.__held) { const f = window.__held; window.__held = null; window.requestAnimationFrame(f); } }
+}, on);
+export const card = P => P.text('.versus .side');
+export const buttons = P => P.ev(() => [...document.querySelectorAll('#screens .versus .list button')].filter(b => b.getClientRects().length).map(b => b.dataset.action));
+export async function host(browser, origin, o) {
+  const A = await openPage(browser, origin, { q: 'live=on', share: true, ...(o || {}) });
+  await A.until(() => window.__loop.versus.V.open === true, 30000); await A.tap('[data-action="vs"]'); await A.tap('[data-action="vs-friend"]'); await A.until(inside, 20000);
+  return A;
+}
+export const codeOf = async P => (await P.state()).race.code;
+export async function guest(browser, origin, c, o) { const G = await openPage(browser, origin, { q: 'live=on&vs=' + c, save: null, ...(o || {}) }); await G.until(inside, 20000); return G; }
+/* o: { originA, originB } where one of them comes through a bent line (bend.js) */
+export async function friends(browser, origin, o) { const x = o || {}, A = await host(browser, x.originA || origin), B = await guest(browser, x.originB || origin, await codeOf(A)); await B.tap('[data-action="vs-accept"]'); return [A, B]; }
+/* the same person's other window: the same storage, another page */
+export async function tab(browser, origin, P, q) { const T = await openPage(browser, origin, { q: null, ctx: P.ctx }); await T.goto('live=on' + (q ? '&' + q : '')); return T; }
+/* the scripted hands on both wheels, with this track's numbers */
+export async function wheels(P, kind) { const t = await P.ev(() => window.__loop.versus.V.run.track), { SET } = await import('../../src/versus/set.js'); await P.drive(kind, NUMBERS[SET[t].index][kind]); }

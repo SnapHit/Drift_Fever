@@ -130,10 +130,11 @@ export const earliest = (pose, metres) => pose ? pose.t + Math.max(0, metres - p
 /* Is place p possible after place was (or after the start)? One that is not is no evidence */
 export const follows = (was, p) => { const t0 = was ? was.t : 0, d0 = was ? was.dist : 0; return p.t > t0 && p.dist - d0 <= (p.t - t0) / 1000 * VS.SPEED_MAX + 12; };   // 12 m: put back on the road
 /* A claimed finish, checked. ms: the claim; el: the race clock now, on the room's own clock; pose: the last place that phone sent short of the line; metres: the run's; floor: the quickest the track can be driven, ms; since: the race ms its words may have been held up from (el for a phone that was talking all along, else when it fell quiet); lag: how late its last place came, ms.
-   Returns { ms, ok }. A claim that cannot be true is not thrown away, or a phone with a broken clock would never get home: it counts from the earliest it can have been, which no false claim can better; one from the future counts from when it came. */
+   Returns { ms, ok }. A claim that cannot be true is not thrown away, or a phone with a broken clock would never get home: it counts from the earliest it can have been, which no false claim can better; one from the future counts from when it came. But a phone whose own last place is still short of the line by more than any car could have come since is not home: ms is null. */
 export function readClaim(ms, el, pose, metres, floor, since, lag) {
   const late = Math.max(VS.LATE_MS, Math.min(VS.LATE_MAX_MS, (lag || 0) + 400)), first = Math.max(floor, Math.min(since === undefined ? el : since, el) - late, earliest(pose, metres) - 1);
   const said = Number.isFinite(ms) && ms <= el + VS.EARLY_MS ? ms : el;
+  if (earliest(pose, metres) > el + 2 * VS.EARLY_MS) return { ms: null, ok: false };
   return { ms: Math.round(Math.max(first, said)), ok: said === ms && ms >= first };
 }
 /* With one home at `first` ms, can the other still turn out to have been home before it? other: { ms (its claim, or null), out, pose } */

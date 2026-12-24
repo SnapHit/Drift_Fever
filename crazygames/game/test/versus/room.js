@@ -48,6 +48,7 @@ if (on('A')) {
   C.check('A an honest claim stands', R.readClaim(50300, 50420, near, M, F).ms === 50300 && R.readClaim(50300, 50420, near, M, F).ok);
   const false_ = [['from the future counts from when it came', 52000, 50420, near, 50420], ['before the car can have been there (10 m in 20 ms) counts from when it could have been', 50020, 50420, near, 50117], ['from three seconds ago, of a phone that was talking all along, counts from one second ago', 47500, 50620, null, 49620], ['quicker than the track counts as the quickest', 20000, 21000, null, F], ['that is not a number counts from when it came', NaN, 50420, near, 50420]];
   for (const [what, ms, el, pose, want] of false_) { const r = R.readClaim(ms, el, pose, M, F); C.check('A a claim ' + what, !r.ok && r.ms === want, r); }
+  C.check('A a claim with the last place 90 m short 50 ms ago is no finish at all, and with it 40 m short counts from when it could be', R.readClaim(50300, 50420, { t: 50370, dist: 1510 }, M, F).ms === null && R.readClaim(50300, 50420, { t: 50370, dist: 1560 }, M, F).ms === 50840, [R.readClaim(50300, 50420, { t: 50370, dist: 1510 }, M, F), R.readClaim(50300, 50420, { t: 50370, dist: 1560 }, M, F)]);
   C.check('A the same claim from three seconds ago stands when the phone fell quiet four seconds ago', R.readClaim(47500, 50620, null, M, F, 46620).ok);
   C.check('A and one from two seconds ago when its every word comes 1.9 s late, but not three', R.readClaim(48620, 50620, null, M, F, 50620, 1900).ok && !R.readClaim(47500, 50620, null, M, F, 50620, 9000).ok);
   C.check('A a place is believed as far on as a car goes, and no further: 90 m in a second is one, 110 m is not, nor one before the last', R.follows({ t: 1000, dist: 50 }, { t: 2000, dist: 140 }) && !R.follows({ t: 1000, dist: 50 }, { t: 2000, dist: 160 }) && !R.follows({ t: 1000, dist: 50 }, { t: 900, dist: 40 }) && !R.follows(null, { t: 10, dist: 1500 }));
@@ -139,12 +140,12 @@ if ([...'CDEFGIJK'].some(on)) {
       await x.at(a, F0 + 5); a.r.finish(F0); b.r.finish(F0); await a.wait('verdict', 5000);
       C.check('E the same millisecond is a dead heat on both, and nobody lost', a.S.verdict.tie && b.S.verdict.tie && won(a) === null && won(b) === null, a.S.verdict); a.bye(); b.bye();
     });
-    for (const [what, claim, when, lo, hi] of [['from the future (10 s ahead), three seconds short of the line', F0 + 9000, F0 - 1000, F0 + 300, F0 + 900], ['a second before the car was there, with places sent all along', F0 + 900, F0 + 2000, F0 + 1850, F0 + 2100], ['of nothing', 0, F0 + 900, F0 + 1200, F0 + 1600]]) job('E', async () => {
+    for (const [what, claim, when, lo, hi] of [['from the future (10 s ahead), three seconds short of the line', F0 + 9000, F0 - 1000, null], ['of nothing, a second short of it', 0, F0 + 900, null], ['a second before the car was there, with places sent all along', F0 + 900, F0 + 2000, F0 + 1850, F0 + 2100]]) job('E', async () => {
       /* the cheat is a: its car gets there at F0 + 2000, and its places say so; b is honest, at F0 + 1000 */
       const x = await race(F0 + 2000, F0 + 1000), { a, b } = x;
       await x.at(a, when); a.r.finish(claim); x.at(b, F0 + 1000).then(() => b.r.finish(F0 + 1000));
-      await b.wait('verdict', 9000);
-      C.check('E a claim ' + what + ' counts from the earliest its own places allow', a.S.verdict.ms[0] >= lo && a.S.verdict.ms[0] <= hi && a.S.verdict.win === b.S.verdict.win && a.S.verdict.win === (a.S.verdict.ms[0] < F0 + 1000 ? 0 : 1), { claim, ms: a.S.verdict.ms, win: a.S.verdict.win });
+      await b.wait('verdict', 9000); if (lo) await b.wait('home', 5000); const ms = b.S.verdict && b.S.verdict.ms[0];
+      C.check('E a claim ' + what + (lo ? ' counts from the earliest its own places allow' : ' is no finish'), b.S.verdict && b.S.verdict.won === true && a.S.verdict.won === false && (lo ? ms >= lo && ms <= hi : ms === null), { claim, ms: b.S.verdict && b.S.verdict.ms });
       a.bye(); b.bye();
     });
     job('E', async () => {

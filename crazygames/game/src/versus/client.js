@@ -161,7 +161,7 @@ export function createRace(o) {
   /* a race asked for before the room had said who won this one */
   function more() { if (S.wants === S.n && !(S.seats[S.seat] && S.seats[S.seat].again)) send(new Uint8Array([VMSG.AGAIN])); }
   /* the room's verdict as this player reads it: won is true, false, or null for a dead heat or a race called off */
-  function result(v, ms, out) { return { n: v.n, win: v.win, why: v.why, photo: !!v.photo, margin: v.margin, ms: ms.slice(), out: (out || [null, null]).slice(), me: S.seat, won: v.win === S.seat ? true : v.win === 1 - S.seat ? false : null, tie: v.win === -1 }; }
+  function result(v, ms, out) { return { n: v.n, win: v.win, why: v.why, photo: !!v.photo, margin: v.margin === null && ms[0] !== null && ms[1] !== null ? Math.abs(ms[0] - ms[1]) : v.margin, ms: ms.slice(), out: (out || [null, null]).slice(), me: S.seat, won: v.win === S.seat ? true : v.win === 1 - S.seat ? false : null, tie: v.win === -1 }; }
   function begin(start) {
     if (!start) { S.start = 0; S.startAt = null; return; }
     const same = S.start === start && S.startAt !== null;

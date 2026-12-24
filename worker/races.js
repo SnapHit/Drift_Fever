@@ -234,6 +234,7 @@ export class Races extends DurableObject {
       const f = decodeFin(b);
       if (!f || f.n !== (R.n & 255) || !R.start || now < R.start || s.ms !== null || s.out) return undefined;
       const el = now - R.start, c = readClaim(f.ms, el, p.pose, this.metres(), SET[R.track].floor, this.since(i, now), p.lag), won = R.seats[1 - i].ms;
+      if (c.ms === null) return undefined;   // its own last place is further off than any car could have come since: not home, whatever it says
       s.ms = R.verdict && won !== null && c.ms <= won ? Math.max(el, won + 1) : c.ms; s.at = now;   // its own time; but once the room has spoken nobody is home before the winner, and a claim to have been counts as when it came
       this.save();
       if (R.verdict) this.all({ t: 'home', i, ms: s.ms });
@@ -332,8 +333,8 @@ export class Races extends DurableObject {
       let speak = false;
       if (k < 0) speak = R.seats.every(s => s.out);
       else {
-        /* one is home. Could the other have been there first? Its last place says so, or its own word, which is waited for: a moment for a phone that is talking, longer for one that fell quiet or lost the room to a restart */
-        const one = R.seats[k], x = R.seats[1 - k], p = this.P[1 - k], q = this.quiet(1 - k, now), from = Math.max(one.at, p.on, this.woke);
+        /* one is home. Could the other have been there first? Its last place says so, or its own word, which is waited for: a moment for a phone that is talking (counted from when a silence of its last ended, as what it held back comes a message at a time), longer for one that fell quiet or lost the room to a restart */
+        const one = R.seats[k], x = R.seats[1 - k], p = this.P[1 - k], q = this.quiet(1 - k, now), from = Math.max(one.at, p.on, p.to, this.woke);
         if (x.ms !== null || !stillOpen(one.ms, { ms: x.ms, out: x.out, pose: p.pose }, this.metres())) speak = true;
         else { const until = p.cut ? p.gone + VS.KEEP_CUT_MS : q > VS.TALK_MS ? Math.max(from, now - q) + VS.HOLD_GONE_MS : from + VS.HOLD_MS; if (now >= until) speak = true; else due = Math.min(due, until, q > VS.TALK_MS ? Infinity : now - q + VS.TALK_MS + 1); }
       }
