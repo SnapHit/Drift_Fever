@@ -46,9 +46,10 @@ a person is looked for, and a call to everybody free. The first across
 the line wins, whatever the points say, and drifting earns the boost that
 gets there. **The players choose the track since the same day**, his ask
 after racing it himself: the host of a friend's race, the first to ask
-for a rematch, and between strangers whoever has looked longer. Judged by: races a day between two people, links opened out
-of links sent, rematches. None of those is counted yet: the counts it
-needs are proposed in the report and wait on his word.
+for a rematch, and between strangers whoever has looked longer. Judged
+by: races a day between two people, links opened out of links sent,
+rematches. None of those is counted yet: the counts it needs are proposed
+in the report and wait on his word.
 
 **Next, agreed with him the same day: why about half of new visitors
 never start a race.** A first look at the counts of the seven days to 24

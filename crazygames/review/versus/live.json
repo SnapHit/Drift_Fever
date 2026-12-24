@@ -1,6 +1,6 @@
 {
  "probe": "../versus/live",
- "when": "2026-12-24T16:46:24.748Z",
+ "when": "2026-12-24T20:00:52.963Z",
  "pass": true,
  "rows": [
   {
@@ -14,6 +14,11 @@
    "detail": null
   },
   {
+   "what": "the track the host asked for with its greeting is the race's",
+   "ok": true,
+   "detail": 3
+  },
+  {
    "what": "1 the host is still in after 75 s of silence, on the same line",
    "ok": true,
    "detail": {
@@ -25,17 +30,30 @@
    "what": "2 the friend opens the link: the race is there, its host named and away",
    "ok": true,
    "detail": {
-    "ms": 307,
-    "host": "Frosty Gecko 51",
+    "ms": 488,
+    "host": "Solar Moose 85",
     "here": false
    }
+  },
+  {
+   "what": "2 and is shown the track the host changed to, before the room slept and before its line went",
+   "ok": true,
+   "detail": 1
   },
   {
    "what": "2 the host is back in the same seat, and each sees the other",
    "ok": true,
    "detail": {
+    "ms": 39,
+    "friend": "Coral Hawk 82"
+   }
+  },
+  {
+   "what": "2 the host may still choose with the friend there, who hears of it",
+   "ok": true,
+   "detail": {
     "ms": 61,
-    "friend": "Coral Owl 20"
+    "track": 0
    }
   },
   {
@@ -43,11 +61,19 @@
    "ok": true,
    "detail": {
     "rtt": [
-     49,
-     50
+     18,
+     48
     ],
     "apart": 0
    }
+  },
+  {
+   "what": "3 on the track chosen last; once the start is called it is too late to choose",
+   "ok": true,
+   "detail": [
+    0,
+    0
+   ]
   },
   {
    "what": "3 both are told the same: the friend, by 0.180 s",
@@ -58,8 +84,8 @@
      "by": 180,
      "photo": false,
      "times": [
-      33680,
-      33500
+      30680,
+      30500
      ],
      "why": "line"
     },
@@ -68,8 +94,8 @@
      "by": 180,
      "photo": false,
      "times": [
-      33680,
-      33500
+      30680,
+      30500
      ],
      "why": "line"
     }
@@ -87,16 +113,21 @@
    "what": "3 each saw the other drive",
    "ok": true,
    "detail": [
-    1649,
-    1645
+    1557,
+    1556
    ]
   },
   {
-   "what": "4 a rematch after 75 s, on the next track",
+   "what": "4 one asks for another race, on a track of its choosing: the other is told which",
+   "ok": true,
+   "detail": 3
+  },
+  {
+   "what": "4 a rematch after 75 s, on the track the first to ask chose",
    "ok": true,
    "detail": {
-    "ms": 102,
-    "track": 17
+    "ms": 101,
+    "track": 19
    }
   },
   {
