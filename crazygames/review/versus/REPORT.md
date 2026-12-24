@@ -49,6 +49,24 @@ A scripted driver who slides well against one who never does, 20 disturbed start
 - **A keyboard**, all or nothing, gains less: about level at middling habits, 3.5 s at its best, by the tester's model.
 - Cheats: flat out, wiggling, sliding the wrong way and donuts were all slower than driving well, by 9 s at least.
 
+## The career's other tracks, measured on 25 December
+
+Against the same two bars (a scripted driver who slides well is at least 1.5 s ahead of one who never does, and meets no more walls with the boost; an ordinary person is at least 0.8 s ahead by sliding and wins 58% of the races). The searches were shorter than the set's own (60 tries for a slide, 150 for grip), so a near miss may yet pass. **Two pass both: Over and under and Thousand turns.** Neither is in the set: that is the author's word.
+
+| Track | Slide ahead, good hands | Walls, on / off | Ordinary hands | |
+|---|---|---|---|---|
+| 13 Over and under, 2 laps | 12.1 s | 0.15 / 3.3 | +1.3 s, 68% | passes |
+| 22 Thousand turns, one way | 2.6 s | 10.75 / 10.9 | +1.1 s, 66% | passes |
+| 14 Switchbacks, one way | 5.9 s | 8.95 / 8.75 | +2.6 s, 74% | misses by a fifth of a wall |
+| 11 Pin drop, 2 laps | 5.5 s | 13.5 / 13.05 | -1.7 s, 40% | |
+| 15 Smoke ring, 2 laps | 4.7 s | 11.4 / 9.85 | -0.4 s, 54% | |
+| 18 Serpent spine, one way | 4.5 s | not held to it | -1.0 s, 45% | |
+| 24 The last bend, one way | 1.0 s | | | |
+| 5, 7, 10, 12, 16 | behind, or level | | -6.6 s, 8% on 16 | |
+| 20 Needle run, one way | not measured | | -5.7 s, 6% | |
+
+Not measured: 2, 4, 6 and 8, one way and too short for a race. 9 and 21 were tried and dropped when the mode was built. A one way track is new to the mode: its words say laps, and the room's checks on a recorded run have only met circuits.
+
 ## What the tests found, and what became of it
 
 The first independent test said do not go live: 22 faults, among them a winner put back on the grid, a stalled line that lost a race won, two windows fighting for one seat, waits with no way out and a boost that paid only experts. The second looked at pictures, and found that **a person's car was never drawn**: smoke, lights and a name, no car. Every probe had read where the car was and none whether it was on the screen; `seen.js` asks that now. It also found the winner's picture taken through a fence, a dead button after a rematch nobody could have, and a dozen words and sounds.
