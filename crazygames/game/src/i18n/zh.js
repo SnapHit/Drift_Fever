@@ -711,6 +711,7 @@ export const ZH = {
   'vs.sendFirst': '把链接发给朋友',
   'vs.waiting': '正在等你的朋友',
   'vs.keep': '去发链接时比赛会一直保留，发完回到这里就行。',
+  'vs.reading': '对方点“开赛”后，比赛马上开始。',
   'vs.opened': '{name} 来了',
   'vs.send': '发送链接',
   'vs.sendAgain': '再发一次链接',

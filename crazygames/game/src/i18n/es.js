@@ -707,10 +707,10 @@ export const ES = {
   /* a Lab run's name (lab/lab.js) */
   'lab.runName': 'Taller {code}',
   /* racing another person (versus/mode.js, versus/hud.js, ui/screens.js versus) */
-  'ti.vs': 'Reta a alguien',
-  'ti.vsV': 'mano a mano',
+  'ti.vs': 'Mano a mano',
+  'ti.vsV': 'reta a un amigo',
   'ti.vsP': 'Dos jugadores, el mismo auto y la misma pista. Mándale un enlace a un amigo o corre ya mismo.',
-  'vs.TITLE': 'RETA A ALGUIEN',
+  'vs.TITLE': 'MANO A MANO',
   'vs.rule': 'Gana quien cruza primero la meta. Derrapar te da el turbo para lograrlo.',
   'vs.record': 'Ganaste {w} de {n}',
   'vs.on': '{track}, {n} vueltas',
@@ -729,6 +729,7 @@ export const ES = {
   'vs.sendFirst': 'Mándale el enlace a tu amigo',
   'vs.waiting': 'Esperando a tu amigo',
   'vs.keep': 'La carrera sigue abierta mientras lo mandas. Luego vuelve aquí.',
+  'vs.reading': 'La carrera empieza en cuanto toque Competir.',
   'vs.opened': '{name} ya llegó',
   'vs.send': 'Mandar el enlace',
   'vs.sendAgain': 'Mandar el enlace otra vez',

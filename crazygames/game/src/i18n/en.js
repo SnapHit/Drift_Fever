@@ -675,10 +675,10 @@ export const EN = {
   /* a Lab run's name (lab/lab.js) */
   'lab.runName': 'Lab {code}',
   /* racing another person (versus/mode.js, versus/hud.js, ui/screens.js versus) */
-  'ti.vs': 'Race a person',
-  'ti.vsV': 'head to head',
+  'ti.vs': 'Head to head',
+  'ti.vsV': 'race a friend',
   'ti.vsP': 'Two players, the same car, the same track. Send a friend a link, or race right now.',
-  'vs.TITLE': 'RACE A PERSON',
+  'vs.TITLE': 'HEAD TO HEAD',
   'vs.rule': 'First across the line wins. Drifting earns the boost that gets you there.',
   'vs.record': 'Won {w} of {n}',
   'vs.on': '{track}, {n} laps',
@@ -697,6 +697,7 @@ export const EN = {
   'vs.sendFirst': 'Send your friend the link',
   'vs.waiting': 'Waiting for your friend',
   'vs.keep': 'The race stays open while you are away sending it. Then come back here.',
+  'vs.reading': 'The race starts as soon as they press Race.',
   'vs.opened': '{name} is here',
   'vs.send': 'Send the link',
   'vs.sendAgain': 'Send the link again',
