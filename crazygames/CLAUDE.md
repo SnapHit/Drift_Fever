@@ -3172,6 +3172,12 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
     goes, and sliding there lost to steering with every number tried.
     Track 21 went too: it paid good hands and cost clumsy ones seven
     seconds (the independent test's own model).
+  - **A mouse lying still chooses no button, on any menu**
+    (`ui/padnav.js`): a screen rebuilt by a key puts a new row under it,
+    the browser says it was entered, and ENTER pressed twice on the track
+    made a race. Once a next race is asked for, its TRACK button stays in
+    its place, dead: were it gone, the way out of the race would be under
+    the thumb.
   - **The room alone says who won**; the phone shows what it said and
     never claims a win first. The other car is drawn where it is now
     (`versus/ahead.js`), not 100 ms ago as in the park, and place and

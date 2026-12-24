@@ -61,8 +61,10 @@ export function createPadNav(screensEl, opts) {
   }, { capture: true, passive: true });
   /* a button reached by the Tab key is the chosen one, so ENTER presses what has the browser's focus */
   screensEl.addEventListener('focusin', e => { const b = rowAt(e); let kb = false; try { kb = !!b && b.matches(':focus-visible'); } catch (x) {} if (!kb || b === cur) return; active = true; key = keyOf(b); paint(b, true); });
-  /* a mouse over a row chooses it */
-  screensEl.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = rowAt(e); if (!b || b === cur) return; mouse = true; active = true; key = keyOf(b); paint(b, true); }, { passive: true });
+  /* a mouse moving over a row chooses it. One lying still does not: a screen rebuilt by a key puts a new row under it, which the browser reports as entered, and ENTER pressed twice on the race's track then made a race (25 December 2026) */
+  const at = { x: null, y: null }, moved = e => { const m = e.clientX !== at.x || e.clientY !== at.y; at.x = e.clientX; at.y = e.clientY; return m; };
+  for (const t of ['pointermove', 'pointerdown']) window.addEventListener(t, e => { if (e.pointerType === 'mouse') moved(e); }, { capture: true, passive: true });
+  screensEl.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || !moved(e)) return; const b = rowAt(e); if (!b || b === cur) return; mouse = true; active = true; key = keyOf(b); paint(b, true); }, { passive: true });
   window.addEventListener('keydown', e => {
     const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT');
     if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
