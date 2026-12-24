@@ -3136,3 +3136,42 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   "Garage..."). A race's results put the career before a rival already
   beaten. `game/test/menus/look.js` takes the pictures; the five rarer
   race endings are in `results/cases.js`.
+- 24 December 2026, **racing another person** (`src/versus/`,
+  `briefs/VERSUS.md`, `review/versus/REPORT.md`; the root `CLAUDE.md`
+  has the Worker's rules). A row on the title under the main one, from
+  the first star, only where the rooms are open. Three ways in: a friend
+  by a link (`/?vs=CODE`), a quick race, a call to everybody free. What
+  binds a later change:
+  - **The first across the line wins and nothing else counts.** No
+    points on the screen; they are added up out of sight for the coins.
+    By his word ("it'll only confuse and annoy them").
+  - **Drifting must pay, and `test/versus/boost.js` is the bar.** Boost
+    is earned by the degrees of road a slide carries round (after the
+    first 20) and fires by itself on the straight (`versus/boost.js`).
+    It and the mode's one car (`VERSUS` in `tune.js`, `versus/car.js`)
+    exist nowhere else: `baseline/handling.js` and `park/same.js` pass
+    unchanged. In the career's own car sliding does not beat grip at any
+    boost tried, so the mode's slide keeps its speed. Any change to the
+    car, the boost or a track of the set: run `boost.js`, regenerate
+    `drivers.js` (`test/versus/rivals.js --write`, then `--join`) and
+    raise `VS.REV`.
+  - **The set is career tracks 1, 3, 9, 17 and 23.** Track 13 beat the
+    bar for a good driver and was left out: a newcomer met one more wall
+    a run there with the boost.
+  - **The room alone says who won**; the phone shows what it said and
+    never claims a win first. The other car is drawn where it is now
+    (`versus/ahead.js`), not 100 ms ago as in the park, and place and
+    gap come from progress on the shared clock.
+  - **Against a person the car is stepped up to the race's clock**
+    (`VERSUS.CATCH_UP` steps a frame at most), so a slow phone loses
+    nothing it could have driven; every other run steps as it always
+    has. Nothing from the network touches the player's car.
+  - **A recorded run is called recorded, a rival a rival, everywhere.**
+    Nothing says how many people are about.
+  - **A new player by a link** goes straight to the race, and their next
+    visit is still a newcomer's: `parkOnly` in `loop/save.js` does not
+    count a race as having played. The save gains `versus`
+    (added on the first race; `RESET.GEN` unchanged).
+  - `mode.js` runs the mode, `main.js` only the frame. The probes set
+    `window.__vsTest`; `fit.js` shows every screen without a server.
+  Not seen on a real phone, a real network, or with two real people.

@@ -5,7 +5,7 @@
    run_worker_first (/live/*), and for a request that matches no asset,
    which it answers 404 exactly as the site did before it existed.
 
-     /live/health   { ok, open }: whether rooms are open
+     /live/health   { ok, open }: whether rooms are open; and races: false while racing people is shut by itself (RACES_ON, worker/races.js)
      /live/join     a WebSocket into a room with space (?room=CODE to ask
                     for a friend's room; name and look in the address)
      /live/count    POST: adds one to a few anonymous counts (below)
@@ -40,7 +40,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { COUNT, parseCount } from '../crazygames/game/src/count/events.js';
 import { statsPage } from './stats.js';
 import { board, ghost, admin, run } from './boards.js';
-import { races } from './races.js';
+import { races, RACES_ON } from './races.js';
 export { Boards } from './boards.js';   // a class, as every export here must be
 export { Races } from './races.js';
 import { LIVE, MSG, POSE_BYTES, REACTIONS, decodeLook, parseLook, roomCode, roomIndex } from '../crazygames/game/src/live/protocol.js';
@@ -129,7 +129,7 @@ async function stats(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/live/health') return json({ ok: true, open: roomsOpen(env) });
+    if (url.pathname === '/live/health') return json({ ok: true, open: roomsOpen(env), ...(roomsOpen(env) && !RACES_ON ? { races: false } : {}) });
     if (url.pathname === '/live/join') return join(request, env, url);
     if (url.pathname === COUNT.PATH) return count(request, env, url);
     if (url.pathname === '/live/stats') return stats(request, env, url);

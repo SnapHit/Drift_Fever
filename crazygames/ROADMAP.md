@@ -36,6 +36,17 @@ driftfever.com before the next begins.
 5. **Shared tracks.** A board for every Track Lab code and a track of
    the week from players' codes.
 
+**Put before round 4 on 24 December 2026, by his word: racing another
+person** (he postpones the portals until there is a decent regular
+player count). Built on the local branch `race-live`
+(`briefs/VERSUS.md`, `review/versus/REPORT.md`): a friend by a link, a
+quick race against a recorded run while a person is looked for, and a
+call to everybody free. The first across the line wins, and drifting
+earns the boost that gets there. Judged by: races a day between two
+people, links opened out of links sent, rematches. None of those is
+counted yet: the counts it needs are proposed in the report and wait on
+his word.
+
 ## What the evidence says
 
 Their email names no fault, so this is our own reading, with the

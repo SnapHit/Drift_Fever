@@ -69,7 +69,7 @@ export function createVersus(H) {
   function look() {
     if (!V.on || V.asked) return;
     V.asked = true;
-    fetch('/live/health', { cache: 'no-store', credentials: 'omit' }).then(r => r.json()).then(o => { V.open = !!(o && o.open); }).catch(() => { V.open = false; }).then(() => { if (V.open && H.app.state === 'title' && !H.app.langOpen) H.show('title'); listen(); });
+    fetch('/live/health', { cache: 'no-store', credentials: 'omit' }).then(r => r.json()).then(o => { V.open = !!(o && o.open && o.races !== false); }).catch(() => { V.open = false; }).then(() => { if (V.open && H.app.state === 'title' && !H.app.langOpen) H.show('title'); listen(); });
   }
 
   /* ---- hearing that somebody wants a race ---- */
@@ -444,7 +444,7 @@ export function createVersus(H) {
     boot(asked) {
       const p = pending(), code = V.asking = readCode(asked), mineAgain = p && (!asked || p.code === code);
       V.asked = true; V.open = true; V.screen = 'join'; V.as = 'guest';
-      fetch('/live/health', { cache: 'no-store', credentials: 'omit' }).then(r => r.json()).catch(() => null).then(o => { V.open = !!(o && o.open); if (asked && !code) { V.open = !!(o && o.open); dead('gone'); return; } if (!V.open) { if (code) dead(o ? 'shut' : 'net'); else { forget(); H.title(); } return; } if (mineAgain) { enter(p.code, p.as, p.token); V.shared = !!p.shared; V.joining = p.as === 'guest' && !p.go; } else enter(code, 'guest'); });
+      fetch('/live/health', { cache: 'no-store', credentials: 'omit' }).then(r => r.json()).catch(() => null).then(o => { V.open = !!(o && o.open && o.races !== false); if (asked && !code) { V.open = !!(o && o.open && o.races !== false); dead('gone'); return; } if (!V.open) { if (code) dead(o ? 'shut' : 'net'); else { forget(); H.title(); } return; } if (mineAgain) { enter(p.code, p.as, p.token); V.shared = !!p.shared; V.joining = p.as === 'guest' && !p.go; } else enter(code, 'guest'); });
       H.menuGround(); screen('join');
     },
   };
