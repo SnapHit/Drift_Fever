@@ -19,9 +19,9 @@ import { VS, VMSG, decodeSync, decodeVPose, encodeFin, encodeSync, encodeVPose }
 import { REACTIONS } from '../live/protocol.js';
 
 const RETRY = [400, 900, 1600, 2500, 4000, 6000];   // ms before each try after a drop, spread a little
-const ROUNDS = 8, ROUND_GAP = 90, SEND_MS = 100, PING_MS = 20000, OPEN_MS = 9000;
+const ROUNDS = 8, ROUND_GAP = 90, SEND_MS = 100, PING_MS = 20000, FIND_PING_MS = 50000, OPEN_MS = 9000;
 
-/* what both share: a socket that says hello and comes back by itself. o: { url () => address, hello () => object, WebSocket, now, on (message, sent as an object or bytes), state (word), again () => should it come back } */
+/* what both share: a socket that says hello and comes back by itself. o: { url () => address, hello () => object, WebSocket, now, on (message, sent as an object or bytes), state (word), again () => should it come back, ping: ms of silence before a ping } */
 function link(o) {
   const WS = o.WebSocket || WebSocket, L = { ws: null, tries: 0, timer: null, want: false, up: false, lastSent: 0, ping: null };
   const later = (f, ms) => { clearTimeout(L.timer); L.timer = setTimeout(f, ms); };
@@ -44,7 +44,7 @@ function link(o) {
     later(open, RETRY[Math.min(L.tries++, RETRY.length - 1)] * (0.7 + 0.6 * Math.random()));
   }
   L.send = d => { const ws = L.ws; if (!ws || ws.readyState !== 1 || !L.up) return false; try { ws.send(d); L.lastSent = o.now(); return true; } catch (e) { return false; } };
-  L.start = () => { if (L.want) return; L.want = true; L.tries = 0; L.ping = setInterval(() => { if (o.now() - L.lastSent > PING_MS) L.send('ping'); }, 5000); o.state('open'); open(); };
+  L.start = () => { if (L.want) return; L.want = true; L.tries = 0; L.ping = setInterval(() => { if (o.now() - L.lastSent > (o.ping || PING_MS)) L.send('ping'); }, 5000); o.state('open'); open(); };
   L.stop = () => { L.want = false; clearTimeout(L.timer); clearInterval(L.ping); const ws = L.ws; L.ws = null; L.up = false; if (ws) { try { ws.close(1000, 'bye'); } catch (e) { /* closed */ } } };
   /* the page is back in view, or the phone back on a network: try now, not at the end of a wait */
   L.nudge = () => { if (L.want && !L.ws) { L.tries = 0; clearTimeout(L.timer); open(); } };
@@ -175,6 +175,7 @@ export function createFind(o) {
     },
     state: s => { S.state = s === 'open' ? 'open' : 'retry'; if (s === 'lost') S.state = 'off'; emit('state', { state: S.state }); },
     again: tries => tries < 8,
+    ping: FIND_PING_MS,   // a page only listening: often enough that no network drops the line (Cloudflare lets go of a silent one after 100 s), and that is all it ever sends
   });
   const to = (type, id) => L.send(new Uint8Array([type, id & 255, id >> 8]));
   return {

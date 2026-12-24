@@ -25,7 +25,7 @@ import { ES } from '../../src/i18n/es.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), src = path.resolve(here, '..', '..', 'src');
 /* keys whose value is the same in Spanish: units, marks, names, a slot alone */
-export const SAME = new Set(['u.m', 'u.mNb', 'u.points', 'gr.kg', 'rs.sectors', 'rs.secs', 'copy.show', 'bw.A', 'react.4', 'react.5', 'react.9', 'chap.pro.name', 'ti.pro', 'pt.magenta.name', 'gl.magenta.name', 'sp.drift_fever', 'sp.snaphit']);
+export const SAME = new Set(['u.m', 'u.mNb', 'u.points', 'gr.kg', 'rs.sectors', 'rs.secs', 'copy.show', 'bw.A', 'react.4', 'react.5', 'react.9', 'chap.pro.name', 'ti.pro', 'pt.magenta.name', 'gl.magenta.name', 'sp.drift_fever', 'sp.snaphit', 'vs.RIVAL', 'vs.rival']);
 /* words in the English values that are Spanish words too, or marks and names that stay (briefs/SPANISH.md "Stays as it is") */
 export const SHARED = new Set(['a', 'no', 'me', 'pro', 'gg', 'vs', 'km', 'h', 'kg', 'pts', 'magenta', 'drift', 'fever', 'snaphit', 'iphone', 'safari', 'rt', 'lt', 'lb', 'rb', 'enter', 'r', 'f', 'l', 'q', 'e', 's', 'x', 'm', 'w', 'd', 'b', 'space', 'radar', 'zigzag', 'total', 'final', 'sector', 'turbo', 'combo', 'neon', 'control', 'controles', 'ok', 'en', 'auto', 'rival', 'koala', 'quokka']);
 const SAMPLE = { n: 2, of: 8, v: 120, m: '1.6', s: '3.2', one: false, name: 'Kestrow', car: 'X', chapter: 'C', track: 'T', what: 'W', text: 'T', word: 'W', code: 'ABCD', pts: '42', error: 'E', ch: 'Q', k: 1, pips: '', share: '', brake: 'B', W: 'W', S: 'S', A: 'A', D: 'D' };
