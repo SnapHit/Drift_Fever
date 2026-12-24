@@ -13,6 +13,8 @@
 import { TUNE } from '../tune.js';
 
 const DEG = Math.PI / 180;
+const ORBIT_SWING = 95 * DEG;   // how far the menu camera swings round from straight behind the car, either way: level with it and no further
+const ORBIT_IN = 0.5;           // m it keeps inside the road's edge as it does
 
 export function createChaseCamera() {
   const state = { yaw: 0, shake: 0, shakeT: 0, fov: TUNE.CAMERA.FOV, portrait: false, initialised: false, boostK: 0, lead: 0,
@@ -85,13 +87,22 @@ export function createChaseCamera() {
   }
 
   /* The menu camera: a slow orbit around a point on the start line, for
-     the title and the garage, written straight to the three.js camera. */
-  function orbit(centre, t, cam, aspect) {
+     the menus, written straight to the three.js camera. grid: { yaw, the
+     way the car on the grid points, half, half the road's width there },
+     or null for all the way round. With it the camera swings behind the
+     car from one side to the other at the same pace and stays inside the
+     road (25 December 2026: the start's gantry stands 6 m ahead of the car
+     at the camera's own height, and for three eighths of every round the
+     picture was a post, the banner's edge, or its name back to front; and
+     on most circuits a catch fence stands beside the grid). */
+  function orbit(centre, t, cam, aspect, grid) {
     const C = TUNE.CAMERA;
     const portrait = aspect < 1;
-    const ang = t * 0.25, dist = portrait ? 11 : 9, height = portrait ? 4.2 : 3.2;
+    const ang = grid ? ORBIT_SWING * Math.sin(t * 0.25 / ORBIT_SWING) : t * 0.25, dist = portrait ? 11 : 9, height = portrait ? 4.2 : 3.2;
+    const h = grid ? grid.yaw : 0, back = Math.cos(ang) * dist, side = Math.sin(ang) * (grid ? Math.min(dist, grid.half - ORBIT_IN) : dist);
     const y = centre.y || 0;   // the road's height at the start line
-    cam.position.set(centre.x + Math.sin(ang) * dist, y + height, centre.z + Math.cos(ang) * dist);
+    /* behind a car is +sin, +cos of its yaw, and to its right +cos, -sin */
+    cam.position.set(centre.x + Math.cos(h) * side + Math.sin(h) * back, y + height, centre.z - Math.sin(h) * side + Math.cos(h) * back);
     cam.lookAt(centre.x, y + 0.9, centre.z);
     const fov = portrait ? C.FOV_PORTRAIT : C.FOV;
     if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }

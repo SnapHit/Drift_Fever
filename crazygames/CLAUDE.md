@@ -3214,6 +3214,13 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
     further off on a screen held upright; and after the line it goes
     round the end of the car to the other side when the car slides up
     against the wall it would look through (`clear`).
+  - **The camera behind the menus swings behind the car and inside the
+    road** (`orbit` in `camera/chase.js`, 25 December 2026). It went all
+    the way round, and for three eighths of every round it was in or
+    beyond the start's gantry, its name back to front. On the race's
+    cards the lens is shifted so that the car on the track just chosen
+    stands where the card leaves the screen clear (`panelLand` in
+    `main.js`). `test/camera/menu.js` holds both, on all 24 tracks.
   - Nothing nudges in a race of two (`hud.quiet`), the other's name is
     never over the count, and a computer rival is called one.
   Not seen on a real phone, a real network, or with two real people.

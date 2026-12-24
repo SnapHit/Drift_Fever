@@ -396,8 +396,17 @@ function frame(t) {
   pose.x = prev.x + (c.x - prev.x) * alpha; pose.y = prev.y + ((c.y || 0) - prev.y) * alpha; pose.z = prev.z + (c.z - prev.z) * alpha; pose.yaw = prev.yaw + dy * alpha;
   pose.slip = c.slip; pose.speed = c.speed; pose.boost = c.boost; pose.layer = c.layer || 0;
   if (titleCam && !framed && titleCam.state.init) titleCam.release(scene.camera);
+  if (app.land && S !== 'versus') { app.land = null; scene.camera.clearViewOffset(); }
   if (framed) titleCam.update(pose, dt, scene.camera, view, app.titleLand);
-  else if (menu) { app.menuT += dt; chase.orbit(pose, app.menuT, scene.camera, view.w / view.h); }
+  else if (menu) {
+    app.menuT += dt; chase.orbit(pose, app.menuT, scene.camera, view.w / view.h, FIRST_ON && S !== 'park' && app.track ? { yaw: pose.yaw, half: app.track.centre[world.centreIndex || 0].width / 2 } : null);
+    /* the race's cards: the car on the track just chosen, in the part of the screen the card leaves clear (looked at three times a second, and moved to as a card gives way to another) */
+    if (S === 'versus') {
+      if (!app.land || ++app.landLook >= 20) { app.landLook = 0; app.landTo = panelLand(); app.land = app.land || { ...app.landTo }; }
+      const k = 1 - Math.exp(-dt / 0.2); app.land.x += (app.landTo.x - app.land.x) * k; app.land.y += (app.landTo.y - app.land.y) * k;
+      scene.camera.setViewOffset(view.w, view.h, view.w / 2 - app.land.x, view.h / 2 - app.land.y, view.w, view.h);
+    }
+  }
   else {
     chase.update(pose, dt, scene.camera, view.w / view.h);
     if (director) director.apply(S === 'countdown' ? 'countdown' : finishing ? 'finish' : 'drive', pose, scene.camera, dt, S === 'countdown' ? 1 - Math.max(0, app.countdown) / LOOP.COUNTDOWN : 0, chase.state, S === 'countdown' || S === 'drive' ? (app.rival ? app.rival.world.car : app.vs ? versus.beside() : null) : null);
@@ -691,6 +700,12 @@ function titleShade(land) {
   const el = screens.el;
   el.classList.toggle('liveland', !!land);
   if (land) for (const [k, v] of [['--land-x', land.x + land.w / 2], ['--land-y', land.y + land.h / 2], ['--land-rx', land.w * TITLE.SHADE[0]], ['--land-ry', land.h * TITLE.SHADE[1]]]) el.style.setProperty(k, Math.round(v) + 'px');
+}
+/* where the car is to stand on a screen whose panel (.side) covers the rest, in px: above it on a phone held upright, a little low so that the start's sign is over it, or beside it; the middle of the screen when that leaves no room for a car */
+function panelLand() {
+  const el = screens.el.querySelector('.screen .side'), r = el && el.getBoundingClientRect(), mid = { x: view.w / 2, y: view.h / 2 }; if (!r || !r.width) return mid;
+  const over = r.width > view.w * 0.8, w = over ? view.w : view.w - r.right, h = over ? r.top : view.h;
+  return w < 80 || h < 80 ? mid : { x: view.w - w / 2, y: h * (over ? 0.64 : 0.55) };
 }
 /* the clear place on the title for the car (camera/title.js freeLand): every button, text and logo of it kept clear, and the menus' panel, detail and key legend (briefs/MENUS.md); a logo not loaded yet keeps its whole row */
 function titleLand() {
