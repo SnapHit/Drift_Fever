@@ -137,7 +137,7 @@ export function createVersus(H) {
       if (S.start) { drop(true); dead('left'); return; }   // the page was thrown away in the middle of a race: nothing is left of the car to go on with
       prepare(); screen(screenOf());
     } else if (e.type === 'no') {
-      const why = e.why, was = { code: S.code, as: V.as, token: S.token }, U = V.run; V.race = null; forget();
+      const why = e.why, was = { code: S.code, as: V.as, token: S.token, shared: V.shared, joining: V.joining }, U = V.run; V.race = null; forget();
       if (V.quiet) { V.quiet = false; H.title(); return; }   // only this page's own memory of a race that has ended since: nothing the player asked about
       if (why === 'moved') { V.kept = was; if (U && U.kind === 'live' && U.result) { U.ended = U.moved = true; redraw(); return; } }
       else if (U && U.kind === 'live' && H.app.state !== 'countdown') return lost();
@@ -156,11 +156,11 @@ export function createVersus(H) {
       V.begun = 0; V.msg = e.me ? t('vs.youAway') : t(e.why === 'left' ? 'vs.leftBefore' : 'vs.awayBefore', { name: otherName() });
       if (inRace()) { stand(); prepare(); screen(screenOf()); } else if (V.run && V.run.kind === 'practice') hud.say(V.msg, true);
       redraw();
-    } else if (e.type === 'out') { if (inRace()) { if (e.me) { V.run.out = e.why; hud.say(t('vs.youLeft'), true); } else { V.run.foeOut = e.why; if (!V.run.verdict) hud.say(t(e.why === 'cut' ? 'vs.cutOff' : 'vs.goneDrive', { name: V.run.name }), true); } } }
+    } else if (e.type === 'out') { if (inRace()) { if (e.me) { V.run.out = e.why; hud.say(t('vs.youLeft'), true); } else { V.run.foeOut = e.why; if (!V.run.verdict) hud.say(t(e.why === 'cut' ? 'vs.cutOff' : 'vs.goneDrive', { name: V.run.name }), true); } redraw(); } }
     else if (e.type === 'verdict') { remember(); if (V.run && V.run.kind === 'live') { V.run.verdict = S.verdict; if (inRace() && V.run.home === null && S.verdict.win === 1 - S.seat) hud.say(t('vs.isHome', { name: otherName() }), true); if (V.run.result) settle(); } }
     else if (e.type === 'home') { if (V.run && V.run.kind === 'live') { if (e.me && e.ms === null && V.run.home === null) V.run.out = 'late'; if (V.run.result) settle(); } }
     else if (e.type === 'over' || e.type === 'again') redraw();
-    else if (e.type === 'next') { V.begun = 0; V.msg = ''; remember(); stand(); prepare(); screen('meet'); }
+    else if (e.type === 'next') { V.begun = 0; V.msg = ''; V.joining = false; remember(); stand(); prepare(); screen('meet'); }
     else if (e.type === 'end') {
       const U = V.run; V.race = null; forget();
       if (U && U.kind === 'live' && U.home !== null && !U.verdict) return lost();
@@ -469,7 +469,7 @@ export function createVersus(H) {
         if (was === 'host' && V.race && V.shared && V.screen === 'wait' && !V.sureT) { V.sureT = now() + 6000; V.msg = t('vs.closeSure'); redraw(); return true; }
         V.sureT = 0; drop(true); stand(); if (was === 'guest' && H.stars() === 0) { H.title(); return true; } H.menuGround(); screen('menu'); return true;
       }
-      case 'vs-here': { const k = V.kept; if (k) enter(k.code, k.as, k.token); return true; }
+      case 'vs-here': { const k = V.kept; if (k) { enter(k.code, k.as, k.token); V.shared = k.shared; V.joining = k.joining; redraw(); } return true; }
       case 'vs-play': H.title(); return true;
       case 'vs-again': if (V.race) { V.race.again(); H.sound.ui('star', 1); redraw(); } return true;
       case 'vs-react': if (V.race && V.race.react(+arg)) { tellLine(t('rs.YOU') + ': ' + reactionWord(+arg), 1800); toast(); } return true;

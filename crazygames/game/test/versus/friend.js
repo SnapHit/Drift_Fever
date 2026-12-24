@@ -11,8 +11,9 @@
       other is told when one leaves
    C  the friend afterwards: the title of a new player, and on the next
       visit the first minute as any newcomer meets it
-   D  links that go nowhere: gone, malformed, full, over, the host's own;
-      the host's page thrown away by the browser
+   D  links that go nowhere: gone, malformed, full, over; the host's page
+      thrown away by the browser (one's own link, and one's own second
+      window: deadends.js)
    E  the rooms shut: no way in on the title, and a link says so. Known
       answer: a page not told to (any other site) asks for nothing and
       shows nothing
@@ -111,9 +112,6 @@ try {
   await A.ctx.close();
   const H = await host(), k = await code(H), G = await openPage(browser, dev.origin, { q: 'live=on&vs=' + k, save: null }); await G.until(inside);
   const f = await link(k); C.check('D a third at a race for two: "' + f.text + '"', /is full/.test(f.text) && one(f)); await f.P.ctx.close();
-  /* the host's own link on the host's own device, in a second tab */
-  const T = await openPage(browser, dev.origin, { q: null, ctx: H.ctx }); await T.goto('live=on&vs=' + k); await T.until(() => window.__loop.versus.V.screen === 'dead', 20000); const own = await card(T);
-  C.check('D the host\'s own link in another tab: "' + own + '"', /your own link/.test(own)); await T.page.close();
   /* the host's page thrown away and loaded again by the browser: the same tab, the same seat */
   await H.goto('live=on'); await H.until(inside, 20000); const back = await H.state(); C.check('D the host\'s page thrown away and opened again: the same race, the same seat', back.race.code === k && back.race.seat === 0 && back.screen === 'wait', back.race);
   await G.tap('[data-action="vs-accept"]'); await H.until(onRoad, 30000); await G.until(onRoad, 30000); C.check('D and the race goes on from there', true);

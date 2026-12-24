@@ -32,14 +32,17 @@ const step = async (k, name, f) => { if (ONLY && !ONLY.includes(k)) return; cons
 const hero = P => P.text('.results .hero'), shot = async (P, n) => { if (SHOTS) await P.shot(SHOTS + '/' + n + '.png'); };
 /* how often a run of a race has begun on this page, and how */
 const grids = P => P.ev(() => { window.__grids = 0; const V = window.__loop.versus.V; let was = V.run; setInterval(() => { if (V.run && V.run !== was && V.run.kind === 'live') window.__grids++; was = V.run; }, 5); });
-const clean = P => P.errors.length === 0;
+const faults = P => P.errors.filter(e => !/^WebSocket connection to/.test(e)), clean = P => faults(P).length === 0;   // the browser says for itself that a socket could not be opened: that is the network's doing here
+/* every line a player is shown on the mode's screens, from now on */
+const lines = P => P.ev(() => { window.__said = []; setInterval(() => { const e = document.querySelector('.versus .side'), s = e && e.getClientRects().length ? e.innerText.replace(/\s+/g, ' ') : ''; if (s && window.__said[window.__said.length - 1] !== s) window.__said.push(s); }, 20); });
+const said = (P, re) => P.ev(r => { const m = window.__said.map(s => new RegExp(r).exec(s)).find(Boolean); return m && m[0]; }, re.source);
 try {
   await step('1a', 'the network lost at the line', async () => {
     const p = await proxy(), [A, G] = await friends(browser, O, { originB: p.origin }); for (const P of [A, G]) await P.until(counting, 40000); await grids(G); await grids(A); await wheels(A, 'grip'); await wheels(G, 'slide');
     const M = SET[(await A.state()).race.track].metres; await G.until(m => window.__loop.versus.V.run.dist > m - 12, 120000, M); p.refuse = true; p.cut(); setTimeout(() => { p.refuse = false; }, 6000);
     await G.until(() => window.__loop.app.state === 'results', 12000); const wait = await hero(G); await shot(G, '1a-reaching'); await G.until(over, 60000).catch(() => null); await A.until(over, 90000); await sleep(1500);
     const g = await hero(G), a = await hero(A), n = [await G.ev(() => window.__grids), await A.ev(() => window.__grids)];
-    C.check('1a out of touch at the line for six seconds: "' + wait + '", then "' + g + '", never the grid again; the other reads "' + a + '"', /AT THE LINE/.test(wait) && /YOU WIN/.test(g) && /WINS/.test(a) && n[0] === 0 && n[1] === 0 && clean(G) && clean(A), { grids: n, errors: [...G.errors, ...A.errors].slice(0, 2) });
+    C.check('1a out of touch at the line for six seconds: "' + wait + '", then "' + g + '", never the grid again; the other reads "' + a + '"', /AT THE LINE/.test(wait) && /YOU WIN/.test(g) && /WINS/.test(a) && n[0] === 0 && n[1] === 0 && clean(G) && clean(A), { grids: n, errors: [...faults(G), ...faults(A)].slice(0, 2) });
     await A.ctx.close(); await G.ctx.close();
   });
   await step('1b', 'the one ahead gone for good at the line', async () => {
@@ -50,22 +53,21 @@ try {
   });
   for (const [who, back] of [['guest', 1200], ['host', 2200]]) await step('1c', 'the ' + who + ' looks away in the count for ' + back + ' ms', async () => {
     const [A, G] = await friends(browser, O), P = who === 'guest' ? G : A, Q = who === 'guest' ? A : G;
-    await P.until(() => window.__loop.versus.V.race.S.start > 0, 20000); const s0 = await P.ev(() => window.__loop.versus.V.race.S.start); await sleep(1500); await hide(P, true); await sleep(back); await hide(P, false);
-    const words = [await P.until(() => { const e = document.querySelector('.versus .side'); return e && /stepped away/.test(e.innerText) ? e.innerText.replace(/\s+/g, ' ') : null; }, 6000).catch(() => null), await Q.until(() => { const e = document.querySelector('.versus .side'); return e && /stepped away/.test(e.innerText) ? e.innerText.replace(/\s+/g, ' ') : null; }, 6000).catch(() => null)];
+    await lines(P); await lines(Q); await P.until(() => window.__loop.versus.V.race.S.start > 0, 20000); const s0 = await P.ev(() => window.__loop.versus.V.race.S.start); await sleep(1500); await hide(P, true); await sleep(back); await hide(P, false);
     for (const X of [P, Q]) await X.until(s => { const V = window.__loop.versus.V; return V.run && V.run.kind === 'live' && V.race.S.start > s && window.__loop.app.state === 'drive'; }, 40000, s0);
-    const s = [await P.ev(() => window.__loop.versus.V.race.S.start), await Q.ev(() => window.__loop.versus.V.race.S.start)]; await sleep(1500); const gap = Math.abs((await P.ev(() => window.__loop.versus.V.race.clock())) - (await Q.ev(() => window.__loop.versus.V.race.clock())));
-    C.check('1c the ' + who + ' reads "' + words[0] + '", the other "' + words[1] + '", and both race from one new start', !!words[0] && !!words[1] && /You stepped away/.test(words[0]) && s[0] === s[1] && s[0] > s0 && gap < 400, { starts: s.map(x => x - s0), gap: Math.round(gap) }); await A.ctx.close(); await G.ctx.close();
+    const words = [await said(P, /You stepped away[a-z, ]*/), await said(Q, /[A-Z][a-z]+ [A-Z][a-z]+ \d\d has stepped away/)], s = [await P.ev(() => window.__loop.versus.V.race.S.start), await Q.ev(() => window.__loop.versus.V.race.S.start)]; await sleep(1500); const gap = Math.abs((await P.ev(() => window.__loop.versus.V.race.clock())) - (await Q.ev(() => window.__loop.versus.V.race.clock())));
+    C.check('1c the ' + who + ' reads "' + words[0] + '", the other "' + words[1] + '", and both race from one new start', !!words[0] && !!words[1] && s[0] === s[1] && s[0] > s0 && gap < 400, { starts: s.map(x => x - s0), gap: Math.round(gap) }); await A.ctx.close(); await G.ctx.close();
   });
   await step('2a', 'the friend taps the link twice', async () => {
     const A = await host(browser, O), c = await codeOf(A), G = await guest(browser, O, c); await hide(G, true); await sleep(400); const T = await tab(browser, O, G, 'vs=' + c); await T.until(inside, 20000); await sleep(500);
-    const t = await card(T), tb = await buttons(T), g = await card(G), gb = await buttons(G); C.check('2a the second window is the race: "' + t + '"; the first says so: "' + g + '"', /wants to race you/.test(t) && tb.join() === 'vs-accept' && /another window/.test(g) && gb.join() === 'vs-here', { tb, gb }); await shot(G, '2a-moved');
+    const t = await card(T), tb = await buttons(T), g = await card(G), gb = await buttons(G); C.check('2a the second window is the race: "' + t + '"; the first says so: "' + g + '"', /wants to race you/.test(t) && tb.join() === 'vs-accept' && /another window/.test(g) && gb.join() === 'vs-here', { tb, gb }); await hide(G, false); await shot(G, '2a-moved');
     await T.tap('[data-action="vs-accept"]'); await A.until(counting, 30000); C.check('2a and it goes to the grid', !!(await T.until(counting, 20000))); await A.ctx.close(); await G.ctx.close();
   });
   await step('2b', 'the host taps the link they sent', async () => {
     const A = await host(browser, O), c = await codeOf(A); await hide(A, true); await sleep(300); const T = await tab(browser, O, A, 'vs=' + c); await T.until(inside, 20000); await sleep(500);
     const t = await card(T); C.check('2b they are the host still: "' + t + '"', /Waiting for your friend/.test(t) && !/wants to race/.test(t)); await shot(T, '2b-host-again');
     await hide(A, false); await sleep(500); const a = await card(A); C.check('2b the first window: "' + a + '"', /another window/.test(a)); await A.tap('[data-action="vs-here"]'); await A.until(inside, 20000); await sleep(500); const a2 = await card(A), t2 = await card(T);
-    C.check('2b and takes it back when asked: "' + a2 + '"; the other: "' + t2 + '"', /Waiting for your friend|Send your friend/.test(a2) && /another window/.test(t2)); await T.page.close();
+    C.check('2b and takes it back when asked: "' + a2 + '"; the other: "' + t2 + '"', /Waiting for your friend/.test(a2) && /another window/.test(t2)); await T.page.close();
     const G = await guest(browser, O, c); await G.tap('[data-action="vs-accept"]'); C.check('2b the friend comes and they race', !!(await A.until(counting, 30000)) && !!(await G.until(counting, 20000))); await A.ctx.close(); await G.ctx.close();
   });
   await step('2c', 'after the race: loaded again, and the link again', async () => {

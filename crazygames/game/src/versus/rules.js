@@ -47,11 +47,13 @@ export const VS = {
   /* a race's code: 10 of 32 letters and figures, 50 bits, made by the phone that asks for the race (so the share sheet can open in the same tap) */
   CODE: 10,
   /* the room's limits, which bound the cost */
-  RACES_MAX: 200,         // races open at once
+  RACES_MAX: 500,         // races open at once. One nobody is in is asleep and costs nothing, so there is room for a script that makes them and goes
   RACES_DAY: 3000,        // and opened in a day: a race writes about 16 rows, so a flood of them cannot spend the free day's 100,000, which the other game shares
   RUNS_MAX: 40,           // races two people may have one after another in one room
   OFFS_MAX: 20,           // starts called off, one after another, before the room gives up
   FIND_MAX: 1000,         // pages listening for calls or waiting for a race at once
+  CALL_GAP_MS: 60000,     // one player's calls to everybody
+  CALLS_GAP_MS: 6000,     // and everybody's: a call is up twelve seconds, and forty names from one script are not forty calls
   FIND_STALE_MS: 150000,  // one that has sent nothing for this long, not even a ping, is let go when room is short
   HELLO_MAX: 260,         // bytes in the hello, the only text a phone sends
   MSG_MAX: 64,            // and in anything else

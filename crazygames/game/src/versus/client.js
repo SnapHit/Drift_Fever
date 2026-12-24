@@ -31,12 +31,12 @@ import { VS, VMSG, decodeSync, decodeVPose, encodeFin, encodeSync, encodeVPose }
 import { REACTIONS } from '../live/protocol.js';
 
 const RETRY = [400, 900, 1600, 2500, 4000, 6000], QUICK = [150, 400, 700, 1000];   // ms before each try after a drop, spread a little; and while a race is on
-const ROUNDS = 8, ROUND_GAP = 90, SEND_MS = 100, LOOK_MS = 250, OPEN_MS = 9000, OPEN_QUICK_MS = 3000;
+const ROUNDS = 8, ROUND_GAP = 90, SEND_MS = 100, LOOK_MS = 250, OPEN_MS = 9000, OPEN_QUICK_MS = 3000, STEADY_MS = 8000;
 const BEAT = { RACE: { every: 1000, wait: 1800 }, WAIT: { every: 8000, wait: 5000 }, FIND: { every: 50000, wait: 10000 } };   // ms between pings, and how long an answer may take. FIND: often enough that no network drops the line (Cloudflare lets go of a silent one after 100 s), and that is all a page only listening ever sends
 
 /* what both share: a socket that says hello and comes back by itself. o: { url () => address, hello () => object, WebSocket, now, on (message, sent as an object or bytes), state (word), again (tries) => should it come back, beat () => one of BEAT, quick () => a race is on } */
 function link(o) {
-  const WS = o.WebSocket || WebSocket, L = { ws: null, tries: 0, timer: null, want: false, up: false, lastSent: 0, watch: null, looked: 0, asked: 0, pinged: 0, dead: 0 };
+  const WS = o.WebSocket || WebSocket, L = { ws: null, tries: 0, timer: null, want: false, up: false, lastSent: 0, watch: null, looked: 0, asked: 0, pinged: 0, dead: 0, since: 0 };
   const later = (f, ms) => { clearTimeout(L.timer); L.timer = setTimeout(f, ms); };
   function open() {
     if (!L.want) return;
@@ -44,13 +44,14 @@ function link(o) {
     ws.binaryType = 'arraybuffer'; L.ws = ws; L.up = false; L.asked = 0; L.pinged = o.now();
     const slow = setTimeout(() => { if (ws === L.ws && !L.up) { try { ws.close(); } catch (e) { /* never opened */ } drop(ws); } }, o.quick() ? OPEN_QUICK_MS : OPEN_MS);
     ws.onopen = () => { if (ws !== L.ws) return; try { ws.send(JSON.stringify(o.hello())); } catch (e) { /* closing */ } };
-    ws.onmessage = e => { if (ws !== L.ws) return; if (!L.up) { L.up = true; clearTimeout(slow); } if (typeof e.data === 'string') { if (e.data === 'pong') { L.asked = 0; return; } let m = null; try { m = JSON.parse(e.data); } catch (x) { m = null; } if (m) { if (m.t === 'hi') L.tries = 0; o.on(m, null); } } else o.on(null, new Uint8Array(e.data)); };
+    ws.onmessage = e => { if (ws !== L.ws) return; if (!L.up) { L.up = true; clearTimeout(slow); } if (typeof e.data === 'string') { if (e.data === 'pong') { L.asked = 0; return; } let m = null; try { m = JSON.parse(e.data); } catch (x) { m = null; } if (m) { if (m.t === 'hi') L.since = o.now(); o.on(m, null); } } else o.on(null, new Uint8Array(e.data)); };
     ws.onclose = e => { clearTimeout(slow); if (ws === L.ws && e && e.code === 4001) { L.stop(); o.state('moved'); } else drop(ws); };
     ws.onerror = () => { if (ws === L.ws && ws.readyState !== 1) { clearTimeout(slow); drop(ws); } };
   }
   function drop(ws) {
     if (ws !== L.ws && ws !== null) return;
-    L.ws = null; L.up = false;
+    if (L.up && L.since && o.now() - L.since > STEADY_MS) L.tries = 0;   // only a line that held for a while starts the count of tries again: one that greets and goes would be asked for ever
+    L.ws = null; L.up = false; L.since = 0;
     if (!L.want) return;
     if (!o.again(L.tries)) { L.stop(); o.state('lost'); return; }
     o.state('retry');
@@ -150,7 +151,7 @@ export function createRace(o) {
     else if (m.t === 'seat') { if (m.name) S.names[m.i] = m.name; S.seats[m.i] = m.left ? null : { ...(S.seats[m.i] || {}), name: m.name, look: m.look, here: m.here, ready: m.ready, again: m.again }; emit('seat', { i: m.i, here: m.here, left: !!m.left, back: !!m.back, name: m.name }); }
     else if (m.t === 'go') { S.track = m.track; S.verdict = null; S.fin = null; S.them = null; S.over = false; begin(m.start); measure(6); emit('go', {}); }
     else if (m.t === 'off') { begin(0); S.ready = -1; S.them = null; emit('off', { why: m.why, me: m.i === S.seat }); }
-    else if (m.t === 'out') { if (S.seats[m.i]) S.seats[m.i].out = m.why; emit('out', { me: m.i === S.seat, why: m.why }); }
+    else if (m.t === 'out') { if (S.seats[m.i]) S.seats[m.i].out = m.why; if (S.verdict) S.verdict.out[m.i] = m.why; emit('out', { me: m.i === S.seat, why: m.why }); }
     else if (m.t === 'verdict') { S.verdict = result(m, m.ms, m.out); emit('verdict', S.verdict); more(); }
     else if (m.t === 'home') { if (S.verdict) { S.verdict.ms[m.i] = m.ms; if (m.ms === null) S.verdict.out[m.i] = 'late'; const [a, c] = S.verdict.ms; if (a !== null && c !== null) S.verdict.margin = Math.abs(a - c); } emit('home', { me: m.i === S.seat, ms: m.ms }); }
     else if (m.t === 'over') { S.over = true; emit('over', {}); }

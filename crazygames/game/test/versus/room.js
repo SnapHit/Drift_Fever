@@ -222,6 +222,7 @@ if ([...'CDEFGIJK'].some(on)) {
     }
     if (on('K')) {
       console.log('\nK  finding somebody');
+      const quiet = () => sleep(VS.CALLS_GAP_MS + 200);   // so that the next call is one everybody hears
       const w = finder(d.origin), x = finder(d.origin), y = finder(d.origin); await w.wait('state', 5000, 2); await sleep(600);
       w.f.seek(true); await x.wait('call'); await y.wait('call'); C.check('K one looks for a race: everybody else hears it once, by a made up name, and it does not hear itself', x.got('call').length === 1 && y.got('call')[0].name === w.S.name && !w.got('call').length, x.got('call'));
       w.f.seek(false); await x.wait('gone'); C.check('K it stops looking: the call is taken back', x.got('gone')[0].id === w.S.id && x.S.calls.size === 0);
@@ -236,7 +237,9 @@ if ([...'CDEFGIJK'].some(on)) {
       const m = w.got('match')[0]; C.check('K two make a race: the same code, each other\'s name', m.code === x.got('match')[0].code && m.name === x.S.name && R.isCode(m.code), m);
       const a = player(d.origin, { code: m.code, as: 'match', key: w.key }), b = player(d.origin, { code: m.code, as: 'match', key: x.key }); await a.wait('hi'); await b.wait('hi'); a.r.ready(); b.r.ready(); await a.wait('go'); await b.wait('go'); C.check('K and both are in it, under those names', a.S.start === b.S.start && a.S.kind === 'match' && [a, b].every(P => P.S.seats.every(Boolean)) && a.S.seats[1 - a.S.seat].name === x.S.name); a.bye(); b.bye();
       /* looking and not looking, over and over */
-      { const loud = finder(d.origin), ear = finder(d.origin); await sleep(700); for (let i = 0; i < 25; i++) { loud.f.seek(true); loud.f.seek(false); } await sleep(700); const n = ear.got('call').length + ear.got('gone').length; C.check('K somebody looking and not looking fifty times is heard once: ' + n + ' messages', n === 2, n); loud.stop(); ear.stop(); await sleep(300); }
+      { await quiet(); const loud = finder(d.origin), ear = finder(d.origin); await sleep(700); for (let i = 0; i < 25; i++) { loud.f.seek(true); loud.f.seek(false); } await sleep(700); const n = ear.got('call').length + ear.got('gone').length; C.check('K somebody looking and not looking fifty times is heard once: ' + n + ' messages', n === 2, n); loud.stop(); await sleep(300);
+        /* one script under many names */
+        await quiet(); ear.log.length = 0; for (let i = 0; i < 20; i++) { const f = finder(d.origin); await until(() => f.S.state === 'in'); f.f.seek(true); await sleep(30); f.stop(); } await sleep(400); C.check('K twenty names calling within a second or two are one call', ear.got('call').length === 1, ear.got('call').length); ear.stop(); await sleep(300); }
       /* an offer let go by, with nobody's hand free to press it */
       const p1 = finder(d.origin), p2 = finder(d.origin); await sleep(700); p1.f.seek(true); p2.f.seek(true); await p1.wait('offer'); await p2.wait('offer'); p1.f.later(p2.S.id); await p2.wait('no'); await sleep(900);
       C.check('K an offer that ran out is told, and is not made again in that run', p2.got('no')[0].why === 'late' && p1.got('offer').length === 1 && p2.got('offer').length === 1, [p1.got('offer').length, p2.got('offer').length]);

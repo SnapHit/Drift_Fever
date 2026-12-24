@@ -435,7 +435,8 @@ export class Races extends DurableObject {
     if (this.held(a, now)) return;
     const free = this.people(ws).filter(p => p.a.seek && !this.held(p.a, now) && p.a.who !== a.who && ![a.no, a.by].some(l => l.includes(p.a.who)) && ![p.a.no, p.a.by].some(l => l.includes(a.who))).sort((x, y) => x.a.seek - y.a.seek)[0];
     if (free) return this.hold(ws, a, free, now, false);
-    if (now - (a.call || 0) < CALL_GAP_MS) return;
+    if (now - (a.call || 0) < VS.CALL_GAP_MS || now - (this.calledAt || 0) < VS.CALLS_GAP_MS) return;
+    this.calledAt = now;
     this.set(ws, { call: now, called: true });
     this.tellFree(ws, { t: 'call', id: a.id, name: a.name });
   }
@@ -458,4 +459,4 @@ export class Races extends DurableObject {
   }
   findGone(ws, a) { if (!a.said) return; this.let(ws, a, 'gone'); if (a.called) for (const p of this.people(ws)) this.send(p.ws, { t: 'gone', id: a.id }); }
 }
-const OFFER_MS = 20000, CALL_GAP_MS = 60000;
+const OFFER_MS = 20000;
