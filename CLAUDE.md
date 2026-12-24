@@ -91,6 +91,19 @@ The Worker builds from this repo automatically on every push to `main`, and the 
 - **Raise `BOARD.REV`** when a career track, its laps, the scoring or the handling changes enough that old runs are unfair: the career boards start again.
 - `crazygames/game/test/board/board.js` runs the real Worker and the game together; run it after any change to either.
 
+**Racing another person, since 24 December 2026** (`crazygames/briefs/VERSUS.md`; the game's side is `crazygames/game/src/versus/`): `/live/race` (one race, a WebSocket), `/live/find` (somebody to race, and the calls, a WebSocket) in `worker/races.js`, and `/live/run` (recorded runs of the mode, GET one, POST one) in `worker/boards.js`. The rules:
+
+- **Open only when the rooms are** (`ROOMS` and the dashboard's `ROOMS_OPEN`, no second variable) **and `RACES_ON` in `worker/races.js` is true**, which is its own off switch: false, `/live/health` says `"races":false` and the game shows no way in. The stunt park is not affected.
+- The store is a fourth Durable Object class, **`Races`** (SQLite, bound as `RACES`, migration tag `v4`), used two ways by name: one object `find`, and one `race-<CODE>` a race. As with the others: keep the class, its name, its binding and the tag.
+- **The room alone says who won**, on its own clock, once, by `crazygames/game/src/versus/rules.js`, which the game and the Worker share: a change there changes both. The Worker never builds a track; it reads the few numbers of `versus/set.js`, which `test/versus/set.js` holds to the generator.
+- **Anything a race must remember is saved before the message that says it goes out.** An object whose sockets are quiet for about ten seconds is put to sleep and forgets its memory; a host waiting alone is exactly that (it forgot who was ready until a probe at 200 ms found it).
+- A race keeps the generated names, the cars' looks, a token a seat and the times while it is open; an alarm deletes all of it after. No address, header or key is kept. `/about/` and `llms.txt` say what is kept.
+- A recorded run is a time and a path, checked by `versus/runs.js`, at most 60 a track and 3 a player, obeys the player's POST MY SCORES, and falls to `/live/boards?key=` with the rest of a banned player's.
+- Bounds: 100 races and 400 listening pages at once, a hello of 260 bytes, any other message 64 bytes and 45 a second.
+- **Raise `VS.REV`** when the set, a track, its laps, the mode's car or the boost changes: two builds never race each other, and old recordings are put aside.
+- Cost, one race of a minute: about 58 requests (1,111 messages at 20 to a request), 9 GB-s, 20 rows. One hour of a page listening for calls: about 5 requests, no run time, no rows.
+- `test/versus/room.js` runs the real Worker, a restart in the middle of a race included; run it after any change to `worker/races.js` or `rules.js`.
+
 To see exactly what a deploy would publish, without deploying:
 
 ```

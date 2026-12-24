@@ -150,6 +150,7 @@ HL=$(curl -sS --compressed -D "$PCH" "$BASE/live/health" 2>/dev/null)
 HLC=$(head -1 "$PCH" 2>/dev/null | awk '{print $2}')
 case "$HL" in
   '{"ok":true,"open":true}'*) ok "/live/health answers: rooms OPEN" ;;
+  '{"ok":true,"open":true,"races":false}'*) ok "/live/health answers: rooms OPEN, racing people shut (RACES_ON false)" ;;
   '{"ok":true,"open":false}'*) ok "/live/health answers: rooms shut (ROOMS_OPEN unset or false)" ;;
   *) bad "/live/health did not answer as the Worker ($HLC): $(printf '%s' "$HL" | head -c 80)" ;;
 esac
@@ -170,6 +171,14 @@ code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H "Origin: $BASE" --data
 [ "$code" = "400" ] && ok "400   a made up run posted" || bad "$code, NOT 400   a made up run posted"
 code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/boards")
 [ "$code" = "404" ] && ok "404   /live/boards without a key" || bad "$code, NOT 404   /live/boards without a key"
+# racing another person (worker/races.js, 24 December 2026): nothing is opened here. Shut, every door says 503; open, a race is only a WebSocket (426), and recorded runs answer
+case "$HL" in *'"open":true'*'"races":false'*|*'"open":false'*) RACEW=503 ;; *) RACEW=426 ;; esac
+for u in "/live/race?as=guest&code=ABCDEFGH23" /live/find; do
+  code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$u")
+  [ "$code" = "$RACEW" ] && ok "$code   $u" || bad "$code, NOT $RACEW   $u"
+done
+code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/run?t=0&near=50000")
+case "$HL" in *'"open":true'*) [ "$code" = "200" ] && ok "200   /live/run" || bad "$code, NOT 200   /live/run" ;; *) [ "$code" = "503" ] && ok "503   /live/run, shut" || bad "$code, NOT 503   /live/run" ;; esac
 code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/no-such-room-path")
 [ "$code" = "404" ] && ok "404   /live/no-such-room-path" || bad "$code, NOT 404   /live/no-such-room-path"
 
