@@ -18,7 +18,7 @@
 
    node game/test/versus/race.js [--only A] [--each 200] [--shots dir]   (from crazygames/, PLAYWRIGHT_BROWSERS_PATH set) */
 import fs from 'node:fs';
-import { startDev, checker, SET, sleep } from './lib.js';
+import { startDev, checker, SET, VS, sleep } from './lib.js';
 import { openBrowser, openPage } from './pages.js';
 import { startProxy } from '../live/proxy.js';
 import { createWorld, STEP } from '../../src/physics/world.js';
@@ -138,6 +138,7 @@ if (/[BC]/.test(ONLY)) {
         out.pages.push({ each, a, b, clocks: Math.abs(starts[0].off - starts[1].off) });
         C.check('B ' + each + ' ms: the same winner, the same times on both: ' + line(a, b) + ', the two clocks ' + Math.abs(starts[0].off - starts[1].off).toFixed(1) + ' ms apart', agree(a, b), { a: a.words, b: b.words });
         for (const [who, r] of [['host', a], ['guest', b]]) if (r.saw && r.margin !== null) console.log('     ' + who + ' at the line: ' + (r.saw.foe >= r.saw.metres ? 'the other already over it' : 'the other ' + (r.saw.metres - r.saw.foe).toFixed(1) + ' m short of it') + ', place ' + r.saw.place + ', result ' + (r.won ? 'won' : 'lost'));
+        C.check('B ' + each + ' ms: under ' + VS.PHOTO_MS + ' ms, and only then, both call it a photo finish', [a, b].every(r => !!r.photo === (r.margin !== null && r.margin < VS.PHOTO_MS)), [a.photo, b.photo, a.margin]);
         C.check('B ' + each + ' ms: what was seen agrees with what was said, or it was a photo finish', [a, b].every(r => !r.saw || r.photo || (r.saw.foe >= r.saw.metres) === !r.won));
         if (SHOTS && !each && !n) { await A.shot(SHOTS + '/results-won.png'); await B.shot(SHOTS + '/results-lost.png'); }
         if (n === 0) await again(A, B);

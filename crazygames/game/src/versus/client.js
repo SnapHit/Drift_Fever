@@ -153,7 +153,7 @@ export function createRace(o) {
     else if (m.t === 'off') { begin(0); S.ready = -1; S.them = null; emit('off', { why: m.why, me: m.i === S.seat }); }
     else if (m.t === 'out') { if (S.seats[m.i]) S.seats[m.i].out = m.why; if (S.verdict) S.verdict.out[m.i] = m.why; emit('out', { me: m.i === S.seat, why: m.why }); }
     else if (m.t === 'verdict') { S.verdict = result(m, m.ms, m.out); emit('verdict', S.verdict); more(); }
-    else if (m.t === 'home') { if (S.verdict) { S.verdict.ms[m.i] = m.ms; if (m.ms === null) S.verdict.out[m.i] = 'late'; const [a, c] = S.verdict.ms; if (a !== null && c !== null) S.verdict.margin = Math.abs(a - c); } emit('home', { me: m.i === S.seat, ms: m.ms }); }
+    else if (m.t === 'home') { if (S.verdict) { S.verdict.ms[m.i] = m.ms; if (m.ms === null) S.verdict.out[m.i] = 'late'; const [a, c] = S.verdict.ms; if (a !== null && c !== null) { S.verdict.margin = Math.abs(a - c); S.verdict.photo = close(S.verdict); } } emit('home', { me: m.i === S.seat, ms: m.ms }); }
     else if (m.t === 'over') { S.over = true; emit('over', {}); }
     else if (m.t === 'again') { if (S.seats[m.i]) S.seats[m.i].again = true; emit('again', { me: m.i === S.seat }); }
     else if (m.t === 'next') { S.n = m.n; S.track = m.track; S.verdict = null; S.fin = null; S.them = null; S.ready = -1; S.over = false; begin(0); for (const s of S.seats) if (s) { s.again = false; s.ready = false; s.ms = null; s.out = null; } emit('next', {}); }
@@ -162,7 +162,9 @@ export function createRace(o) {
   /* a race asked for before the room had said who won this one */
   function more() { if (S.wants === S.n && !(S.seats[S.seat] && S.seats[S.seat].again)) send(new Uint8Array([VMSG.AGAIN])); }
   /* the room's verdict as this player reads it: won is true, false, or null for a dead heat or a race called off */
-  function result(v, ms, out) { return { n: v.n, win: v.win, why: v.why, photo: !!v.photo, margin: v.margin === null && ms[0] !== null && ms[1] !== null ? Math.abs(ms[0] - ms[1]) : v.margin, ms: ms.slice(), out: (out || [null, null]).slice(), me: S.seat, won: v.win === S.seat ? true : v.win === 1 - S.seat ? false : null, tie: v.win === -1 }; }
+  /* a photo finish: the room says so when it has both times; when it could speak on the first alone, the second comes a moment later (25 December 2026: 0.139 s was only "0.14 s behind") */
+  const close = v => v.win !== -2 && v.why === 'line' && v.margin !== null && v.margin < VS.PHOTO_MS;
+  function result(v, ms, out) { const margin = v.margin === null && ms[0] !== null && ms[1] !== null ? Math.abs(ms[0] - ms[1]) : v.margin; return { n: v.n, win: v.win, why: v.why, photo: !!v.photo || close({ ...v, margin }), margin, ms: ms.slice(), out: (out || [null, null]).slice(), me: S.seat, won: v.win === S.seat ? true : v.win === 1 - S.seat ? false : null, tie: v.win === -1 }; }
   function begin(start) {
     if (!start) { S.start = 0; S.startAt = null; return; }
     const same = S.start === start && S.startAt !== null;
