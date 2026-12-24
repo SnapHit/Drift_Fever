@@ -6,7 +6,7 @@ Drift Fever, 25 December 2026. Agreed on 24 December, to follow racing another p
 
 Two groups are lost in two places, and the game had a hand in both. Desktop visitors go before their first drift. Chinese phone players drift, then go at the step that asks them to hold one for three seconds. Nearly everybody who gets past the opening steps does race: 17 did the last step, 18 began a race.
 
-Four faults were found on the way and are fixed in the build after 4611dbb. Whether the race should wait for the steps at all is the author's call, below.
+Four faults were found on the way. Their fixes went live on the morning of 25 December, by the author's word. Whether the race should wait for the steps at all is the author's call, below.
 
 ## Who is lost, and where
 
@@ -40,6 +40,16 @@ How long until there is something to see, by the line. Measured on the built sit
 Nobody lost to 3 or 4 was ever counted: a visit is counted once the game has started.
 
 **What this does not prove.** The first two faults are certain, and how many people they cost is not. Only 1 of 11 English players was lost at the hold; 6 of 13 Chinese ones were. The Chinese words asked for a new drift, so those players may simply have found three seconds hard, or not wanted to. The counts of the next week will show it.
+
+**What to compare them with.** The counts from 22 December to 8:36 am on 25 December, the last before the fixes:
+
+| First time | Desktop, English | Phone, English | Phone, Chinese | All |
+|---|---|---|---|---|
+| New | 19 | 9 | 17 | 45 |
+| Held a drift, 1 s | 9 (47%) | 3 | 13 (76%) | 25 (56%) |
+| Held one for 3 s | 8 | 3 | 7 (41%) | 18 (40%) |
+
+The two to watch: desktop visitors who reach a first drift, and Chinese phone players who reach the three seconds. With only 19 and 17 people behind them, a rise has to be about 30 points to be told from chance, and still about 25 however many come after.
 
 ## What was looked for and not found
 

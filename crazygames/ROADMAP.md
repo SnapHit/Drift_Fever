@@ -56,13 +56,14 @@ start a race** (`review/newvisitors/REPORT.md`, also
 `claude/NEW-VISITORS.md` in the project). Looked into on 25 December.
 Desktop visitors go before their first drift (10 of 18), Chinese phone
 players at the three second hold (6 of 13), and whoever gets past the
-steps races. Four faults found and fixed: the keyboard's first step sent
-people backwards, NOW HOLD IT did not count the drift being held, the
-page was empty until its last file came, and one lost file left it empty
-for good. **Waiting on his word:** offer the race from the first second
-(recommended), and four more anonymous counts. Then, with no decision in
-it: the game as one file instead of 120, a third off the wait on a slow
-line.
+steps races. Four faults found, and their fixes live the same morning by
+his word: the keyboard's first step sent people backwards, NOW HOLD IT
+did not count the drift being held, the page was empty until its last
+file came, and one lost file left it empty for good. The report has the
+counts from before them to compare with. **Waiting on his word:** offer
+the race from the first second (recommended), and four more anonymous
+counts. Then, with no decision in it: the game as one file instead of
+120, a third off the wait on a slow line.
 
 **Waiting on his word after he has played it:** the rival races of the
 career have the fault he would not have here: the first home can lose on
