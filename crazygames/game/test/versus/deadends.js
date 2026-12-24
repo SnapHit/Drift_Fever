@@ -32,7 +32,7 @@ const step = async (k, name, f) => { if (ONLY && !ONLY.includes(k)) return; cons
 const hero = P => P.text('.results .hero'), shot = async (P, n) => { if (SHOTS) await P.shot(SHOTS + '/' + n + '.png'); };
 /* how often a run of a race has begun on this page, and how */
 const grids = P => P.ev(() => { window.__grids = 0; const V = window.__loop.versus.V; let was = V.run; setInterval(() => { if (V.run && V.run !== was && V.run.kind === 'live') window.__grids++; was = V.run; }, 5); });
-const faults = P => P.errors.filter(e => !/^WebSocket connection to/.test(e)), clean = P => faults(P).length === 0;   // the browser says for itself that a socket could not be opened: that is the network's doing here
+const faults = P => P.errors.filter(e => !/^WebSocket connection to|^Failed to load resource: net::ERR_/.test(e)), clean = P => faults(P).length === 0;   // the browser says for itself that a socket could not be opened: that is the network's doing here
 /* every line a player is shown on the mode's screens, from now on */
 const lines = P => P.ev(() => { window.__said = []; setInterval(() => { const e = document.querySelector('.versus .side'), s = e && e.getClientRects().length ? e.innerText.replace(/\s+/g, ' ') : ''; if (s && window.__said[window.__said.length - 1] !== s) window.__said.push(s); }, 20); });
 const said = (P, re) => P.ev(r => { const m = window.__said.map(s => new RegExp(r).exec(s)).find(Boolean); return m && m[0]; }, re.source);

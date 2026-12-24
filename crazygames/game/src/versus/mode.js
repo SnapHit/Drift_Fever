@@ -393,10 +393,11 @@ export function createVersus(H) {
   function result(R) {
     const v = R.verdict, i = v ? v.me : 0, S = V.race && V.race.S, o = other(), live_ = R.kind === 'live';
     const theirs = v ? v.ms[1 - i] : null, dnf = v && v.out[1 - i];
+    /* can: the race again is offered while the other is there to have it; not with somebody who dropped out and is not back */
     return { versus: true, finished: true, kind: R.kind, name: R.name, recorded: !!R.recorded, rival: !!R.rival, track: trackName(R.track), laps: R.T.laps, wait: !v, won: v ? v.won : null, tie: !!(v && v.tie), off: !!(v && v.win === -2), why: v ? v.why : '', photo: !!(v && v.photo),
       mine: R.home === null ? null : Math.round(v && v.ms[i] !== null && v.ms[i] !== undefined ? v.ms[i] : R.home), theirs, driving: !!(v && theirs === null && !dnf && live_ && v.why === 'line'), gone: dnf === 'left' || (v && v.why === 'left'), late: dnf === 'late', meLate: R.out === 'late' || !!(v && v.out[i] === 'late'), meLeft: R.out === 'left' || !!(v && v.out[i] === 'left'), margin: v && v.margin !== null && v.margin !== undefined ? v.margin : null,
       coins: R.result.coins + R.result.bonus, bonus: R.result.bonus, score: R.result.score, best: R.best, improved: !!R.result.first && R.best > 0,
-      can: live_ && !!S && S.state !== 'over' && !R.ended && !!o, away: !!o && o.here === false, asked: !!(S && ((S.seats[S.seat] && S.seats[S.seat].again) || S.wants === S.n)), reaching: !!(S && S.state === 'retry'), moved: !!R.moved, theyAsk: !!(o && o.again), soon: S && S.startAt !== null && !S.verdict, stars: H.stars() };
+      can: live_ && !!S && S.state !== 'over' && !R.ended && !!o && !(o.here === false && (R.foeOut || dnf)), away: !!o && o.here === false, asked: !!(S && ((S.seats[S.seat] && S.seats[S.seat].again) || S.wants === S.n)), reaching: !!(S && S.state === 'retry'), moved: !!R.moved, theyAsk: !!(o && o.again), soon: S && S.startAt !== null && !S.verdict, stars: H.stars() };
   }
   /* a run driven to its line is kept for others to race, if the player lets their runs be posted (the leaderboards' own switch) */
   function keepRun(R) {
