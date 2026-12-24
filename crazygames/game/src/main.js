@@ -822,7 +822,7 @@ function freshGarage(S) {
 }
 
 function startRun(spec, opts) {
-  versus.left();
+  versus.left(true);
   endLoan();
   app.duel = opts && opts.duel || null;   // another player's run to race (board/), in the ghost's place
   app.path = BOARD_ON && boardOf(spec) && !(opts && opts.bench) ? createPathRecorder() : null;
@@ -1067,7 +1067,7 @@ function countCoins(delay) {
    results, nothing paid but the challenges' levels, once each. The
    park's time of day moves on with each visit. */
 function startFree(opts) {
-  versus.left();
+  versus.left(true);
   endLoan();
   app.loan = (opts && opts.loan) || CLEAN ? NEWPLAY.LOAN : null;   // and from the menu too since 4 December 2026 (newplay.js CLEAN): never the starter in the park   // play first (briefs/NEW-PLAYER.md): the drift build, lent for this visit to the park
   chooseProfile();

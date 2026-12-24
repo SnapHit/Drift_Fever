@@ -699,14 +699,14 @@ export function createScreens(root, onAction) {
   function versusResults(r) {
     const N = esc(r.name.toUpperCase()), who = r.wait ? t('vs.checking') : r.off ? t('vs.OFF') : r.tie ? t('vs.DEADHEAT') : r.won ? t('rs.youWin') : t('rs.heWins', { name: N });
     const d = r.margin === null ? '' : t('rs.secs', { s: (r.margin / 1000).toFixed(r.photo ? 3 : 2) });
-    const how = r.wait ? t('vs.checkingP') : r.off ? t('vs.offP') : r.meLeft ? t('vs.youLeft') : r.tie ? t('vs.tieP') : r.gone && r.won ? t('vs.gaveUp', { name: esc(r.name) }) : r.photo ? t(r.won ? 'vs.photoWon' : 'vs.photoLost', { s: d }) : r.margin !== null ? t(r.won ? 'vs.byWon' : 'vs.byLost', { s: d }) : r.driving ? t('vs.stillOn', { name: esc(r.name) }) : r.late ? t('vs.neverHome', { name: esc(r.name) }) : r.meLate ? t('vs.tooLate') : '';
+    const how = r.wait ? t(r.reaching ? 'vs.reaching' : 'vs.checkingP') : r.off ? t('vs.offP') : r.meLeft ? t('vs.youLeft') : r.tie ? t('vs.tieP') : r.gone && r.won ? t('vs.gaveUp', { name: esc(r.name) }) : r.photo ? t(r.won ? 'vs.photoWon' : 'vs.photoLost', { s: d }) : r.margin !== null ? t(r.won ? 'vs.byWon' : 'vs.byLost', { s: d }) : r.driving ? t('vs.stillOn', { name: esc(r.name) }) : r.late ? t('vs.neverHome', { name: esc(r.name) }) : r.meLate ? t('vs.tooLate') : '';
     const time = (ms, no) => ms === null || ms === undefined ? no : t('rs.secs', { s: secs(ms, r.photo || (r.margin !== null && r.margin < 10)) });
     const mark = r.recorded ? `<small>${t('vs.recorded')}</small>` : r.rival ? `<small>${t('vs.rival')}</small>` : '';
     const mine = `<div class="side2 you${r.won ? ' first' : ''}"><span class="nm">${t('rs.YOU')}</span><span class="n">${time(r.mine, t('vs.dnf'))}</span></div>`, his = `<div class="side2 him${r.won === false ? ' first' : ''}"><span class="nm">${N}${mark}</span><span class="n">${time(r.theirs, r.driving ? t('vs.driving') : t('vs.dnf'))}</span></div>`;
     const coinsN = FX_ON ? `<b class="coinsN" data-to="${Math.round(r.coins)}">+${fmt(r.coins)}</b>` : `<b>+${fmt(r.coins)}</b>`;
     /* THE NEXT STEP, one: the race again while the other is there to have it; otherwise somebody else */
     const live = r.kind === 'live', again = r.asked ? { action: 'none', icon: 'again', label: t('vs.WAITING'), sub: t('vs.waitFor', { name: esc(r.name) }), cls: 'asked' } : { action: 'vs-again', icon: 'again', label: t('rs.REMATCH'), sub: r.away ? t('vs.awayBefore', { name: esc(r.name) }) : r.theyAsk ? t('vs.isReady2', { name: esc(r.name) }) : t('vs.nextTrack') };
-    const other = { action: 'vs-quick', icon: 'versus', label: t(live ? 'vs.QUICK' : 'vs.NEXTOPP'), short: t('vs.QUICKS'), sub: live && !r.off ? t('vs.hasGone', { name: esc(r.name) }) : t('vs.nextTrack') };
+    const other = { action: 'vs-quick', icon: 'versus', label: t(live ? 'vs.QUICK' : 'vs.NEXTOPP'), short: t('vs.QUICKS'), sub: live && !r.off && !r.moved ? t('vs.hasGone', { name: esc(r.name) }) : t('vs.nextTrack') };
     const friend = { action: 'vs-friend', icon: 'share', label: t('vs.FRIEND') };
     const main = live && r.can ? again : other, rest = r.stars === 0 ? [{ action: 'first', icon: 'career', label: t('ti.CAREER') }] : live && r.can ? [{ ...other, sub: '' }] : [friend];
     show('results', `

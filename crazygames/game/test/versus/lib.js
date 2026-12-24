@@ -40,6 +40,15 @@ export function stored(dir) {
   return out;
 }
 
+/* today's count of races opened, written into the store while the Worker is stopped. Returns whether there was one to write to */
+export function setTally(dir, n) {
+  const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite'), root = path.join(dir, 'v3', 'do'); let done = false;
+  for (const d of fs.readdirSync(root)) if (/Races/.test(d)) for (const f of fs.readdirSync(path.join(root, d))) if (f.endsWith('.sqlite')) {
+    const db = new DatabaseSync(path.join(root, d, f)); if (db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'tally'").get()) { db.prepare('UPDATE tally SET n = ?').run(n); done = db.prepare('SELECT COUNT(*) AS n FROM tally').get().n === 1; } db.close();
+  }
+  return done;
+}
+
 /* a scripted player in a race: every event kept with when it came */
 export function player(origin, o) {
   const P = { log: [], key: o.key || key(), faults: [] };

@@ -10,6 +10,14 @@
    bounded time for the other's claim, and speaks once. Both phones show
    what it said and nothing else.
 
+   A LINE THAT STALLS AT THE LINE. Phones lose the network for a second or
+   five, and nothing they said meanwhile is lost: it comes late, all at
+   once, or again on a new socket. So the room remembers when each phone
+   last fell quiet and how late its words were running before that, and
+   believes a finish claimed as far back as that silence began. A phone
+   that was talking all along gets no such credit, and what either claims
+   is held to the last place it sent short of the line (readClaim).
+
    A place (POSE) is sent about ten times a second while a race is on,
    and says how far into the run the car is as well as where it is, so
    the place and the gap are read from progress on the shared clock and
@@ -27,6 +35,9 @@
      FIN    6 bytes: type, the race's number, race clock in tenths of a
             ms (uint32)
      AGAIN, BYE, AWAY, BACK  1 byte; REACT + n  1 byte
+   and to the place people are found: SEEK (1 byte; 2 with a 1 when a run
+   has ended, so that whoever went by meanwhile may be offered again),
+   STOP, and YES, NO and LATER with the other's number (3 bytes)
    Room to phone: JSON text ({t: 'hi', 'no', 'seat', 'go', 'off', 'out',
    'verdict', 'home', 'again', 'next', 'end'}), POSE and REACT as sent
    (they can only be the other's), SYNC. */
@@ -36,35 +47,44 @@ export const VS = {
   /* a race's code: 10 of 32 letters and figures, 50 bits, made by the phone that asks for the race (so the share sheet can open in the same tap) */
   CODE: 10,
   /* the room's limits, which bound the cost */
-  RACES_MAX: 100,         // races open at once
+  RACES_MAX: 200,         // races open at once
+  RACES_DAY: 3000,        // and opened in a day: a race writes about 16 rows, so a flood of them cannot spend the free day's 100,000, which the other game shares
+  RUNS_MAX: 40,           // races two people may have one after another in one room
+  OFFS_MAX: 20,           // starts called off, one after another, before the room gives up
   FIND_MAX: 400,          // pages listening for calls or waiting for a race at once
   HELLO_MAX: 260,         // bytes in the hello, the only text a phone sends
   MSG_MAX: 64,            // and in anything else
-  RATE_MAX: 45,           // messages in one second, or the socket closes
+  RATE: 30,               // messages a second for as long as one likes: twelve is a race's own rate
+  BURST: 160,             // and this many at once, or the socket closes: a phone back in touch says all it was holding back
   REACT_GAP: 1500,        // ms between one player's reactions
   /* the clock */
   LEAD: 5200,             // ms from the room's GO to the start: the count of three, and room for a slow phone to hear of it. For a rematch and for two who met through the finder
   LEAD_FIRST: 7600,       // and for the first race with a friend, whose host may be out on the track: a word first, then the grid
   /* waiting */
   WAIT_MS: 1800000,       // a race nobody has joined is kept this long after its host was last here (30 minutes)
-  AGAIN_MS: 120000,       // after a race the two seats are kept this long for a rematch
+  AGAIN_MS: 120000,       // after a race the two seats are kept this long for a rematch, and for a phone that dropped out at the line to hear who won
+  MEET_MS: 20000,         // two who met through the finder, and two who want a rematch, are both on that screen: one who is not on the grid by then is not coming
+  STAND_IN_MS: 4000,      // a friend who opened the link and has been away this long gives up the seat to whoever opens it next: most often the same person, in the browser instead of the messaging app
   /* dropouts, during a race */
   KEEP_MS: 10000,         // a player gone this long has lost
-  KEEP_CUT_MS: 30000,     // but this long when it was the room that restarted, and then nobody has lost
+  KEEP_CUT_MS: 20000,     // but this long when it was the room that restarted, and then nobody has lost
+  TALK_MS: 500,           // a phone not heard from for this long has gone quiet
+  SPELL_MS: 3000,         // silences closer together than this are one spell of trouble
   /* the finish */
   EARLY_MS: 250,          // a claim may be this far ahead of the room's own clock (the error of the two clocks)
-  LATE_MS: 2500,          // and this far behind it, or behind the moment the phone came back
+  LATE_MS: 1000,          // and this far behind it, or behind the moment the phone fell quiet; more for a line whose every word is late, up to
+  LATE_MAX_MS: 2500,
   SPEED_MAX: 85,          // m/s: no car of this mode goes faster (it does 60 on the longest straight), so a car this far from the line at one moment cannot have crossed before another
   HOLD_MS: 1500,          // how long the room waits for the other's claim before it speaks
-  HOLD_GONE_MS: 4000,     // and when the other phone has dropped out of touch
+  HOLD_GONE_MS: 7000,     // and when the other phone has fallen quiet and could still have been first, from when it was last heard: six seconds without a network at the line still end in the right winner
   HOME_MS: 25000,         // the other has this long to get home once the first is
   RACE_MS: 240000,        // no race lasts longer
   PHOTO_MS: 150,          // a margin under this is a photo finish: about a car's length, and what the picture can still be wrong about on an ordinary connection (test/versus/race.js, part A)
 };
 
-export const VMSG = { POSE: 1, SYNC: 2, READY: 3, FIN: 4, AGAIN: 5, BYE: 6, AWAY: 7, BACK: 8, SEEK: 9, STOP: 10, YES: 11, NO: 12, REACT: 0x10 };
+export const VMSG = { POSE: 1, SYNC: 2, READY: 3, FIN: 4, AGAIN: 5, BYE: 6, AWAY: 7, BACK: 8, SEEK: 9, STOP: 10, YES: 11, NO: 12, LATER: 13, REACT: 0x10 };
 export const VPOSE_BYTES = 26;
-export const VFLAG = { SLIDING: 1, BRAKING: 2, DRIFTING: 4, SPINNING: 8, BOOST: 16, HANDBRAKE: 32, HOME: 64 };
+export const VFLAG = { SLIDING: 1, BRAKING: 2, DRIFTING: 4, SPINNING: 8, BOOST: 16, HANDBRAKE: 32 };
 
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', TURN = Math.PI * 2;   // no I, O, 0 or 1
 export const isCode = s => typeof s === 'string' && s.length === VS.CODE && [...s].every(c => ALPHA.includes(c));
@@ -93,25 +113,27 @@ export function decodeSync(b) { if (!b || b[0] !== VMSG.SYNC || (b.length !== 9 
 export function encodeFin(n, ms) { const b = new Uint8Array(6); b[0] = VMSG.FIN; b[1] = n & 255; new DataView(b.buffer).setUint32(2, int(ms * 10, 0, 4e9), true); return b; }
 export function decodeFin(b) { return b && b.length === 6 && b[0] === VMSG.FIN ? { n: b[1], ms: new DataView(b.buffer, b.byteOffset, 6).getUint32(2, true) / 10 } : null; }
 
-/* the hello, checked: { key, look, token, seek } or null. Everything a phone sends is untrusted */
+/* the hello, checked: { v, key, look, page, token } or null. page: a number the page made up for this race, which tells the same page back on a new socket from the same player in another window. Everything a phone sends is untrusted */
 export function readHello(text, KEY) {
   if (typeof text !== 'string' || text.length > VS.HELLO_MAX) return null;
   let m = null; try { m = JSON.parse(text); } catch (e) { return null; }
   if (!m || m.t !== 'hello' || typeof m.key !== 'string' || !KEY.test(m.key)) return null;
   const look = Array.isArray(m.look) ? m.look.slice(0, 5).map(x => (Number.isInteger(x) && x >= 0 && x <= 63 ? x : 0)) : [];
   while (look.length < 5) look.push(0);
-  return { v: m.v, key: m.key, look, token: typeof m.token === 'string' && /^[a-f0-9]{32}$/.test(m.token) ? m.token : null };
+  return { v: m.v, key: m.key, look, page: typeof m.page === 'string' && /^[a-z0-9]{8}$/.test(m.page) ? m.page : '', token: typeof m.token === 'string' && /^[a-f0-9]{32}$/.test(m.token) ? m.token : null };
 }
 
 /* THE FINISH ---------------------------------------------------------- */
 /* The earliest a car could have crossed, from its last place short of the line: { t (ms on the race clock), dist (m) } and the run's metres */
 export const earliest = (pose, metres) => pose ? pose.t + Math.max(0, metres - pose.dist) / VS.SPEED_MAX * 1000 : 0;
-/* A claimed finish, checked. ms: the claim; el: the race clock now, on the room's own clock; pose: the last place that phone sent short of the line; metres: the run's; floor: the quickest the track can be driven, ms; back: how long ago (ms) the phone came back from a dropout, with how long it had been gone (gone), or null.
-   Returns { ms, ok }. A claim that cannot be true is not thrown away, or a phone with a broken clock would never get home: it counts as the moment it arrived, which no false claim can better. */
-export function readClaim(ms, el, pose, metres, floor, away) {
-  const late = VS.LATE_MS + (away || 0);
-  const ok = Number.isFinite(ms) && ms <= el + VS.EARLY_MS && ms >= el - late && ms >= floor && ms >= earliest(pose, metres) - 1;
-  return { ms: Math.round(ok ? Math.min(ms, el + VS.EARLY_MS) : Math.max(el, floor)), ok };
+/* Is place p possible after place was (or after the start)? One that is not is no evidence */
+export const follows = (was, p) => { const t0 = was ? was.t : 0, d0 = was ? was.dist : 0; return p.t > t0 && p.dist - d0 <= (p.t - t0) / 1000 * VS.SPEED_MAX + 12; };   // 12 m: put back on the road
+/* A claimed finish, checked. ms: the claim; el: the race clock now, on the room's own clock; pose: the last place that phone sent short of the line; metres: the run's; floor: the quickest the track can be driven, ms; since: the race ms its words may have been held up from (el for a phone that was talking all along, else when it fell quiet); lag: how late its last place came, ms.
+   Returns { ms, ok }. A claim that cannot be true is not thrown away, or a phone with a broken clock would never get home: it counts from the earliest it can have been, which no false claim can better; one from the future counts from when it came. */
+export function readClaim(ms, el, pose, metres, floor, since, lag) {
+  const late = Math.max(VS.LATE_MS, Math.min(VS.LATE_MAX_MS, (lag || 0) + 400)), first = Math.max(floor, Math.min(since === undefined ? el : since, el) - late, earliest(pose, metres) - 1);
+  const said = Number.isFinite(ms) && ms <= el + VS.EARLY_MS ? ms : el;
+  return { ms: Math.round(Math.max(first, said)), ok: said === ms && ms >= first };
 }
 /* With one home at `first` ms, can the other still turn out to have been home before it? other: { ms (its claim, or null), out, pose } */
 export function stillOpen(first, other, metres) {

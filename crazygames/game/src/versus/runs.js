@@ -6,19 +6,19 @@
    carries the points, how far into the run it was.
 
    It is a TIME that has to be possible here, not a score: the car passes
-   the track's own points in order on every lap, on the road, no faster
-   than a car of this mode goes, and gets to the line when it says. As
-   there, that stops made up numbers and not a determined cheat. */
+   the track's own points in order on every lap, on the road and at about
+   its height, no faster than a car of this mode goes, and gets to the
+   line when it says; and it is a car the garage has. As there, that stops
+   made up numbers and not a determined cheat. */
 import { BOARD, PLAYER, fromBase64, readSample, packSample } from '../board/rules.js';
 import { VS } from './rules.js';
-import { SET } from './set.js';
+import { SET, LOOKS } from './set.js';
 
-export const RUNS = { KEEP: 60, EACH: 3, BODY_MAX: 44000, JUMPS_MAX: 12, OFF_ROAD: 7 };   // kept a track; one player's of them; characters; samples too far apart (put back on the road); m past the road's edge a point may be passed at
+export const RUNS = { KEEP: 60, EACH: 3, BODY_MAX: 44000, JUMPS_MAX: 12, OFF_ROAD: 7, HIGH: 6, FILL: 12, GAP_MS: 60000 };   // kept a track; one player's of them; characters; samples too far apart (put back on the road); m past the road's edge a point may be passed at; m over or under it (5.5 is the most the road itself is within that reach). A track with FILL of them takes one new one every GAP_MS, so no script can put its own in the place of everybody's in a second
 /* metres into the run, in the slot a leaderboard's path keeps its points in: to 4 cm, up to 2,600 m */
 export const packAt = (view, i, c, dist) => packSample(view, i, c.x, c.y || 0, c.z, c.yaw, Math.max(0, dist) * 100);
 export const distAt = s => s.total / 100;
 
-const WORD = /^[a-z0-9][a-z0-9_-]{0,19}$/i;
 export function checkRaced(body) {
   const bad = error => ({ error });
   if (!body || typeof body !== 'object') return bad('body');
@@ -28,8 +28,8 @@ export function checkRaced(body) {
   if (typeof body.player !== 'string' || !PLAYER.test(body.player)) return bad('player');
   const ms = body.ms;
   if (!Number.isInteger(ms) || ms < T.floor || ms > VS.RACE_MS) return bad('time');
-  const L = body.look && typeof body.look === 'object' ? body.look : {}, word = v => typeof v === 'string' && WORD.test(v);
-  if (!word(body.car) || !word(body.paint) || !['wheels', 'glow', 'smoke'].every(k => L[k] === undefined || word(L[k]))) return bad('look');
+  const L = body.look && typeof body.look === 'object' ? body.look : {}, worn = k => L[k] === undefined || L[k] === '' || LOOKS[k].includes(L[k]);
+  if (!LOOKS.car.includes(body.car) || !LOOKS.paint.includes(body.paint) || !['wheels', 'glow', 'smoke'].every(worn)) return bad('look');
   const path = typeof body.path === 'string' && body.path.length < RUNS.BODY_MAX ? fromBase64(body.path) : null;
   if (!path || path.length < BOARD.BYTES * 2 || path.length % BOARD.BYTES) return bad('path');
   const n = path.length / BOARD.BYTES;
@@ -44,7 +44,7 @@ export function checkRaced(body) {
       const v = Math.hypot(q.x - p.x, q.z - p.z) * BOARD.HZ, d = (distAt(q) - distAt(p)) * BOARD.HZ;
       if ((v > VS.SPEED_MAX || d > VS.SPEED_MAX * 1.35) && ++jumps > RUNS.JUMPS_MAX) return bad('speed');   // the inside of a bend covers the centre line faster than the car goes
     }
-    if (g < need) { const w = G[g % G.length]; if (Math.hypot(q.x - w[0], q.z - w[1]) < near) { if (Math.abs(distAt(q) - g * lap / G.length) > 45) return bad('place'); g++; } }
+    if (g < need) { const w = G[g % G.length]; if (Math.hypot(q.x - w[0], q.z - w[1]) < near) { if (Math.abs(distAt(q) - g * lap / G.length) > 45) return bad('place'); if (Math.abs(q.y - w[2]) > RUNS.HIGH) return bad('height'); g++; } }
     p.x = q.x; p.z = q.z; p.total = q.total;
   }
   if (g < need) return bad('road');

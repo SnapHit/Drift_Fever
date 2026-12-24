@@ -6,12 +6,20 @@
    and its numbers part.
    index: the career track. metres: from the grid to the end of the last
    lap. floor: the quickest a run may claim, ms. wide: half the road at its
-   widest, m. gates: the centre line's points, about 48 m apart, which a
-   recorded run must pass in order, every lap. */
+   widest, m. gates: the centre line's points, about 48 m apart (x, z and
+   the height), which a recorded run must pass in order, every lap.
+   LOOKS: the cars there are and what they may wear. */
 export const SET = [
-  {index: 0, laps: 3, metres: 1560, floor: 28000, wide: 12, gates: [[0,0],[0,-48],[8,-92],[51,-105],[92,-83],[128,-53],[138,-9],[117,33],[81,61],[37,77],[5,47]]},
-  {index: 2, laps: 2, metres: 1650, floor: 31000, wide: 12, gates: [[-46,-72],[-92,-56],[-102,-12],[-69,24],[-32,54],[14,55],[30,13],[30,-35],[52,-73],[100,-64],[134,-35],[118,8],[81,39],[40,61],[2,38],[0,-12],[-4,-59]]},
-  {index: 8, laps: 2, metres: 1670, floor: 31000, wide: 11, gates: [[82,-6],[69,40],[31,71],[-15,65],[-43,26],[-44,-22],[-57,-68],[-104,-69],[-129,-30],[-119,17],[-96,60],[-51,73],[-9,48],[0,2],[1,-48],[36,-72],[80,-53]]},
-  {index: 16, laps: 2, metres: 1670, floor: 31000, wide: 11, gates: [[-123,1],[-85,31],[-39,43],[-26,0],[-26,-50],[-3,-89],[44,-80],[86,-57],[110,-18],[77,16],[37,44],[0,24],[0,-26],[-6,-73],[-48,-91],[-91,-69],[-131,-41]]},
-  {index: 22, laps: 2, metres: 1678, floor: 33000, wide: 11, gates: [[-95,4],[-57,36],[-16,58],[22,32],[23,-16],[25,-66],[65,-78],[107,-53],[132,-15],[100,19],[61,51],[15,53],[0,8],[0,-42],[-18,-83],[-63,-66],[-104,-40]]},
+  {index: 0, laps: 3, metres: 1560, floor: 28000, wide: 12, gates: [[0,0,0],[0,-48,0],[8,-92,1],[51,-105,1],[92,-83,0],[128,-53,0],[138,-9,0],[117,33,0],[81,61,-1],[37,77,0],[5,47,0]]},
+  {index: 2, laps: 2, metres: 1650, floor: 31000, wide: 12, gates: [[-46,-72,0],[-92,-56,0],[-102,-12,0],[-69,24,0],[-32,54,0],[14,55,-1],[30,13,-1],[30,-35,0],[52,-73,0],[100,-64,0],[134,-35,0],[118,8,0],[81,39,1],[40,61,3],[2,38,3],[0,-12,1],[-4,-59,0]]},
+  {index: 8, laps: 2, metres: 1670, floor: 31000, wide: 11, gates: [[82,-6,0],[69,40,0],[31,71,0],[-15,65,-1],[-43,26,-1],[-44,-22,0],[-57,-68,0],[-104,-69,0],[-129,-30,0],[-119,17,0],[-96,60,0],[-51,73,3],[-9,48,3],[0,2,1],[1,-48,0],[36,-72,0],[80,-53,0]]},
+  {index: 16, laps: 2, metres: 1670, floor: 31000, wide: 11, gates: [[-123,1,0],[-85,31,0],[-39,43,0],[-26,0,0],[-26,-50,3],[-3,-89,4],[44,-80,1],[86,-57,0],[110,-18,0],[77,16,0],[37,44,0],[0,24,0],[0,-26,0],[-6,-73,-1],[-48,-91,-1],[-91,-69,0],[-131,-41,0]]},
+  {index: 22, laps: 2, metres: 1678, floor: 33000, wide: 11, gates: [[-95,4,0],[-57,36,0],[-16,58,-1],[22,32,-1],[23,-16,0],[25,-66,0],[65,-78,0],[107,-53,0],[132,-15,0],[100,19,0],[61,51,2],[15,53,4],[0,8,3],[0,-42,0],[-18,-83,0],[-63,-66,0],[-104,-40,0]]},
 ];
+export const LOOKS = {
+  car: 'starter hatch tourer fastback driftbuild'.split(' '),
+  paint: 'cyan amber wine flame magenta lime white night'.split(' '),
+  wheels: 'standard daggers turbines discs fours blades'.split(' '),
+  glow: 'off aqua lime amber magenta violet'.split(' '),
+  smoke: 'standard aqua lime tangerine rose violet'.split(' '),
+};

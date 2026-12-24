@@ -51,7 +51,7 @@ export function createRoad(track, along0) {
 
 /* one other car. place(): the last heard { t (race ms), x, z, yaw, vx, vz, dist, slip, steer, flags, was } or null */
 export function createAhead(track, along0) {
-  const road = createRoad(track, along0), c = {}, S = { on: false, at: 0, speed: 0, age: 0, d: 0, lat: 0, rel: 0, fade: 0, over: 0 };
+  const road = createRoad(track, along0), c = {}, S = { on: false, at: 0, speed: 0, age: 0, d: 0, lat: 0, rel: 0, fade: 0 };
   let read = null, base = null;
   function understand(p) {
     if (p === read) return base;
@@ -71,7 +71,7 @@ export function createAhead(track, along0) {
     const b = understand(p), age = Math.max(0, (now - b.t) / 1000), full = Math.min(age, AHEAD.CARRY), late = clamp(age - AHEAD.CARRY, 0, AHEAD.COAST);
     const u = Math.min(full, AHEAD.SPEED_UP), v = Math.max(0, b.rate + b.acc * u);
     const run = b.rate * u + b.acc * u * u / 2 + v * (full - u) + v * (late - late * late / (2 * AHEAD.COAST));
-    S.at = b.dist + Math.max(0, run); S.speed = late >= AHEAD.COAST ? 0 : v * (1 - late / AHEAD.COAST); S.age = age; S.over = b.flags & VFLAG.HOME ? 1 : 0;
+    S.at = b.dist + Math.max(0, run); S.speed = late >= AHEAD.COAST ? 0 : v * (1 - late / AHEAD.COAST); S.age = age;
     const q = road.centre(S.at, c), room = Math.max(1, q.half - 1.1), lat = clamp(b.lat + b.side * Math.min(age, AHEAD.ACROSS) * (1 - Math.min(age, AHEAD.ACROSS)), -room, room);
     const rel = b.rel + clamp(b.turn, -1.2, 1.2) * Math.min(age, 0.12) * (b.flags & VFLAG.SLIDING ? 1 : 0);
     if (!S.on || Math.abs(S.at - S.d) > AHEAD.SNAP) { S.on = true; S.d = S.at; S.lat = lat; S.rel = rel; }

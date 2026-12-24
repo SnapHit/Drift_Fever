@@ -6,8 +6,8 @@
       who won, a dead heat, which recorded run goes
    B  shut (ROOMS_OPEN unset): nothing opens
    C  codes and seats: a host, a guest, a third turned away, an unknown
-      code, a code that is not one, one's own link, no token in what the
-      other is told
+      code, a code that is not one, one's own link in a newer window, no
+      token in what the other is told
    D  the clock: the room's time as two phones read it, plain and through
       80 and 200 ms each way with jitter; the start is one instant
    E  the finish: the first home wins on both; claims from the future, too
@@ -25,7 +25,7 @@
    K  finding somebody: two who are waiting, a call to the rest, a no, a yes
 
    node game/test/versus/room.js [--only DE]     (from crazygames/) */
-import { startDev, freshStore, stored, checker, player, pair, finder, code, key, sleep, until, VS, SET } from './lib.js';
+import { startDev, freshStore, stored, setTally, checker, player, pair, finder, code, key, sleep, until, VS, SET } from './lib.js';
 import { startProxy } from '../live/proxy.js';
 import { connect, rawGet } from '../live/lib.js';
 import * as R from '../../src/versus/rules.js';
@@ -45,10 +45,12 @@ if (on('A')) {
   C.check('A a place there and back', q.t === 45678 && Math.abs(q.x - p.x) < 0.01 && Math.abs(q.z - p.z) < 0.01 && Math.abs(Math.sin(q.yaw - p.yaw)) < 2e-4 && Math.abs(q.vx - p.vx) < 0.01 && Math.abs(q.dist - p.dist) < 0.01 && q.flags === 21 && R.encodeVPose(p, 1).length === R.VPOSE_BYTES);
   C.check('A a finish and the time there and back', R.decodeFin(R.encodeFin(3, 51234.5)).ms === 51234.5 && R.decodeSync(R.encodeSync(1.5, 1e12)).s === 1e12 && R.decodeSync(R.encodeSync(7.25)).c === 7.25);
   const M = 1600, F = 28000, near = { t: 50000, dist: 1590 };
-  C.check('A an honest claim stands', R.readClaim(50300, 50420, near, M, F, 0).ms === 50300 && R.readClaim(50300, 50420, near, M, F, 0).ok);
-  const false_ = [['from the future', 52000, 50420, near], ['before the car can have been there (10 m in 20 ms)', 50020, 50420, near], ['three seconds ago', 47500, 50620, null], ['quicker than the track', 20000, 21000, null], ['not a number', NaN, 50420, near]];
-  for (const [what, ms, el, pose] of false_) { const r = R.readClaim(ms, el, pose, M, F, 0); C.check('A a claim ' + what + ' counts from when it came', !r.ok && r.ms === Math.max(el, F), r); }
-  C.check('A after 4 s away the same claim from 3 s ago stands', R.readClaim(47500, 50620, null, M, F, 4000).ok);
+  C.check('A an honest claim stands', R.readClaim(50300, 50420, near, M, F).ms === 50300 && R.readClaim(50300, 50420, near, M, F).ok);
+  const false_ = [['from the future counts from when it came', 52000, 50420, near, 50420], ['before the car can have been there (10 m in 20 ms) counts from when it could have been', 50020, 50420, near, 50117], ['from three seconds ago, of a phone that was talking all along, counts from one second ago', 47500, 50620, null, 49620], ['quicker than the track counts as the quickest', 20000, 21000, null, F], ['that is not a number counts from when it came', NaN, 50420, near, 50420]];
+  for (const [what, ms, el, pose, want] of false_) { const r = R.readClaim(ms, el, pose, M, F); C.check('A a claim ' + what, !r.ok && r.ms === want, r); }
+  C.check('A the same claim from three seconds ago stands when the phone fell quiet four seconds ago', R.readClaim(47500, 50620, null, M, F, 46620).ok);
+  C.check('A and one from two seconds ago when its every word comes 1.9 s late, but not three', R.readClaim(48620, 50620, null, M, F, 50620, 1900).ok && !R.readClaim(47500, 50620, null, M, F, 50620, 9000).ok);
+  C.check('A a place is believed as far on as a car goes, and no further: 90 m in a second is one, 110 m is not, nor one before the last', R.follows({ t: 1000, dist: 50 }, { t: 2000, dist: 140 }) && !R.follows({ t: 1000, dist: 50 }, { t: 2000, dist: 160 }) && !R.follows({ t: 1000, dist: 50 }, { t: 900, dist: 40 }) && !R.follows(null, { t: 10, dist: 1500 }));
   C.check('A the other could not have been first: short of the line after it, or too far from it before; could: 5 m short 200 ms before', !R.stillOpen(50000, { ms: null, out: null, pose: { t: 50050, dist: 1598 } }, M) && !R.stillOpen(50000, { ms: null, out: null, pose: { t: 49000, dist: 1400 } }, M) && R.stillOpen(50000, { ms: null, out: null, pose: { t: 49800, dist: 1595 } }, M));
   const S = (ms, out) => ({ ms, out: out || null });
   C.check('A who won: the lower time; a dead heat at the same ms; gone; cut off by the room; nobody', R.decide([S(50000), S(50001)]).win === 0 && R.decide([S(50000), S(49999)]).win === 1 && R.decide([S(50000), S(50000)]).win === -1 && R.decide([S(null, 'left'), S(60000)]).win === 1 && R.decide([S(null, 'left'), S(60000)]).why === 'left' && R.decide([S(null, 'cut'), S(60000)]).win === -2 && R.decide([S(null, 'left'), S(null, 'left')]).win === -2 && R.decide([S(null), S(null)]) === null);
@@ -81,14 +83,14 @@ if ([...'CDEFGIJK'].some(on)) {
       C.check('C neither is told the other\'s token', !JSON.stringify(a.S.seats).includes(b.S.token) && !JSON.stringify(b.S.seats).includes(a.S.token) && a.S.token !== b.S.token && a.S.token.length === 32);
       C.check('C both are given the same track, one of the set', a.S.track === b.S.track && !!SET[a.S.track], a.S.track);
       const third = player(d.origin, { code: c }); await third.wait('no'); C.check('C a third is told it is full', third.S.why === 'full', third.S.why);
-      const own = player(d.origin, { code: c, key: a.key }); await own.wait('no'); C.check('C one\'s own link, opened by oneself, is said to be that', own.S.why === 'own', own.S.why);
+      const own = player(d.origin, { code: c, key: a.key }); await own.wait('hi'); await a.wait('no'); C.check('C one\'s own link, opened by oneself in another window, is one\'s own seat, and the older window is told', own.S.seat === 0 && a.S.why === 'moved' && a.S.state === 'over', [own.S.seat, a.S.why]);
       const lost = player(d.origin, { code: code() }); await lost.wait('no'); C.check('C a code nobody made is gone', lost.S.why === 'gone', lost.S.why);
-      const wrong = player(d.origin, { code: c, token: 'f'.repeat(32) }); await wrong.wait('no'); C.check('C a wrong token gets no seat', wrong.S.why === 'gone', wrong.S.why);
+      const wrong = player(d.origin, { code: c, token: 'f'.repeat(32) }); await wrong.wait('no'); C.check('C a wrong token gets no seat', wrong.S.why === 'full', wrong.S.why);
       for (const bad of ['', 'short', "x' OR 1=1", 'O'.repeat(10)]) { const r = await rawGet(d.origin + VS.RACE + '?as=host&code=' + encodeURIComponent(bad), { Upgrade: 'websocket' }); C.check('C "' + bad + '" is no code (400)', r.status === 400, r.status); }
       const plain = await rawGet(d.origin + VS.RACE + '?as=host&code=' + code(), {}); C.check('C only a WebSocket', plain.status === 426, plain.status);
       /* a host who is ready and says nothing for longer than the room stays awake: found on 24 December 2026, when the room forgot it */
       const h = player(d.origin, { code: code(), as: 'host' }); all.push(h); await h.wait('hi'); await sleep(900); h.r.ready(); await sleep(14000); const g = player(d.origin, { code: h.S.code }); all.push(g); await g.wait('hi'); g.r.ready(); const went = await g.wait('go', 4000); C.check('C a host ready and silent for 14 s, the room asleep meanwhile, is still ready when the guest comes', !!went && !!(await h.wait('go', 1000)), { host: g.S.seats[0] && g.S.seats[0].ready }); h.bye(); g.bye();
-      a.bye(); await b.wait('end'); C.check('C the host gone before a race, it is over for the guest', b.S.state === 'over' && b.S.why === 'left', b.S.why);
+      own.bye(); await b.wait('end'); C.check('C the host gone before a race, it is over for the guest', b.S.state === 'over' && b.S.why === 'left', b.S.why);
     }
     if (on('D')) {
       console.log('\nD  the clock');
@@ -137,12 +139,12 @@ if ([...'CDEFGIJK'].some(on)) {
       await x.at(a, F0 + 5); a.r.finish(F0); b.r.finish(F0); await a.wait('verdict', 5000);
       C.check('E the same millisecond is a dead heat on both, and nobody lost', a.S.verdict.tie && b.S.verdict.tie && won(a) === null && won(b) === null, a.S.verdict); a.bye(); b.bye();
     });
-    for (const [what, claim, when, wins] of [['from the future (10 s ahead)', F0 + 9000, F0 - 1000, false], ['a second before the car was there, with places sent all along', F0 + 900, F0 + 2000, false], ['of nothing', 0, F0 + 900, true]]) job('E', async () => {
-      /* the cheat is a: its car gets there at F0 + 2000 (or never says so honestly); b is honest, at F0 + 1000 */
+    for (const [what, claim, when, lo, hi] of [['from the future (10 s ahead), three seconds short of the line', F0 + 9000, F0 - 1000, F0 + 300, F0 + 900], ['a second before the car was there, with places sent all along', F0 + 900, F0 + 2000, F0 + 1850, F0 + 2100], ['of nothing', 0, F0 + 900, F0 + 1200, F0 + 1600]]) job('E', async () => {
+      /* the cheat is a: its car gets there at F0 + 2000, and its places say so; b is honest, at F0 + 1000 */
       const x = await race(F0 + 2000, F0 + 1000), { a, b } = x;
       await x.at(a, when); a.r.finish(claim); x.at(b, F0 + 1000).then(() => b.r.finish(F0 + 1000));
       await b.wait('verdict', 9000);
-      C.check('E a claim ' + what + ' is counted from when it came' + (wins ? ', which was first' : ''), a.S.verdict.ms[0] >= when - 120 && a.S.verdict.ms[0] <= when + 700 && a.S.verdict.win === b.S.verdict.win && (wins || a.S.verdict.ms[0] !== claim), { claim, ms: a.S.verdict.ms, win: a.S.verdict.win });
+      C.check('E a claim ' + what + ' counts from the earliest its own places allow', a.S.verdict.ms[0] >= lo && a.S.verdict.ms[0] <= hi && a.S.verdict.win === b.S.verdict.win && a.S.verdict.win === (a.S.verdict.ms[0] < F0 + 1000 ? 0 : 1), { claim, ms: a.S.verdict.ms, win: a.S.verdict.win });
       a.bye(); b.bye();
     });
     job('E', async () => {
@@ -169,7 +171,7 @@ if ([...'CDEFGIJK'].some(on)) {
     job('G', async () => {
       const x = await race(F0, F0 + 800), { a, b, code: c } = x; await x.at(a, 6000); a.cut(); await b.wait('seat', 4000, b.got('seat').length + 1);
       C.check('G a drop is told to the other', b.S.seats[0].here === false);
-      const thief = player(d.origin, { code: c, token: '0123456789abcdef0123456789abcdef' }); await thief.wait('no'); C.check('G somebody with another token does not get the seat', thief.S.why === 'gone');
+      const thief = player(d.origin, { code: c, token: '0123456789abcdef0123456789abcdef' }); await thief.wait('no'); C.check('G somebody with another token does not get the seat', thief.S.why === 'full', thief.S.why);
       await sleep(3500);
       const a2 = player(d.origin, { code: c, token: a.S.token, key: a.key }); all.push(a2); await a2.wait('hi');
       C.check('G the token gives the seat back, in the same race', a2.S.seat === 0 && a2.S.start === a.S.start && !a2.S.verdict); await sleep(900);
@@ -206,7 +208,8 @@ if ([...'CDEFGIJK'].some(on)) {
       const raw = async f => { const s = await connect(url(code(), 'host')); await f(s); return s; };
       const big = await raw(async s => { s.send(hello(key())); await until(() => s.json('hi').length); s.send(new Uint8Array(VS.MSG_MAX + 1)); await until(() => s.closed, 3000); }); C.check('I ' + (VS.MSG_MAX + 1) + ' bytes closes the socket (4009)', big.closed && big.closed.code === 4009, big.closed);
       const long = await raw(async s => { s.send('x'.repeat(VS.HELLO_MAX + 1)); await until(() => s.closed, 3000); }); C.check('I a hello too long closes it (4009)', long.closed && long.closed.code === 4009, long.closed);
-      const fast = await raw(async s => { s.send(hello(key())); await until(() => s.json('hi').length); for (let i = 0; i < VS.RATE_MAX + 2; i++) s.send(R.encodeSync(i)); await until(() => s.closed, 3000); }); C.check('I ' + (VS.RATE_MAX + 2) + ' messages in a second closes it (4008)', fast.closed && fast.closed.code === 4008, fast.closed);
+      const fast = await raw(async s => { s.send(hello(key())); await until(() => s.json('hi').length); for (let i = 0; i < VS.BURST + 9; i++) s.send(R.encodeSync(i)); await until(() => s.closed, 3000); }); C.check('I ' + (VS.BURST + 9) + ' messages at once closes it (4008)', fast.closed && fast.closed.code === 4008, fast.closed);
+      const burst = await raw(async s => { s.send(hello(key())); await until(() => s.json('hi').length); for (let i = 0; i < 100; i++) s.send(R.encodeSync(i)); await until(() => s.bin(VMSG.SYNC).length === 100, 3000); await sleep(300); }); C.check('I a hundred at once, as from a phone back in touch after some seconds, do not', !burst.closed && burst.bin(VMSG.SYNC).length === 100, burst.closed); burst.close();
       const odd = await raw(async s => { s.send('{"t":"hello"}'); s.send('{'); s.send(JSON.stringify({ t: 'hello', v: VS.REV, key: '<b>' })); s.send(new Uint8Array([VMSG.READY, 0])); await sleep(500); }); C.check('I no hello, or a bad one, gets no seat and no answer', !odd.msgs.length && !odd.closed, odd.msgs.slice(0, 2)); odd.close();
       const old = await raw(async s => { s.send(JSON.stringify({ t: 'hello', v: 999, key: key() })); await until(() => s.json('no').length); }); C.check('I a page of another build is told so', old.json('no')[0].why === 'old');
       const junk = await raw(async s => { s.send(hello(key())); await until(() => s.json('hi').length); for (const m of [[99], [VMSG.POSE, 1, 2], [VMSG.READY], [VMSG.FIN, 0], [VMSG.REACT + 15], [VMSG.AGAIN], [0]]) s.send(new Uint8Array(m)); await sleep(500); }); C.check('I malformed messages are dropped and the socket lives', !junk.closed && junk.msgs.length === 1, junk.msgs.length); junk.close();
@@ -231,6 +234,11 @@ if ([...'CDEFGIJK'].some(on)) {
       w.f.yes(x.S.id); await x.wait('yes'); C.check('K one yes is told and starts nothing', !w.got('match').length); x.f.yes(w.S.id); await w.wait('match'); await x.wait('match');
       const m = w.got('match')[0]; C.check('K two make a race: the same code, each other\'s name', m.code === x.got('match')[0].code && m.name === x.S.name && R.isCode(m.code), m);
       const a = player(d.origin, { code: m.code, as: 'match', key: w.key }), b = player(d.origin, { code: m.code, as: 'match', key: x.key }); await a.wait('hi'); await b.wait('hi'); a.r.ready(); b.r.ready(); await a.wait('go'); await b.wait('go'); C.check('K and both are in it, under those names', a.S.start === b.S.start && a.S.kind === 'match' && [a, b].every(P => P.S.seats.every(Boolean)) && a.S.seats[1 - a.S.seat].name === x.S.name); a.bye(); b.bye();
+      /* an offer let go by, with nobody's hand free to press it */
+      const p1 = finder(d.origin), p2 = finder(d.origin); await sleep(700); p1.f.seek(true); p2.f.seek(true); await p1.wait('offer'); await p2.wait('offer'); p1.f.later(p2.S.id); await p2.wait('no'); await sleep(900);
+      C.check('K an offer that ran out is told, and is not made again in that run', p2.got('no')[0].why === 'late' && p1.got('offer').length === 1 && p2.got('offer').length === 1, [p1.got('offer').length, p2.got('offer').length]);
+      p1.f.again(); await sleep(600); const early = p1.got('offer').length; p2.f.again(); await p1.wait('offer', 4000, 2); C.check('K once both their runs have ended it is made again', early === 1 && p1.got('offer').length === 2 && p2.got('offer').length === 2, [early, p1.got('offer').length]);
+      p1.f.no(p2.S.id); await p2.wait('no', 4000, 2); p1.f.again(); p2.f.again(); await sleep(900); C.check('K but a no is a no, however many runs end', p1.got('offer').length === 2 && p2.got('offer').length === 2); p1.stop(); p2.stop();
       /* the same person twice */
       const s1 = finder(d.origin, { key: w.key }), s2 = finder(d.origin, { key: w.key }); await sleep(800); s1.f.seek(true); s2.f.seek(true); await sleep(700); C.check('K one person on two pages is not offered to themselves, nor called', !s1.got('offer').some(o => o.id === s2.S.id) && !s2.got('offer').some(o => o.id === s1.S.id) && !s2.got('call').some(o => o.id === s1.S.id));
       for (const q of [w, x, y, z, s1, s2]) q.stop();
@@ -255,6 +263,9 @@ if (on('H')) {
     lone.a.r.finish(F0 + 700); await lone.a.wait('verdict', 8000);
     C.check('H the one whose opponent never came back: called off, nobody given a loss', lone.a.S.verdict.win === -2 && lone.a.S.verdict.why === 'cut', lone.a.S.verdict);
     a.bye(); b.bye(); lone.a.bye(); await sleep(VS.KEEP_MS + 2500); const s = stored(store); C.check('H nothing left on the disk', s.races === 0 && s.open === 0, s);
+    /* a day's races are spent */
+    await d.stop(); const wrote = setTally(store, VS.RACES_DAY - 1); d = await startDev(8863, { ROOMS_OPEN: 'true' }, { persist: store });
+    const last = player(d.origin, { code: code(), as: 'host' }); await last.wait('hi'); const more = player(d.origin, { code: code(), as: 'host' }); await more.wait('no'); C.check('H race ' + VS.RACES_DAY + ' of a day opens and the next is told there is no room', wrote && last.S.state === 'in' && more.S.why === 'busy', [last.S.state, more.S.why]); last.bye(); more.stop();
   } catch (e) { C.check('no throw: ' + (e.stack || e).toString().slice(0, 500), false); } finally { await d.stop(); fs.rmSync(store, { recursive: true, force: true }); }
 }
 process.exit(C.done() ? 0 : 1);

@@ -13,6 +13,15 @@
    race.
    A CALL says to everybody free that somebody is waiting.
 
+   NOBODY IS LEFT STANDING (24 December 2026, from the independent test).
+   One start is one run: the instant the room gave is remembered (begun),
+   so nothing that happens to the line can put a player back on the grid of
+   a race they have driven. A start called off is told to both. The same
+   player's newest window has the seat, whoever they are in the race, and
+   the older one says where it went. A link opened after its race says it
+   is over, and offers the race again while the other is there. Nobody
+   waits for a stranger longer than the room does (VS.MEET_MS).
+
    WHERE IT RUNS. Only on driftfever.com with the rooms open (the Worker's
    /live/health), never in CrazyGames' package. Anywhere else, or shut or
    out of reach, there is no way in and nothing is said. The probes set
@@ -34,7 +43,7 @@ import { poseFlags } from '../live/client.js';
 import { t, onLang } from '../i18n/index.js';
 import { ask, playerKey, posting } from '../board/client.js';
 import { fromBase64, toBase64, BOARD } from '../board/rules.js';
-import { VS, VFLAG, makeCode, readCode } from './rules.js';
+import { VS, makeCode, readCode } from './rules.js';
 import { SET } from './set.js';
 import { createRace, createFind } from './client.js';
 import { personFoe, recordedFoe, rivalFoe } from './foe.js';
@@ -54,7 +63,7 @@ const session = (() => { try { return window.sessionStorage; } catch (e) { retur
 const local = (() => { try { return window.localStorage; } catch (e) { return { getItem: () => null, setItem() {}, removeItem() {} }; } })();
 
 export function createVersus(H) {
-  const V = { on: !!mode, open: null, asked: false, race: null, find: null, as: null, screen: null, drawn: 0, run: null, offer: null, call: null, heard: new Set(), quick: null, msg: '', shared: false, joining: false, met: null, name: '', leaveT: 0, spoken: null, visT: null };
+  const V = { on: !!mode, open: null, asked: false, race: null, find: null, as: null, screen: null, drawn: 0, run: null, offer: null, call: null, heard: new Set(), quick: null, msg: '', shared: false, joining: false, met: null, name: '', leaveT: 0, sureT: 0, visT: null, begun: 0, kept: null, quiet: false, rest: 0, restT: 0 };
   const hud = createVersusHud(H.hud);
   const now = () => performance.now();
   const calls = () => box.get(local, CALLS) !== '0';
@@ -80,7 +89,7 @@ export function createVersus(H) {
   }
   /* the quiet connection is there for a player who could take a race up: after a first star, with the calls on, the page in view */
   function listen() {
-    const want = V.on && V.open && !document.hidden && ((calls() && H.stars() > 0) || !!V.quick) && !V.race;
+    const want = V.on && V.open && !document.hidden && ((calls() && H.stars() > 0) || !!V.quick) && !V.race && now() >= V.restT;   // restT: the place people are found could not be reached, and is left alone for a while, longer each time
     if (want) finder().start(); else if (V.find && !V.quick && !document.hidden) { V.find.stop(); }
   }
   function heardFind(e) {
@@ -89,14 +98,18 @@ export function createVersus(H) {
     else if (e.type === 'offer') { V.call = null; V.offer = { id: e.id, name: e.name, me: e.me, them: e.them, until: e.until }; if (!e.me) H.sound.ui('star', 2); }
     else if (e.type === 'yes') { if (V.offer) V.offer.them = true; }
     else if (e.type === 'no') { const was = V.offer || (V.call && V.call.asked ? V.call : null); V.offer = null; if (V.call && V.call.asked) V.call = null; if (was && (was.me || was.asked)) tellLine(t('vs.noAnswer', { name: was.name }), 4000); }
-    else if (e.type === 'match') { V.offer = null; V.call = null; V.met = e.name; if (V.find) V.find.S.seeking = false; V.quick = null; enter(e.code, 'match'); }
+    else if (e.type === 'match') { V.offer = null; V.call = null; if (busyElsewhere()) return; if (V.find) V.find.S.seeking = false; V.quick = null; enter(e.code, 'match'); V.met = e.name; }
+    else if (e.type === 'state') { if (e.state === 'in') V.rest = V.restT = 0; else if (e.state === 'lost') { V.rest = Math.min(600000, V.rest ? V.rest * 2 : 30000); V.restT = now() + V.rest; } }
     toast();
   }
 
+  /* a run of another kind on the road: a career race, the day's, a rival's. A match that comes then came too late: the answer to the call was taken back as that run began (left) */
+  const busyElsewhere = () => !H.app.vs && (H.app.state === 'countdown' || H.app.state === 'drive');
+
   /* ---- a race's room ---- */
   function enter(code, as, token) {
-    drop(); stand();
-    V.as = as; V.shared = false; V.resumed = !!token; V.joining = as === 'guest'; V.msg = ''; V.spoken = null;
+    drop(true); stand();
+    V.as = as; V.shared = false; V.joining = as === 'guest'; V.msg = ''; V.begun = 0; V.sureT = 0; V.kept = null;
     if (V.find) { V.find.stop(); V.offer = null; V.call = null; }
     V.race = createRace({ origin: location.origin, code, as, key: playerKey(), look: mineLook(), token, on: heard, fault: e => console.error(e) });
     V.race.start();
@@ -104,40 +117,59 @@ export function createVersus(H) {
     toast();
   }
   const pending = () => { try { const o = JSON.parse(box.get(session, KEPT)); return o && readCode(o.code) && Date.now() - o.at < VS.WAIT_MS ? o : null; } catch (e) { return null; } };
-  function remember() { const R = V.race; if (R && R.S.token) box.set(session, KEPT, JSON.stringify({ code: R.S.code, token: R.S.token, as: V.as, at: Date.now(), shared: V.shared, go: !V.joining })); }
+  function remember() { const R = V.race; if (R && R.S.token) box.set(session, KEPT, JSON.stringify({ code: R.S.code, token: R.S.token, as: V.as, at: Date.now(), shared: V.shared, go: !V.joining, over: !!R.S.verdict })); }
   function forget() { box.set(session, KEPT, null); }
   /* the race let go: gone: said to the room; else the socket is only closed */
   function drop(gone) { const R = V.race; if (!R) return; V.race = null; if (gone) R.leave(); else R.drop(); forget(); V.met = null; listen(); }
 
   function heard(e) {
     const R = V.race; if (!R) return;
-    const S = R.S;
+    const S = R.S, screenOf = () => (V.as === 'match' || S.n ? 'meet' : V.as === 'guest' ? 'join' : 'wait');
     if (e.type === 'hi') {
+      V.quiet = false;
+      if (other()) V.met = other().name; else if (S.names[1 - S.seat]) V.met = S.names[1 - S.seat];
+      if (e.back) { if (inRace() && !V.run.out && !V.run.foeOut) hud.say(''); redraw(); return; }
+      /* which of the two this player is, the room says: the host who tapped the link they sent is the host still, and it has been sent */
+      if (S.kind === 'friend') { const host = S.seat === 0; if (host && V.as !== 'host') { V.shared = true; V.joining = false; } V.as = host ? 'host' : 'guest'; } else { V.as = 'match'; V.joining = false; }
       remember();
-      if (!e.back && V.resumed && (S.start || S.over)) { drop(true); dead('left'); return; }   // the page was thrown away in the middle of a race: nothing is left of the car to go on with
-      if (!e.back && !V.run) prepare();
-      if (other()) V.met = other().name;
-      if (e.back && inRace()) hud.say('');
-      redraw();
-    } else if (e.type === 'no') { const why = e.why; V.race = null; forget(); if (V.run && V.run.kind === 'live') return lost(); dead(why); }
-    else if (e.type === 'state') { if (e.state === 'lost') { if (V.run && V.run.kind === 'live') return lost(); V.race = null; forget(); dead('net'); } else if (e.state === 'retry' && inRace()) hud.say(t('vs.reaching'), true); }
-    else if (e.type === 'seat') {
-      const nm = e.name || otherName(); if (e.name) V.met = e.name;   // kept after the seat has gone, for the words that say so
+      if (S.over || S.verdict) { V.begun = S.start; prepare(); screen('done'); return; }   // the link tapped again after its race, or the page loaded again on the results
+      if (S.start) { drop(true); dead('left'); return; }   // the page was thrown away in the middle of a race: nothing is left of the car to go on with
+      prepare(); screen(screenOf());
+    } else if (e.type === 'no') {
+      const why = e.why, was = { code: S.code, as: V.as, token: S.token }, U = V.run; V.race = null; forget();
+      if (V.quiet) { V.quiet = false; H.title(); return; }   // only this page's own memory of a race that has ended since: nothing the player asked about
+      if (why === 'moved') { V.kept = was; if (U && U.kind === 'live' && U.result) { U.ended = U.moved = true; redraw(); return; } }
+      else if (U && U.kind === 'live') return lost();
+      dead(why);
+    } else if (e.type === 'state') {
+      if (e.state === 'lost') { if (V.run && V.run.kind === 'live') return lost(); V.race = null; forget(); if (V.quiet) { V.quiet = false; H.title(); return; } dead('net'); }
+      else { if (e.state === 'retry' && inRace()) hud.say(t('vs.reaching'), true); redraw(); }
+    } else if (e.type === 'seat') {
+      const nm = e.name || otherName(); if (e.name && e.i !== S.seat) V.met = e.name;   // kept after the seat has gone, for the words that say so
       if (inRace()) { if (e.back) hud.say(t('vs.back2', { name: nm })); else if (!e.here && !e.left && !V.run.foeOut && !V.run.verdict) hud.say(t('vs.outOfTouch', { name: nm }), true); }
       else if (V.run && V.run.kind === 'practice') { H.lend(e.here && !e.left ? react : null); if (e.left) hud.say(t('vs.hasGone', { name: nm }), true); else if (!e.back) { hud.say(t('vs.here', { name: nm }), true); H.sound.ui('star', 2); } }
       redraw();
-    } else if (e.type === 'go') { H.sound.ui('star', 3); if (V.run && V.run.kind === 'practice') hud.say(t('vs.toGrid', { name: otherName() }), true); redraw(); }
-    else if (e.type === 'off') { if (inRace() && H.app.state === 'countdown') { stand(); V.msg = t(e.why === 'left' ? 'vs.leftBefore' : 'vs.awayBefore', { name: otherName() }); prepare(); screen(V.as === 'match' ? 'meet' : V.as === 'guest' ? 'join' : 'wait'); } else if (V.run && V.run.kind === 'practice') hud.say(t('vs.awayBefore', { name: otherName() }), true); redraw(); }
-    else if (e.type === 'out') { if (inRace()) { if (e.me) { V.run.out = e.why; hud.say(t('vs.youLeft'), true); } else { V.run.foeOut = e.why; if (!V.run.verdict) hud.say(t(e.why === 'cut' ? 'vs.cutOff' : 'vs.goneDrive', { name: V.run.name }), true); } } }
-    else if (e.type === 'verdict') { if (V.run && V.run.kind === 'live') { V.run.verdict = S.verdict; if (inRace() && V.run.home === null && S.verdict.win === 1 - S.seat) hud.say(t('vs.isHome', { name: otherName() }), true); if (V.run.result) settle(); } }
+    } else if (e.type === 'go') { V.msg = ''; H.sound.ui('star', 3); if (V.run && V.run.kind === 'practice') hud.say(t('vs.toGrid', { name: otherName() }), true); redraw(); }
+    else if (e.type === 'off') {
+      /* the start called off, on both phones: from the grid, or from the road if this one was away and came back to find the race it thought had begun */
+      V.begun = 0; V.msg = e.me ? t('vs.youAway') : t(e.why === 'left' ? 'vs.leftBefore' : 'vs.awayBefore', { name: otherName() });
+      if (inRace()) { stand(); prepare(); screen(screenOf()); } else if (V.run && V.run.kind === 'practice') hud.say(V.msg, true);
+      redraw();
+    } else if (e.type === 'out') { if (inRace()) { if (e.me) { V.run.out = e.why; hud.say(t('vs.youLeft'), true); } else { V.run.foeOut = e.why; if (!V.run.verdict) hud.say(t(e.why === 'cut' ? 'vs.cutOff' : 'vs.goneDrive', { name: V.run.name }), true); } } }
+    else if (e.type === 'verdict') { remember(); if (V.run && V.run.kind === 'live') { V.run.verdict = S.verdict; if (inRace() && V.run.home === null && S.verdict.win === 1 - S.seat) hud.say(t('vs.isHome', { name: otherName() }), true); if (V.run.result) settle(); } }
     else if (e.type === 'home') { if (V.run && V.run.kind === 'live') { if (e.me && e.ms === null && V.run.home === null) V.run.out = 'late'; if (V.run.result) settle(); } }
     else if (e.type === 'over' || e.type === 'again') redraw();
-    else if (e.type === 'next') { remember(); stand(); prepare(); screen('meet'); }
-    else if (e.type === 'end') { V.race = null; forget(); if (inRace()) return; if (V.run && V.run.kind === 'live' && V.run.result) { V.run.ended = true; redraw(); listen(); return; } if (V.run && V.run.kind === 'practice') { stand(); H.menuGround(); } dead(e.why === 'left' && V.met ? 'theyLeft' : 'gone'); }
-    else if (e.type === 'react') { H.sound.ui('clean'); if (V.run && H.app.vs === V.run && (H.app.state === 'drive' || H.app.state === 'countdown')) hud.bubble(e.n, false); else tellLine(otherName() + ': ' + reactionWord(e.n), 3000); }
+    else if (e.type === 'next') { V.begun = 0; V.msg = ''; remember(); stand(); prepare(); screen('meet'); }
+    else if (e.type === 'end') {
+      const U = V.run; V.race = null; forget();
+      if (U && U.kind === 'live' && U.home !== null && !U.verdict) return lost();
+      if (U && U.kind === 'live' && U.verdict) { U.ended = true; redraw(); listen(); return; }   // on the results, or on the way to them
+      if (V.screen === 'done' && H.app.state === 'versus') { dead('over'); return; }
+      dead(e.why === 'noshow' && V.met ? 'noShow' : e.why === 'left' && V.met ? 'theyLeft' : 'gone');
+    } else if (e.type === 'react') { H.sound.ui('clean'); if (V.run && H.app.vs === V.run && (H.app.state === 'drive' || H.app.state === 'countdown')) hud.bubble(e.n, false); else tellLine(otherName() + ': ' + reactionWord(e.n), 3000); }
   }
   /* the room lost for good in the middle of a race: said, and the player goes on to the results with nobody's loss */
-  function lost() { if (!V.run) return; V.run.verdict = { win: -2, why: 'cut', ms: [null, null], out: [null, null], me: 0, won: null, margin: null }; hud.say(t('vs.cutOff', { name: V.run.name }), true); V.race = null; if (V.run.result) settle(); }
+  function lost() { const R = V.run; V.race = null; forget(); if (!R) return; if (!R.verdict) { R.verdict = { win: -2, why: 'cut', ms: [null, null], out: [null, null], me: 0, won: null, margin: null }; if (H.app.vs === R && !R.result) hud.say(t('vs.cutOff', { name: R.name }), true); } R.ended = true; if (R.result) settle(); }
 
   /* the race's own track behind the screens, and READY once it has been drawn */
   function prepare() { const R = V.race; if (!R) return; H.backdrop(SET[R.S.track].index); V.drawn = 0; V.track = R.S.track; }
@@ -147,7 +179,8 @@ export function createVersus(H) {
   /* ---- the screens (ui/screens.js card): what is said, and the one next step ---- */
   function screen(name) { V.screen = name; H.show('versus'); }
   function redraw() { if (H.app.state === 'versus') H.show('versus'); else if (H.app.state === 'results' && V.run && V.run.result) H.results(result(V.run)); }
-  function dead(why) { V.why = why; V.msg = ''; screen('dead'); }
+  /* nothing to go on with here: what became of it, and one next step. Off the road first, if this comes while the player drives */
+  function dead(why) { V.why = why; V.msg = ''; if (V.run) { stand(); H.menuGround(); } screen('dead'); }
   function card() {
     const R = V.race, S = R && R.S, on = S && S.seat >= 0 ? t('vs.on', { track: trackName(S.track), n: SET[S.track].laps }) : '';
     const o = other(), sw = { action: 'vs-calls', icon: 'sound', label: t('vs.calls'), v: calls() ? t('ti.on') : t('ti.off'), cls: 'small' };
@@ -157,31 +190,39 @@ export function createVersus(H) {
         { action: 'vs-friend', cls: 'primary', icon: 'share', label: t('vs.friend'), v: t('vs.friendV') },
         { action: 'vs-quick', icon: 'versus', label: t('vs.quick'), v: t('vs.quickV') }, sw] };
     }
+    /* one next step: a new player goes to the game (they cannot make a race yet, so they are told to ask for one); anybody else makes a race of their own, or looks for another stranger where it was a stranger who went */
+    const fresh = H.stars() === 0 || !V.open, onward = () => { const f = { action: 'vs-friend', icon: 'share', label: t('vs.friend'), v: t('vs.friendV') }, q = { action: 'vs-quick', icon: 'versus', label: t('vs.quick'), v: t('vs.quickV') }, two = V.as === 'match' ? [q, f] : [f, q]; two[0].cls = 'primary'; return fresh ? [{ action: 'vs-play', cls: 'primary', icon: 'drive', label: t('vs.play') }] : two; };
     if (V.screen === 'dead') {
-      /* one next step: the player's own link is sent again; a new player goes to the game (they cannot make a race yet, so they are told to ask for one); anybody else makes a race of their own */
-      const own = V.why === 'own', why = V.why || 'gone', fresh = !own && (H.stars() === 0 || !V.open), nm = { name: V.met || t('vs.aFriend') };
-      const rows = own ? [{ action: 'vs-send', cls: 'primary', icon: 'share', label: t('vs.send') }] : fresh ? [{ action: 'vs-play', cls: 'primary', icon: 'drive', label: t('vs.play') }] : [{ action: 'vs-friend', cls: 'primary', icon: 'share', label: t('vs.friend'), v: t('vs.friendV') }, { action: 'vs-quick', icon: 'versus', label: t('vs.quick'), v: t('vs.quickV') }];
+      const why = V.why || 'gone', nm = { name: V.met || t('vs.aFriend') };
+      const rows = why === 'moved' && V.kept ? [{ action: 'vs-here', cls: 'primary', icon: 'drive', label: t('vs.here2') }] : why === 'playing' ? [{ action: 'vs-play', cls: 'primary', icon: 'drive', label: t('vs.play') }] : onward();
       return { name: 'dead', title: t('vs.TITLE'), who: t('vs.no.' + why + 'T', nm), lines: [t(fresh && (why === 'gone' || why === 'over') ? 'vs.no.ask' : 'vs.no.' + why, nm)].concat(V.msg ? [V.msg] : []), back: 'title', rows };
     }
+    /* the link opened again after its race, or the page loaded again on the results: how it went, and the race again while the other is there */
+    if (V.screen === 'done') {
+      const v = S && S.verdict, nm = V.met || t('vs.aFriend'), mine = S && S.seats[S.seat], asked = !!(mine && mine.again) || (S && S.wants === S.n), can = !!(o && o.here !== false) && S.state !== 'over';
+      const line = !v || v.win === -2 ? '' : v.tie ? t('vs.wasTie') : v.won ? t('vs.youWon') : t('vs.theyWon', { name: nm });
+      return { name: 'done', title: t('vs.TITLE'), who: t('vs.no.overT'), sub: line, lines: [can ? asked ? t('vs.waitFor2', { name: nm }) : o.again ? t('vs.isReady2', { name: nm }) : t('vs.here', { name: nm }) : t(fresh ? 'vs.no.ask' : 'vs.no.over')], back: 'vs-leave', rows: can ? asked ? [] : [{ action: 'vs-again', cls: 'primary', icon: 'again', label: t('vs.again') }] : onward() };
+    }
+    const lines = l => (S && S.state === 'retry' ? [t('vs.reaching')] : l);   // this phone's own line is down: said, and nothing else that may no longer be so
     const left = R && S.startAt !== null ? Math.max(0, Math.ceil((S.startAt - now()) / 1000)) : null, soon = left !== null;
     if (V.screen === 'join') {
       const nm = S && S.seats[0] ? S.seats[0].name : '', inn = S && S.state === 'in' && S.seat >= 0;
       if (!inn) return { name: 'join', title: t('vs.TITLE'), who: t('vs.opening'), lines: [], back: 'vs-leave', rows: [] };
       const how = [t('vs.rule'), H.how()];
-      if (V.joining) return { name: 'join', title: t('vs.TITLE'), who: t('vs.wants', { name: nm }), sub: on, lines: how, back: 'vs-leave', rows: [{ action: 'vs-accept', cls: 'primary', icon: 'drive', label: t('vs.raceNow') }] };
-      return { name: 'join', title: t('vs.TITLE'), who: soon ? t('vs.startsIn', { s: left }) : o && o.here ? t('vs.ready', { name: nm }) : t('vs.onWay', { name: nm }), sub: on, lines: V.msg ? [V.msg] : how.slice(1), back: 'vs-leave', chips: o && o.here ? CHIPS : null, rows: soon ? [] : [{ action: 'vs-practise', cls: 'primary', icon: 'track', label: t('vs.practise') }] };
+      if (V.joining) return { name: 'join', title: t('vs.TITLE'), who: t('vs.wants', { name: nm }), sub: on, lines: lines(how), back: 'vs-leave', rows: [{ action: 'vs-accept', cls: 'primary', icon: 'drive', label: t('vs.raceNow') }] };
+      return { name: 'join', title: t('vs.TITLE'), who: soon ? t('vs.startsIn', { s: left }) : o && o.here ? t('vs.ready', { name: nm }) : t('vs.onWay', { name: nm }), sub: on, lines: lines(V.msg ? [V.msg] : how.slice(1)), back: 'vs-leave', chips: o && o.here ? CHIPS : null, rows: soon ? [] : [{ action: 'vs-practise', cls: 'primary', icon: 'track', label: t('vs.practise') }] };
     }
-    if (V.screen === 'meet') return { name: 'meet', title: t('vs.TITLE'), who: soon ? t('vs.startsIn', { s: left }) : t('vs.meeting', { name: otherName() }), sub: on, lines: [V.msg || t('vs.rule')], back: 'vs-leave', chips: o && o.here ? CHIPS : null, rows: [] };
+    if (V.screen === 'meet') return { name: 'meet', title: t('vs.TITLE'), who: soon ? t('vs.startsIn', { s: left }) : t('vs.meeting', { name: otherName() }), sub: on, lines: lines([V.msg || t('vs.rule')]), back: 'vs-leave', chips: o && o.here ? CHIPS : null, rows: [] };
     /* the host, waiting */
     const link = location.host + '/?vs=' + (S ? S.code : '');
-    return { name: 'wait', chips: o && o.here ? CHIPS : null, title: t('vs.friendT'), who: soon ? t('vs.startsIn', { s: left }) : o && o.here ? t('vs.opened', { name: o.name }) : V.shared ? t('vs.waiting') : t('vs.sendFirst'), sub: on, lines: [V.msg, soon ? '' : o && o.here ? t('vs.reading') : t('vs.keep')], link: soon || (o && o.here) ? '' : link, back: 'vs-leave', rows: soon ? [] : o && o.here ? [{ action: 'vs-practise', cls: 'primary', icon: 'track', label: t('vs.practise') }] : V.shared ? [
+    return { name: 'wait', chips: o && o.here ? CHIPS : null, title: t('vs.friendT'), who: soon ? t('vs.startsIn', { s: left }) : o && o.here ? t('vs.opened', { name: o.name }) : V.shared ? t('vs.waiting') : t('vs.sendFirst'), sub: on, lines: lines([V.msg, soon ? '' : o && o.here ? t('vs.reading') : t('vs.keep')]), link: soon || (o && o.here) ? '' : link, back: 'vs-leave', rows: soon ? [] : o && o.here ? [{ action: 'vs-practise', cls: 'primary', icon: 'track', label: t('vs.practise') }] : V.shared ? [
       { action: 'vs-practise', cls: 'primary', icon: 'track', label: t('vs.practise') }, { action: 'vs-send', icon: 'share', label: t('vs.sendAgain') }] : [
       { action: 'vs-send', cls: 'primary', icon: 'share', label: t('vs.send') }, { action: 'vs-practise', icon: 'track', label: t('vs.practise') }] };
   }
 
   /* the link sent: the phone's share sheet, else copied. Called inside the tap, as a share sheet asks */
   function share() {
-    const R = V.race, code = R ? R.S.code : V.asking; if (!code) return;
+    const R = V.race, code = R && R.S.code; if (!code) return;
     const url = location.origin + '/?vs=' + code, text = t('vs.shareText');
     const sent = () => { V.shared = true; V.msg = ''; remember(); redraw(); };
     const copy = () => H.copy(text + ' ' + url, 'Link').then(m => { V.msg = m.replace(/https?:\/\//g, ''); V.shared = true; remember(); redraw(); });
@@ -199,7 +240,7 @@ export function createVersus(H) {
   function quick() {
     drop(true); V.met = null;
     const i = V.quick ? (V.quick.track + 1) % SET.length : Math.floor(Math.random() * SET.length), Q = V.quick = { track: i, run: undefined, at: 0 };
-    listen(); finder().start(); V.find.seek(true);
+    V.restT = 0; listen(); finder().start(); V.find.seek(true);
     ask(VS.RUN + '?t=' + i + '&near=' + near(i), { headers: { 'x-player': playerKey() } }).then(o => { const path = o && o.ok && o.run ? fromBase64(o.run.path) : null; Q.run = path && path.length >= BOARD.BYTES * 20 && path.length % BOARD.BYTES === 0 ? { ...o.run, path } : null; });
     begin({ kind: 'quick', track: i, side: -1 });
   }
@@ -235,7 +276,7 @@ export function createVersus(H) {
   }
   const waitingLine = () => (other() && other().here ? t('vs.here', { name: otherName() }) : V.as === 'guest' ? t('vs.onWay', { name: otherName() }) : t('vs.practiceSay'));
   function practise() { if (!V.race) return; begin({ kind: 'practice', track: V.race.S.track, side: V.race.S.seat === 0 ? 1 : -1 }); }
-  function live() { const S = V.race.S; begin({ kind: 'live', track: S.track, side: S.seat === 0 ? 1 : -1 }); }
+  function live() { const S = V.race.S; V.begun = S.start; begin({ kind: 'live', track: S.track, side: S.seat === 0 ? 1 : -1 }); }
 
   /* the race's clock at the frame's own time, ms: under nought before the start; null while nothing is set. Against a person it is the room's; otherwise it is this phone's own steps, as in every other run */
   function clock(at) {
@@ -260,14 +301,16 @@ export function createVersus(H) {
       if (S.state === 'in' && S.ready !== S.n && !S.start && !S.over && willing() && V.track === S.track && !document.hidden && (state === 'versus' || (V.run && V.run.kind === 'practice') || (state === 'results' && V.run && V.run.result))) { if (++V.drawn > 3) R.ready(); }
       /* to the grid */
       const c = R.clock();
-      if (c !== null && c > -GRID_MS && !S.verdict && !(V.run && V.run.kind === 'live' && !V.run.result) && S.state !== 'over') live();
+      if (c !== null && c > -GRID_MS && !S.verdict && S.start !== V.begun && S.state !== 'over') live();   // one start, one run: whatever becomes of the line, a race is never driven twice
       else if (c !== null && c < 0) { const s = Math.ceil(-c / 1000); if (s !== secs) { secs = s; if (V.run && V.run.kind === 'practice' && c < -GRID_MS) hud.say(t('vs.toGridIn', { name: otherName(), s: Math.max(1, Math.ceil((-c - GRID_MS) / 1000)) }), true); if (state === 'versus') redraw(); } }
       if (V.run && R === V.race && V.run.kind === 'live' && R.S.startAt !== null) V.run.startAt = R.S.startAt;
     }
     /* gone too long, or never home in the time there was: the room has said so and there is no line to wait for, so once it has said who won, a moment, and the results */
     { const U = V.run; if (U && U.kind === 'live' && U.out && U.verdict && !U.result && H.app.vs === U && state === 'drive') { U.outT = (U.outT || 0) + dt; if (U.outT > 1.4) H.finish(); } }
     slowT -= dt; if (slowT <= 0) { slowT = 1; listen(); }
-    if ((V.call && now() > V.call.until) || (V.offer && now() > V.offer.until)) { if (V.offer && !V.offer.me) V.find.no(V.offer.id); else if (V.offer) { V.find.no(V.offer.id); tellLine(t('vs.noAnswer', { name: V.offer.name }), 4000); } V.call = null; V.offer = null; }
+    if (V.offer && now() > V.offer.until) { const f = V.offer; V.offer = null; V.find.later(f.id); if (f.me) tellLine(t('vs.noAnswer', { name: f.name }), 4000); }   // run out is not a no: hands were on the wheel, and it may come again at the end of the run
+    if (V.call && now() > V.call.until) V.call = null;
+    if (V.sureT && now() > V.sureT) { V.sureT = 0; V.msg = ''; redraw(); }
     if (V.line && now() > V.line.until) V.line = null;
     if (state === 'title') look();
     toast();
@@ -294,7 +337,7 @@ export function createVersus(H) {
     const R = V.run; if (!R || H.app.vs !== R) return null;
     const state = H.app.state, c = H.app.world.car, ms = clock(at), counting = state === 'countdown';
     if (R.kind === 'quick' && !R.foe && (V.quick && V.quick.run !== undefined || ms > -(LOOP.COUNTDOWN * 1000 - GET_MS))) oppose(R);
-    if (R.kind === 'live' && V.race && state === 'drive') V.race.pose({ x: c.x, z: c.z, yaw: c.yaw, vx: c.wvx, vz: c.wvz, dist: R.dist, slip: c.slip, steer: c.steer, flags: poseFlags(c) | (R.home !== null ? VFLAG.HOME : 0) }, at - behind * 1000);
+    if (R.kind === 'live' && V.race && state === 'drive') V.race.pose({ x: c.x, z: c.z, yaw: c.yaw, vx: c.wvx, vz: c.wvz, dist: R.dist, slip: c.slip, steer: c.steer, flags: poseFlags(c) }, at - behind * 1000);
     const F = R.foe ? R.foe.frame(ms === null ? -1 : ms, dt, alpha) : null;
     const mine = R.dist + c.speed * behind;
     if (F && !counting && R.home === null && state === 'drive') {
@@ -306,7 +349,7 @@ export function createVersus(H) {
     }
     const B = H.app.boost;
     if (B && B.state.fired !== R.fired) { R.fired = B.state.fired; if (R.fired) H.sound.ui('whoosh', 1.6); }
-    if (R.kind === 'live' && F && state === 'drive' && R.home === null && !R.verdict && !R.foeOut) { const quiet = F.age > 1.7; if (quiet !== !!R.quiet) { R.quiet = quiet; hud.say(t(quiet ? 'vs.outOfTouch' : 'vs.back2', { name: R.name }), quiet); } }
+    if (R.kind === 'live' && F && state === 'drive' && R.home === null && !R.verdict && !R.foeOut) { const quiet = F.age > 1.7 && !(V.race && V.race.shaky()); if (quiet !== !!R.quiet) { R.quiet = quiet; hud.say(t(quiet ? 'vs.outOfTouch' : 'vs.back2', { name: R.name }), quiet); } }
     const done = state === 'results';
     if (state === 'drive' || counting) hud.frame({ place: R.kind === 'practice' ? 0 : R.place, gap: R.home !== null ? null : R.gap, boost: B ? B.state : null, foe: F, counting, camera, THREE, view: H.view, pose, dt, done: (R.foeOut && R.foeOut !== 'late') || (R.verdict && R.verdict.win >= 0 && R.verdict.win === 1 - R.verdict.me) });
     if (!F || (done && F.fade >= 0.95)) return F ? { ...F, fade: 1 } : null;
@@ -328,6 +371,7 @@ export function createVersus(H) {
     H.save.addCoins(R.result.coins);
     settle();
     keepRun(R);
+    if (R.kind === 'quick' && V.find) V.find.again();   // the wheel let go: whoever was here to race a moment ago may be offered now
     return result(R);
   }
   /* the verdict known: the win's bonus and the record, once */
@@ -347,9 +391,9 @@ export function createVersus(H) {
     const v = R.verdict, i = v ? v.me : 0, S = V.race && V.race.S, o = other(), live_ = R.kind === 'live';
     const theirs = v ? v.ms[1 - i] : null, dnf = v && v.out[1 - i];
     return { versus: true, finished: true, kind: R.kind, name: R.name, recorded: !!R.recorded, rival: !!R.rival, track: trackName(R.track), laps: R.T.laps, wait: !v, won: v ? v.won : null, tie: !!(v && v.tie), off: !!(v && v.win === -2), why: v ? v.why : '', photo: !!(v && v.photo),
-      mine: R.home === null ? null : Math.round(v && v.ms[i] !== null && v.ms[i] !== undefined ? v.ms[i] : R.home), theirs, driving: !!(v && theirs === null && !dnf && live_ && v.why === 'line'), gone: dnf === 'left' || (v && v.why === 'left'), late: dnf === 'late', meLate: R.out === 'late', meLeft: R.out === 'left', margin: v && v.margin !== null && v.margin !== undefined ? v.margin : null,
+      mine: R.home === null ? null : Math.round(v && v.ms[i] !== null && v.ms[i] !== undefined ? v.ms[i] : R.home), theirs, driving: !!(v && theirs === null && !dnf && live_ && v.why === 'line'), gone: dnf === 'left' || (v && v.why === 'left'), late: dnf === 'late', meLate: R.out === 'late' || !!(v && v.out[i] === 'late'), meLeft: R.out === 'left' || !!(v && v.out[i] === 'left'), margin: v && v.margin !== null && v.margin !== undefined ? v.margin : null,
       coins: R.result.coins + R.result.bonus, bonus: R.result.bonus, score: R.result.score, best: R.best, improved: !!R.result.first && R.best > 0,
-      can: live_ && !!S && S.state !== 'over' && !R.ended && !!o, away: !!o && o.here === false, asked: !!(S && S.seats[S.seat] && S.seats[S.seat].again), theyAsk: !!(o && o.again), soon: S && S.startAt !== null && !S.verdict, stars: H.stars() };
+      can: live_ && !!S && S.state !== 'over' && !R.ended && !!o, away: !!o && o.here === false, asked: !!(S && ((S.seats[S.seat] && S.seats[S.seat].again) || S.wants === S.n)), reaching: !!(S && S.state === 'retry'), moved: !!R.moved, theyAsk: !!(o && o.again), soon: S && S.startAt !== null && !S.verdict, stars: H.stars() };
   }
   /* a run driven to its line is kept for others to race, if the player lets their runs be posted (the leaderboards' own switch) */
   function keepRun(R) {
@@ -409,16 +453,22 @@ export function createVersus(H) {
   function action(a, arg) {
     if (!V.on) return false;
     switch (a) {
-      case 'vs': H.menuGround(); V.msg = ''; { const p = pending(); if (V.race) { redraw(); screen(V.as === 'guest' ? 'join' : 'wait'); } else if (p && p.as === 'host') enter(p.code, p.as, p.token); else screen('menu'); } return true;
+      case 'vs': H.menuGround(); V.msg = ''; { const p = pending(); if (V.race) { redraw(); screen(V.race.S.verdict ? 'done' : V.as === 'match' || V.race.S.n ? 'meet' : V.as === 'guest' ? 'join' : 'wait'); } else if (p && p.as === 'host' && !p.over) enter(p.code, p.as, p.token); else screen('menu'); } return true;
       case 'vs-friend': V.met = null; V.quick = null; if (V.find) V.find.seek(false); enter(makeCode(b => crypto.getRandomValues(b)), 'host'); share(); return true;
       case 'vs-send': share(); return true;
       case 'vs-calls': box.set(local, CALLS, calls() ? '0' : '1'); if (!calls()) V.call = null; listen(); redraw(); toast(); return true;
       case 'vs-quick': quick(); return true;
       case 'vs-practise': practise(); return true;
       case 'vs-accept': V.joining = false; V.drawn = 0; remember(); redraw(); return true;
-      case 'vs-leave': { const was = V.as; drop(true); stand(); if (was === 'guest' && H.stars() === 0) { H.title(); return true; } H.menuGround(); screen('menu'); return true; }
+      case 'vs-leave': {
+        const was = V.as;
+        /* the way back from the wait closes the race, and with it the link a friend may be about to open: asked once */
+        if (was === 'host' && V.race && V.shared && V.screen === 'wait' && !V.sureT) { V.sureT = now() + 6000; V.msg = t('vs.closeSure'); redraw(); return true; }
+        V.sureT = 0; drop(true); stand(); if (was === 'guest' && H.stars() === 0) { H.title(); return true; } H.menuGround(); screen('menu'); return true;
+      }
+      case 'vs-here': { const k = V.kept; if (k) enter(k.code, k.as, k.token); return true; }
       case 'vs-play': H.title(); return true;
-      case 'vs-again': if (V.race) { V.race.again(); H.sound.ui('star', 1); } return true;
+      case 'vs-again': if (V.race) { V.race.again(); H.sound.ui('star', 1); redraw(); } return true;
       case 'vs-react': if (V.race && V.race.react(+arg)) { tellLine(t('rs.YOU') + ': ' + reactionWord(+arg), 1800); toast(); } return true;
     }
     return false;
@@ -430,8 +480,13 @@ export function createVersus(H) {
     if (R.kind === 'practice' && V.race) { stand(); prepare(); screen(V.as === 'guest' ? 'join' : 'wait'); return true; }   // back to the waiting screen: the race is still open
     return false;
   }
-  /* the player has gone to another part of the game */
-  function left() { if (V.race) drop(true); if (V.quick) { V.quick = null; if (V.find) V.find.seek(false); V.offer = null; } if (V.run) stand(); listen(); toast(); }
+  /* the player has gone to another part of the game. driving: to a run or to the park, and then a yes given to a call is taken back, or its race would come and pull them off the road */
+  function left(driving) {
+    if (V.race) drop(true);
+    if (V.quick) { V.quick = null; if (V.find) V.find.seek(false); V.offer = null; }
+    if (driving && V.find) { if (V.offer) V.find.no(V.offer.id); if (V.call && V.call.asked) { V.find.no(V.call.id); V.call = null; } V.offer = null; }
+    if (V.run) stand(); listen(); toast();
+  }
   /* R: from the grid again, alone; a race has no second start */
   function again() { if (V.run && V.run.kind === 'practice') practise(); }
   function react(n) { if (V.race && V.race.react(n)) { if (H.app.vs) hud.bubble(n, true); return true; } return false; }
@@ -442,9 +497,9 @@ export function createVersus(H) {
     /* a friend's link, or a race this very page was in when it was thrown away; called once the game is ready. */
     wants(asked) { return V.on && (asked !== null && asked !== undefined || !!pending()); },
     boot(asked) {
-      const p = pending(), code = V.asking = readCode(asked), mineAgain = p && (!asked || p.code === code);
+      const p = pending(), code = readCode(asked), mineAgain = p && (!asked || p.code === code);
       V.asked = true; V.open = true; V.screen = 'join'; V.as = 'guest';
-      fetch('/live/health', { cache: 'no-store', credentials: 'omit' }).then(r => r.json()).catch(() => null).then(o => { V.open = !!(o && o.open && o.races !== false); if (asked && !code) { V.open = !!(o && o.open && o.races !== false); dead('gone'); return; } if (!V.open) { if (code) dead(o ? 'shut' : 'net'); else { forget(); H.title(); } return; } if (mineAgain) { enter(p.code, p.as, p.token); V.shared = !!p.shared; V.joining = p.as === 'guest' && !p.go; } else enter(code, 'guest'); });
+      fetch('/live/health', { cache: 'no-store', credentials: 'omit' }).then(r => r.json()).catch(() => null).then(o => { V.open = !!(o && o.open && o.races !== false); if (asked && !code) { V.open = !!(o && o.open && o.races !== false); dead('gone'); return; } if (!V.open) { if (code) dead(o ? 'shut' : 'net'); else { forget(); H.title(); } return; } if (mineAgain) { enter(p.code, p.as, p.token); V.shared = !!p.shared; V.joining = p.as === 'guest' && !p.go; V.quiet = !asked && !!p.over; } else enter(code, 'guest'); });
       H.menuGround(); screen('join');
     },
   };

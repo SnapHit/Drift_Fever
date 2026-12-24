@@ -134,12 +134,13 @@ export class Boards extends DurableObject {
     if (this.sql.exec('SELECT pid FROM banned WHERE pid = ?', pid).toArray().length) return false;
     this.today(now);
     if (this.posts >= POSTS_MAX) return false;
-    this.posts++;
     const track = this.track(t), had = this.sql.exec('SELECT id, pid, ms, at FROM raced WHERE track = ?', track).toArray();
+    if (had.length >= RUNS.FILL && now - had.reduce((m, r) => Math.max(m, r.at), 0) < RUNS.GAP_MS) return false;   // a flood of made up players puts in one a minute, not sixty a second
     if (!had.length) this.sql.exec("DELETE FROM raced WHERE track NOT LIKE ? || ':%'", String(VS.REV));
     const mine = had.filter(r => r.pid === pid).sort((a, b) => a.at - b.at);
     let out = mine.length >= RUNS.EACH ? mine[0].id : had.length >= RUNS.KEEP ? surplus([...had, { id: e.id, ms: e.ms, at: now }]) : null;
     if (out === e.id) return false;
+    this.posts++;
     if (out) this.sql.exec('DELETE FROM raced WHERE id = ?', out);
     this.sql.exec('INSERT INTO raced (id, track, pid, name, ms, car, paint, look, path, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', e.id, track, pid, e.name, e.ms, e.car, e.paint, e.look, path, now);
     return true;

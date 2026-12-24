@@ -17,9 +17,15 @@
    that holds it, and its finish. It is what lets a race outlive a deploy,
    which restarts every object. When the race is over, or nobody comes,
    an alarm deletes all of it. 'find' keeps the open races' codes and when
-   each runs out. Nothing else about a person is read, stored or logged:
-   the name is made from the hash of the 24 random letters the browser
-   made up, as on the leaderboards, and the letters are not kept.
+   each runs out, and how many were opened today. Nothing else about a
+   person is read, stored or logged: the name is made from the hash of the
+   24 random letters the browser made up, as on the leaderboards, and the
+   letters are not kept.
+   WHAT IS NOT. Who is ready, whose page is put away, when each phone was
+   last heard: these change as fast as a phone cares to say so, and a row
+   written each time would let one script spend the whole day's writes. So
+   they live on the sockets (which outlast the object's sleep) and in
+   memory, and a restart, which closes every socket, loses nothing by it.
 
    A RACE IS NEVER SIMULATED HERE. Places are relayed as they come; the
    room keeps the last of each in memory, to judge a finish by.
@@ -27,7 +33,7 @@
    Open only when the rooms are (ROOMS and the dashboard's ROOMS_OPEN,
    worker/index.js) and RACES_ON below is true. */
 import { DurableObject } from 'cloudflare:workers';
-import { VS, VMSG, decide, decodeFin, decodeSync, decodeVPose, encodeSync, isCode, makeCode, readClaim, readHello, stillOpen } from '../crazygames/game/src/versus/rules.js';
+import { VS, VMSG, decide, decodeFin, decodeSync, decodeVPose, encodeSync, follows, isCode, makeCode, readClaim, readHello, stillOpen } from '../crazygames/game/src/versus/rules.js';
 import { SET } from '../crazygames/game/src/versus/set.js';
 import { REACTIONS } from '../crazygames/game/src/live/protocol.js';
 import { PLAYER } from '../crazygames/game/src/board/rules.js';
@@ -54,15 +60,19 @@ export async function races(request, env, url, open) {
   return env.RACES.get(env.RACES.idFromName('race-' + code)).fetch(inner('/race?code=' + code + '&as=' + mode));
 }
 
+/* what the room knows of a seat's phone, in memory only. All on the room's clock, ms: seen: when anything last came from it; gone: since when it has been out of touch (its page put away, or no socket), 0 in touch; cut: out of touch because the room itself was restarted; on: when it last came into touch; from, to: its last silence; lag: how late its last place came; pose: its last place short of the line */
+const phone = () => ({ seen: 0, gone: 0, cut: false, on: 0, from: 0, to: 0, lag: 0, pose: null });
+const LAST_MOMENT = 1500;   // ms before the start: from here on it is a race, and no longer a count that can be called off
+
 export class Races extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
-    this.rate = new Map();        // per socket: this second's count and the last reaction
+    this.rate = new Map();        // per socket: what is left of its allowance, and the last reaction
     this.R = null; this.read = false;   // the race's record, once read
-    this.pose = [null, null];     // the last place each seat sent short of the line, and when anything last came from it
-    this.seen = [0, 0];
-    this.timer = null; this.timerAt = 0;
+    this.P = [phone(), phone()];
+    this.woke = 0;                // when this object came to life: with a race under way, after a restart
+    this.timer = null; this.timerAt = 0; this.alarmAt = 0;
   }
   async fetch(request) {
     const url = new URL(request.url), now = Date.now();
@@ -76,227 +86,294 @@ export class Races extends DurableObject {
     if (no) this.refuse(server, no);
     return new Response(null, { status: 101, webSocket: pair[0] });
   }
-  refuse(ws, why) { this.send(ws, { t: 'no', why }); this.shut(ws, 4004, why); }
+  refuse(ws, why) { const a = ws.deserializeAttachment(); this.send(ws, { t: 'no', why }); this.shut(ws, 4004, why); return this.never(a); }
   shut(ws, code, why) { const a = ws.deserializeAttachment(); try { ws.serializeAttachment({ ...a, r: 'shut' }); ws.close(code, why); } catch (e) { /* closed already */ } this.rate.delete(ws); }
   send(ws, m) { try { ws.send(m instanceof Uint8Array ? m : JSON.stringify(m)); } catch (e) { /* a closing socket */ } }
 
   /* every message, of either kind of object */
   async webSocketMessage(ws, msg) {
     const now = Date.now(), a = ws.deserializeAttachment();
-    if (!a || a.r === 'shut') return;
+    if (!a || a.r === 'shut') return undefined;
     let q = this.rate.get(ws);
-    if (!q) { q = { t0: now, n: 0, react: 0 }; this.rate.set(ws, q); }
-    if (now - q.t0 >= 1000) { q.t0 = now; q.n = 0; }
-    if (++q.n > VS.RATE_MAX) return this.drop(ws, 4008, 'too fast', now);
+    if (!q) { q = { t: now, left: VS.BURST, react: 0 }; this.rate.set(ws, q); }
+    q.left = Math.min(VS.BURST, q.left + (now - q.t) / 1000 * VS.RATE) - 1; q.t = now;
+    if (q.left < 0) return this.drop(ws, 4008, 'too fast', now);
     if (typeof msg === 'string') {
       if (msg.length > VS.HELLO_MAX) return this.drop(ws, 4009, 'too big', now);
-      if (a.said) return;   // one hello a socket; 'ping' never gets here
+      if (a.said) return undefined;   // one hello a socket; 'ping' never gets here
       const h = readHello(msg, PLAYER);
-      if (!h) return;
+      if (!h) return undefined;
       if (h.v !== VS.REV) return this.refuse(ws, 'old');
       const pid = await hash('player ' + h.key);
       if (a.r === 'find') return this.findHello(ws, pid, now);
       await this.load(now);
-      return this.raceHello(ws, h, pid, now);
+      return this.raceHello(ws, h, pid, Date.now());
     }
     if (msg.byteLength > VS.MSG_MAX) return this.drop(ws, 4009, 'too big', now);
     const b = new Uint8Array(msg);
-    if (!b.length || !a.said) return;
+    if (!b.length || !a.said) return undefined;
     if (a.r === 'find') return this.findSays(ws, a, b, now);
     await this.load(now);
     return this.raceSays(ws, a, b, now, q);
   }
-  async drop(ws, code, why, now) { const a = ws.deserializeAttachment(); this.shut(ws, code, why); if (a.r === 'race') { await this.load(now); if (a.seat < 0) await this.never(a); else this.away(a.seat, now); } else this.findGone(ws, a); }
+  async drop(ws, code, why, now) { const a = ws.deserializeAttachment(); this.shut(ws, code, why); if (a.r === 'race') { await this.load(now); if (a.seat < 0) this.never(a); else this.away(a.seat, now); } else this.findGone(ws, a); }
   async webSocketClose(ws, code) {
     const now = Date.now(), a = ws.deserializeAttachment();
     this.rate.delete(ws);
     try { ws.serializeAttachment({ ...a, r: 'shut' }); ws.close(code === 1005 || code === 1006 || !code ? 1000 : code, 'bye'); } catch (e) { /* closed already */ }
-    if (!a || a.r === 'shut') return;
+    if (!a || a.r === 'shut') return undefined;
     if (a.r === 'find') return this.findGone(ws, a);
     await this.load(now);
     if (a.seat < 0) return this.never(a);
     return this.away(a.seat, now);
   }
   async webSocketError(ws) { return this.webSocketClose(ws, 1006); }
-  async alarm() { const now = Date.now(); await this.load(now); if (this.R) return this.tick(now, true); for (const ws of this.ctx.getWebSockets()) { this.never(ws.deserializeAttachment()); this.shut(ws, 4000, 'silent'); } return undefined; }
-  never(a) { if (!this.R && a && a.r === 'race' && a.seat < 0 && (a.as === 'host' || a.as === 'match')) return finder(this.env).release(a.code).catch(() => { /* it runs out by itself */ }); return undefined; }
+  async alarm() { const now = Date.now(); this.alarmAt = 0; await this.load(now); if (this.R) return this.tick(now, true); for (const ws of this.ctx.getWebSockets()) { this.never(ws.deserializeAttachment()); this.shut(ws, 4000, 'silent'); } return undefined; }
+  /* a socket that asked for a race and never had one: its place among the open ones is given back */
+  never(a) { if (!this.R && a && a.r === 'race' && a.seat < 0 && (a.as === 'host' || a.as === 'match')) this.ctx.waitUntil(finder(this.env).release(a.code).catch(() => { /* it runs out by itself */ })); }
 
   /* ---- ONE RACE ---- */
   async load(now) {
     if (this.read) return;
-    this.R = (await this.ctx.storage.get('race')) || null; this.read = true;
+    this.R = (await this.ctx.storage.get('race')) || null; this.read = true; this.woke = now;
     const R = this.R;
     if (!R) return;
-    this.seen = [now, now];
-    /* woken with a race under way and a seat's socket gone: the room itself was restarted (a deploy), not the player */
-    if (R.start && !R.verdict) {
-      const [a, b] = R.seats, none = !this.sock(0) && !this.sock(1), both = none && a.gone && b.gone && Math.abs(a.gone - b.gone) < 2000;   // or each was told its socket was closing as the room went down: both at once is the room, not two players
-      let cut = false; R.seats.forEach((s, i) => { if (!this.sock(i) && (!s.gone || both) && !s.out && s.ms === null) { s.gone = now; s.cut = true; cut = true; } });
-      if (cut) { this.save(); this.wake(now + VS.KEEP_CUT_MS); }
-    }
+    R.seats.forEach((s, i) => { const ws = this.sock(i); this.P[i].gone = ws ? ws.deserializeAttachment().hid || 0 : now; });
+    if (!R.start || R.over) return;
+    /* woken with a race under way and a seat's socket gone: the room itself was restarted (a deploy), and not the player who left. A player alone in a race keeps the object awake, so nothing else ends here but two who had both gone */
+    if (this.racing(now)) { let cut = false; R.seats.forEach((s, i) => { if (!this.sock(i) && !s.out && s.ms === null) { this.P[i].cut = true; cut = true; } }); if (cut) this.wake(now + VS.KEEP_CUT_MS + 500); }
+    else { const i = R.seats.findIndex((s, k) => !this.here(k)); if (i >= 0) this.off(i, 'away', now); }
   }
   save() { this.ctx.storage.put('race', this.R); }
-  wake(at) { this.ctx.storage.setAlarm(at); }   // the slow clock, which outlives the object
+  /* the slow clock, which outlives the object. Each setting is a row written, so an alarm that comes first is left to: it looks, and sets the next */
+  wake(at) { if (this.alarmAt && this.alarmAt <= at) return; this.alarmAt = at; this.ctx.storage.setAlarm(at); }
   soon(at) { if (this.timer && this.timerAt <= at) return; clearTimeout(this.timer); this.timerAt = at; this.timer = setTimeout(() => { this.timer = null; if (this.R) this.tick(Date.now()); }, Math.max(0, at - Date.now()) + 5); }   // the quick one, only while a race is being decided
   sock(i) { for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (a && a.r === 'race' && a.said && a.seat === i) return ws; } return null; }
+  note(i, more) { const ws = this.sock(i); if (ws) { try { ws.serializeAttachment({ ...ws.deserializeAttachment(), ...more }); } catch (e) { /* closing */ } } }
+  isReady(i) { const ws = this.sock(i); return !!ws && !!ws.deserializeAttachment().ready; }
   tell(i, m) { const ws = this.sock(i); if (ws) this.send(ws, m); }
   all(m) { this.tell(0, m); this.tell(1, m); }
-  here(i) { const s = this.R.seats[i]; return !!s && !s.gone && !!this.sock(i); }
+  here(i) { return !!this.R.seats[i] && !this.P[i].gone && !!this.sock(i); }
+  nobody() { return !this.sock(0) && !this.sock(1); }
   metres() { return SET[this.R.track].metres; }
+  /* a race on the road, from the last moment before its start until both are home */
+  racing(now) { const R = this.R; return !!R.start && !R.over && now >= R.start - LAST_MOMENT; }
   /* what a phone is told of a seat: never its token */
-  seat(i) { const s = this.R.seats[i]; return s ? { name: s.name, look: s.look, here: this.here(i), ready: !!s.ready, again: !!s.again, ms: s.ms, out: s.out } : null; }
+  seat(i) { const s = this.R.seats[i]; return s ? { name: s.name, look: s.look, here: this.here(i), ready: this.isReady(i), again: !!s.again, ms: s.ms, out: s.out, left: !!s.left } : null; }
+
+  /* something came from a seat's phone. A silence that ends here is remembered, for what comes now may have been said during it; one that follows close on another is the same spell of trouble */
+  heard(i, now) { const p = this.P[i]; if (now - p.seen > VS.TALK_MS) { if (p.seen - p.to > VS.SPELL_MS) p.from = p.seen; p.to = now; } p.seen = now; }
+  /* the race ms its words may have been held up from: now, unless a silence has only just ended */
+  since(i, now) { const p = this.P[i]; return (now - p.to < VS.SPELL_MS ? Math.max(p.from, now - VS.KEEP_CUT_MS) : now) - this.R.start; }
+  /* how long nothing has come from it, ms: not counting before the start, nor before this object was there to hear */
+  quiet(i, now) { const p = this.P[i]; return now - (p.gone || Math.max(p.seen, p.on, this.woke, this.R.start)); }
 
   raceHello(ws, h, pid, now) {
     const a = ws.deserializeAttachment(), who = pid.slice(0, 20);
+    if (!a || a.r === 'shut' || a.said) return undefined;
     let R = this.R, i = -1;
     if (!R) {
       if (a.as === 'guest' || h.token) return this.refuse(ws, 'gone');   // a seat in a race that has gone
-      R = this.R = { code: a.code, kind: a.as === 'match' ? 'match' : 'friend', made: now, n: 0, track: random(new Uint8Array(1))[0] % SET.length, start: 0, verdict: null, homeAt: 0, over: 0, seats: [] };
+      R = this.R = { code: a.code, kind: a.as === 'match' ? 'match' : 'friend', made: now, met: now, n: 0, offs: 0, track: random(new Uint8Array(1))[0] % SET.length, start: 0, verdict: null, homeAt: 0, over: 0, seats: [] };
       i = 0;
-    } else if (h.token) { i = R.seats.findIndex(s => s.token === h.token); if (i < 0) return this.refuse(ws, 'gone'); }
-    else {
-      const same = R.seats.findIndex(s => s.who === who);
-      if (same >= 0) { if (this.sock(same)) return this.refuse(ws, 'own'); i = same; }   // the same player without the token: the seat if it is empty (the browser threw the page away), else their own link opened by themselves
-      else if (R.seats.length < 2 && !R.start) i = R.seats.length;
-      else return this.refuse(ws, R.over || R.verdict ? 'over' : 'full');
+    } else {
+      /* whose seat: the token's, or the same player's without it (the link tapped again, the browser that threw the page away) */
+      if (h.token) i = R.seats.findIndex(s => s.token === h.token);
+      if (i < 0) i = R.seats.findIndex(s => s.who === who);
+      if (i >= 0) {
+        /* the same player in another window. Before a race and after it the newest window has the seat, and the other is told (4001). During one the car is in the other window, so that is where they are sent */
+        const old = this.sock(i), s = R.seats[i];
+        if (old && old.deserializeAttachment().page !== h.page && this.racing(now) && s.ms === null && !s.out) return this.refuse(ws, 'playing');
+      } else if (R.start || R.over || R.verdict) return this.refuse(ws, R.over || R.verdict ? 'over' : 'full');
+      else if (R.seats.length < 2) i = R.seats.length;
+      else if (R.kind === 'friend' && !R.n && !this.here(1) && now - this.P[1].gone >= VS.STAND_IN_MS) { const old = this.sock(1); if (old) this.refuse(old, 'full'); R.seats.length = 1; i = 1; }
+      else return this.refuse(ws, 'full');
     }
-    const back = !!R.seats[i], old = back && this.sock(i);
+    const s = R.seats[i], back = !!s, old = back && this.sock(i), same = !!old && old.deserializeAttachment().page === h.page, p = back ? this.P[i] : this.P[i] = phone();
     if (old) this.shut(old, 4001, 'moved');
-    if (!back) R.seats[i] = { name: nameOf(pid), who, token: hex(16), look: h.look, ready: false, again: false, ms: null, at: 0, out: null, gone: 0, cut: false };
-    const s = R.seats[i], away = s.gone ? now - s.gone : 0;
-    if (!s.out) { s.gone = 0; s.cut = false; s.away = (s.away || 0) + away; }
-    s.ready = false; this.seen[i] = now;
-    ws.serializeAttachment({ ...a, seat: i, said: true });
-    this.save();
-    this.send(ws, { t: 'hi', seat: i, token: s.token, code: R.code, kind: R.kind, n: R.n, track: R.track, start: R.start, over: !!R.over, verdict: R.verdict, seats: [this.seat(0), this.seat(1)], now });
+    if (R.start && !R.over && !this.racing(now) && !same) { this.off(i, 'away', now); if (!this.R) return this.refuse(ws, 'gone'); }   // a page only just come has no car on the grid
+    if (!back) R.seats[i] = { name: nameOf(pid), who, token: hex(16), look: h.look, again: false, ms: null, at: 0, out: null, left: false };
+    const here_ = s && s.left && !this.racing(now), dressed = s && s.look.join() !== h.look.join();
+    if (here_) s.left = false;
+    if (dressed) s.look = h.look;
+    if (!back || here_ || dressed) this.save();
+    this.heard(i, now); p.gone = 0; p.cut = false; p.on = now;
+    ws.serializeAttachment({ ...a, seat: i, said: true, page: h.page, ready: false, hid: 0 });
+    this.send(ws, { t: 'hi', seat: i, token: R.seats[i].token, code: R.code, kind: R.kind, n: R.n, track: R.track, start: R.start, over: !!R.over, verdict: R.verdict, seats: [this.seat(0), this.seat(1)], now });
     this.tell(1 - i, { t: 'seat', i, ...this.seat(i), back });
-    if (!R.start && !R.over) this.wake(now + VS.WAIT_MS);
-    this.tick(now);
+    if (!R.start) this.wake(this.until(now));
+    return this.tick(now);
   }
   raceSays(ws, a, b, now, q) {
     const R = this.R, i = a.seat, s = R && R.seats[i], type = b[0];
-    if (!s) return;
-    this.seen[i] = now;
-    if (type === VMSG.SYNC) { const m = decodeSync(b); if (m && m.s === null) this.send(ws, encodeSync(m.c, now)); return; }
+    if (!s) return undefined;
+    const p = this.P[i];
+    this.heard(i, now);
+    if (type === VMSG.SYNC) { const m = decodeSync(b); if (m && m.s === null) this.send(ws, encodeSync(m.c, now)); return undefined; }
     if (type === VMSG.POSE) {
-      const p = decodeVPose(b);
-      if (!p || !R.start || s.out) return;
-      if (s.gone) this.back(i, now);
-      /* kept to judge a finish by: the last place short of the line. One from the future, or behind the last, is no place */
-      if (p.t <= now - R.start + VS.EARLY_MS && p.dist < this.metres() && (!this.pose[i] || p.t > this.pose[i].t)) this.pose[i] = { t: p.t, dist: p.dist };
+      const o = decodeVPose(b);
+      if (!o || !R.start || s.out) return undefined;
+      if (p.gone) this.back(i, now);
+      const el = now - R.start;
+      if (o.t <= el + VS.EARLY_MS) p.lag = Math.max(0, el - o.t);
+      /* kept to judge a finish by: the last place short of the line. One from the future, behind the last, or further on than any car goes is no place */
+      if (o.t <= el + VS.EARLY_MS && o.dist < this.metres() && follows(p.pose, o)) p.pose = { t: o.t, dist: o.dist };
       this.tell(1 - i, b);
     } else if (type === VMSG.READY && b.length === 2) {
-      if (b[1] !== (R.n & 255) || R.start || s.ready) return;
-      s.gone = 0; s.ready = true; this.save();   // kept: a host waiting alone says nothing for minutes, and the object is put to sleep after ten seconds of that and forgets what only its memory held
+      if (b[1] !== (R.n & 255) || R.start || this.isReady(i)) return undefined;
+      p.gone = 0; this.note(i, { ready: true, hid: 0 });
       this.tell(1 - i, { t: 'seat', i, ...this.seat(i) });
-      if (R.seats.length === 2 && [0, 1].every(k => R.seats[k].ready && this.here(k))) {
+      if (R.seats.length === 2 && [0, 1].every(k => this.isReady(k) && this.here(k))) {
         R.start = now + (R.n || R.kind === 'match' ? VS.LEAD : VS.LEAD_FIRST);   // two who met through the finder are both on its screen already
-        this.pose = [null, null];
+        for (const x of this.P) x.pose = null;
         this.save(); this.wake(R.start + VS.RACE_MS);
         this.all({ t: 'go', n: R.n, track: R.track, start: R.start, now });
       }
-      return;
+      return undefined;
     } else if (type === VMSG.FIN) {
       const f = decodeFin(b);
-      if (!f || f.n !== (R.n & 255) || !R.start || now < R.start || s.ms !== null || s.out) return;
-      const el = now - R.start, c = readClaim(f.ms, el, this.pose[i], this.metres(), SET[R.track].floor, s.away || 0);
-      const won = R.seats[1 - i].ms;
-      s.ms = R.verdict && won !== null && c.ms <= won ? Math.max(el, won + 1) : c.ms; s.at = now; s.fair = c.ok;   // its own time; but once the room has spoken nobody is home before the winner, and a claim to have been counts as when it came
+      if (!f || f.n !== (R.n & 255) || !R.start || now < R.start || s.ms !== null || s.out) return undefined;
+      const el = now - R.start, c = readClaim(f.ms, el, p.pose, this.metres(), SET[R.track].floor, this.since(i, now), p.lag), won = R.seats[1 - i].ms;
+      s.ms = R.verdict && won !== null && c.ms <= won ? Math.max(el, won + 1) : c.ms; s.at = now;   // its own time; but once the room has spoken nobody is home before the winner, and a claim to have been counts as when it came
       this.save();
       if (R.verdict) this.all({ t: 'home', i, ms: s.ms });
     } else if (type === VMSG.AGAIN) {
-      if (!R.verdict || s.left || s.again) return;
+      if (!R.verdict || s.left || s.again) return undefined;
       s.again = true; this.save(); this.all({ t: 'again', i });
       if (R.over && R.seats.every(x => x.again && !x.left)) this.next(now);
-      return;
-    } else if (type === VMSG.BYE) { this.leave(i, now); return; }
-    else if (type === VMSG.AWAY) { this.away(i, now, true); return; }
-    else if (type === VMSG.BACK) { this.back(i, now); }
-    else if (type >= VMSG.REACT && type < VMSG.REACT + REACTIONS.length && b.length === 1) { if (now - q.react < VS.REACT_GAP) return; q.react = now; this.tell(1 - i, b); return; }
-    this.tick(now);
+      return undefined;
+    } else if (type === VMSG.BYE) return this.leave(i, now);
+    else if (type === VMSG.AWAY) { this.note(i, { hid: now }); return this.away(i, now); }
+    else if (type === VMSG.BACK) this.back(i, now);
+    else if (type >= VMSG.REACT && type < VMSG.REACT + REACTIONS.length && b.length === 1) { if (now - q.react < VS.REACT_GAP) return undefined; q.react = now; this.tell(1 - i, b); return undefined; }
+    return this.tick(now);
   }
-  /* a phone out of touch: its page hidden, or its socket gone. Before the start the count is called off and it may come back; during the race it has VS.KEEP_MS */
+  /* a phone out of touch: its page put away, or its socket gone. Before the start the count is called off and it may come back; during the race it has VS.KEEP_MS */
   away(i, now) {
-    const R = this.R, s = R && R.seats[i];
-    if (!s || s.gone) return;
-    s.gone = now;
-    if (R.start && now < R.start - 1500) { R.start = 0; s.ready = false; this.save(); this.wake(now + VS.WAIT_MS); this.tell(1 - i, { t: 'off', i, why: 'away' }); }
-    else { if (!R.start) s.ready = false; this.save(); }
-    this.tell(1 - i, { t: 'seat', i, ...this.seat(i) });
-    if (![0, 1].some(k => this.sock(k)) && R.start && !R.over) this.wake(now + VS.KEEP_MS + 500);   // nobody here: the alarm clears up, as no message will
-    this.tick(now);
+    const R = this.R, p = this.P[i];
+    if (!R || !R.seats[i]) return undefined;
+    if (!p.gone) {   // else its page was put away before its socket went
+      p.gone = now;
+      if (R.start && !R.over && !this.racing(now)) { this.off(i, 'away', now); if (!this.R) return undefined; }
+      else if (!R.start) this.note(i, { ready: false });
+      this.tell(1 - i, { t: 'seat', i, ...this.seat(i) });
+    }
+    if (this.nobody() && this.racing(now)) this.wake(now + VS.KEEP_MS + 500);   // nobody here: the alarm clears up, as no message will
+    return this.tick(now);
   }
-  back(i, now) { const s = this.R.seats[i]; if (!s.gone || s.out) return; s.away = (s.away || 0) + now - s.gone; s.gone = 0; s.cut = false; this.save(); this.tell(1 - i, { t: 'seat', i, ...this.seat(i), back: true }); }
+  back(i, now) { const p = this.P[i]; if (!p.gone) return; p.gone = 0; p.cut = false; p.on = now; this.note(i, { hid: 0 }); this.tell(1 - i, { t: 'seat', i, ...this.seat(i), back: true }); }
+  /* the count called off, for both: each is told, and each says again when it is ready. i: whose doing it was */
+  off(i, why, now) {
+    const R = this.R;
+    R.start = 0; R.met = now; for (const k of [0, 1]) this.note(k, { ready: false });
+    if (++R.offs > VS.OFFS_MAX) return this.end('nobody');
+    this.save(); this.wake(this.until(now));
+    return this.all({ t: 'off', i, why });
+  }
   /* a player who says they are going */
   leave(i, now) {
-    const R = this.R, s = R.seats[i], ws = this.sock(i);
+    const R = this.R, s = R.seats[i], ws = this.sock(i), p = this.P[i], count = !!R.start && !R.over && !this.racing(now);
     if (ws) this.shut(ws, 1000, 'bye');
-    s.gone = s.gone || now; s.left = true;
-    if (R.start && now >= R.start - 1500 && !R.over) { if (s.ms === null && !s.out) { s.out = 'left'; this.tell(1 - i, { t: 'out', i, why: 'left' }); } this.tell(1 - i, { t: 'seat', i, name: s.name, look: s.look, here: false, left: true }); this.save(); if (!this.sock(1 - i)) this.wake(now + VS.KEEP_MS + 500); return this.tick(now); }
-    this.tell(1 - i, { t: 'seat', i, name: s.name, look: s.look, here: false, left: true });
-    /* before a race: the guest's seat is free again; the host gone, or either of two strangers, ends it */
-    if (!R.over && !R.start && R.kind === 'friend' && i === 1) { R.seats.length = 1; this.save(); return undefined; }
-    if (!R.over && R.start) { R.start = 0; if (R.kind === 'friend' && i === 1) { R.seats.length = 1; R.seats[0].ready = false; this.save(); this.wake(now + VS.WAIT_MS); this.tell(0, { t: 'off', i, why: 'left' }); return undefined; } }
-    if (!R.over || R.seats.every((x, k) => !x || x.left || !this.sock(k))) return this.end('left');
-    this.save();
+    p.gone = p.gone || now; s.left = true;
+    const gone = { t: 'seat', i, name: s.name, look: s.look, here: false, left: true };
+    if (this.racing(now)) {
+      if (s.ms === null && !s.out) { s.out = 'left'; this.tell(1 - i, { t: 'out', i, why: 'left' }); }
+      this.tell(1 - i, gone); this.save();
+      if (this.nobody()) this.wake(now + VS.KEEP_MS + 500);
+      return this.tick(now);
+    }
+    this.tell(1 - i, gone);
+    /* after a race the room stays for the other, who may only have dropped out at the line and has yet to hear who won */
+    if (R.over) { if (R.seats.every(x => x.left)) return this.end('left'); this.save(); return undefined; }
+    /* before one: a friend's seat is free again for the link; the host gone, or either of two strangers or of two who wanted a rematch, ends it */
+    if (R.kind !== 'friend' || i !== 1 || R.n) return this.end('left');
+    R.seats.length = 1; this.P[1] = phone();
+    if (count) this.off(1, 'left', now); else this.save();
     return undefined;
   }
   next(now) {
     const R = this.R;
-    R.n++; R.track = (R.track + 1) % SET.length; R.start = 0; R.verdict = null; R.over = 0; R.homeAt = 0; this.pose = [null, null];
-    for (const s of R.seats) Object.assign(s, { ready: false, again: false, ms: null, at: 0, out: null, gone: 0, cut: false, away: 0 });
-    this.save(); this.wake(now + VS.AGAIN_MS);
-    this.all({ t: 'next', n: R.n, track: R.track });
+    if (R.n + 1 >= VS.RUNS_MAX) return this.end('nobody');
+    R.n++; R.offs = 0; R.track = (R.track + 1) % SET.length; R.start = 0; R.verdict = null; R.over = 0; R.homeAt = 0; R.met = now;
+    for (const s of R.seats) Object.assign(s, { again: false, ms: null, at: 0, out: null, left: false });
+    for (const k of [0, 1]) { this.note(k, { ready: false }); Object.assign(this.P[k], { pose: null, cut: false }); }
+    this.save(); this.wake(now + VS.MEET_MS);
+    return this.all({ t: 'next', n: R.n, track: R.track });
   }
-  /* what time alone decides, asked again with every message, by the quick timer and by the alarm */
+  /* before a race: until when it is waited for. Two who are both on its screen have a moment; a friend has as long as it takes to open a link, from when anybody was last here */
+  until(now) { const R = this.R; return R.kind === 'match' || R.n ? R.met + VS.MEET_MS : Math.max(R.made, ...R.seats.map((s, i) => (this.here(i) ? now : this.P[i].gone))) + VS.WAIT_MS; }
+  /* what time alone decides, asked again with every message, by the quick timer and by the alarm (slow), which sets the next one */
   tick(now, slow) {
     const R = this.R;
-    if (!R) return;
+    if (!R) return undefined;
     for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (a && a.r === 'race' && !a.said && now - a.at > 15000) this.shut(ws, 4000, 'silent'); }
-    if (!R.start) { if (slow) { const last = Math.max(R.made, ...R.seats.map((s, i) => (this.sock(i) ? now : s.gone))); if (now - last >= VS.WAIT_MS - 1000 || (R.n > 0 && now - last >= VS.AGAIN_MS - 1000)) this.end('nobody'); else this.wake(last + VS.WAIT_MS); } return; }
-    if (now < R.start) return;
-    const quiet = i => (R.seats[i].gone ? now - R.seats[i].gone : now - Math.max(this.seen[i], R.start));
+    if (!R.start) {
+      const until = this.until(now);
+      if (now >= until - 50) return this.end(R.kind === 'match' || R.n ? 'noshow' : 'nobody');
+      if (slow) this.wake(until);
+      return undefined;
+    }
+    if (!R.over && now >= R.start) this.judge(now);
+    if (!this.R || !R.start || !slow) return undefined;
+    if (R.over && now >= R.over + VS.AGAIN_MS - 50) return this.end('nobody');
+    return this.wake(R.over ? R.over + VS.AGAIN_MS : this.nobody() ? now + VS.KEEP_MS + 500 : Math.max(now + 5000, R.start + VS.RACE_MS));
+  }
+  judge(now) {
+    const R = this.R, el = now - R.start;
     let due = Infinity;
     R.seats.forEach((s, i) => {
       if (s.ms !== null || s.out) return;
-      const keep = s.cut ? VS.KEEP_CUT_MS : VS.KEEP_MS, q = quiet(i);
-      if (q >= keep || now - R.start >= VS.RACE_MS) { s.out = now - R.start >= VS.RACE_MS ? 'late' : s.cut ? 'cut' : 'left'; this.save(); this.tell(1 - i, { t: 'out', i, why: s.out }); this.tell(i, { t: 'out', i, why: s.out }); }
-      else if (!R.verdict) due = Math.min(due, now + keep - q);
+      const p = this.P[i], keep = p.cut ? VS.KEEP_CUT_MS : VS.KEEP_MS, q = this.quiet(i, now);
+      if (q >= keep || el >= VS.RACE_MS) { s.out = el >= VS.RACE_MS ? 'late' : p.cut ? 'cut' : 'left'; this.save(); this.all({ t: 'out', i, why: s.out }); }
+      else due = Math.min(due, now + keep - q);
     });
     if (!R.verdict) {
-      const k = R.seats.findIndex(s => s.ms !== null), one = R.seats[k], x = k >= 0 ? R.seats[1 - k] : null;
+      const k = R.seats.findIndex(s => s.ms !== null);
       let speak = false;
-      if (!one) speak = R.seats.every(s => s.out);
-      else if (x.ms !== null || !stillOpen(one.ms, { ms: x.ms, out: x.out, pose: this.pose[1 - k] }, this.metres())) speak = true;
-      else { const until = one.at + (quiet(1 - k) > 2000 ? VS.HOLD_GONE_MS : VS.HOLD_MS); if (now >= until) speak = true; else due = Math.min(due, until); }
+      if (k < 0) speak = R.seats.every(s => s.out);
+      else {
+        /* one is home. Could the other have been there first? Its last place says so, or its own word, which is waited for: a moment for a phone that is talking, longer for one that fell quiet or lost the room to a restart */
+        const one = R.seats[k], x = R.seats[1 - k], p = this.P[1 - k], q = this.quiet(1 - k, now), from = Math.max(one.at, p.on, this.woke);
+        if (x.ms !== null || !stillOpen(one.ms, { ms: x.ms, out: x.out, pose: p.pose }, this.metres())) speak = true;
+        else { const until = p.cut ? p.gone + VS.KEEP_CUT_MS : q > VS.TALK_MS ? Math.max(from, now - q) + VS.HOLD_GONE_MS : from + VS.HOLD_MS; if (now >= until) speak = true; else due = Math.min(due, until, q > VS.TALK_MS ? Infinity : now - q + VS.TALK_MS + 1); }
+      }
       if (speak) {
         R.verdict = { n: R.n, ...decide(R.seats) }; R.homeAt = now; this.save();
         this.all({ t: 'verdict', ...R.verdict, ms: R.seats.map(s => s.ms), out: R.seats.map(s => s.out) });
       }
     }
-    if (R.verdict && !R.over) {
+    if (R.verdict) {
       R.seats.forEach((s, i) => { if (s.ms !== null || s.out) return; if (now - R.homeAt >= VS.HOME_MS) { s.out = 'late'; this.all({ t: 'home', i, ms: null }); } else due = Math.min(due, R.homeAt + VS.HOME_MS); });
-      if (R.seats.every(s => s.ms !== null || s.out)) { R.over = now; this.save(); this.wake(now + VS.AGAIN_MS); this.all({ t: 'over' }); if (![0, 1].some(i => this.sock(i))) return this.end('nobody'); if (R.seats.every(x => x.again && !x.left)) return this.next(now); }
+      if (R.seats.every(s => s.ms !== null || s.out)) {
+        R.over = now; this.save(); this.all({ t: 'over' });
+        /* nobody here: over at once if nobody got home, or both have said they were going; else kept a while for the one who dropped out and has yet to hear how it went */
+        if (this.nobody() && (!R.seats.some(x => x.ms !== null) || R.seats.every(x => x.left))) return this.end('nobody');
+        if (R.seats.every(x => x.again && !x.left)) return this.next(now);
+        this.wake(now + VS.AGAIN_MS);
+        return undefined;
+      }
     }
-    if (R.over && slow && now - R.over >= VS.AGAIN_MS - 1000) return this.end('nobody');
     if (due < Infinity) this.soon(due);
     return undefined;
   }
   /* over, and nothing left behind */
   end(why) {
     const code = this.R && this.R.code;
-    this.R = null; clearTimeout(this.timer); this.timer = null; this.pose = [null, null];
+    this.R = null; clearTimeout(this.timer); this.timer = null; this.P = [phone(), phone()]; this.alarmAt = 0;
     for (const ws of this.ctx.getWebSockets()) { this.send(ws, { t: 'end', why }); this.shut(ws, 1000, 'over'); }
     this.ctx.storage.deleteAlarm(); this.ctx.storage.deleteAll();
     if (code) this.ctx.waitUntil(finder(this.env).release(code).catch(() => { /* it runs out by itself */ }));
   }
 
   /* ---- FINDING SOMEBODY ---- */
-  open() { this.ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS open (code TEXT PRIMARY KEY, until INTEGER) WITHOUT ROWID'); return this.ctx.storage.sql; }
+  open() { const sql = this.ctx.storage.sql; if (!this.made) { sql.exec('CREATE TABLE IF NOT EXISTS open (code TEXT PRIMARY KEY, until INTEGER) WITHOUT ROWID'); sql.exec('CREATE TABLE IF NOT EXISTS tally (day INTEGER PRIMARY KEY, n INTEGER) WITHOUT ROWID'); this.made = true; } return sql; }
   admit(code) {
-    const sql = this.open(), now = Date.now();
+    const sql = this.open(), now = Date.now(), day = Math.floor(now / 86400000);
     if (sql.exec('SELECT 1 FROM open WHERE code = ? AND until > ?', code, now).toArray().length) return true;   // the other of two, or the host back
     if (sql.exec('SELECT COUNT(*) AS n FROM open WHERE until > ?', now).one().n >= VS.RACES_MAX) return false;
+    const today = sql.exec('SELECT n FROM tally WHERE day = ?', day).toArray()[0];
+    if (today && today.n >= VS.RACES_DAY) return false;
+    if (today) sql.exec('UPDATE tally SET n = n + 1 WHERE day = ?', day); else { sql.exec('DELETE FROM tally'); sql.exec('INSERT INTO tally (day, n) VALUES (?, 1)', day); }
     sql.exec('DELETE FROM open WHERE until <= ?', now);
     sql.exec('INSERT OR REPLACE INTO open (code, until) VALUES (?, ?)', code, now + VS.WAIT_MS * 2);
     return true;
@@ -317,7 +394,7 @@ export class Races extends DurableObject {
   findHello(ws, pid, now) {
     const used = new Set(this.people().map(p => p.a.id));
     let id = 1; while (used.has(id)) id++;
-    this.set(ws, { said: true, id, name: nameOf(pid), who: pid.slice(0, 20), seek: 0, call: 0, with: 0, yes: false, until: 0, no: [] });
+    this.set(ws, { said: true, id, name: nameOf(pid), who: pid.slice(0, 20), seek: 0, call: 0, with: 0, yes: false, until: 0, no: [], by: [] });
     this.send(ws, { t: 'hi', id, name: nameOf(pid) });
     const w = this.people(ws).find(p => p.a.seek && !this.held(p.a, now) && p.a.who !== pid.slice(0, 20));   // somebody already waiting
     if (w) this.send(ws, { t: 'call', id: w.a.id, name: w.a.name });
@@ -326,7 +403,7 @@ export class Races extends DurableObject {
   findSays(ws, a, b, now) {
     const type = b[0], id = b.length === 3 ? b[1] | b[2] << 8 : 0;
     if (type === VMSG.SEEK) {
-      if (!a.seek) a = this.set(ws, { seek: now });
+      if (!a.seek || b[1] === 1) a = this.set(ws, { seek: a.seek || now, ...(b[1] === 1 ? { by: [] } : {}) });   // a 1: a run of theirs has ended, so whoever they let go by during it may be offered again
       this.pair(ws, a, now);
     } else if (type === VMSG.STOP) { this.let(ws, a, 'stop'); this.set(ws, { seek: 0 }); this.tellFree(ws, { t: 'gone', id: a.id }); }
     else if (type === VMSG.YES) {
@@ -336,7 +413,7 @@ export class Races extends DurableObject {
       /* somebody who heard a call answers it: the caller is asked, with this one's yes already given */
       if (!o.a.seek || this.held(o.a, now) || o.a.who === a.who) return this.send(ws, { t: 'no', id, why: o.a.seek ? 'busy' : 'gone' });
       this.hold(ws, a, o, now, true);
-    } else if (type === VMSG.NO) { if (a.with === id) this.let(ws, a, 'no'); }
+    } else if (type === VMSG.NO || type === VMSG.LATER) { if (a.with === id) this.let(ws, a, type === VMSG.NO ? 'no' : 'late'); }
     return undefined;
   }
   /* two offered each other: OFFER_MS to say yes. asked: the first has already said it */
@@ -347,10 +424,10 @@ export class Races extends DurableObject {
     this.send(o.ws, { t: 'offer', id: a.id, name: a.name, me: false, them: !!asked, ms: OFFER_MS });
     this.tellFree(o.ws, { t: 'gone', id: o.a.id }); this.tellFree(ws, { t: 'gone', id: a.id });
   }
-  /* a seeker: another one free and not already turned down, else a call to everybody else */
+  /* a seeker: another one free, not turned down by either, nor let go by since either's last run ended; else a call to everybody else */
   pair(ws, a, now) {
     if (this.held(a, now)) return;
-    const free = this.people(ws).filter(p => p.a.seek && !this.held(p.a, now) && p.a.who !== a.who && !a.no.includes(p.a.who) && !p.a.no.includes(a.who)).sort((x, y) => x.a.seek - y.a.seek)[0];
+    const free = this.people(ws).filter(p => p.a.seek && !this.held(p.a, now) && p.a.who !== a.who && ![a.no, a.by].some(l => l.includes(p.a.who)) && ![p.a.no, p.a.by].some(l => l.includes(a.who))).sort((x, y) => x.a.seek - y.a.seek)[0];
     if (free) return this.hold(ws, a, free, now, false);
     if (now - (a.call || 0) < CALL_GAP_MS) return;
     this.set(ws, { call: now });
@@ -358,13 +435,13 @@ export class Races extends DurableObject {
   }
   /* to everybody not looking for a race themselves */
   tellFree(ws, m) { const now = Date.now(), me = ws.deserializeAttachment(); for (const p of this.people(ws)) if (!p.a.seek && !this.held(p.a, now) && p.a.who !== me.who) this.send(p.ws, m); }
-  /* an offer let go: turned down, run out, or its other half gone */
+  /* an offer let go: turned down (no: never again), run out with nobody's hand free to press it (late: not again in this run), or its other half gone */
   let(ws, a, why) {
     if (!a.with) return;
-    const o = this.by(a.with), mine = o && o.a.with === a.id;
-    this.set(ws, { with: 0, yes: false, until: 0, no: o ? [...a.no, o.a.who].slice(-6) : a.no });
+    const o = this.by(a.with), mine = o && o.a.with === a.id, list = why === 'no' ? 'no' : 'by', add = (x, who) => ({ [list]: [...x[list], who].slice(-6) });
+    this.set(ws, { with: 0, yes: false, until: 0, ...(o && why !== 'stop' ? add(a, o.a.who) : {}) });
     if (!mine) return;
-    this.set(o.ws, { with: 0, yes: false, until: 0, no: [...o.a.no, a.who].slice(-6) });
+    this.set(o.ws, { with: 0, yes: false, until: 0, ...(why !== 'stop' && why !== 'gone' ? add(o.a, a.who) : {}) });
     this.send(o.ws, { t: 'no', id: a.id, why });
   }
   async match(ws, a, o) {
