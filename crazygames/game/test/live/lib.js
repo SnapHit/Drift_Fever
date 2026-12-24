@@ -22,6 +22,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* wrangler dev on port, with vars ({ ROOMS_OPEN: 'true', ROOMS_MAX: '1' }); resolves once /live/health answers */
 export async function startDev(port, vars, opts) {
+  /* two of them started at the same moment can reach for the same port of their own (a debugger's): the later one tries again */
+  for (let k = 0; ; k++) { try { return await startOnce(port, vars, opts); } catch (e) { if (k >= 3 || !/already in use/.test(String(e.message))) throw e; await sleep(1500 + 1000 * k); } }
+}
+async function startOnce(port, vars, opts) {
   const bin = path.join(cg, 'node_modules', '.bin', 'wrangler');
   const args = ['dev', '--port', String(port), '--ip', '127.0.0.1', '--log-level', 'warn'];
   for (const [k, v] of Object.entries(vars || {})) args.push('--var', k + ':' + v);

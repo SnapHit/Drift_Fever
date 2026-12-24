@@ -118,14 +118,14 @@ export function decodeSync(b) { if (!b || b[0] !== VMSG.SYNC || (b.length !== 9 
 export function encodeFin(n, ms) { const b = new Uint8Array(6); b[0] = VMSG.FIN; b[1] = n & 255; new DataView(b.buffer).setUint32(2, int(ms * 10, 0, 4e9), true); return b; }
 export function decodeFin(b) { return b && b.length === 6 && b[0] === VMSG.FIN ? { n: b[1], ms: new DataView(b.buffer, b.byteOffset, 6).getUint32(2, true) / 10 } : null; }
 
-/* the hello, checked: { v, key, look, page, token } or null. page: when that page joined this race, by its own clock (8 letters and figures, base 36, so the later is the greater), which tells the same page back on a new socket from the same player in another window, and the newer of two windows from the older. Everything a phone sends is untrusted */
+/* the hello, checked: { v, key, look, page, turn, token } or null. page: when that page joined this race, by its own clock (8 letters and figures, base 36, so the later is the greater), which tells the same page back on a new socket from the same player in another window, and the newer of two windows from the older; turn: which of that page's sockets this is, counted up, as the greeting of one held up on a stalled line can come after its successor's. Everything a phone sends is untrusted */
 export function readHello(text, KEY) {
   if (typeof text !== 'string' || text.length > VS.HELLO_MAX) return null;
   let m = null; try { m = JSON.parse(text); } catch (e) { return null; }
   if (!m || m.t !== 'hello' || typeof m.key !== 'string' || !KEY.test(m.key)) return null;
   const look = Array.isArray(m.look) ? m.look.slice(0, 5).map(x => (Number.isInteger(x) && x >= 0 && x <= 63 ? x : 0)) : [];
   while (look.length < 5) look.push(0);
-  return { v: m.v, key: m.key, look, page: typeof m.page === 'string' && /^[a-z0-9]{8}$/.test(m.page) ? m.page : '', token: typeof m.token === 'string' && /^[a-f0-9]{32}$/.test(m.token) ? m.token : null };
+  return { v: m.v, key: m.key, look, page: typeof m.page === 'string' && /^[a-z0-9]{8}$/.test(m.page) ? m.page : '', turn: Number.isInteger(m.turn) && m.turn > 0 && m.turn < 1e6 ? m.turn : 0, token: typeof m.token === 'string' && /^[a-f0-9]{32}$/.test(m.token) ? m.token : null };
 }
 
 /* THE FINISH ---------------------------------------------------------- */

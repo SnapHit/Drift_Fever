@@ -252,6 +252,7 @@ if ([...'CDEFGIJK'].some(on)) {
       for (const q of [w, x, y, z, s1, s2]) q.stop();
       if (on('I')) {
         const crowd = []; for (let i = 0; i < VS.FIND_MAX + 25; i += 25) crowd.push(...await Promise.all(Array.from({ length: 25 }, () => connect(d.origin.replace('http', 'ws') + VS.FIND))));
+        await sleep(2000);   // the silent ones let go to make room have yet to hear of it
         const inn = crowd.filter(s => s.opened && !s.closed).length; C.check('I at most ' + VS.FIND_MAX + ' pages at the place people are found: ' + inn + ' of ' + crowd.length + ' that say nothing are there', inn <= VS.FIND_MAX && inn > VS.FIND_MAX / 2, inn);
         await sleep(10500); const honest = finder(d.origin); await until(() => honest.S.state === 'in', 8000); C.check('I and after ten seconds of saying nothing they make room for a page that does', honest.S.state === 'in', honest.S.state); honest.stop(); for (const s of crowd) s.close();
       }

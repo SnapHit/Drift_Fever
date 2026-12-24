@@ -86,13 +86,13 @@ export function createRace(o) {
     seats: [null, null], start: 0, startAt: null, verdict: null, over: false,   // start: the room's clock; startAt: this phone's
     ready: -1, fin: null, away: false, left: false, wants: -1, names: [null, null],   // wants: the race after which this player asked for another; names: kept after a seat has gone
     clock: { off: 0, rtt: Infinity, at: -1e9, samples: 0 },
-    them: null, sent: { poses: 0, msgs: 0 }, got: 0, lastPose: -1e9, stop: 0,
+    them: null, sent: { poses: 0, msgs: 0 }, got: 0, lastPose: -1e9, turns: 0,
   };
   const page = o.page || Math.floor(wall()).toString(36).padStart(8, '0').slice(-8);   // which page this is, for the room to know it again on a new socket, and to know the newer of two (rules.js readHello)
   const racing = () => S.startAt !== null && !S.over;   // from the count until both are home
   const L = link({
     url: () => o.origin.replace(/^http/, 'ws') + VS.RACE + '?code=' + encodeURIComponent(S.code) + '&as=' + o.as,
-    hello: () => ({ t: 'hello', v: VS.REV, key: o.key, look: o.look || [0, 0, 0, 0, 0], page, ...(S.token ? { token: S.token } : {}) }),
+    hello: () => ({ t: 'hello', v: VS.REV, key: o.key, look: o.look || [0, 0, 0, 0, 0], page, turn: ++S.turns, ...(S.token ? { token: S.token } : {}) }),
     WebSocket: o.WebSocket, now, on: heard,
     state: s => {
       if (S.state === 'over') return;
@@ -226,6 +226,8 @@ export function createFind(o) {
     no(id) { if (S.offer && S.offer.id === id) S.offer = null; return to(VMSG.NO, id); },
     /* an offer whose time ran out: nobody has said no, and it may come again after this run */
     later(id) { if (S.offer && S.offer.id === id) S.offer = null; return to(VMSG.LATER, id); },
+    /* asked again at once: one was turned down with the hands free, and there may be another */
+    look() { if (S.seeking) L.send(new Uint8Array([VMSG.SEEK])); },
     /* a run of this player's has ended: a good moment for whoever went by during it */
     again() { if (S.seeking) L.send(new Uint8Array([VMSG.SEEK, 1])); },
     nudge: () => L.nudge(),

@@ -62,8 +62,8 @@ export async function races(request, env, url, open) {
   return env.RACES.get(env.RACES.idFromName('race-' + code)).fetch(inner('/race?code=' + code + '&as=' + mode));
 }
 
-/* what the room knows of a seat's phone, in memory only. All on the room's clock, ms: seen: when anything last came from it; gone: since when it has been out of touch (its page put away, or no socket), 0 in touch; cut: out of touch because the room itself was restarted; on: when it last came into touch; from, to: its last silence; lag: how late its last place came; pose: its last place short of the line; page: which page of the player's has the seat, socket or no */
-const phone = () => ({ seen: 0, gone: 0, cut: false, on: 0, from: 0, to: 0, lag: 0, pose: null, page: '' });
+/* what the room knows of a seat's phone, in memory only. All on the room's clock, ms: seen: when anything last came from it; gone: since when it has been out of touch (its page put away, or no socket), 0 in touch; cut: out of touch because the room itself was restarted; on: when it last came into touch; from, to: its last silence; lag: how late its last place came; pose: its last place short of the line; page, turn: which page of the player's has the seat, socket or no, and which of that page's sockets */
+const phone = () => ({ seen: 0, gone: 0, cut: false, on: 0, from: 0, to: 0, lag: 0, pose: null, page: '', turn: 0 });
 const LAST_MOMENT = 1500;   // ms before the start: from here on it is a race, and no longer a count that can be called off
 
 export class Races extends DurableObject {
@@ -140,7 +140,7 @@ export class Races extends DurableObject {
     this.R = (await this.ctx.storage.get('race')) || null; this.read = true; this.woke = now;
     const R = this.R;
     if (!R) return;
-    R.seats.forEach((s, i) => { const ws = this.sock(i), a = ws && ws.deserializeAttachment(); this.P[i].gone = a ? a.hid || 0 : Math.min(now, R.idle || now); this.P[i].page = a ? a.page : ''; });
+    R.seats.forEach((s, i) => { const ws = this.sock(i), a = ws && ws.deserializeAttachment(); this.P[i].gone = a ? a.hid || 0 : Math.min(now, R.idle || now); this.P[i].page = a ? a.page : ''; this.P[i].turn = a ? a.turn || 0 : 0; });
     if (!R.start || R.over) return;
     /* woken with a race under way and a seat's socket gone: the room itself was restarted (a deploy), and not the player who left. A player alone in a race keeps the object awake, so nothing else ends here but two who had both gone */
     if (this.racing(now)) { let cut = false; R.seats.forEach((s, i) => { if (!this.sock(i) && !s.out && s.ms === null) { this.P[i].cut = true; cut = true; } }); if (cut) this.wake(now + VS.KEEP_CUT_MS + 500); }
@@ -183,17 +183,18 @@ export class Races extends DurableObject {
       if (h.token) i = R.seats.findIndex(s => s.token === h.token);
       if (i < 0) i = R.seats.findIndex(s => s.who === who);
       if (i >= 0) {
-        /* the same player in another window. Before a race and after it the newest window has the seat, and the other is told (4001), or told now if its line was down then. During one the car is in the other window, so that is where they are sent, also while that one's line is down; but a page loaded again (it has the seat's token) has lost its car, and says so */
+        /* the same player in another window. Before a race and after it the newest window has the seat, and the other is told (4001), or told now if its line was down then. During one the car is in the other window, so that is where they are sent, also while that one's line is down; but a page loaded again (it has the seat's token, and the old one has fallen silent) has lost its car, and says so */
         const s = R.seats[i], had = this.P[i].page;
         if (had && h.page < had) return this.refuse(ws, 'moved');
-        if (had && h.page !== had && this.racing(now) && s.ms === null && !s.out && (this.sock(i) || !h.token)) return this.refuse(ws, 'playing');
+        if (had && h.page === had && h.turn < this.P[i].turn) return this.shut(ws, 4000, 'late');   // the page's own earlier try, held up on the way and overtaken by the next
+        if (had && h.page !== had && this.racing(now) && s.ms === null && !s.out && (!h.token || (this.sock(i) && now - this.P[i].seen < 1500))) return this.refuse(ws, 'playing');
       } else if (R.start || R.over || R.verdict) return this.refuse(ws, R.over || R.verdict ? 'over' : 'full');
       else if (R.seats.length < 2) i = R.seats.length;
       else if (R.kind === 'friend' && !R.n && !this.here(1) && now - this.P[1].gone >= VS.STAND_IN_MS) { const old = this.sock(1); if (old) this.refuse(old, 'full'); R.seats.length = 1; i = 1; }
       else return this.refuse(ws, 'full');
     }
     const s = R.seats[i], back = !!s, old = back && this.sock(i), same = !!old && old.deserializeAttachment().page === h.page, p = back ? this.P[i] : this.P[i] = phone();
-    if (old) this.shut(old, 4001, 'moved');
+    if (old) this.shut(old, same ? 4000 : 4001, same ? 'again' : 'moved');
     if (R.start && !R.over && !this.racing(now) && !same) { this.off(i, 'away', now); if (!this.R) return this.refuse(ws, 'gone'); }   // a page only just come has no car on the grid
     if (!back) R.seats[i] = { name: nameOf(pid), who, token: hex(16), look: h.look, again: false, ms: null, at: 0, out: null, left: false };
     const here_ = s && s.left && !this.racing(now), dressed = s && s.look.join() !== h.look.join();
@@ -201,8 +202,8 @@ export class Races extends DurableObject {
     if (dressed) s.look = h.look;
     const idle = !!R.idle; R.idle = 0;
     if (!back || here_ || dressed || idle) this.save();
-    this.heard(i, now); p.gone = 0; p.cut = false; p.on = now; p.page = h.page;
-    ws.serializeAttachment({ ...a, seat: i, said: true, page: h.page, ready: false, hid: 0 });
+    this.heard(i, now); p.gone = 0; p.cut = false; p.on = now; p.page = h.page; p.turn = h.turn;
+    ws.serializeAttachment({ ...a, seat: i, said: true, page: h.page, turn: h.turn, ready: false, hid: 0 });
     this.send(ws, { t: 'hi', seat: i, token: R.seats[i].token, code: R.code, kind: R.kind, n: R.n, track: R.track, start: R.start, over: !!R.over, verdict: R.verdict, seats: [this.seat(0), this.seat(1)], now });
     this.tell(1 - i, { t: 'seat', i, ...this.seat(i), back });
     if (!R.start) this.wake(this.until(now));
@@ -338,9 +339,9 @@ export class Races extends DurableObject {
       if (k < 0) speak = R.seats.every(s => s.out);
       else {
         /* one is home. Could the other have been there first? Its last place says so, or its own word, which is waited for: a moment for a phone that is talking (counted from when a silence of its last ended, as what it held back comes a message at a time), longer for one that fell quiet or lost the room to a restart */
-        const one = R.seats[k], x = R.seats[1 - k], p = this.P[1 - k], q = this.quiet(1 - k, now), from = Math.max(one.at, p.on, p.to, this.woke);
+        const one = R.seats[k], x = R.seats[1 - k], p = this.P[1 - k], from = Math.max(one.at, p.on, p.to, this.woke), last = Math.max(p.seen, p.on, this.woke, R.start), silent = !!p.gone || now - last > VS.TALK_MS;   // last: when it was last heard, which the news that its socket has gone, often seconds late, does not change
         if (x.ms !== null || !stillOpen(one.ms, { ms: x.ms, out: x.out, pose: p.pose }, this.metres())) speak = true;
-        else { const until = p.cut ? p.gone + VS.KEEP_CUT_MS : q > VS.TALK_MS ? Math.max(from, now - q) + VS.HOLD_GONE_MS : from + VS.HOLD_MS; if (now >= until) speak = true; else due = Math.min(due, until, q > VS.TALK_MS ? Infinity : now - q + VS.TALK_MS + 1); }
+        else { const until = p.cut ? p.gone + VS.KEEP_CUT_MS : silent ? Math.max(from, last) + VS.HOLD_GONE_MS : from + VS.HOLD_MS; if (now >= until) speak = true; else due = Math.min(due, until, silent ? Infinity : last + VS.TALK_MS + 1); }
       }
       if (speak) {
         R.verdict = { n: R.n, ...decide(R.seats) }; R.homeAt = now; this.save();

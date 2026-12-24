@@ -427,7 +427,8 @@ export function createVersus(H) {
     else if (V.call) { V.heard.add(V.call.name); V.call.asked = true; V.call.until = now() + 23000; V.find.yes(V.call.id); }
     toast(true);
   }
-  function refuse() { H.sound.ui('tap'); if (V.offer) { V.find.no(V.offer.id); V.offer = null; } else if (V.call) { V.heard.add(V.call.name); if (V.call.asked) V.find.no(V.call.id); V.call = null; } V.line = null; toast(true); }
+  function refuse() { H.sound.ui('tap'); if (V.offer) { V.find.no(V.offer.id); V.offer = null; if (V.quick && H.app.state === 'results') V.find.look(); }   // during a run the next one waits for its end; here there may be another at once
+    else if (V.call) { V.heard.add(V.call.name); if (V.call.asked) V.find.no(V.call.id); V.call = null; } V.line = null; toast(true); }
   /* where one may be shown. An offer is the player's own asking, so it may come over a quick race, quietly; a call only where nothing is being driven but the park, and never to a newcomer */
   function may() {
     const s = H.app.state, busy = !!V.race;
