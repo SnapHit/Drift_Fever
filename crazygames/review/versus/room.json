@@ -1,0 +1,761 @@
+{
+ "probe": "../versus/room",
+ "when": "2026-12-24T01:09:18.893Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "A a code is 10 of 32 letters and figures, 50 bits",
+   "ok": true,
+   "detail": "2MP4HQH2BE"
+  },
+  {
+   "what": "A a place there and back",
+   "ok": true
+  },
+  {
+   "what": "A a finish and the time there and back",
+   "ok": true
+  },
+  {
+   "what": "A an honest claim stands",
+   "ok": true
+  },
+  {
+   "what": "A a claim from the future counts from when it came",
+   "ok": true,
+   "detail": {
+    "ms": 50420,
+    "ok": false
+   }
+  },
+  {
+   "what": "A a claim before the car can have been there (10 m in 20 ms) counts from when it came",
+   "ok": true,
+   "detail": {
+    "ms": 50420,
+    "ok": false
+   }
+  },
+  {
+   "what": "A a claim three seconds ago counts from when it came",
+   "ok": true,
+   "detail": {
+    "ms": 50620,
+    "ok": false
+   }
+  },
+  {
+   "what": "A a claim quicker than the track counts from when it came",
+   "ok": true,
+   "detail": {
+    "ms": 28000,
+    "ok": false
+   }
+  },
+  {
+   "what": "A a claim not a number counts from when it came",
+   "ok": true,
+   "detail": {
+    "ms": 50420,
+    "ok": false
+   }
+  },
+  {
+   "what": "A after 4 s away the same claim from 3 s ago stands",
+   "ok": true
+  },
+  {
+   "what": "A the other could not have been first: short of the line after it, or too far from it before; could: 5 m short 200 ms before",
+   "ok": true
+  },
+  {
+   "what": "A who won: the lower time; a dead heat at the same ms; gone; cut off by the room; nobody",
+   "ok": true
+  },
+  {
+   "what": "A a photo finish is a margin under 150 ms",
+   "ok": true
+  },
+  {
+   "what": "A of recorded runs the older of the nearest two goes, never the ends",
+   "ok": true,
+   "detail": "r1"
+  },
+  {
+   "what": "B /live/race refused 503",
+   "ok": true,
+   "detail": 503
+  },
+  {
+   "what": "B /live/find refused 503",
+   "ok": true,
+   "detail": 503
+  },
+  {
+   "what": "B no recorded runs either",
+   "ok": true
+  },
+  {
+   "what": "B a player who tries is never in, and gives up",
+   "ok": true,
+   "detail": "open"
+  },
+  {
+   "what": "C the host is seat 0, the guest seat 1, each with a made up name the other hears",
+   "ok": true,
+   "detail": [
+    {
+     "name": "Zippy Shark 98",
+     "look": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "here": true,
+     "ready": false,
+     "again": false,
+     "ms": null,
+     "out": null
+    },
+    {
+     "name": "Sunny Fox 38",
+     "look": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "here": true,
+     "ready": false,
+     "again": false
+    }
+   ]
+  },
+  {
+   "what": "C neither is told the other's token",
+   "ok": true
+  },
+  {
+   "what": "C both are given the same track, one of the set",
+   "ok": true,
+   "detail": 3
+  },
+  {
+   "what": "C a third is told it is full",
+   "ok": true,
+   "detail": "full"
+  },
+  {
+   "what": "C one's own link, opened by oneself, is said to be that",
+   "ok": true,
+   "detail": "own"
+  },
+  {
+   "what": "C a code nobody made is gone",
+   "ok": true,
+   "detail": "gone"
+  },
+  {
+   "what": "C a wrong token gets no seat",
+   "ok": true,
+   "detail": "gone"
+  },
+  {
+   "what": "C \"\" is no code (400)",
+   "ok": true,
+   "detail": 400
+  },
+  {
+   "what": "C \"short\" is no code (400)",
+   "ok": true,
+   "detail": 400
+  },
+  {
+   "what": "C \"x' OR 1=1\" is no code (400)",
+   "ok": true,
+   "detail": 400
+  },
+  {
+   "what": "C \"OOOOOOOOOO\" is no code (400)",
+   "ok": true,
+   "detail": 400
+  },
+  {
+   "what": "C only a WebSocket",
+   "ok": true,
+   "detail": 426
+  },
+  {
+   "what": "C a host ready and silent for 14 s, the room asleep meanwhile, is still ready when the guest comes",
+   "ok": true,
+   "detail": {
+    "host": true
+   }
+  },
+  {
+   "what": "C the host gone before a race, it is over for the guest",
+   "ok": true,
+   "detail": "left"
+  },
+  {
+   "what": "D 0 ms each way with 30% jitter: the far phone reads the room's clock within 4 ms (0.7, round trip 1), and the two start within the same (0.2 ms)",
+   "ok": true,
+   "detail": {
+    "off": 0.717529296875,
+    "gap": 0.190185546875
+   }
+  },
+  {
+   "what": "D the start both were given is one instant on the room's clock",
+   "ok": true
+  },
+  {
+   "what": "D 80 ms each way with 30% jitter: the far phone reads the room's clock within 18 ms (-6.0, round trip 180), and the two start within the same (7.0 ms)",
+   "ok": true,
+   "detail": {
+    "off": -6.008544921875,
+    "gap": 7.0078125
+   }
+  },
+  {
+   "what": "D the start both were given is one instant on the room's clock",
+   "ok": true
+  },
+  {
+   "what": "D 200 ms each way with 30% jitter: the far phone reads the room's clock within 36 ms (4.0, round trip 439), and the two start within the same (3.1 ms)",
+   "ok": true,
+   "detail": {
+    "off": 4.04833984375,
+    "gap": 3.111572265625
+   }
+  },
+  {
+   "what": "D the start both were given is one instant on the room's clock",
+   "ok": true
+  },
+  {
+   "what": "E a claim before the start, or for another race, is nothing",
+   "ok": true
+  },
+  {
+   "what": "F both quit",
+   "ok": true
+  },
+  {
+   "what": "F one quits: the other is told at once, and is still racing",
+   "ok": true
+  },
+  {
+   "what": "G a drop is told to the other",
+   "ok": true
+  },
+  {
+   "what": "G somebody with another token does not get the seat",
+   "ok": true
+  },
+  {
+   "what": "G the token gives the seat back, in the same race",
+   "ok": true
+  },
+  {
+   "what": "G and the start is the same instant (1.4 ms apart)",
+   "ok": true
+  },
+  {
+   "what": "G back after more than 10 s: the seat is there and the race is lost",
+   "ok": true,
+   "detail": {
+    "name": "Golden Wombat 99",
+    "look": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "here": false,
+    "ready": false,
+    "again": false,
+    "ms": null,
+    "out": "left"
+   }
+  },
+  {
+   "what": "F one falls silent: lost after 10.0 s (the rule is 10)",
+   "ok": true
+  },
+  {
+   "what": "E a claim from the future (10 s ahead) is counted from when it came",
+   "ok": true,
+   "detail": {
+    "claim": 43000,
+    "ms": [
+     32998,
+     null
+    ],
+    "win": 0
+   }
+  },
+  {
+   "what": "E the first home wins, on both, said 20 ms after the claim",
+   "ok": true,
+   "detail": {
+    "a": {
+     "n": 0,
+     "win": 0,
+     "why": "line",
+     "photo": false,
+     "margin": 1500,
+     "ms": [
+      34000,
+      35500
+     ],
+     "out": [
+      null,
+      null
+     ],
+     "me": 0,
+     "won": true,
+     "tie": false
+    },
+    "b": {
+     "n": 0,
+     "win": 0,
+     "why": "line",
+     "photo": false,
+     "margin": 1500,
+     "ms": [
+      34000,
+      35500
+     ],
+     "out": [
+      null,
+      null
+     ],
+     "me": 1,
+     "won": false,
+     "tie": false
+    }
+   }
+  },
+  {
+   "what": "E the same millisecond is a dead heat on both, and nobody lost",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": -1,
+    "why": "line",
+    "photo": true,
+    "margin": 0,
+    "ms": [
+     34000,
+     34000
+    ],
+    "out": [
+     null,
+     null
+    ],
+    "me": 0,
+    "won": null,
+    "tie": true
+   }
+  },
+  {
+   "what": "F and wins when home",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": 1,
+    "why": "left",
+    "photo": false,
+    "margin": null,
+    "ms": [
+     null,
+     34000
+    ],
+    "out": [
+     "left",
+     null
+    ],
+    "me": 1,
+    "won": true,
+    "tie": false
+   }
+  },
+  {
+   "what": "G four seconds away cost nothing: it wins",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": 0,
+    "why": "line",
+    "photo": false,
+    "margin": null,
+    "ms": [
+     34000,
+     null
+    ],
+    "out": [
+     null,
+     null
+    ],
+    "me": 1,
+    "won": false,
+    "tie": false
+   }
+  },
+  {
+   "what": "J one asks: the other is told, and nothing starts",
+   "ok": true
+  },
+  {
+   "what": "J both ask: the next track, for both",
+   "ok": true
+  },
+  {
+   "what": "J and a start of its own, 5.2 s off",
+   "ok": true
+  },
+  {
+   "what": "J one gone before it starts: the other is told, the count stops and nobody has lost",
+   "ok": true,
+   "detail": "left"
+  },
+  {
+   "what": "E home 40 ms apart, the winner's word 375 ms later than the loser's: the winner still wins, a photo finish",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": 0,
+    "why": "line",
+    "photo": true,
+    "margin": 40,
+    "ms": [
+     34000,
+     34040
+    ],
+    "out": [
+     null,
+     null
+    ],
+    "me": 0,
+    "won": true,
+    "tie": false
+   }
+  },
+  {
+   "what": "E a claim of nothing is counted from when it came, which was first",
+   "ok": true,
+   "detail": {
+    "claim": 0,
+    "ms": [
+     34897,
+     null
+    ],
+    "win": 0
+   }
+  },
+  {
+   "what": "E the other gets home and both times are known to both, margin 1.5 s",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": 0,
+    "why": "line",
+    "photo": false,
+    "margin": 1500,
+    "ms": [
+     34000,
+     35500
+    ],
+    "out": [
+     null,
+     null
+    ],
+    "me": 1,
+    "won": false,
+    "tie": false
+   }
+  },
+  {
+   "what": "G home during a drop, told 1.6 s later: counted from the line, and first",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": 0,
+    "why": "line",
+    "photo": false,
+    "margin": null,
+    "ms": [
+     34000,
+     null
+    ],
+    "out": [
+     null,
+     null
+    ],
+    "me": 1,
+    "won": false,
+    "tie": false
+   }
+  },
+  {
+   "what": "E a second claim changes nothing",
+   "ok": true
+  },
+  {
+   "what": "E a claim a second before the car was there, with places sent all along is counted from when it came",
+   "ok": true,
+   "detail": {
+    "claim": 34900,
+    "ms": [
+     35998,
+     35000
+    ],
+    "win": 1
+   }
+  },
+  {
+   "what": "E the other never home: given up on after 25.0 s, the winner as said",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": 0,
+    "why": "line",
+    "photo": false,
+    "margin": null,
+    "ms": [
+     34000,
+     null
+    ],
+    "out": [
+     null,
+     "late"
+    ],
+    "me": 0,
+    "won": true,
+    "tie": false
+   }
+  },
+  {
+   "what": "F with every race over and everybody gone, no race is left on the disk, nor on the list of open ones",
+   "ok": true,
+   "detail": {
+    "files": 23,
+    "races": 0,
+    "open": 0,
+    "alarms": 0
+   }
+  },
+  {
+   "what": "F known answer: one open race is there to be seen",
+   "ok": true,
+   "detail": {
+    "files": 24,
+    "races": 1,
+    "open": 1,
+    "alarms": 0
+   }
+  },
+  {
+   "what": "F and is gone when its host leaves",
+   "ok": true,
+   "detail": {
+    "files": 24,
+    "races": 0,
+    "open": 0,
+    "alarms": 0
+   }
+  },
+  {
+   "what": "I 65 bytes closes the socket (4009)",
+   "ok": true,
+   "detail": {
+    "code": 4009,
+    "reason": "too big",
+    "at": 1798074480533
+   }
+  },
+  {
+   "what": "I a hello too long closes it (4009)",
+   "ok": true,
+   "detail": {
+    "code": 4009,
+    "reason": "too big",
+    "at": 1798074480569
+   }
+  },
+  {
+   "what": "I 47 messages in a second closes it (4008)",
+   "ok": true,
+   "detail": {
+    "code": 4008,
+    "reason": "too fast",
+    "at": 1798074480652
+   }
+  },
+  {
+   "what": "I no hello, or a bad one, gets no seat and no answer",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "I a page of another build is told so",
+   "ok": true
+  },
+  {
+   "what": "I malformed messages are dropped and the socket lives",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "what": "I 100 races open at once, and no more: 96 in, 7 turned away",
+   "ok": true,
+   "detail": {
+    "inn": 96,
+    "no": 7
+   }
+  },
+  {
+   "what": "I and room again once they are over",
+   "ok": true
+  },
+  {
+   "what": "K one looks for a race: everybody else hears it once, by a made up name, and it does not hear itself",
+   "ok": true,
+   "detail": [
+    {
+     "at": 1798074487133,
+     "type": "call",
+     "id": 2,
+     "name": "Dusty Shark 80"
+    }
+   ]
+  },
+  {
+   "what": "K it stops looking: the call is taken back",
+   "ok": true
+  },
+  {
+   "what": "K looking again within a minute calls nobody again",
+   "ok": true
+  },
+  {
+   "what": "K a page opened meanwhile hears who is waiting",
+   "ok": true
+  },
+  {
+   "what": "K a call answered: the caller is asked, with the other's yes already given",
+   "ok": true,
+   "detail": {
+    "at": 1798074487595,
+    "type": "offer",
+    "id": 4,
+    "name": "Turbo Wombat 35",
+    "me": false,
+    "them": true,
+    "until": 140456.30135999998
+   }
+  },
+  {
+   "what": "K a no is told",
+   "ok": true
+  },
+  {
+   "what": "K two looking at once are offered each other",
+   "ok": true
+  },
+  {
+   "what": "K one yes is told and starts nothing",
+   "ok": true
+  },
+  {
+   "what": "K two make a race: the same code, each other's name",
+   "ok": true,
+   "detail": {
+    "at": 1798074487680,
+    "type": "match",
+    "code": "NK3K58Z6ES",
+    "name": "Lucky Magpie 82"
+   }
+  },
+  {
+   "what": "K and both are in it, under those names",
+   "ok": true
+  },
+  {
+   "what": "K one person on two pages is not offered to themselves, nor called",
+   "ok": true
+  },
+  {
+   "what": "I at most 400 pages listening: 400 of 425 let in",
+   "ok": true,
+   "detail": 400
+  },
+  {
+   "what": "H down for 2.2 s, both back in their seats by themselves, the race and its start as they were",
+   "ok": true,
+   "detail": {
+    "a": "in",
+    "b": "in"
+   }
+  },
+  {
+   "what": "H and it is decided as if nothing had happened",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": 0,
+    "why": "line",
+    "photo": false,
+    "margin": 600,
+    "ms": [
+     45000,
+     45600
+    ],
+    "out": [
+     null,
+     null
+    ],
+    "me": 0,
+    "won": true,
+    "tie": false
+   }
+  },
+  {
+   "what": "H the one whose opponent never came back: called off, nobody given a loss",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": -2,
+    "why": "cut",
+    "photo": false,
+    "margin": null,
+    "ms": [
+     45700,
+     null
+    ],
+    "out": [
+     null,
+     "cut"
+    ],
+    "me": 0,
+    "won": null,
+    "tie": false
+   }
+  },
+  {
+   "what": "H nothing left on the disk",
+   "ok": true,
+   "detail": {
+    "files": 4,
+    "races": 0,
+    "open": 0,
+    "alarms": 0
+   }
+  }
+ ]
+}

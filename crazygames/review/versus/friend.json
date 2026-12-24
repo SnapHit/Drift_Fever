@@ -1,0 +1,188 @@
+{
+ "probe": "../versus/friend",
+ "when": "2026-12-24T01:12:42.346Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "A one tap: the share sheet is up with the link, before anything has come from the network",
+   "ok": true,
+   "detail": {
+    "text": "Race me in Drift Fever. One tap and we are on the grid:",
+    "url": "http://127.0.0.1:8865/?vs=SZ6TFF97NV"
+   }
+  },
+  {
+   "what": "A the host waits: \"RACE A FRIEND Waiting for your friend Crossover, 2 laps The race stays open while you are away sending it. Then come back here. 127.0.0.1:8865/?vs=SZ6TFF97NV Practise the track Send the link again\"",
+   "ok": true
+  },
+  {
+   "what": "A a brand new device goes straight to the race, never the park or the title: versus",
+   "ok": true,
+   "detail": [
+    "versus"
+   ]
+  },
+  {
+   "what": "A one card: who, what, how to drive, and one button: \"RACE A PERSON Solar Hare 33 wants to race you Crossover, 2 laps First across the line wins. Drifting earns the boost that gets you there. Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Race\"",
+   "ok": true,
+   "detail": [
+    "Race"
+   ]
+  },
+  {
+   "what": "A the address is clean again",
+   "ok": true
+  },
+  {
+   "what": "A the host still away, the friend is told so and is not dropped: \"RACE A PERSON Solar Hare 33 is on the way back Crossover, 2 laps Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Practise the track\"",
+   "ok": true
+  },
+  {
+   "what": "A and may drive the track meanwhile, told \"Solar Hare 33 is on the way back\"",
+   "ok": true
+  },
+  {
+   "what": "A the host is back in seat 0 (its socket had been dead: true); the friend, out on the track, is told \"Solar Hare 33 is ready. To the grid in 4\" and the host \"RACE A FRIEND Starts in 8 Crossover, 2 laps The race stays open while you are away sending it. Then come back here. Race you! LOL 🔥 Too slow!\"",
+   "ok": true,
+   "detail": {
+    "words": "Solar Hare 33 is ready. To the grid in 4",
+    "hostWords": "RACE A FRIEND Starts in 8 Crossover, 2 laps The race stays open while you are away sending it. Then come back here. Race you! LOL 🔥 Too slow!"
+   }
+  },
+  {
+   "what": "B both told the same: \"CROSSOVER · 2 LAPS YOU WIN By 12.82 s YOU 43.73 s COPPER PUMA 15 56.55 s\" and \"CROSSOVER · 2 LAPS SOLAR HARE 33 WINS 12.82 s behind SOLAR HARE 33 43.73 s YOU 56.55 s\"",
+   "ok": true
+  },
+  {
+   "what": "B nothing on the results of points",
+   "ok": true,
+   "detail": "CROSSOVER · 2 LAPS YOU WIN By 12.82 s YOU 43.73 s COPPER PUMA 15 56.55 s ● +1,102 60 for the win GG Nice drift! Too slow! 🔥 REMATCH On the next track QUICK RACE MENU"
+  },
+  {
+   "what": "B one asks for a rematch: the other reads \"REMATCH Copper Puma 15 wants one too\", and the asker \"WAITING for Solar Hare 33\"",
+   "ok": true
+  },
+  {
+   "what": "B a reaction on the results reaches the other: \"Solar Hare 33: GG\"",
+   "ok": true
+  },
+  {
+   "what": "B the rematch is on the next track of the set",
+   "ok": true,
+   "detail": [
+    1,
+    2
+   ]
+  },
+  {
+   "what": "B leaving a race asks once: \"Leaving loses the race. Press again to leave\"",
+   "ok": true
+  },
+  {
+   "what": "B pressed again it goes; the other is told \"Copper Puma 15 has gone. Get to the line and win\", drives on and wins: \"UPPER DECK · 2 LAPS YOU WIN Copper Puma 15 left the race YOU 44.58 s COPPER PUMA 15 no time\", no bonus, and the next step is \"QUICK RACE Copper Puma 15 has gone\"",
+   "ok": true
+  },
+  {
+   "what": "C out of the race a new player is on the new player's title, its next step the career",
+   "ok": true,
+   "detail": {
+    "state": "title",
+    "tiles": [
+     "first",
+     "park"
+    ],
+    "coins": 226,
+    "v": {
+     "races": 1,
+     "wins": 0,
+     "best": {
+      "1": 56558
+     },
+     "last": {
+      "1": 56558
+     }
+    }
+   }
+  },
+  {
+   "what": "C and the next visit is a newcomer's first minute: the park, the lent car, the first goal",
+   "ok": true,
+   "detail": {
+    "state": "free",
+    "loan": true,
+    "goal": "HOW LONG CAN YOU HOLD A DRIFT?TWO STEPS, THEN YOU RACE"
+   }
+  },
+  {
+   "what": "C no fault in either page",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "D a code nobody has: \"RACE A PERSON That race has gone Ask your friend for a new one. Play Drift Fever\"",
+   "ok": true,
+   "detail": [
+    "Play Drift Fever"
+   ]
+  },
+  {
+   "what": "D its next step is the game",
+   "ok": true
+  },
+  {
+   "what": "D a malformed one: \"RACE A PERSON That race has gone Ask your friend for a new one. Play Drift Fever\"",
+   "ok": true
+  },
+  {
+   "what": "D a third at a race for two: \"RACE A PERSON That race is full Two people are already in it. Play Drift Fever\"",
+   "ok": true
+  },
+  {
+   "what": "D the host's own link in another tab: \"RACE A PERSON That is your own link Send it to a friend. The race needs somebody else. Send the link\"",
+   "ok": true
+  },
+  {
+   "what": "D the host's page thrown away and opened again: the same race, the same seat",
+   "ok": true,
+   "detail": {
+    "state": "in",
+    "seat": 0,
+    "n": 0,
+    "track": 4,
+    "code": "ZHLEX5C3YL",
+    "clock": null,
+    "rtt": 9.199999999720603
+   }
+  },
+  {
+   "what": "D and the race goes on from there",
+   "ok": true
+  },
+  {
+   "what": "D a link to a race under way: \"RACE A PERSON That race has gone Ask your friend for a new one. Play Drift Fever\"",
+   "ok": true
+  },
+  {
+   "what": "D no fault in any",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "E the rooms shut: no way in on the title, and nothing said",
+   "ok": true
+  },
+  {
+   "what": "E a link says so: \"RACE A PERSON Races are closed right now The rest of the game is open. Play Drift Fever\"",
+   "ok": true
+  },
+  {
+   "what": "E known answer: a page on any other site shows no way in and asks for nothing",
+   "ok": true,
+   "detail": {
+    "on": false,
+    "row": false,
+    "calls": []
+   }
+  }
+ ]
+}

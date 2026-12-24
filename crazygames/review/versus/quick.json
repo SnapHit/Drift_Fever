@@ -1,0 +1,160 @@
+{
+ "probe": "../versus/quick",
+ "when": "2026-12-24T01:16:43.067Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "A driving 3.2 s after the tap, against Kestrow, a rival of the game by his own name: \"KESTROWRIVAL\"",
+   "ok": true,
+   "detail": {
+    "state": "drive",
+    "name": "Kestrow",
+    "rival": "r1",
+    "tag": "KESTROWRIVAL",
+    "vs": true,
+    "total": "none"
+   }
+  },
+  {
+   "what": "A no points on the screen",
+   "ok": true
+  },
+  {
+   "what": "A the results: \"FIRST SLIDE · 3 LAPS YOU WIN By 15.49 s YOU 43.67 s KESTROW rival 59.16 s\"; next: \"NEXT OPPONENT On the next track\"",
+   "ok": true,
+   "detail": {
+    "coins": 565,
+    "bonus": 30
+   }
+  },
+  {
+   "what": "A the run is kept, under a made up name: Solar Gecko 58, 43671 ms, the time on the results",
+   "ok": true,
+   "detail": {
+    "mine": 43671
+   }
+  },
+  {
+   "what": "B races the recorded run, called one: \"First slide · 3 lapsAgainst a recorded run by Solar Gecko 58\", \"SOLAR GECKO 58RECORDED\"",
+   "ok": true,
+   "detail": {
+    "name": "Solar Gecko 58",
+    "rec": true,
+    "tag": "SOLAR GECKO 58RECORDED",
+    "head": "First slide · 3 lapsAgainst a recorded run by Solar Gecko 58"
+   }
+  },
+  {
+   "what": "B its car is where that car was (0.01 m out at the most, between its places)",
+   "ok": true
+  },
+  {
+   "what": "B the results say it was recorded, with its own time: \"FIRST SLIDE · 3 LAPS SOLAR GECKO 58 WINS 4.13 s behind SOLAR GECKO 58 recorded run 43.67 s YOU 47.80 s\"",
+   "ok": true
+  },
+  {
+   "what": "B NEXT OPPONENT is the next track",
+   "ok": true
+  },
+  {
+   "what": "B and X leaves a quick race at once",
+   "ok": true
+  },
+  {
+   "what": "C with POST MY SCORES off nothing is posted",
+   "ok": true,
+   "detail": [
+    "GET /live/run?t=2&near=62984"
+   ]
+  },
+  {
+   "what": "D both are offered the race, still driving: \"Rocket Tiger 84 is here to race RACE ✕\" and \"Solar Gecko 58 is here to race RACE ✕\"",
+   "ok": true
+  },
+  {
+   "what": "D one yes stops nobody: \"Rocket Tiger 84 asking... ✕\", and the other reads \"Solar Gecko 58 is ready to race you RACE ✕\"",
+   "ok": true
+  },
+  {
+   "what": "D both on one grid, on one track",
+   "ok": true,
+   "detail": [
+    {
+     "kind": "live",
+     "home": null,
+     "place": 0,
+     "gap": null,
+     "dist": 0,
+     "lost": 0,
+     "name": "Rocket Tiger 84"
+    },
+    {
+     "kind": "live",
+     "home": null,
+     "place": 0,
+     "gap": null,
+     "dist": 0,
+     "lost": 0,
+     "name": "Solar Gecko 58"
+    }
+   ]
+  },
+  {
+   "what": "E both back on the title, listening",
+   "ok": true
+  },
+  {
+   "what": "E heard on the title: \"Coral Panda 32 wants a race RACE ✕\"",
+   "ok": true
+  },
+  {
+   "what": "E taken up, the caller is asked: \"Solar Gecko 58 is ready to race you RACE ✕\"; both on one grid",
+   "ok": true
+  },
+  {
+   "what": "F known answer: on the title \"Lucky Gecko 25 wants a race RACE ✕\"",
+   "ok": true
+  },
+  {
+   "what": "F the caller gone, so is the line",
+   "ok": true
+  },
+  {
+   "what": "F the same caller again: nothing",
+   "ok": true
+  },
+  {
+   "what": "F in a career run's count (countdown), heard and not shown",
+   "ok": true
+  },
+  {
+   "what": "F in a career run, heard and not shown",
+   "ok": true
+  },
+  {
+   "what": "F in the stunt park, a quiet line: \"Indigo Wolf 92 wants a race RACE ✕\"",
+   "ok": true
+  },
+  {
+   "what": "F and gone by itself after some seconds",
+   "ok": true
+  },
+  {
+   "what": "F the calls switched off: no connection (off) and nothing shown",
+   "ok": true
+  },
+  {
+   "what": "F and still off on the next visit",
+   "ok": true
+  },
+  {
+   "what": "F before the first star there is no connection and no way in",
+   "ok": true
+  },
+  {
+   "what": "no fault in any page",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}

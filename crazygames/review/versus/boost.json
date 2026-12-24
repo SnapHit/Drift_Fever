@@ -1,0 +1,434 @@
+{
+ "n": 20,
+ "car": {
+  "VEHICLE": {
+   "BOOST_MIN_DRIFT": 1000000000,
+   "BOOST_ACCEL": 16,
+   "BOOST_TOP": 18,
+   "TURN_GRIP_MAX": 1.6
+  },
+  "ASSIST": {
+   "DRIFT_CRUISE": 33,
+   "DRIFT_SCRUB": 7,
+   "DRIFT_CARVE": 1
+  },
+  "SCALE": {}
+ },
+ "boost": {
+  "MAX": 3,
+  "PER_CORNER": 1.6,
+  "SLIDE_MIN": 20,
+  "MIN_ANGLE": 12,
+  "MIN_SPEED": 8,
+  "BEND_NEAR": 8,
+  "STRAIGHT_R": 150,
+  "SEE": 160,
+  "SETTLED": 8,
+  "SETTLE_T": 0.08,
+  "NOSE": 14,
+  "FIRE_MIN": 0.2,
+  "START_M": 26,
+  "START_T": 0.9,
+  "STOP_M": 10,
+  "STOP_T": 0.5
+ },
+ "bar": [
+  {
+   "track": 1,
+   "name": "First slide",
+   "laps": 3,
+   "grip": 47.8,
+   "slide": 40.6,
+   "mixed": 42,
+   "best": "slide",
+   "off": 42.2,
+   "lead": 7.2,
+   "pairs": "20/20",
+   "walls": {
+    "grip": 12.8,
+    "on": [
+     0,
+     0.15
+    ],
+    "off": [
+     0,
+     0.45
+    ]
+   },
+   "boost": 3.8,
+   "top": 186
+  },
+  {
+   "track": 3,
+   "name": "Crossover",
+   "laps": 2,
+   "grip": 57.1,
+   "slide": 43.4,
+   "mixed": 43.4,
+   "best": "slide",
+   "off": 45.7,
+   "lead": 13.7,
+   "pairs": "20/20",
+   "walls": {
+    "grip": 7.5,
+    "on": [
+     0,
+     0.2
+    ],
+    "off": [
+     0,
+     0.85
+    ]
+   },
+   "boost": 5.8,
+   "top": 173
+  },
+  {
+   "track": 9,
+   "name": "Upper deck",
+   "laps": 2,
+   "grip": 50.5,
+   "slide": 44.8,
+   "mixed": 48.3,
+   "best": "slide",
+   "off": 46.1,
+   "lead": 5.7,
+   "pairs": "20/20",
+   "walls": {
+    "grip": 4.8,
+    "on": [
+     0,
+     0.05
+    ],
+    "off": [
+     0,
+     0.9
+    ]
+   },
+   "boost": 3.2,
+   "top": 173
+  },
+  {
+   "track": 17,
+   "name": "Knot yard",
+   "laps": 2,
+   "grip": 55.6,
+   "slide": 44.2,
+   "mixed": 44.2,
+   "best": "slide",
+   "off": 49.6,
+   "lead": 11.3,
+   "pairs": "20/20",
+   "walls": {
+    "grip": 18.9,
+    "on": [
+     0,
+     0.5
+    ],
+    "off": [
+     6,
+     7.15
+    ]
+   },
+   "boost": 6.1,
+   "top": 169
+  },
+  {
+   "track": 23,
+   "name": "The vice",
+   "laps": 2,
+   "grip": 56.4,
+   "slide": 46.9,
+   "mixed": 46.9,
+   "best": "slide",
+   "off": 51.6,
+   "lead": 9.4,
+   "pairs": "20/20",
+   "walls": {
+    "grip": 16.9,
+    "on": [
+     4,
+     5.2
+    ],
+    "off": [
+     9,
+     9.55
+    ]
+   },
+   "boost": 5.5,
+   "top": 169
+  }
+ ],
+ "newcomers": [
+  {
+   "track": 1,
+   "hands": "the slider alone",
+   "seconds": 57.5,
+   "slowest": 70,
+   "walls": {
+    "on": 5.6,
+    "off": 5.6,
+    "pair": 0,
+    "more": -0.06,
+    "se": 0.14
+   },
+   "boost": 0.3,
+   "put": 0
+  },
+  {
+   "track": 1,
+   "hands": "holds GO",
+   "seconds": 53.8,
+   "slowest": 68,
+   "walls": {
+    "on": 28.3,
+    "off": 27.9,
+    "pair": 0,
+    "more": 0.4,
+    "se": 0.25
+   },
+   "boost": 0.2,
+   "put": 0
+  },
+  {
+   "track": 3,
+   "hands": "the slider alone",
+   "seconds": 65.6,
+   "slowest": 81,
+   "walls": {
+    "on": 17.9,
+    "off": 17.7,
+    "pair": 0,
+    "more": 0.17,
+    "se": 0.29
+   },
+   "boost": 0.4,
+   "put": 4
+  },
+  {
+   "track": 3,
+   "hands": "holds GO",
+   "seconds": 64.7,
+   "slowest": 75,
+   "walls": {
+    "on": 35.6,
+    "off": 35.3,
+    "pair": 0,
+    "more": 0.34,
+    "se": 0.28
+   },
+   "boost": 0.3,
+   "put": 0
+  },
+  {
+   "track": 9,
+   "hands": "the slider alone",
+   "seconds": 65.6,
+   "slowest": 87,
+   "walls": {
+    "on": 14.1,
+    "off": 14.1,
+    "pair": 0,
+    "more": -0.05,
+    "se": 0.25
+   },
+   "boost": 0.3,
+   "put": 6
+  },
+  {
+   "track": 9,
+   "hands": "holds GO",
+   "seconds": 63.4,
+   "slowest": 83,
+   "walls": {
+    "on": 41.3,
+    "off": 41,
+    "pair": 0,
+    "more": 0.24,
+    "se": 0.3
+   },
+   "boost": 0.2,
+   "put": 8
+  },
+  {
+   "track": 17,
+   "hands": "the slider alone",
+   "seconds": 66.5,
+   "slowest": 82,
+   "walls": {
+    "on": 20.7,
+    "off": 20.5,
+    "pair": 0,
+    "more": 0.17,
+    "se": 0.22
+   },
+   "boost": 0.4,
+   "put": 3
+  },
+  {
+   "track": 17,
+   "hands": "holds GO",
+   "seconds": 66,
+   "slowest": 88,
+   "walls": {
+    "on": 38.3,
+    "off": 38,
+    "pair": 0,
+    "more": 0.3,
+    "se": 0.28
+   },
+   "boost": 0.3,
+   "put": 0
+  },
+  {
+   "track": 23,
+   "hands": "the slider alone",
+   "seconds": 67.8,
+   "slowest": 81,
+   "walls": {
+    "on": 22.9,
+    "off": 23.3,
+    "pair": 0,
+    "more": -0.41,
+    "se": 0.25
+   },
+   "boost": 0.5,
+   "put": 1
+  },
+  {
+   "track": 23,
+   "hands": "holds GO",
+   "seconds": 66.2,
+   "slowest": 77,
+   "walls": {
+    "on": 39.7,
+    "off": 39.7,
+    "pair": 0,
+    "more": -0.03,
+    "se": 0.28
+   },
+   "boost": 0.4,
+   "put": 1
+  }
+ ],
+ "cheats": [
+  {
+   "track": 1,
+   "good": {
+    "t": 40.6,
+    "earned": 6.9
+   },
+   "cheats": {
+    "flat out at everything": {
+     "t": 51.4,
+     "earned": 0
+    },
+    "flat out, wiggling on BRAKE down the straights": {
+     "t": 62.2,
+     "earned": 0
+    },
+    "sliding the wrong way round the bends": {
+     "t": 69.2,
+     "earned": 0.15
+    }
+   },
+   "donut": 0
+  },
+  {
+   "track": 3,
+   "good": {
+    "t": 43.4,
+    "earned": 9
+   },
+   "cheats": {
+    "flat out at everything": {
+     "t": 61.8,
+     "earned": 0
+    },
+    "flat out, wiggling on BRAKE down the straights": {
+     "t": 79.6,
+     "earned": 0
+    },
+    "sliding the wrong way round the bends": {
+     "t": 76.9,
+     "earned": 1.18
+    }
+   },
+   "donut": 0
+  },
+  {
+   "track": 9,
+   "good": {
+    "t": 44.9,
+    "earned": 6.4
+   },
+   "cheats": {
+    "flat out at everything": {
+     "t": 53.7,
+     "earned": 0
+    },
+    "flat out, wiggling on BRAKE down the straights": {
+     "t": 62.1,
+     "earned": 0
+    },
+    "sliding the wrong way round the bends": {
+     "t": 81.7,
+     "earned": 0.31
+    }
+   },
+   "donut": 0
+  },
+  {
+   "track": 17,
+   "good": {
+    "t": 44.3,
+    "earned": 9
+   },
+   "cheats": {
+    "flat out at everything": {
+     "t": 62.3,
+     "earned": 0
+    },
+    "flat out, wiggling on BRAKE down the straights": {
+     "t": 86.2,
+     "earned": 0
+    },
+    "sliding the wrong way round the bends": {
+     "t": 72,
+     "earned": 1.15
+    }
+   },
+   "donut": 0
+  },
+  {
+   "track": 23,
+   "good": {
+    "t": 46.5,
+    "earned": 13.8
+   },
+   "cheats": {
+    "flat out at everything": {
+     "t": 62.1,
+     "earned": 0
+    },
+    "flat out, wiggling on BRAKE down the straights": {
+     "t": 86,
+     "earned": 0
+    },
+    "sliding the wrong way round the bends": {
+     "t": 68.3,
+     "earned": 3.17
+    }
+   },
+   "donut": 0
+  }
+ ],
+ "newcomerSum": {
+  "more": 0.11,
+  "of": 26.3
+ },
+ "career": {
+  "grip": 48.4,
+  "slide": 51.8
+ }
+}

@@ -1,0 +1,944 @@
+{
+ "probe": "../versus/race",
+ "when": "2026-12-24T01:28:26.257Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "A at 0 and 80 ms each way the picture never says the wrong one with 120 ms or more in it",
+   "ok": true,
+   "detail": [
+    0,
+    0.0020833333333333333
+   ]
+  },
+  {
+   "what": "A at 200 ms each way, in under 1 finish in 20 with 120 ms or more in it",
+   "ok": true,
+   "detail": 0.029166666666666667
+  },
+  {
+   "what": "A the drawn car is where it is, to under half a car (2 m) at the 95th at 80 ms and about a car (5 m) at 200 ms",
+   "ok": true,
+   "detail": [
+    1.601192554189538,
+    4.685504402370498
+   ]
+  },
+  {
+   "what": "A known answer: the park's way is wrong far more often (30% at 80 ms with 120 ms or more in it)",
+   "ok": true
+  },
+  {
+   "what": "B 0 ms: the same winner, the same times on both: host by 3523 ms (45592 / 49115), the two clocks 0.7 ms apart",
+   "ok": true,
+   "detail": {
+    "a": "THE VICE · 2 LAPS YOU WIN By 3.52 s YOU 45.59 s LUNAR ORCA 20 49.11 s",
+    "b": "THE VICE · 2 LAPS BRAVE CRAB 31 WINS 3.52 s behind BRAVE CRAB 31 45.59 s YOU 49.11 s"
+   }
+  },
+  {
+   "what": "B 0 ms: what was seen agrees with what was said, or it was a photo finish",
+   "ok": true
+  },
+  {
+   "what": "B 0 ms: the same winner, the same times on both: host by 897 ms (40739 / 41636), the two clocks 0.7 ms apart",
+   "ok": true,
+   "detail": {
+    "a": "FIRST SLIDE · 3 LAPS YOU WIN By 0.90 s YOU 40.73 s LUNAR ORCA 20 41.63 s",
+    "b": "FIRST SLIDE · 3 LAPS BRAVE CRAB 31 WINS 0.90 s behind BRAVE CRAB 31 40.73 s YOU 41.63 s"
+   }
+  },
+  {
+   "what": "B 0 ms: what was seen agrees with what was said, or it was a photo finish",
+   "ok": true
+  },
+  {
+   "what": "B 0 ms: no fault in either page",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "B 80 ms: the same winner, the same times on both: guest by 344 ms (44143 / 43799), the two clocks 0.6 ms apart",
+   "ok": true,
+   "detail": {
+    "a": "KNOT YARD · 2 LAPS DUSTY MOOSE 17 WINS 0.34 s behind DUSTY MOOSE 17 43.79 s YOU 44.14 s",
+    "b": "KNOT YARD · 2 LAPS YOU WIN By 0.34 s YOU 43.79 s AMBER TIGER 37 44.14 s"
+   }
+  },
+  {
+   "what": "B 80 ms: what was seen agrees with what was said, or it was a photo finish",
+   "ok": true
+  },
+  {
+   "what": "B 80 ms: the same winner, the same times on both: host by 3523 ms (45592 / 49115), the two clocks 10.3 ms apart",
+   "ok": true,
+   "detail": {
+    "a": "THE VICE · 2 LAPS YOU WIN By 3.52 s YOU 45.59 s DUSTY MOOSE 17 49.11 s",
+    "b": "THE VICE · 2 LAPS AMBER TIGER 37 WINS 3.52 s behind AMBER TIGER 37 45.59 s YOU 49.11 s"
+   }
+  },
+  {
+   "what": "B 80 ms: what was seen agrees with what was said, or it was a photo finish",
+   "ok": true
+  },
+  {
+   "what": "B 80 ms: no fault in either page",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "B 200 ms: the same winner, the same times on both: host by 499 ms (44571 / 45070), the two clocks 5.0 ms apart",
+   "ok": true,
+   "detail": {
+    "a": "UPPER DECK · 2 LAPS YOU WIN By 0.50 s YOU 44.57 s ROCKET NUMBAT 91 45.07 s",
+    "b": "UPPER DECK · 2 LAPS SOLAR TIGER 74 WINS 0.50 s behind SOLAR TIGER 74 44.57 s YOU 45.07 s"
+   }
+  },
+  {
+   "what": "B 200 ms: what was seen agrees with what was said, or it was a photo finish",
+   "ok": true
+  },
+  {
+   "what": "B 200 ms: the same winner, the same times on both: guest by 344 ms (44143 / 43799), the two clocks 3.8 ms apart",
+   "ok": true,
+   "detail": {
+    "a": "KNOT YARD · 2 LAPS ROCKET NUMBAT 91 WINS 0.34 s behind ROCKET NUMBAT 91 43.79 s YOU 44.14 s",
+    "b": "KNOT YARD · 2 LAPS YOU WIN By 0.34 s YOU 43.79 s SOLAR TIGER 74 44.14 s"
+   }
+  },
+  {
+   "what": "B 200 ms: what was seen agrees with what was said, or it was a photo finish",
+   "ok": true
+  },
+  {
+   "what": "B 200 ms: no fault in either page",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "C a page that stalls 3 s twice loses that time (5.5 s) and no more: host by 5949 ms (44571 / 50520)",
+   "ok": true
+  },
+  {
+   "what": "C six frames a second costs a phone nothing on the clock (0.00 s lost) and it can win: guest by 11593 ms (55392 / 43799)",
+   "ok": true
+  },
+  {
+   "what": "C a page put away for 5 s keeps its seat: the other is told \"Rocket Orca 39 has lost the signal\", then \"Rocket Orca 39 is back\"; host by 8224 ms (45592 / 53816)",
+   "ok": true
+  },
+  {
+   "what": "C a page put away for longer has lost: \"Rocket Orca 39 has gone. Get to the line and win\" while the other drives on (drive), and it wins at the line: \"FIRST SLIDE · 3 LAPS YOU WIN Rocket Orca 39 left the race YOU 40.73 s ROCKET ORCA 39 no time\"",
+   "ok": true
+  },
+  {
+   "what": "C and it is told so when it comes back: \"FIRST SLIDE · 3 LAPS LUNAR OWL 21 WINS You were gone too long LUNAR OWL 21 40.73 s YOU no time\"",
+   "ok": true,
+   "detail": "left"
+  },
+  {
+   "what": "C no fault in either page",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "C a page closed mid race: the other wins at the line, with no bonus: \"FIRST SLIDE · 3 LAPS YOU WIN Golden Badger 68 left the race YOU 40.73 s GOLDEN BADGER 68 no time\"",
+   "ok": true
+  },
+  {
+   "what": "C and no fault",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "picture": {
+  "margins": [
+   10,
+   20,
+   40,
+   60,
+   80,
+   120,
+   200,
+   300,
+   500
+  ],
+  "table": {
+   "0": [
+    [
+     30,
+     120
+    ],
+    [
+     6,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ]
+   ],
+   "80": [
+    [
+     39,
+     120
+    ],
+    [
+     21,
+     120
+    ],
+    [
+     5,
+     120
+    ],
+    [
+     4,
+     120
+    ],
+    [
+     4,
+     120
+    ],
+    [
+     1,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ]
+   ],
+   "200": [
+    [
+     57,
+     120
+    ],
+    [
+     55,
+     120
+    ],
+    [
+     40,
+     120
+    ],
+    [
+     29,
+     120
+    ],
+    [
+     23,
+     120
+    ],
+    [
+     14,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ]
+   ]
+  },
+  "park": {
+   "0": [
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     6,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ],
+    [
+     0,
+     120
+    ]
+   ],
+   "80": [
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     23,
+     120
+    ],
+    [
+     0,
+     120
+    ]
+   ],
+   "200": [
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     120
+    ]
+   ]
+  },
+  "places": {
+   "0": [
+    4,
+    31018,
+    0.9675186686759645,
+    0
+   ],
+   "80": [
+    18,
+    31018,
+    0.9449883474764391,
+    0
+   ],
+   "200": [
+    159,
+    30997,
+    5.286296282252238,
+    0
+   ]
+  },
+  "drawn": {
+   "0": {
+    "median": 0.13178125159197407,
+    "p95": 0.4684844659427654
+   },
+   "80": {
+    "median": 0.38526220396170174,
+    "p95": 1.601192554189538
+   },
+   "200": {
+    "median": 1.1714835825671344,
+    "p95": 4.685504402370498
+   }
+  },
+  "crossing": {
+   "0": {
+    "median": 10.418544556436245,
+    "p95": 19.954243129228416
+   },
+   "80": {
+    "median": 15.502499594775145,
+    "p95": 111.36036643683474
+   },
+   "200": {
+    "median": 54.046313791950524,
+    "p95": 165.2799236170831
+   }
+  }
+ },
+ "pages": [
+  {
+   "each": 0,
+   "a": {
+    "won": true,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 45592,
+    "theirs": 49115,
+    "margin": 3523,
+    "photo": false,
+    "name": "Lunar Orca 20",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 60,
+    "coins": 842,
+    "saw": {
+     "place": 1,
+     "foe": 1572.3940075197113,
+     "metres": 1678,
+     "age": 0.105400146484375
+    },
+    "lost": 0,
+    "words": "THE VICE · 2 LAPS YOU WIN By 3.52 s YOU 45.59 s LUNAR ORCA 20 49.11 s"
+   },
+   "b": {
+    "won": false,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 49115,
+    "theirs": 45592,
+    "margin": 3523,
+    "photo": false,
+    "name": "Brave Crab 31",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 0,
+    "coins": 138,
+    "saw": {
+     "place": 2,
+     "foe": 1746.2123823872714,
+     "metres": 1678,
+     "age": 2.607199951171875
+    },
+    "lost": 0,
+    "words": "THE VICE · 2 LAPS BRAVE CRAB 31 WINS 3.52 s behind BRAVE CRAB 31 45.59 s YOU 49.11 s"
+   },
+   "clocks": 0.7001953125
+  },
+  {
+   "each": 0,
+   "a": {
+    "won": true,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 40739,
+    "theirs": 41636,
+    "margin": 897,
+    "photo": false,
+    "name": "Lunar Orca 20",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 60,
+    "coins": 854,
+    "saw": {
+     "place": 1,
+     "foe": 1525.2580168356544,
+     "metres": 1560,
+     "age": 0.019400146484375
+    },
+    "lost": 0,
+    "words": "FIRST SLIDE · 3 LAPS YOU WIN By 0.90 s YOU 40.73 s LUNAR ORCA 20 41.63 s"
+   },
+   "b": {
+    "won": false,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 41636,
+    "theirs": 40739,
+    "margin": 897,
+    "photo": false,
+    "name": "Brave Crab 31",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 0,
+    "coins": 644,
+    "saw": {
+     "place": 2,
+     "foe": 1575.0076105356611,
+     "metres": 1560,
+     "age": 0.1164999511718779
+    },
+    "lost": 0,
+    "words": "FIRST SLIDE · 3 LAPS BRAVE CRAB 31 WINS 0.90 s behind BRAVE CRAB 31 40.73 s YOU 41.63 s"
+   },
+   "clocks": 0.7001953125
+  },
+  {
+   "each": 80,
+   "a": {
+    "won": false,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 44143,
+    "theirs": 43799,
+    "margin": 344,
+    "photo": false,
+    "name": "Dusty Moose 17",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 0,
+    "coins": 1213,
+    "saw": {
+     "place": 2,
+     "foe": 1681.425869750345,
+     "metres": 1670,
+     "age": 0.23739990234375
+    },
+    "lost": 0,
+    "words": "KNOT YARD · 2 LAPS DUSTY MOOSE 17 WINS 0.34 s behind DUSTY MOOSE 17 43.79 s YOU 44.14 s"
+   },
+   "b": {
+    "won": true,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 43799,
+    "theirs": 44143,
+    "margin": 344,
+    "photo": false,
+    "name": "Amber Tiger 37",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 60,
+    "coins": 1269,
+    "saw": {
+     "place": 1,
+     "foe": 1659.2663010946283,
+     "metres": 1670,
+     "age": 0.2566998535156235
+    },
+    "lost": 0,
+    "words": "KNOT YARD · 2 LAPS YOU WIN By 0.34 s YOU 43.79 s AMBER TIGER 37 44.14 s"
+   },
+   "clocks": 0.60009765625
+  },
+  {
+   "each": 80,
+   "a": {
+    "won": true,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 45592,
+    "theirs": 49115,
+    "margin": 3523,
+    "photo": false,
+    "name": "Dusty Moose 17",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 60,
+    "coins": 842,
+    "saw": {
+     "place": 1,
+     "foe": 1572.0965432007279,
+     "metres": 1678,
+     "age": 0.24549990234375582
+    },
+    "lost": 0,
+    "words": "THE VICE · 2 LAPS YOU WIN By 3.52 s YOU 45.59 s DUSTY MOOSE 17 49.11 s"
+   },
+   "b": {
+    "won": false,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 49115,
+    "theirs": 45592,
+    "margin": 3523,
+    "photo": false,
+    "name": "Amber Tiger 37",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 0,
+    "coins": 138,
+    "saw": {
+     "place": 2,
+     "foe": 1745.9910156507028,
+     "metres": 1678,
+     "age": 2.624449951171875
+    },
+    "lost": 0,
+    "words": "THE VICE · 2 LAPS AMBER TIGER 37 WINS 3.52 s behind AMBER TIGER 37 45.59 s YOU 49.11 s"
+   },
+   "clocks": 10.25
+  },
+  {
+   "each": 200,
+   "a": {
+    "won": true,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 44571,
+    "theirs": 45070,
+    "margin": 499,
+    "photo": false,
+    "name": "Rocket Numbat 91",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 60,
+    "coins": 984,
+    "saw": {
+     "place": 1,
+     "foe": 1653.0472029671284,
+     "metres": 1670,
+     "age": 0.5291998535156308
+    },
+    "lost": 0,
+    "words": "UPPER DECK · 2 LAPS YOU WIN By 0.50 s YOU 44.57 s ROCKET NUMBAT 91 45.07 s"
+   },
+   "b": {
+    "won": false,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 45070,
+    "theirs": 44571,
+    "margin": 499,
+    "photo": false,
+    "name": "Solar Tiger 74",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 0,
+    "coins": 913,
+    "saw": {
+     "place": 2,
+     "foe": 1689.7185470158292,
+     "metres": 1670,
+     "age": 0.5084501464843779
+    },
+    "lost": 0,
+    "words": "UPPER DECK · 2 LAPS SOLAR TIGER 74 WINS 0.50 s behind SOLAR TIGER 74 44.57 s YOU 45.07 s"
+   },
+   "clocks": 4.9501953125
+  },
+  {
+   "each": 200,
+   "a": {
+    "won": false,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 44143,
+    "theirs": 43799,
+    "margin": 344,
+    "photo": false,
+    "name": "Rocket Numbat 91",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 0,
+    "coins": 1213,
+    "saw": {
+     "place": 2,
+     "foe": 1681.4756067542091,
+     "metres": 1670,
+     "age": 0.5139000488281308
+    },
+    "lost": 0,
+    "words": "KNOT YARD · 2 LAPS ROCKET NUMBAT 91 WINS 0.34 s behind ROCKET NUMBAT 91 43.79 s YOU 44.14 s"
+   },
+   "b": {
+    "won": true,
+    "tie": false,
+    "off": false,
+    "why": "line",
+    "mine": 43799,
+    "theirs": 44143,
+    "margin": 344,
+    "photo": false,
+    "name": "Solar Tiger 74",
+    "gone": false,
+    "meLeft": false,
+    "bonus": 60,
+    "coins": 1269,
+    "saw": {
+     "place": 1,
+     "foe": 1659.4862539015733,
+     "metres": 1670,
+     "age": 0.5760501464843691
+    },
+    "lost": 0,
+    "words": "KNOT YARD · 2 LAPS YOU WIN By 0.34 s YOU 43.79 s SOLAR TIGER 74 44.14 s"
+   },
+   "clocks": 3.75
+  }
+ ],
+ "stalled": {
+  "a": {
+   "won": true,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 44571,
+   "theirs": 50520,
+   "margin": 5949,
+   "photo": false,
+   "name": "Rocket Orca 39",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 60,
+   "coins": 984,
+   "saw": {
+    "place": 1,
+    "foe": 1435.5801702790911,
+    "metres": 1670,
+    "age": 0.08780009765624709
+   },
+   "lost": 0,
+   "words": "UPPER DECK · 2 LAPS YOU WIN By 5.95 s YOU 44.57 s ROCKET ORCA 39 50.52 s"
+  },
+  "b": {
+   "won": false,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 50520,
+   "theirs": 44571,
+   "margin": 5949,
+   "photo": false,
+   "name": "Lunar Owl 21",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 0,
+   "coins": 913,
+   "saw": {
+    "place": 2,
+    "foe": 1737.8058926430083,
+    "metres": 1670,
+    "age": 5.052349951171877
+   },
+   "lost": 5.450549951172995,
+   "words": "UPPER DECK · 2 LAPS LUNAR OWL 21 WINS 5.95 s behind LUNAR OWL 21 44.57 s YOU 50.52 s"
+  }
+ },
+ "slow": {
+  "a": {
+   "won": false,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 55392,
+   "theirs": 43799,
+   "margin": 11593,
+   "photo": false,
+   "name": "Rocket Orca 39",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 0,
+   "coins": 47,
+   "saw": {
+    "place": 2,
+    "foe": 1735.2712139331175,
+    "metres": 1670,
+    "age": 10.650199951171874
+   },
+   "lost": 0,
+   "words": "KNOT YARD · 2 LAPS ROCKET ORCA 39 WINS 11.59 s behind ROCKET ORCA 39 43.79 s YOU 55.39 s"
+  },
+  "b": {
+   "won": true,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 43799,
+   "theirs": 55392,
+   "margin": 11593,
+   "photo": false,
+   "name": "Lunar Owl 21",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 60,
+   "coins": 1269,
+   "saw": {
+    "place": 1,
+    "foe": 1301.5929711971191,
+    "metres": 1670,
+    "age": 0.2336499511718721
+   },
+   "lost": 0,
+   "words": "KNOT YARD · 2 LAPS YOU WIN By 11.59 s YOU 43.79 s LUNAR OWL 21 55.39 s"
+  }
+ },
+ "hidden": {
+  "a": {
+   "won": true,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 45592,
+   "theirs": 53816,
+   "margin": 8224,
+   "photo": false,
+   "name": "Rocket Orca 39",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 60,
+   "coins": 842,
+   "saw": {
+    "place": 1,
+    "foe": 1434.0924654473342,
+    "metres": 1678,
+    "age": 0.04029995117188082
+   },
+   "lost": 0,
+   "words": "THE VICE · 2 LAPS YOU WIN By 8.22 s YOU 45.59 s ROCKET ORCA 39 53.81 s"
+  },
+  "b": {
+   "won": false,
+   "tie": false,
+   "off": false,
+   "why": "line",
+   "mine": 53816,
+   "theirs": 45592,
+   "margin": 8224,
+   "photo": false,
+   "name": "Lunar Owl 21",
+   "gone": false,
+   "meLeft": false,
+   "bonus": 0,
+   "coins": 138,
+   "saw": {
+    "place": 2,
+    "foe": 1745.6312953424865,
+    "metres": 1678,
+    "age": 7.307049951171881
+   },
+   "lost": 4.701616617838421,
+   "words": "THE VICE · 2 LAPS LUNAR OWL 21 WINS 8.22 s behind LUNAR OWL 21 45.59 s YOU 53.81 s"
+  },
+  "told": "Rocket Orca 39 has lost the signal",
+  "backAgain": "Rocket Orca 39 is back"
+ },
+ "gone": {
+  "a": {
+   "won": true,
+   "tie": false,
+   "off": false,
+   "why": "left",
+   "mine": 40739,
+   "theirs": null,
+   "margin": null,
+   "photo": false,
+   "name": "Rocket Orca 39",
+   "gone": true,
+   "meLeft": false,
+   "bonus": 0,
+   "coins": 794,
+   "saw": {
+    "place": 1,
+    "foe": 375.7119338511649,
+    "metres": 1560,
+    "age": 29.986450000000012
+   },
+   "lost": 0,
+   "words": "FIRST SLIDE · 3 LAPS YOU WIN Rocket Orca 39 left the race YOU 40.73 s ROCKET ORCA 39 no time"
+  },
+  "drive": "Rocket Orca 39 has gone. Get to the line and win"
+ },
+ "closed": {
+  "won": true,
+  "tie": false,
+  "off": false,
+  "why": "left",
+  "mine": 40739,
+  "theirs": null,
+  "margin": null,
+  "photo": false,
+  "name": "Golden Badger 68",
+  "gone": true,
+  "meLeft": false,
+  "bonus": 0,
+  "coins": 794,
+  "saw": {
+   "place": 1,
+   "foe": 254.89407990907276,
+   "metres": 1560,
+   "age": 33.2169
+  },
+  "lost": 0,
+  "words": "FIRST SLIDE · 3 LAPS YOU WIN Golden Badger 68 left the race YOU 40.73 s GOLDEN BADGER 68 no time"
+ }
+}
