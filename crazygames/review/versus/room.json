@@ -1,12 +1,12 @@
 {
  "probe": "../versus/room",
- "when": "2026-12-24T15:33:42.602Z",
+ "when": "2026-12-24T19:10:39.747Z",
  "pass": true,
  "rows": [
   {
    "what": "A a code is 10 of 32 letters and figures, 50 bits",
    "ok": true,
-   "detail": "RFMYG9PUJG"
+   "detail": "SF62DMMBKL"
   },
   {
    "what": "A a place there and back",
@@ -127,7 +127,7 @@
    "ok": true,
    "detail": [
     {
-     "name": "Stormy Hawk 28",
+     "name": "Rocket Gecko 46",
      "look": [
       1,
       2,
@@ -143,7 +143,7 @@
      "left": false
     },
     {
-     "name": "Neon Tiger 86",
+     "name": "Lunar Yak 69",
      "look": [
       1,
       2,
@@ -242,11 +242,11 @@
    "detail": "left"
   },
   {
-   "what": "D 0 ms each way with 30% jitter: the far phone reads the room's clock within 4 ms (0.3, round trip 2), and the two start within the same (0.2 ms)",
+   "what": "D 0 ms each way with 30% jitter: the far phone reads the room's clock within 4 ms (-0.4, round trip 1), and the two start within the same (0.4 ms)",
    "ok": true,
    "detail": {
-    "off": 0.34375,
-    "gap": 0.20703125
+    "off": -0.399658203125,
+    "gap": 0.41259765625
    }
   },
   {
@@ -254,11 +254,11 @@
    "ok": true
   },
   {
-   "what": "D 80 ms each way with 30% jitter: the far phone reads the room's clock within 18 ms (4.7, round trip 172), and the two start within the same (5.4 ms)",
+   "what": "D 80 ms each way with 30% jitter: the far phone reads the room's clock within 18 ms (3.8, round trip 172), and the two start within the same (3.5 ms)",
    "ok": true,
    "detail": {
-    "off": 4.727294921875,
-    "gap": 5.429931640625
+    "off": 3.7646484375,
+    "gap": 3.451416015625
    }
   },
   {
@@ -266,11 +266,11 @@
    "ok": true
   },
   {
-   "what": "D 200 ms each way with 30% jitter: the far phone reads the room's clock within 36 ms (-5.5, round trip 430), and the two start within the same (5.2 ms)",
+   "what": "D 200 ms each way with 30% jitter: the far phone reads the room's clock within 36 ms (-5.8, round trip 426), and the two start within the same (5.5 ms)",
    "ok": true,
    "detail": {
-    "off": -5.501953125,
-    "gap": 5.248779296875
+    "off": -5.792236328125,
+    "gap": 5.519287109375
    }
   },
   {
@@ -303,14 +303,14 @@
    "ok": true
   },
   {
-   "what": "G and the start is the same instant (3.8 ms apart)",
+   "what": "G and the start is the same instant (0.9 ms apart)",
    "ok": true
   },
   {
    "what": "G back after more than 10 s: the seat is there and the race is lost",
    "ok": true,
    "detail": {
-    "name": "Frosty Dingo 42",
+    "name": "Golden Magpie 66",
     "look": [
      1,
      2,
@@ -443,7 +443,15 @@
    "ok": true
   },
   {
-   "what": "J both ask: the next track, for both",
+   "what": "J and hears which track was asked for",
+   "ok": true,
+   "detail": [
+    1,
+    4
+   ]
+  },
+  {
+   "what": "J both ask, for two tracks: it is the first one's, for both",
    "ok": true
   },
   {
@@ -553,8 +561,8 @@
    "detail": {
     "claim": 34900,
     "ms": [
-     35997,
-     35002
+     35991,
+     35000
     ]
    }
   },
@@ -616,7 +624,7 @@
    "detail": {
     "code": 4009,
     "reason": "too big",
-    "at": 1798126280459
+    "at": 1798139276920
    }
   },
   {
@@ -625,7 +633,7 @@
    "detail": {
     "code": 4009,
     "reason": "too big",
-    "at": 1798126280507
+    "at": 1798139276956
    }
   },
   {
@@ -634,7 +642,7 @@
    "detail": {
     "code": 4008,
     "reason": "too fast",
-    "at": 1798126280698
+    "at": 1798139277134
    }
   },
   {
@@ -670,14 +678,67 @@
    "detail": null
   },
   {
+   "what": "N a host asks for a track with the greeting and has it, and the friend is told the same",
+   "ok": true,
+   "detail": [
+    3,
+    3
+   ]
+  },
+  {
+   "what": "N a friend may not choose, and nonsense chooses nothing",
+   "ok": true
+  },
+  {
+   "what": "N the host chooses another: the friend is told, and is ready no more",
+   "ok": true
+  },
+  {
+   "what": "N ready for the track it was is not ready for the one it is",
+   "ok": true
+  },
+  {
+   "what": "N both ready for it: the start, on that track",
+   "ok": true
+  },
+  {
+   "what": "N once the start is called it is too late",
+   "ok": true
+  },
+  {
+   "what": "N chosen, and then thirteen silent seconds, the room asleep: the friend is shown it",
+   "ok": true,
+   "detail": [
+    3,
+    3
+   ]
+  },
+  {
+   "what": "N chosen, and then the line gone and the room asleep: shown it too, the host away",
+   "ok": true,
+   "detail": [
+    4,
+    4
+   ]
+  },
+  {
+   "what": "N and the host's page, loaded again, has it back",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "what": "N a page from before the track could be chosen is told that it is old",
+   "ok": true
+  },
+  {
    "what": "K one looks for a race: everybody else hears it once, by a made up name, and it does not hear itself",
    "ok": true,
    "detail": [
     {
-     "at": 1798126306327,
+     "at": 1798139326146,
      "type": "call",
      "id": 1,
-     "name": "Golden Gecko 36"
+     "name": "Coral Puma 82"
     }
    ]
   },
@@ -697,13 +758,13 @@
    "what": "K a call answered: the caller is asked, with the other's yes already given",
    "ok": true,
    "detail": {
-    "at": 1798126306796,
+    "at": 1798139326607,
     "type": "offer",
     "id": 4,
-    "name": "Lucky Galah 71",
+    "name": "Velvet Falcon 19",
     "me": false,
     "them": true,
-    "until": 160454.682492
+    "until": 183803.226274
    }
   },
   {
@@ -722,14 +783,23 @@
    "what": "K two make a race: the same code, each other's name",
    "ok": true,
    "detail": {
-    "at": 1798126306882,
+    "at": 1798139326692,
     "type": "match",
-    "code": "RRAZQJAEDV",
-    "name": "Solar Galah 26"
+    "code": "X9EEK4Y247",
+    "name": "Frosty Fox 38",
+    "track": 4
    }
   },
   {
-   "what": "K and both are in it, under those names",
+   "what": "K on the track of the one who has been looking longer, for both",
+   "ok": true,
+   "detail": [
+    4,
+    4
+   ]
+  },
+  {
+   "what": "K and both are in it, under those names, on that track",
    "ok": true
   },
   {
@@ -777,7 +847,7 @@
    "detail": "in"
   },
   {
-   "what": "H down for 2.6 s, both back in their seats by themselves, the race and its start as they were",
+   "what": "H down for 2.0 s, both back in their seats by themselves, the race and its start as they were",
    "ok": true,
    "detail": {
     "a": "in",

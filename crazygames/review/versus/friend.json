@@ -1,6 +1,6 @@
 {
  "probe": "../versus/friend",
- "when": "2026-12-24T16:52:34.685Z",
+ "when": "2026-12-24T19:37:31.528Z",
  "pass": true,
  "rows": [
   {
@@ -8,12 +8,21 @@
    "ok": true,
    "detail": {
     "text": "Race me in Drift Fever. One tap and we are on the grid:",
-    "url": "http://127.0.0.1:8865/?vs=FN3LG63NLN"
+    "url": "http://127.0.0.1:8865/?vs=DP4FFA4WCY"
    }
   },
   {
-   "what": "A the host waits: \"RACE A FRIEND Waiting for your friend Crossover, 2 laps The race stays open while you are away sending it. Then come back here. 127.0.0.1:8865/?vs=FN3LG63NLN Practise the track Send the link again\"",
+   "what": "A the host waits: \"RACE A FRIEND Waiting for your friend The race stays open while you are away sending it. Then come back here. 127.0.0.1:8865/?vs=DP4FFA4WCY First slide 3 laps Practise the track Send the link again\"",
    "ok": true
+  },
+  {
+   "what": "A the track is there to choose: \"First slide 3 laps\", then \"Knot yard 2 laps\", back to \"Crossover 2 laps\", and it is built behind the card",
+   "ok": true,
+   "detail": [
+    "First slide 3 laps",
+    "Knot yard 2 laps",
+    "Crossover 2 laps"
+   ]
   },
   {
    "what": "A a brand new device goes straight to the race, never the park or the title: versus",
@@ -23,7 +32,7 @@
    ]
   },
   {
-   "what": "A one card: who, what, how to drive, and one button: \"HEAD TO HEAD Lunar Kiwi 37 wants to race you Crossover, 2 laps First across the line wins. Drifting earns the boost that gets you there. Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Race\"",
+   "what": "A one card: who, what, how to drive, and one button: \"HEAD TO HEAD Solar Lizard 57 wants to race you Crossover, 2 laps First across the line wins. Drifting earns the boost that gets you there. Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Race\"",
    "ok": true,
    "detail": [
     "Race"
@@ -34,44 +43,55 @@
    "ok": true
   },
   {
-   "what": "A the host still away, the friend is told so and is not dropped: \"HEAD TO HEAD Lunar Kiwi 37 is on the way back Crossover, 2 laps Send them a message to say you are here. Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Practise the track\"",
+   "what": "A the host still away, the friend is told so and is not dropped: \"HEAD TO HEAD Solar Lizard 57 is on the way back Crossover, 2 laps Send them a message to say you are here. Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Practise the track\"",
    "ok": true
   },
   {
-   "what": "A and may drive the track meanwhile, told \"Lunar Kiwi 37 is on the way back\"",
-   "ok": true
+   "what": "A and may drive the track meanwhile, told \"Solar Lizard 57 is on the way back\"",
+   "ok": true,
+   "detail": 1
   },
   {
-   "what": "A the host is back in seat 0 (its socket had been dead: true); the friend, out on the track, is told \"Lunar Kiwi 37 is ready. To the grid in 4\" and the host \"RACE A FRIEND Starts in 8 Crossover, 2 laps Race you! LOL 🔥 Too slow!\"",
+   "what": "A the host is back in seat 0 (its socket had been dead: true); the friend, out on the track, is told \"Solar Lizard 57 is ready. To the grid in 4\" and the host \"RACE A FRIEND Starts in 8 Crossover, 2 laps Race you! LOL 🔥 Too slow!\"",
    "ok": true,
    "detail": {
-    "words": "Lunar Kiwi 37 is ready. To the grid in 4",
+    "words": "Solar Lizard 57 is ready. To the grid in 4",
     "hostWords": "RACE A FRIEND Starts in 8 Crossover, 2 laps Race you! LOL 🔥 Too slow!"
    }
   },
   {
-   "what": "B both told the same: \"CROSSOVER · 2 LAPS YOU WIN By 8.77 s YOU 44.37 s ZIPPY PANDA 68 53.14 s\" and \"CROSSOVER · 2 LAPS LUNAR KIWI 37 WINS 8.77 s behind LUNAR KIWI 37 44.37 s YOU 53.14 s\"",
-   "ok": true
+   "what": "B both told the same, on the track the host chose: \"CROSSOVER · 2 LAPS YOU WIN By 8.77 s YOU 44.37 s ZIPPY MOOSE 44 53.14 s\" and \"CROSSOVER · 2 LAPS SOLAR LIZARD 57 WINS 8.77 s behind SOLAR LIZARD 57 44.37 s YOU 53.14 s\"",
+   "ok": true,
+   "detail": 1
   },
   {
    "what": "B nothing on the results of points",
    "ok": true,
-   "detail": "CROSSOVER · 2 LAPS YOU WIN By 8.77 s YOU 44.37 s ZIPPY PANDA 68 53.14 s ● +684 624 for drifting · 60 for the win GG Nice drift! Too slow! 🔥 REMATCH On the next track QUICK RACE MENU"
+   "detail": "CROSSOVER · 2 LAPS YOU WIN By 8.77 s YOU 44.37 s ZIPPY MOOSE 44 53.14 s ● +684 624 for drifting · 60 for the win GG Nice drift! Too slow! 🔥 REMATCH On Knot yard TRACK QUICK RACE MENU"
   },
   {
-   "what": "B one asks for a rematch: the other reads \"REMATCH Zippy Panda 68 wants one too\", and the asker \"WAITING for Lunar Kiwi 37\"",
+   "what": "B the next step says where: \"REMATCH On Knot yard\"; TRACK pressed twice: \"REMATCH On The vice\"",
+   "ok": true,
+   "detail": [
+    "REMATCH On Knot yard",
+    "REMATCH On Knot yard",
+    "REMATCH On The vice"
+   ]
+  },
+  {
+   "what": "B one asks for a rematch: the other reads \"REMATCH Zippy Moose 44 wants one on The vice\", with nothing left to choose, and the asker \"WAITING for Solar Lizard 57\"",
    "ok": true
   },
   {
-   "what": "B a reaction on the results reaches the other: \"Lunar Kiwi 37: GG\"",
+   "what": "B a reaction on the results reaches the other: \"Solar Lizard 57: GG\"",
    "ok": true
   },
   {
-   "what": "B the rematch is on the next track of the set",
+   "what": "B the rematch is on the track of the one who asked",
    "ok": true,
    "detail": [
     1,
-    2
+    4
    ]
   },
   {
@@ -79,7 +99,7 @@
    "ok": true
   },
   {
-   "what": "B pressed again it goes; the other is told \"Zippy Panda 68 has gone. Get to the line and win\", drives on and wins: \"KNOT YARD · 2 LAPS YOU WIN Zippy Panda 68 left the race YOU 43.01 s ZIPPY PANDA 68 no time\", no bonus, and the next step is \"QUICK RACE Zippy Panda 68 has gone\"",
+   "what": "B pressed again it goes; the other is told \"Zippy Moose 44 has gone. Get to the line and win\", drives on and wins: \"THE VICE · 2 LAPS YOU WIN Zippy Moose 44 left the race YOU 45.90 s ZIPPY MOOSE 44 no time\", no bonus, and the next step is \"QUICK RACE Zippy Moose 44 has gone\"",
    "ok": true
   },
   {
@@ -144,10 +164,10 @@
     "state": "in",
     "seat": 0,
     "n": 0,
-    "track": 1,
-    "code": "FEFZNPNTS9",
+    "track": 0,
+    "code": "YX2B5L67XD",
     "clock": null,
-    "rtt": 1.6000000014901161
+    "rtt": 38.89999999990687
    }
   },
   {
@@ -162,6 +182,54 @@
    "what": "D no fault in any",
    "ok": true,
    "detail": []
+  },
+  {
+   "what": "F four quick presses: the friend, reading the card, is told and shown the last: \"HEAD TO HEAD Dusty Wombat 23 wants to race you The vice, 2 laps Dusty Wombat 23 changed the track Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Race\"; built once: [4]",
+   "ok": true,
+   "detail": [
+    4
+   ]
+  },
+  {
+   "what": "F the start called, there is nothing left to choose: \"RACE A FRIEND Starts in 8 The vice, 2 laps Race you! LOL 🔥 Too slow!\"",
+   "ok": true
+  },
+  {
+   "what": "F both on its grid",
+   "ok": true
+  },
+  {
+   "what": "F the page loaded again: the menu has the next one ready, \"First slide 3 laps\"",
+   "ok": true,
+   "detail": "First slide 3 laps"
+  },
+  {
+   "what": "F and a choice made there outlasts the page: \"Crossover 2 laps\"",
+   "ok": true,
+   "detail": "Crossover 2 laps"
+  },
+  {
+   "what": "F a race made from there is on it, for the friend too",
+   "ok": true
+  },
+  {
+   "what": "F and they race on it, the host's line having gone meanwhile",
+   "ok": true
+  },
+  {
+   "what": "F no fault in any",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "what": "F by the keys: from \"vs-track -1\" to \"vs-track 1\", ENTER twice, \"First slide 3 laps\" to \"Knot yard 2 laps\", the ring still there; left and ENTER, \"Crossover 2 laps\"",
+   "ok": true,
+   "detail": {
+    "from": "vs-track -1",
+    "on2": "vs-track 1",
+    "still": "vs-track 1",
+    "left2": "vs-track -1"
+   }
   },
   {
    "what": "E the rooms shut: no way in on the title, and nothing said",

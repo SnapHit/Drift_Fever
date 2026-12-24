@@ -1,10 +1,10 @@
 {
  "probe": "../versus/quick",
- "when": "2026-12-24T17:20:02.139Z",
+ "when": "2026-12-24T18:51:44.900Z",
  "pass": true,
  "rows": [
   {
-   "what": "A driving 3.2 s after the tap, against Kestrow, a rival of the game by his own name: \"KESTROWCOMPUTER\"",
+   "what": "A driving 3.1 s after the tap, against Kestrow, a rival of the game by his own name: \"KESTROWCOMPUTER\"",
    "ok": true,
    "detail": {
     "state": "drive",
@@ -20,7 +20,7 @@
    "ok": true
   },
   {
-   "what": "A the results: \"FIRST SLIDE · 3 LAPS YOU WIN By 19.77 s YOU 39.84 s KESTROW computer rival 59.61 s\"; next: \"NEXT OPPONENT On the next track\"",
+   "what": "A the results: \"FIRST SLIDE · 3 LAPS YOU WIN By 19.81 s YOU 39.80 s KESTROW computer rival 59.61 s\"; next: \"NEXT OPPONENT On Crossover\"",
    "ok": true,
    "detail": {
     "coins": 799,
@@ -28,20 +28,20 @@
    }
   },
   {
-   "what": "A the run is kept, under a made up name: Coral Fox 95, 39846 ms, the time on the results",
+   "what": "A the run is kept, under a made up name: Turbo Falcon 67, 39805 ms, the time on the results",
    "ok": true,
    "detail": {
-    "mine": 39846
+    "mine": 39805
    }
   },
   {
-   "what": "B races the recorded run, called one: \"First slide · 3 lapsAgainst a recorded run by Coral Fox 95\", \"CORAL FOX 95RECORDED\"",
+   "what": "B races the recorded run, called one: \"First slide · 3 lapsAgainst a recorded run by Turbo Falcon 67\", \"TURBO FALCON 67RECORDED\"",
    "ok": true,
    "detail": {
-    "name": "Coral Fox 95",
+    "name": "Turbo Falcon 67",
     "rec": true,
-    "tag": "CORAL FOX 95RECORDED",
-    "head": "First slide · 3 lapsAgainst a recorded run by Coral Fox 95"
+    "tag": "TURBO FALCON 67RECORDED",
+    "head": "First slide · 3 lapsAgainst a recorded run by Turbo Falcon 67"
    }
   },
   {
@@ -49,11 +49,15 @@
    "ok": true
   },
   {
-   "what": "B the results say it was recorded, with its own time: \"FIRST SLIDE · 3 LAPS CORAL FOX 95 WINS 12.12 s behind CORAL FOX 95 recorded run 39.84 s YOU 51.96 s\"",
+   "what": "B the results say it was recorded, with its own time: \"FIRST SLIDE · 3 LAPS TURBO FALCON 67 WINS 12.08 s behind TURBO FALCON 67 recorded run 39.80 s YOU 51.88 s\"",
    "ok": true
   },
   {
-   "what": "B NEXT OPPONENT is the next track",
+   "what": "B NEXT OPPONENT is on the next track: \"NEXT OPPONENT On Crossover\"",
+   "ok": true
+  },
+  {
+   "what": "B or on the one chosen there: \"NEXT OPPONENT On First slide\"",
    "ok": true
   },
   {
@@ -68,15 +72,15 @@
    ]
   },
   {
-   "what": "D both are offered the race, still driving: \"Lunar Hawk 39 is here to race RACE ✕\" and \"Coral Fox 95 is here to race RACE ✕\"",
+   "what": "D both are offered the race, still driving: \"Silver Moose 40 is here to race RACE ✕\" and \"Turbo Falcon 67 is here to race RACE ✕\"",
    "ok": true
   },
   {
-   "what": "D one yes stops nobody: \"Lunar Hawk 39 has been asked... ✕\", and the other reads \"Coral Fox 95 is ready to race you RACE ✕\"",
+   "what": "D one yes stops nobody: \"Silver Moose 40 has been asked... ✕\", and the other reads \"Turbo Falcon 67 is ready to race you RACE ✕\"",
    "ok": true
   },
   {
-   "what": "D both on one grid, on one track",
+   "what": "D both on one grid, on the track of the one who began to look first",
    "ok": true,
    "detail": [
     {
@@ -86,7 +90,7 @@
      "gap": null,
      "dist": 0,
      "lost": 0,
-     "name": "Lunar Hawk 39"
+     "name": "Silver Moose 40"
     },
     {
      "kind": "live",
@@ -95,7 +99,7 @@
      "gap": null,
      "dist": 0,
      "lost": 0,
-     "name": "Coral Fox 95"
+     "name": "Turbo Falcon 67"
     }
    ]
   },
@@ -104,15 +108,15 @@
    "ok": true
   },
   {
-   "what": "E heard on the title: \"Fizzy Seal 96 wants a race RACE ✕\"",
+   "what": "E heard on the title: \"Sunny Kiwi 18 wants a race RACE ✕\"",
    "ok": true
   },
   {
-   "what": "E taken up, the caller is asked: \"Coral Fox 95 is ready to race you RACE ✕\"; both on one grid",
+   "what": "E taken up, the caller is asked: \"Turbo Falcon 67 is ready to race you RACE ✕\"; both on one grid",
    "ok": true
   },
   {
-   "what": "F known answer: on the title \"Rapid Hare 10 wants a race RACE ✕\"",
+   "what": "F known answer: on the title \"Neon Lizard 62 wants a race RACE ✕\"",
    "ok": true
   },
   {
@@ -132,7 +136,7 @@
    "ok": true
   },
   {
-   "what": "F in the stunt park, a quiet line: \"Neon Emu 80 wants a race RACE ✕\"",
+   "what": "F in the stunt park, a quiet line: \"Cosmic Gecko 15 wants a race RACE ✕\"",
    "ok": true
   },
   {

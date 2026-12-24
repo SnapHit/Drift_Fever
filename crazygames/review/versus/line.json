@@ -1,6 +1,6 @@
 {
  "probe": "../versus/line",
- "when": "2026-12-24T15:59:19.117Z",
+ "when": "2026-12-24T19:06:02.786Z",
  "pass": true,
  "rows": [
   {
@@ -10,6 +10,22 @@
     1,
     "moved"
    ]
+  },
+  {
+   "what": "H a friend looks away for a second and a half: the seat is still theirs",
+   "ok": true,
+   "detail": "full"
+  },
+  {
+   "what": "A the host looks away for 60 ms, 700 ms into the count: both told, whose doing it was, and both given the same new start",
+   "ok": true,
+   "detail": {
+    "told": [
+     1,
+     1
+    ],
+    "start": 1489
+   }
   },
   {
    "what": "G an older window, its line down while a newer one took the seat, comes back: told it moved, and the newer one keeps the seat",
@@ -25,22 +41,6 @@
    "detail": "moved"
   },
   {
-   "what": "H a friend looks away for a second and a half: the seat is still theirs",
-   "ok": true,
-   "detail": "full"
-  },
-  {
-   "what": "A the host looks away for 60 ms, 700 ms into the count: both told, whose doing it was, and both given the same new start",
-   "ok": true,
-   "detail": {
-    "told": [
-     1,
-     1
-    ],
-    "start": 1520
-   }
-  },
-  {
    "what": "A the guest looks away for 1200 ms, 1500 ms into the count: both told, whose doing it was, and both given the same new start",
    "ok": true,
    "detail": {
@@ -48,7 +48,7 @@
      1,
      1
     ],
-    "start": 3455
+    "start": 3433
    }
   },
   {
@@ -59,14 +59,14 @@
      1,
      1
     ],
-    "start": 3455
+    "start": 3434
    }
   },
   {
    "what": "H after 4 s the next to open the link has it: the host hears the new name, and the one who went that it is full",
    "ok": true,
    "detail": [
-    "Wild Hawk 70",
+    "Copper Koala 14",
     "full"
    ]
   },
@@ -82,7 +82,7 @@
      1,
      1
     ],
-    "start": 5754
+    "start": 5730
    }
   },
   {
@@ -98,7 +98,7 @@
    "ok": true
   },
   {
-   "what": "F the phone changes network 3 s in: a new connection after 2407 ms, nothing lost",
+   "what": "F the phone changes network 3 s in: a new connection after 2467 ms, nothing lost",
    "ok": true,
    "detail": "in"
   },
@@ -131,97 +131,97 @@
    "detail": "noshow"
   },
   {
-   "what": "C the network out for 2 s: the race goes on, back 486 ms after it came back",
+   "what": "C the network out for 2 s: the race goes on, back 532 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 2 s: the race goes on, back 875 ms after it came back",
+   "what": "C the network out for 2 s: the race goes on, back 694 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 2 s: the race goes on, back 169 ms after it came back",
+   "what": "C the network out for 2 s: the race goes on, back 507 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 4 s: the race goes on, back 552 ms after it came back",
+   "what": "C the network out for 4 s: the race goes on, back 331 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 4 s: the race goes on, back 353 ms after it came back",
+   "what": "C the network out for 4 s: the race goes on, back 645 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "F the phone changes network 12 s in: a new connection after 2653 ms, nothing lost",
+   "what": "F the phone changes network 12 s in: a new connection after 2684 ms, nothing lost",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 4 s: the race goes on, back 226 ms after it came back",
+   "what": "C the network out for 4 s: the race goes on, back 819 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 5 s: the race goes on, back 147 ms after it came back",
+   "what": "C the network out for 5 s: the race goes on, back 770 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 5 s: the race goes on, back 516 ms after it came back",
+   "what": "C the network out for 5 s: the race goes on, back 203 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 5 s: the race goes on, back 298 ms after it came back",
+   "what": "C the network out for 5 s: the race goes on, back 527 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 6 s: the race goes on, back 653 ms after it came back",
+   "what": "C the network out for 6 s: the race goes on, back 581 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 6 s: the race goes on, back 369 ms after it came back",
+   "what": "C the network out for 6 s: the race goes on, back 1312 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 6 s: the race goes on, back 133 ms after it came back",
+   "what": "C the network out for 6 s: the race goes on, back 387 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 7 s: the race goes on, back 720 ms after it came back",
+   "what": "C the network out for 7 s: the race goes on, back 525 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 7 s: the race goes on, back 429 ms after it came back",
+   "what": "C the network out for 7 s: the race goes on, back 867 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 7 s: the race goes on, back 350 ms after it came back",
+   "what": "C the network out for 7 s: the race goes on, back 145 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 8 s: the race goes on, back 724 ms after it came back",
+   "what": "C the network out for 8 s: the race goes on, back 678 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 8 s: the race goes on, back 68 ms after it came back",
+   "what": "C the network out for 8 s: the race goes on, back 255 ms after it came back",
    "ok": true,
    "detail": "in"
   },
   {
-   "what": "C the network out for 8 s: the race goes on, back 386 ms after it came back",
+   "what": "C the network out for 8 s: the race goes on, back 671 ms after it came back",
    "ok": true,
    "detail": "in"
   },
@@ -231,9 +231,53 @@
    "detail": "in"
   },
   {
-   "what": "F the phone changes network 25 s in: a new connection after 2597 ms, nothing lost",
+   "what": "F the phone changes network 25 s in: a new connection after 2440 ms, nothing lost",
    "ok": true,
    "detail": "in"
+  },
+  {
+   "what": "F and it wins from there",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": 1,
+    "why": "line",
+    "photo": false,
+    "margin": 500,
+    "ms": [
+     35000,
+     34500
+    ],
+    "out": [
+     null,
+     null
+    ],
+    "me": 0,
+    "won": false,
+    "tie": false
+   }
+  },
+  {
+   "what": "F and it wins from there",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "win": 1,
+    "why": "line",
+    "photo": false,
+    "margin": 500,
+    "ms": [
+     35000,
+     34500
+    ],
+    "out": [
+     null,
+     null
+    ],
+    "me": 0,
+    "won": false,
+    "tie": false
+   }
   },
   {
    "what": "F and it wins from there",
@@ -282,50 +326,6 @@
    ]
   },
   {
-   "what": "F and it wins from there",
-   "ok": true,
-   "detail": {
-    "n": 0,
-    "win": 1,
-    "why": "line",
-    "photo": false,
-    "margin": 500,
-    "ms": [
-     35000,
-     34500
-    ],
-    "out": [
-     null,
-     null
-    ],
-    "me": 0,
-    "won": false,
-    "tie": false
-   }
-  },
-  {
-   "what": "F and it wins from there",
-   "ok": true,
-   "detail": {
-    "n": 0,
-    "win": 1,
-    "why": "line",
-    "photo": false,
-    "margin": 500,
-    "ms": [
-     35000,
-     34500
-    ],
-    "out": [
-     null,
-     null
-    ],
-    "me": 0,
-    "won": false,
-    "tie": false
-   }
-  },
-  {
    "what": "G and it wins from there",
    "ok": true,
    "detail": {
@@ -348,7 +348,7 @@
    }
   },
   {
-   "what": "B the game's own client, first by 1000 ms, stalled 1000 ms: wins, on both",
+   "what": "B the game's own client, first by 30 ms, stalled 1000 ms: wins, on both",
    "ok": true,
    "detail": {
     "a": 1,
@@ -357,7 +357,7 @@
    }
   },
   {
-   "what": "B the game's own client, first by 30 ms, stalled 1000 ms: wins, on both",
+   "what": "B the game's own client, first by 1000 ms, stalled 1000 ms: wins, on both",
    "ok": true,
    "detail": {
     "a": 1,
@@ -377,7 +377,7 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 986
+    "waited": 977
    }
   },
   {
@@ -392,7 +392,7 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 710
+    "waited": 725
    }
   },
   {
@@ -408,51 +408,6 @@
      "why": "line"
     },
     "waited": 10
-   }
-  },
-  {
-   "what": "B first by 1000 ms, its line stalled 1600 ms from just before the finish: wins, on both",
-   "ok": true,
-   "detail": {
-    "a": {
-     "win": 0,
-     "why": "line"
-    },
-    "b": {
-     "win": 0,
-     "why": "line"
-    },
-    "waited": 610
-   }
-  },
-  {
-   "what": "B first by 30 ms, its line stalled 1600 ms from just before the finish: wins, on both",
-   "ok": true,
-   "detail": {
-    "a": {
-     "win": 0,
-     "why": "line"
-    },
-    "b": {
-     "win": 0,
-     "why": "line"
-    },
-    "waited": 1607
-   }
-  },
-  {
-   "what": "B first by 300 ms, its line stalled 1600 ms from just before the finish: wins, on both",
-   "ok": true,
-   "detail": {
-    "a": {
-     "win": 0,
-     "why": "line"
-    },
-    "b": {
-     "win": 0,
-     "why": "line"
-    },
-    "waited": 1343
    }
   },
   {
@@ -474,6 +429,51 @@
    }
   },
   {
+   "what": "B first by 30 ms, its line stalled 1600 ms from just before the finish: wins, on both",
+   "ok": true,
+   "detail": {
+    "a": {
+     "win": 0,
+     "why": "line"
+    },
+    "b": {
+     "win": 0,
+     "why": "line"
+    },
+    "waited": 1586
+   }
+  },
+  {
+   "what": "B first by 300 ms, its line stalled 1600 ms from just before the finish: wins, on both",
+   "ok": true,
+   "detail": {
+    "a": {
+     "win": 0,
+     "why": "line"
+    },
+    "b": {
+     "win": 0,
+     "why": "line"
+    },
+    "waited": 1316
+   }
+  },
+  {
+   "what": "B first by 1000 ms, its line stalled 1600 ms from just before the finish: wins, on both",
+   "ok": true,
+   "detail": {
+    "a": {
+     "win": 0,
+     "why": "line"
+    },
+    "b": {
+     "win": 0,
+     "why": "line"
+    },
+    "waited": 617
+   }
+  },
+  {
    "what": "E the second home, its line down 30 ms after its claim, the winner gone at once: back a second later it hears who won, and its own time",
    "ok": true,
    "detail": {
@@ -482,6 +482,33 @@
     "why": "line",
     "margin": null,
     "photo": false
+   }
+  },
+  {
+   "what": "B the game's own client, first by 30 ms, stalled 2400 ms: wins, on both",
+   "ok": true,
+   "detail": {
+    "a": 1,
+    "b": 1,
+    "dead": 0
+   }
+  },
+  {
+   "what": "B the game's own client, first by 1000 ms, stalled 2400 ms: wins, on both",
+   "ok": true,
+   "detail": {
+    "a": 1,
+    "b": 1,
+    "dead": 0
+   }
+  },
+  {
+   "what": "E and once it has said goodbye too, the race is gone",
+   "ok": true,
+   "detail": {
+    "at": 1798138919020,
+    "t": "no",
+    "why": "gone"
    }
   },
   {
@@ -496,7 +523,7 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 2383
+    "waited": 2382
    }
   },
   {
@@ -511,7 +538,7 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 2113
+    "waited": 2107
    }
   },
   {
@@ -526,29 +553,41 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 1412
+    "waited": 1407
    }
   },
   {
-   "what": "E and once it has said goodbye too, the race is gone",
+   "what": "B first by 30 ms, its line stalled 3200 ms from just before the finish: wins, on both",
    "ok": true,
    "detail": {
-    "at": 1798127715078,
-    "t": "no",
-    "why": "gone"
+    "a": {
+     "win": 0,
+     "why": "line"
+    },
+    "b": {
+     "win": 0,
+     "why": "line"
+    },
+    "waited": 3175
    }
   },
   {
-   "what": "B the game's own client, first by 1000 ms, stalled 2400 ms: wins, on both",
+   "what": "B first by 300 ms, its line stalled 3200 ms from just before the finish: wins, on both",
    "ok": true,
    "detail": {
-    "a": 1,
-    "b": 1,
-    "dead": 0
+    "a": {
+     "win": 0,
+     "why": "line"
+    },
+    "b": {
+     "win": 0,
+     "why": "line"
+    },
+    "waited": 2904
    }
   },
   {
-   "what": "B the game's own client, first by 30 ms, stalled 2400 ms: wins, on both",
+   "what": "B the game's own client, first by 30 ms, stalled 3200 ms: wins, on both",
    "ok": true,
    "detail": {
     "a": 1,
@@ -568,41 +607,11 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 2209
+    "waited": 2207
    }
   },
   {
-   "what": "B first by 30 ms, its line stalled 3200 ms from just before the finish: wins, on both",
-   "ok": true,
-   "detail": {
-    "a": {
-     "win": 0,
-     "why": "line"
-    },
-    "b": {
-     "win": 0,
-     "why": "line"
-    },
-    "waited": 3178
-   }
-  },
-  {
-   "what": "B first by 300 ms, its line stalled 3200 ms from just before the finish: wins, on both",
-   "ok": true,
-   "detail": {
-    "a": {
-     "win": 0,
-     "why": "line"
-    },
-    "b": {
-     "win": 0,
-     "why": "line"
-    },
-    "waited": 2908
-   }
-  },
-  {
-   "what": "B the game's own client, first by 30 ms, stalled 3200 ms: wins, on both",
+   "what": "B the game's own client, first by 1000 ms, stalled 3200 ms: wins, on both",
    "ok": true,
    "detail": {
     "a": 1,
@@ -611,7 +620,7 @@
    }
   },
   {
-   "what": "B the game's own client, first by 1000 ms, stalled 3200 ms: wins, on both",
+   "what": "B the game's own client, first by 30 ms, stalled 4500 ms: wins, on both",
    "ok": true,
    "detail": {
     "a": 1,
@@ -631,7 +640,16 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 3512
+    "waited": 3506
+   }
+  },
+  {
+   "what": "B the game's own client, first by 1000 ms, stalled 4500 ms: wins, on both",
+   "ok": true,
+   "detail": {
+    "a": 1,
+    "b": 1,
+    "dead": 1
    }
   },
   {
@@ -646,7 +664,7 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 4481
+    "waited": 4477
    }
   },
   {
@@ -661,40 +679,7 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 4212
-   }
-  },
-  {
-   "what": "B the game's own client, first by 30 ms, stalled 4500 ms: wins, on both",
-   "ok": true,
-   "detail": {
-    "a": 1,
-    "b": 1,
-    "dead": 1
-   }
-  },
-  {
-   "what": "B the game's own client, first by 1000 ms, stalled 4500 ms: wins, on both",
-   "ok": true,
-   "detail": {
-    "a": 1,
-    "b": 1,
-    "dead": 1
-   }
-  },
-  {
-   "what": "B first by 300 ms, its line stalled 6000 ms from just before the finish: wins, on both",
-   "ok": true,
-   "detail": {
-    "a": {
-     "win": 0,
-     "why": "line"
-    },
-    "b": {
-     "win": 0,
-     "why": "line"
-    },
-    "waited": 5711
+    "waited": 4207
    }
   },
   {
@@ -709,7 +694,22 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 5017
+    "waited": 5010
+   }
+  },
+  {
+   "what": "B first by 300 ms, its line stalled 6000 ms from just before the finish: wins, on both",
+   "ok": true,
+   "detail": {
+    "a": {
+     "win": 0,
+     "why": "line"
+    },
+    "b": {
+     "win": 0,
+     "why": "line"
+    },
+    "waited": 5774
    }
   },
   {
@@ -724,11 +724,20 @@
      "win": 0,
      "why": "line"
     },
-    "waited": 5987
+    "waited": 6050
    }
   },
   {
    "what": "B the game's own client, first by 1000 ms, stalled 6000 ms: wins, on both",
+   "ok": true,
+   "detail": {
+    "a": 1,
+    "b": 1,
+    "dead": 1
+   }
+  },
+  {
+   "what": "B the game's own client, first by 30 ms, stalled 6000 ms: wins, on both",
    "ok": true,
    "detail": {
     "a": 1,
@@ -761,15 +770,6 @@
   {
    "what": "G and may race again from there",
    "ok": true
-  },
-  {
-   "what": "B the game's own client, first by 30 ms, stalled 6000 ms: wins, on both",
-   "ok": true,
-   "detail": {
-    "a": 1,
-    "b": 1,
-    "dead": 1
-   }
   },
   {
    "what": "B known answer: a line that stays down past the wait loses it, 7.3 s after the finish",
