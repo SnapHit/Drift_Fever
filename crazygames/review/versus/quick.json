@@ -1,6 +1,6 @@
 {
  "probe": "../versus/quick",
- "when": "2026-12-24T15:57:20.044Z",
+ "when": "2026-12-24T17:20:02.139Z",
  "pass": true,
  "rows": [
   {
@@ -20,36 +20,36 @@
    "ok": true
   },
   {
-   "what": "A the results: \"FIRST SLIDE · 3 LAPS YOU WIN By 19.79 s YOU 39.82 s KESTROW computer rival 59.61 s\"; next: \"NEXT OPPONENT On the next track\"",
+   "what": "A the results: \"FIRST SLIDE · 3 LAPS YOU WIN By 19.77 s YOU 39.84 s KESTROW computer rival 59.61 s\"; next: \"NEXT OPPONENT On the next track\"",
    "ok": true,
    "detail": {
-    "coins": 798,
+    "coins": 799,
     "bonus": 30
    }
   },
   {
-   "what": "A the run is kept, under a made up name: Coral Owl 93, 39822 ms, the time on the results",
+   "what": "A the run is kept, under a made up name: Coral Fox 95, 39846 ms, the time on the results",
    "ok": true,
    "detail": {
-    "mine": 39822
+    "mine": 39846
    }
   },
   {
-   "what": "B races the recorded run, called one: \"First slide · 3 lapsAgainst a recorded run by Coral Owl 93\", \"CORAL OWL 93RECORDED\"",
+   "what": "B races the recorded run, called one: \"First slide · 3 lapsAgainst a recorded run by Coral Fox 95\", \"CORAL FOX 95RECORDED\"",
    "ok": true,
    "detail": {
-    "name": "Coral Owl 93",
+    "name": "Coral Fox 95",
     "rec": true,
-    "tag": "CORAL OWL 93RECORDED",
-    "head": "First slide · 3 lapsAgainst a recorded run by Coral Owl 93"
+    "tag": "CORAL FOX 95RECORDED",
+    "head": "First slide · 3 lapsAgainst a recorded run by Coral Fox 95"
    }
   },
   {
-   "what": "B its car is where that car was (0.01 m out at the most, between its places)",
+   "what": "B its car is where that car was (0.03 m out at the most, between its places)",
    "ok": true
   },
   {
-   "what": "B the results say it was recorded, with its own time: \"FIRST SLIDE · 3 LAPS CORAL OWL 93 WINS 12.14 s behind CORAL OWL 93 recorded run 39.82 s YOU 51.96 s\"",
+   "what": "B the results say it was recorded, with its own time: \"FIRST SLIDE · 3 LAPS CORAL FOX 95 WINS 12.12 s behind CORAL FOX 95 recorded run 39.84 s YOU 51.96 s\"",
    "ok": true
   },
   {
@@ -68,11 +68,11 @@
    ]
   },
   {
-   "what": "D both are offered the race, still driving: \"Minty Bilby 29 is here to race RACE ✕\" and \"Coral Owl 93 is here to race RACE ✕\"",
+   "what": "D both are offered the race, still driving: \"Lunar Hawk 39 is here to race RACE ✕\" and \"Coral Fox 95 is here to race RACE ✕\"",
    "ok": true
   },
   {
-   "what": "D one yes stops nobody: \"Minty Bilby 29 has been asked... ✕\", and the other reads \"Coral Owl 93 is ready to race you RACE ✕\"",
+   "what": "D one yes stops nobody: \"Lunar Hawk 39 has been asked... ✕\", and the other reads \"Coral Fox 95 is ready to race you RACE ✕\"",
    "ok": true
   },
   {
@@ -86,7 +86,7 @@
      "gap": null,
      "dist": 0,
      "lost": 0,
-     "name": "Minty Bilby 29"
+     "name": "Lunar Hawk 39"
     },
     {
      "kind": "live",
@@ -95,7 +95,7 @@
      "gap": null,
      "dist": 0,
      "lost": 0,
-     "name": "Coral Owl 93"
+     "name": "Coral Fox 95"
     }
    ]
   },
@@ -104,15 +104,15 @@
    "ok": true
   },
   {
-   "what": "E heard on the title: \"Jolly Puma 31 wants a race RACE ✕\"",
+   "what": "E heard on the title: \"Fizzy Seal 96 wants a race RACE ✕\"",
    "ok": true
   },
   {
-   "what": "E taken up, the caller is asked: \"Coral Owl 93 is ready to race you RACE ✕\"; both on one grid",
+   "what": "E taken up, the caller is asked: \"Coral Fox 95 is ready to race you RACE ✕\"; both on one grid",
    "ok": true
   },
   {
-   "what": "F known answer: on the title \"Rapid Raven 22 wants a race RACE ✕\"",
+   "what": "F known answer: on the title \"Rapid Hare 10 wants a race RACE ✕\"",
    "ok": true
   },
   {
@@ -132,7 +132,7 @@
    "ok": true
   },
   {
-   "what": "F in the stunt park, a quiet line: \"Rapid Otter 10 wants a race RACE ✕\"",
+   "what": "F in the stunt park, a quiet line: \"Neon Emu 80 wants a race RACE ✕\"",
    "ok": true
   },
   {

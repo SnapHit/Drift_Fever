@@ -1,6 +1,6 @@
 {
  "probe": "../versus/friend",
- "when": "2026-12-24T01:12:42.346Z",
+ "when": "2026-12-24T16:52:34.685Z",
  "pass": true,
  "rows": [
   {
@@ -8,11 +8,11 @@
    "ok": true,
    "detail": {
     "text": "Race me in Drift Fever. One tap and we are on the grid:",
-    "url": "http://127.0.0.1:8865/?vs=SZ6TFF97NV"
+    "url": "http://127.0.0.1:8865/?vs=FN3LG63NLN"
    }
   },
   {
-   "what": "A the host waits: \"RACE A FRIEND Waiting for your friend Crossover, 2 laps The race stays open while you are away sending it. Then come back here. 127.0.0.1:8865/?vs=SZ6TFF97NV Practise the track Send the link again\"",
+   "what": "A the host waits: \"RACE A FRIEND Waiting for your friend Crossover, 2 laps The race stays open while you are away sending it. Then come back here. 127.0.0.1:8865/?vs=FN3LG63NLN Practise the track Send the link again\"",
    "ok": true
   },
   {
@@ -23,7 +23,7 @@
    ]
   },
   {
-   "what": "A one card: who, what, how to drive, and one button: \"RACE A PERSON Solar Hare 33 wants to race you Crossover, 2 laps First across the line wins. Drifting earns the boost that gets you there. Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Race\"",
+   "what": "A one card: who, what, how to drive, and one button: \"HEAD TO HEAD Lunar Kiwi 37 wants to race you Crossover, 2 laps First across the line wins. Drifting earns the boost that gets you there. Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Race\"",
    "ok": true,
    "detail": [
     "Race"
@@ -34,36 +34,36 @@
    "ok": true
   },
   {
-   "what": "A the host still away, the friend is told so and is not dropped: \"RACE A PERSON Solar Hare 33 is on the way back Crossover, 2 laps Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Practise the track\"",
+   "what": "A the host still away, the friend is told so and is not dropped: \"HEAD TO HEAD Lunar Kiwi 37 is on the way back Crossover, 2 laps Send them a message to say you are here. Slide to steer, hold GO to drive. BRAKE with steering throws the tail out; on its own it brakes, and held when stopped it reverses. Practise the track\"",
    "ok": true
   },
   {
-   "what": "A and may drive the track meanwhile, told \"Solar Hare 33 is on the way back\"",
+   "what": "A and may drive the track meanwhile, told \"Lunar Kiwi 37 is on the way back\"",
    "ok": true
   },
   {
-   "what": "A the host is back in seat 0 (its socket had been dead: true); the friend, out on the track, is told \"Solar Hare 33 is ready. To the grid in 4\" and the host \"RACE A FRIEND Starts in 8 Crossover, 2 laps The race stays open while you are away sending it. Then come back here. Race you! LOL 🔥 Too slow!\"",
+   "what": "A the host is back in seat 0 (its socket had been dead: true); the friend, out on the track, is told \"Lunar Kiwi 37 is ready. To the grid in 4\" and the host \"RACE A FRIEND Starts in 8 Crossover, 2 laps Race you! LOL 🔥 Too slow!\"",
    "ok": true,
    "detail": {
-    "words": "Solar Hare 33 is ready. To the grid in 4",
-    "hostWords": "RACE A FRIEND Starts in 8 Crossover, 2 laps The race stays open while you are away sending it. Then come back here. Race you! LOL 🔥 Too slow!"
+    "words": "Lunar Kiwi 37 is ready. To the grid in 4",
+    "hostWords": "RACE A FRIEND Starts in 8 Crossover, 2 laps Race you! LOL 🔥 Too slow!"
    }
   },
   {
-   "what": "B both told the same: \"CROSSOVER · 2 LAPS YOU WIN By 12.82 s YOU 43.73 s COPPER PUMA 15 56.55 s\" and \"CROSSOVER · 2 LAPS SOLAR HARE 33 WINS 12.82 s behind SOLAR HARE 33 43.73 s YOU 56.55 s\"",
+   "what": "B both told the same: \"CROSSOVER · 2 LAPS YOU WIN By 8.77 s YOU 44.37 s ZIPPY PANDA 68 53.14 s\" and \"CROSSOVER · 2 LAPS LUNAR KIWI 37 WINS 8.77 s behind LUNAR KIWI 37 44.37 s YOU 53.14 s\"",
    "ok": true
   },
   {
    "what": "B nothing on the results of points",
    "ok": true,
-   "detail": "CROSSOVER · 2 LAPS YOU WIN By 12.82 s YOU 43.73 s COPPER PUMA 15 56.55 s ● +1,102 60 for the win GG Nice drift! Too slow! 🔥 REMATCH On the next track QUICK RACE MENU"
+   "detail": "CROSSOVER · 2 LAPS YOU WIN By 8.77 s YOU 44.37 s ZIPPY PANDA 68 53.14 s ● +684 624 for drifting · 60 for the win GG Nice drift! Too slow! 🔥 REMATCH On the next track QUICK RACE MENU"
   },
   {
-   "what": "B one asks for a rematch: the other reads \"REMATCH Copper Puma 15 wants one too\", and the asker \"WAITING for Solar Hare 33\"",
+   "what": "B one asks for a rematch: the other reads \"REMATCH Zippy Panda 68 wants one too\", and the asker \"WAITING for Lunar Kiwi 37\"",
    "ok": true
   },
   {
-   "what": "B a reaction on the results reaches the other: \"Solar Hare 33: GG\"",
+   "what": "B a reaction on the results reaches the other: \"Lunar Kiwi 37: GG\"",
    "ok": true
   },
   {
@@ -79,7 +79,7 @@
    "ok": true
   },
   {
-   "what": "B pressed again it goes; the other is told \"Copper Puma 15 has gone. Get to the line and win\", drives on and wins: \"UPPER DECK · 2 LAPS YOU WIN Copper Puma 15 left the race YOU 44.58 s COPPER PUMA 15 no time\", no bonus, and the next step is \"QUICK RACE Copper Puma 15 has gone\"",
+   "what": "B pressed again it goes; the other is told \"Zippy Panda 68 has gone. Get to the line and win\", drives on and wins: \"KNOT YARD · 2 LAPS YOU WIN Zippy Panda 68 left the race YOU 43.01 s ZIPPY PANDA 68 no time\", no bonus, and the next step is \"QUICK RACE Zippy Panda 68 has gone\"",
    "ok": true
   },
   {
@@ -91,15 +91,15 @@
      "first",
      "park"
     ],
-    "coins": 226,
+    "coins": 32,
     "v": {
      "races": 1,
      "wins": 0,
      "best": {
-      "1": 56558
+      "1": 53148
      },
      "last": {
-      "1": 56558
+      "1": 53148
      }
     }
    }
@@ -119,7 +119,7 @@
    "detail": []
   },
   {
-   "what": "D a code nobody has: \"RACE A PERSON That race has gone Ask your friend for a new one. Play Drift Fever\"",
+   "what": "D a code nobody has: \"HEAD TO HEAD That race has gone Ask your friend for a new one. Play Drift Fever\"",
    "ok": true,
    "detail": [
     "Play Drift Fever"
@@ -130,15 +130,11 @@
    "ok": true
   },
   {
-   "what": "D a malformed one: \"RACE A PERSON That race has gone Ask your friend for a new one. Play Drift Fever\"",
+   "what": "D a malformed one: \"HEAD TO HEAD That race has gone Ask your friend for a new one. Play Drift Fever\"",
    "ok": true
   },
   {
-   "what": "D a third at a race for two: \"RACE A PERSON That race is full Two people are already in it. Play Drift Fever\"",
-   "ok": true
-  },
-  {
-   "what": "D the host's own link in another tab: \"RACE A PERSON That is your own link Send it to a friend. The race needs somebody else. Send the link\"",
+   "what": "D a third at a race for two: \"HEAD TO HEAD That race is full Two people are already in it. Play Drift Fever\"",
    "ok": true
   },
   {
@@ -148,10 +144,10 @@
     "state": "in",
     "seat": 0,
     "n": 0,
-    "track": 4,
-    "code": "ZHLEX5C3YL",
+    "track": 1,
+    "code": "FEFZNPNTS9",
     "clock": null,
-    "rtt": 9.199999999720603
+    "rtt": 1.6000000014901161
    }
   },
   {
@@ -159,7 +155,7 @@
    "ok": true
   },
   {
-   "what": "D a link to a race under way: \"RACE A PERSON That race has gone Ask your friend for a new one. Play Drift Fever\"",
+   "what": "D a link to a race under way: \"HEAD TO HEAD That race has gone Ask your friend for a new one. Play Drift Fever\"",
    "ok": true
   },
   {
@@ -172,7 +168,7 @@
    "ok": true
   },
   {
-   "what": "E a link says so: \"RACE A PERSON Races are closed right now The rest of the game is open. Play Drift Fever\"",
+   "what": "E a link says so: \"HEAD TO HEAD Races are closed right now The rest of the game is open. Play Drift Fever\"",
    "ok": true
   },
   {

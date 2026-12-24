@@ -1,0 +1,154 @@
+{
+ "probe": "../versus/live",
+ "when": "2026-12-24T16:46:24.748Z",
+ "pass": true,
+ "rows": [
+  {
+   "what": "known answer: a code nobody has is told that the race has gone",
+   "ok": true,
+   "detail": "gone"
+  },
+  {
+   "what": "the host is let in",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "what": "1 the host is still in after 75 s of silence, on the same line",
+   "ok": true,
+   "detail": {
+    "state": "in",
+    "greetings": 1
+   }
+  },
+  {
+   "what": "2 the friend opens the link: the race is there, its host named and away",
+   "ok": true,
+   "detail": {
+    "ms": 307,
+    "host": "Frosty Gecko 51",
+    "here": false
+   }
+  },
+  {
+   "what": "2 the host is back in the same seat, and each sees the other",
+   "ok": true,
+   "detail": {
+    "ms": 61,
+    "friend": "Coral Owl 20"
+   }
+  },
+  {
+   "what": "3 the start is called to both, for the same instant",
+   "ok": true,
+   "detail": {
+    "rtt": [
+     49,
+     50
+    ],
+    "apart": 0
+   }
+  },
+  {
+   "what": "3 both are told the same: the friend, by 0.180 s",
+   "ok": true,
+   "detail": {
+    "host": {
+     "won": false,
+     "by": 180,
+     "photo": false,
+     "times": [
+      33680,
+      33500
+     ],
+     "why": "line"
+    },
+    "friend": {
+     "won": true,
+     "by": 180,
+     "photo": false,
+     "times": [
+      33680,
+      33500
+     ],
+     "why": "line"
+    }
+   }
+  },
+  {
+   "what": "3 the friend's phone found the dead line out by itself and opened another",
+   "ok": true,
+   "detail": {
+    "dead": 1,
+    "greetings": 2
+   }
+  },
+  {
+   "what": "3 each saw the other drive",
+   "ok": true,
+   "detail": [
+    1649,
+    1645
+   ]
+  },
+  {
+   "what": "4 a rematch after 75 s, on the next track",
+   "ok": true,
+   "detail": {
+    "ms": 102,
+    "track": 17
+   }
+  },
+  {
+   "what": "5 the first home wins, its line dead as it crossed",
+   "ok": true,
+   "detail": {
+    "host": {
+     "won": true,
+     "by": 400,
+     "photo": false,
+     "times": [
+      33500,
+      33900
+     ],
+     "why": "line"
+    },
+    "friend": {
+     "won": false,
+     "by": 400,
+     "photo": false,
+     "times": [
+      33500,
+      33900
+     ],
+     "why": "line"
+    }
+   }
+  },
+  {
+   "what": "5 known answer: a claim of 9 s was not believed",
+   "ok": true,
+   "detail": [
+    33500,
+    33900
+   ]
+  },
+  {
+   "what": "6 the friend is told that the host has gone",
+   "ok": true,
+   "detail": "left"
+  },
+  {
+   "what": "6 the link afterwards: the race has gone",
+   "ok": true,
+   "detail": "gone"
+  },
+  {
+   "what": "nothing threw in either phone",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "origin": "https://driftfever.com",
+ "quiet": 75
+}

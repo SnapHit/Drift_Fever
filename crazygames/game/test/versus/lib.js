@@ -52,7 +52,7 @@ export const tally = dir => onTally(dir, db => db.prepare('SELECT * FROM tally')
 /* a scripted player in a race: every event kept with when it came */
 export function player(origin, o) {
   const P = { log: [], key: o.key || key(), faults: [] };
-  P.r = createRace({ origin, code: o.code, as: o.as || 'guest', key: P.key, look: o.look || [1, 2, 3, 4, 5], token: o.token, now: o.now, wall: o.wall, on: e => { P.log.push({ at: Date.now(), ...e }); if (o.on) o.on(e, P); }, fault: e => P.faults.push(e) });
+  P.r = createRace({ origin, code: o.code, as: o.as || 'guest', key: P.key, look: o.look || [1, 2, 3, 4, 5], token: o.token, WebSocket: o.WebSocket, now: o.now, wall: o.wall, on: e => { P.log.push({ at: Date.now(), ...e }); if (o.on) o.on(e, P); }, fault: e => P.faults.push(e) });
   P.S = P.r.S;
   P.got = t => P.log.filter(e => e.type === t);
   P.wait = (t, ms, n) => until(() => P.got(t).length >= (n || 1) && P.got(t)[(n || 1) - 1], ms || 6000);

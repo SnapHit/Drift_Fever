@@ -1,15 +1,15 @@
 {
  "probe": "../versus/seen",
- "when": "2026-12-24T15:31:42.546Z",
+ "when": "2026-12-24T16:48:40.473Z",
  "pass": true,
  "rows": [
   {
-   "what": "A upright: the other car is drawn, and solid, in each of 345 frames from the grid until 1.6 s after GO",
+   "what": "A upright: the other car is drawn, and solid, in each of 245 frames from the grid until 1.6 s after GO",
    "ok": true,
    "detail": []
   },
   {
-   "what": "A upright: its name is up in 50 of them, never over the count",
+   "what": "A upright: its name is up in 111 of them, never over the count",
    "ok": true,
    "detail": []
   },
@@ -21,8 +21,8 @@
      "over": false,
      "tag": false,
      "state": "countdown",
-     "left": 0.010299902343749636,
-     "t": -8.799902343191206,
+     "left": 0.014850048828124272,
+     "t": 3.649951172992587,
      "shown": true,
      "solid": true,
      "me": [
@@ -47,12 +47,12 @@
    }
   },
   {
-   "what": "A upright, small: the other car is drawn, and solid, in each of 344 frames from the grid until 1.6 s after GO",
+   "what": "A upright, small: the other car is drawn, and solid, in each of 261 frames from the grid until 1.6 s after GO",
    "ok": true,
    "detail": []
   },
   {
-   "what": "A upright, small: its name is up in 50 of them, never over the count",
+   "what": "A upright, small: its name is up in 111 of them, never over the count",
    "ok": true,
    "detail": []
   },
@@ -64,8 +64,8 @@
      "over": false,
      "tag": false,
      "state": "countdown",
-     "left": 0.007400097656249272,
-     "t": -5.7000976568087935,
+     "left": 0.007399853515624272,
+     "t": -5.899853514507413,
      "shown": true,
      "solid": true,
      "me": [
@@ -90,12 +90,12 @@
    }
   },
   {
-   "what": "A on its side: the other car is drawn, and solid, in each of 347 frames from the grid until 1.6 s after GO",
+   "what": "A on its side: the other car is drawn, and solid, in each of 242 frames from the grid until 1.6 s after GO",
    "ok": true,
    "detail": []
   },
   {
-   "what": "A on its side: its name is up in 50 of them, never over the count",
+   "what": "A on its side: its name is up in 110 of them, never over the count",
    "ok": true,
    "detail": []
   },
@@ -107,8 +107,8 @@
      "over": false,
      "tag": false,
      "state": "countdown",
-     "left": 0.008049853515625727,
-     "t": -6.249853515997529,
+     "left": 0.13110000000000036,
+     "t": -120.80000000074506,
      "shown": true,
      "solid": true,
      "me": [
@@ -133,12 +133,12 @@
    }
   },
   {
-   "what": "A a desktop: the other car is drawn, and solid, in each of 345 frames from the grid until 1.6 s after GO",
+   "what": "A a desktop: the other car is drawn, and solid, in each of 230 frames from the grid until 1.6 s after GO",
    "ok": true,
    "detail": []
   },
   {
-   "what": "A a desktop: its name is up in 48 of them, never over the count",
+   "what": "A a desktop: its name is up in 8 of them, never over the count",
    "ok": true,
    "detail": []
   },
@@ -150,8 +150,8 @@
      "over": false,
      "tag": false,
      "state": "countdown",
-     "left": 0.014000048828125727,
-     "t": -11.600048827938735,
+     "left": 0.158050048828125,
+     "t": -136.45004882849753,
      "shown": true,
      "solid": true,
      "me": [
@@ -182,8 +182,8 @@
     "over": false,
     "tag": false,
     "state": "countdown",
-    "left": 0.015050097656250727,
-    "t": -13.650097656063735,
+    "left": 0.0007999999999992724,
+    "t": 1.200000001117587,
     "shown": true,
     "solid": true,
     "me": [
@@ -199,20 +199,20 @@
    }
   },
   {
-   "what": "B track 1: at rest -2.14 m from the middle of a road 16.7 m wide, seen from 4.61 m",
+   "what": "B track 1: at rest -2.09 m from the middle of a road 16.7 m wide, seen from 4.67 m",
    "ok": true,
    "detail": {
-    "cam": 4.61,
-    "car": -2.14,
+    "cam": 4.67,
+    "car": -2.09,
     "half": 8.365,
-    "speed": 30.5
+    "speed": 30.6
    }
   },
   {
-   "what": "B track 3: at rest 1.56 m from the middle of a road 21.8 m wide, seen from -5.25 m",
+   "what": "B track 3: at rest 1.56 m from the middle of a road 21.8 m wide, seen from -5.29 m",
    "ok": true,
    "detail": {
-    "cam": -5.25,
+    "cam": -5.29,
     "car": 1.56,
     "half": 10.885,
     "speed": 26.3
@@ -229,23 +229,23 @@
    }
   },
   {
-   "what": "B track 19: at rest 2.54 m from the middle of a road 13.8 m wide, seen from -4.13 m",
+   "what": "B track 19: at rest 5.7 m from the middle of a road 13.8 m wide, seen from -1.09 m",
    "ok": true,
    "detail": {
-    "cam": -4.13,
-    "car": 2.54,
+    "cam": -1.09,
+    "car": 5.7,
     "half": 6.9,
-    "speed": 33.7
+    "speed": 32
    }
   },
   {
-   "what": "B track 23: at rest -5.56 m from the middle of a road 13.6 m wide, seen from 1.13 m",
+   "what": "B track 23: at rest -5.93 m from the middle of a road 14.7 m wide, seen from 0.64 m",
    "ok": true,
    "detail": {
-    "cam": 1.13,
-    "car": -5.56,
-    "half": 6.785,
-    "speed": 16.9
+    "cam": 0.64,
+    "car": -5.93,
+    "half": 7.33,
+    "speed": 25.7
    }
   },
   {
@@ -253,16 +253,16 @@
    "ok": true,
    "detail": [
     {
-     "cam": -10.46,
-     "car": -3.58,
+     "cam": -10.44,
+     "car": -3.55,
      "half": 8.84,
-     "speed": 30.8
+     "speed": 30.9
     },
     {
-     "cam": 9.63,
-     "car": 2.75,
+     "cam": 12.01,
+     "car": 5.14,
      "half": 6.9,
-     "speed": 34.2
+     "speed": 35
     }
    ]
   },

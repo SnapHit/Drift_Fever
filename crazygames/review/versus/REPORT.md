@@ -44,6 +44,10 @@ The first independent test said do not go live: 22 faults, among them a winner p
 
 **`storm.js`** runs the real room and two of the game's own clients on a clock made by hand, so a race takes hundredths of a second and has its own bad luck: lines slow, stalled, cut or silent for ever, pages put away or loaded again, the room restarted, players who go. It found four faults the others had not: the room forgot how long a phone had been silent once it learnt that its socket had gone, and could speak too soon; a phone's own held up greeting could take its seat; a page loaded again was told it was open elsewhere; and a room woken by the news that one player had gone never told the other. On the room as it stands, 80,000 pairs of phones in 113,436 races, nine pairs in ten with bad luck of their own: none decided wrongly, nobody left standing, nothing left behind. 96 times the first car home lost, each time because the room had heard nothing from it for more than 6.5 s at the line, about where its patience ends (7 s).
 
+## On the real site
+
+`live.js` runs two scripted players, on the game's own client, against driftfever.com as it is deployed (25 December, build 4611dbb, 15 of 15). Round trips of 49 and 50 ms. The room came through every sleep: a host silent for 75 s and still in; the same host with its page put away and its line gone for another 75 s while the friend opened the link (307 ms to the card, the host named and shown as away), then back in its seat and seen within 61 ms; and a rematch after 75 s on the results. In the first race the winner's line went dead for 3.5 s in the middle; its phone found that out and opened another, and both were told the friend by 0.180 s. In the second the winner's line was dead for 4 s as it crossed, and it still won, by 0.400 s on both. Run it after any deploy that touches the rooms.
+
 ## What is seen against what is said
 
 How often the drawn car was the wrong one over the line first, by the delay each way and by how close it was (Node, every track of the set, half as much delay again at random):
@@ -76,7 +80,7 @@ Two real pages, 0, 80 and 200 ms each way: both named the same winner and the sa
 - Two real people, a real phone, a real network, a real iPhone's Messages and back.
 - The feel of the boost and of the mode's car, which nobody has driven by hand.
 - Whether drifting pays for real players: it does for two models of ordinary ones.
-- The Durable Object's sleep as Cloudflare does it, and the run time actually billed.
+- The run time Cloudflare actually bills.
 - A changed copy of the game can still win: a phone may go quiet on purpose and claim to have been home. The room holds it to what a car could have done and no more.
 - A native speaker's eye on the Spanish and the Chinese.
 
