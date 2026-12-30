@@ -13,10 +13,15 @@
    Then the choices themselves (which step is offered, by the ending) and,
    on a desktop, a real run by keys: the ring on the next step after a run
    begun from GO AGAIN; on a phone, ESC shuts DETAILS before the menu.
+   And over every ending THE ONE QUESTION (30 December 2026, src/feedback/):
+   its eight answers or, where there is no room, its one line and the
+   answers opened from it; the box for a few words under its longest
+   heading; the thanks. All of the above still holds, and the next step has
+   not moved by a pixel.
    Known answer: before it, the pictures (shots.js) show the panel's text
    off the left edge at 412x785 and the step in the small row.
    node game/test/results/check.js [--only 375x547s,...]   LANG_QUERY=lang=es|zh */
-import { SIZES, tagOf } from '../iphone/sizes.js'; import * as R from '../feel/lib.js'; import { CASES, RACES, put } from './cases.js';
+import { SIZES, tagOf } from '../iphone/sizes.js'; import * as R from '../feel/lib.js'; import { CASES, RACES, ASKED, put } from './cases.js';
 const a = process.argv, ONLY = a.includes('--only') ? a[a.indexOf('--only') + 1].split(',') : null, NAMES = Object.keys(CASES).concat(Object.keys(RACES));
 const Q = 'start=park&map=1&pads=2&park=2&first=2&cars=2&clean=2&keys=2&live=off';
 let bad = 0; const say = (ok, s) => { if (!ok) bad++; if (!ok || !/ clean$/.test(s)) console.log((ok ? 'ok   ' : 'FAIL ') + s); };
@@ -67,6 +72,19 @@ try {
         if (n === 'first') { await p.keyboard.press('Escape'); const o = await p.evaluate(() => [!!document.querySelector('.results .card.more'), window.__loop.app.state]); say(!o[0] && o[1] === 'results', tag + (!o[0] && o[1] === 'results' ? ' escape shuts the details first clean' : ' escape: ' + o)); }
       }
     }
+    const forms = { ask: [], line: [] }, state = () => p.evaluate(() => { const c = document.querySelector('.results .card'), q = c.querySelector('.ask'), r = c.querySelector('.nxt').getBoundingClientRect(); return { next: [r.left, r.top, r.width, r.height].map(v => v.toFixed(1)).join(), line: !!q && q.classList.contains('slim'), over: c.classList.contains('asking'), there: !!q && q.checkVisibility() }; });
+    const long = await p.evaluate(async () => { const { t } = await import('/src/i18n/index.js'); return ['steering', 'hard', 'easy', 'lag', 'tracks', 'cars', 'broke', 'nothing'].sort((a, b) => t('ask.m.' + b).length - t('ask.m.' + a).length)[0]; });
+    for (const n of NAMES) {
+      await put(p, n); const was = (await state()).next;
+      for (const st of ['ask', 'words', 'done']) {
+        if (st !== 'ask' && !['first', 'full', 'lab', 'won', 'losttip'].includes(n)) continue;
+        const A = ASKED(st, st === 'words' ? long : null); await put(p, n, A); let f = await state(); if (st === 'ask') forms[f.line ? 'line' : 'ask'].push(n);
+        const look = async what => { const m = await p.evaluate(MEASURE, [size.sa, touch, f.over]); say(!m.out.length && f.there && f.next === was, tag + ' ' + n + ' ' + what + (m.out.length ? ': ' + m.out.slice(0, 5).join('; ') : !f.there ? ': is not there' : f.next !== was ? ': moved the next step ' + was + ' to ' + f.next : ' clean')); };
+        await look('question ' + st);
+        if (st === 'ask' && f.line) { await p.evaluate(A => window.__loop.screens.askCard(A), { ...A, open: true }); f = await state(); say(f.over, tag + ' ' + n + (f.over ? ' opened clean' : ' did not open')); await look('question opened'); }
+      }
+    }
+    say(true, tag + ' the question: its answers at once on ' + forms.ask.length + ', one line on ' + forms.line.length + (forms.line.length ? ' (' + forms.line.join(' ') + ')' : ''));
     say(true, tag + ' measured; the next step ' + [...hs].join('/') + ' px high; the car looked for in ' + cars); say(!pg.errors.length, tag + (pg.errors.length ? ' errors ' + pg.errors[0] : ' errors clean')); await pg.close();
   }
   if (!ONLY || ONLY.includes('keys')) {   // a desktop, by keys: GO AGAIN, drive, a star won: the ring on NEXT TRACK

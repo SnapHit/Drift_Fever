@@ -544,7 +544,7 @@ export function createScreens(root, onAction) {
           </div>
           ${T ? `<p class="unlock tip">${esc(T.text)}</p>` : nextLine}
         </section>
-        <section class="extras">${strip(coinsN + (r.prize ? `<small>${t('rs.firstWin', { n: fmt(r.prize) })}</small>` : ''))}${r.shop ? shopLine(r.shop) : ''}</section>
+        <section class="extras">${askHtml(r.ask)}${strip(coinsN + (r.prize ? `<small>${t('rs.firstWin', { n: fmt(r.prize) })}</small>` : ''))}${r.shop ? shopLine(r.shop) : ''}</section>
         ${acts(ways[w], rest.map(k => ways[k]))}
         ${sheet(`${table}
           <div class="facts"><span>${coinsN}<small>${t('rs.coins')}${r.prize ? `<span class="fw"> &middot; ${t('rs.firstWin', { n: fmt(r.prize) })}</span>` : ''}</small></span><span><b>${t('rs.secs', { s: r.seconds.toFixed(1) })}</b><small>${t('rs.race')}</small></span><span><b>${r.best2 !== undefined && r.best2 > -1e9 ? (r.best2 >= 0 ? '+' : '') + fmt(r.best2) : ''}</b><small>${t('rs.bestMargin')}</small></span></div>`)}
@@ -575,6 +575,28 @@ export function createScreens(root, onAction) {
     x.innerHTML = on ? `<button type="button" class="back" data-action="more" aria-label="${t('aria.back')}">${ic('close')}</button>` : '';
     c.querySelector('.strip').setAttribute('aria-expanded', String(on));
   }
+  /* THE ONE QUESTION (30 December 2026, by the author's word; src/feedback/): on the results now and then, "What would you change?" with its answers to tap and an X to skip it, both one tap; after an answer, where the site takes them, a box for a few words. The answers stand where there is room for them, over the coins and away from the next step; on a short screen it is one line that opens them over the score (fitResults).
+     A: { s: 'ask' | 'words' | 'done' | 'gone', answers, max, a: the answer given, open: opened from its one line, wrote, draft } (feedback/ask.js) */
+  function askHtml(A) {
+    if (!A || A.s === 'gone') return '';
+    if (A.s === 'done') return `<section class="ask said"><p>${t(A.wrote ? 'ask.helped' : 'ask.thanks')}</p></section>`;
+    const w = A.s === 'words', q = t(w ? 'ask.m.' + A.a : 'ask.q');
+    return `<section class="ask${w ? ' words' : ''}${A.open ? ' opened' : ''}" role="group" aria-label="${q}"><header><b class="askq">${q}</b>${w ? '' : `<button type="button" class="askgo" data-action="say-open"><b>${q}</b>${ic('next')}</button>`}<button type="button" class="askx" data-action="say-skip" aria-label="${t('ask.skipAria')}">${ic('close')}</button></header>
+      ${w ? `<form class="askform" data-action="say-send"><textarea id="sayIn" rows="2" maxlength="${A.max}" enterkeyhint="send" autocomplete="off" spellcheck="false" aria-label="${q}">${esc(A.draft || '')}</textarea><button type="submit" class="mini" data-action="say-send">${t('ask.SEND')}</button></form><small class="asknote">${t('ask.note')}</small>`
+        : `<div class="answers">${A.answers.map(a => `<button type="button" class="ans" data-action="say" data-arg="${a}">${t('ask.a.' + a)}</button>`).join('')}</div>`}</section>`;
+  }
+  /* the question as it now stands, in its place: nothing else is drawn again. By keys the box takes the typing at once; a touch screen's keyboard waits to be asked for */
+  function askCard(A) {
+    const c = el.querySelector('.results .card'), d = c && c.querySelector('.ask'); if (!d) return;
+    const html = askHtml(A); if (html) d.outerHTML = html; else d.remove();
+    fitResults();
+    const f = c.querySelector('.ask textarea'); if (f && el.dataset.dev === 'keys') f.focus({ preventScroll: true });
+  }
+  el.addEventListener('keydown', e => {
+    if (e.target.tagName !== 'TEXTAREA' || e.isComposing || e.keyCode === 229) return;   // ENTER that picks a Chinese word is the keyboard's own
+    if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) onAction('say-send', e.target.value); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); e.target.blur(); }
+  });
   /* the stars as a road to the next one: a piece of bar to each, filled as far as the score got, the star and its points at its end */
   const starRoad = (score, targets, n) => `<div class="road stars">${targets.map((g, i) => { const from = i ? targets[i - 1] : 0, k = Math.max(0, Math.min(1, (score - from) / Math.max(1, g - from))); return `<span class="leg${i < n ? ' on' : ''}" style="--w:${k.toFixed(3)};--i:${i}"><i></i><b class="${i < n ? 'on' : 'off'}">&#9733;</b><small>${fmt(g)}</small></span>`; }).join('')}</div>`;
 
@@ -590,6 +612,7 @@ export function createScreens(root, onAction) {
   /* THE RESULTS of a run: see THE PIECES above.
      r: { score, best, stars, targets, coins, improved, mode, name, label, seconds, nextIndex, nextFresh, unlock, note, laps, kind, missions, code, shop } */
   function results(r) {
+    if (r.ask) { const f = el.querySelector('#sayIn'); if (f) r.ask.draft = f.value; }   // the same results drawn again: what was being typed stays
     if (r.battle) return battleResults(r);
     const coinsN = FX_ON ? `<b class="coinsN" data-to="${Math.round(r.coins)}">+${fmt(r.coins)}</b>` : `<b>+${fmt(r.coins)}</b>`;
     const hasNext = r.nextIndex !== null && r.nextIndex !== undefined, top = r.stars >= r.targets.length;
@@ -611,7 +634,7 @@ export function createScreens(root, onAction) {
           ${starRoad(r.score, r.targets, r.stars)}
           ${go && !top ? `<p class="need">${esc(againLine(r.score, r.targets))}</p>` : ''}${news}
         </section>
-        <section class="extras">
+        <section class="extras">${askHtml(r.ask)}
           ${strip(coinsN, tally)}
           ${r.board && r.board.state !== 'none' ? `<div class="bdline">${boardStrip(r.board)}</div>` : ''}
           ${r.code ? `<div class="coderow"><span class="codelabel">${t('lab.CODE')}</span><span class="code">${formatCode(r.code)}</span><button type="button" class="mini" data-action="lab-copy">${t('lab.COPY')}</button><button type="button" class="mini" data-action="lab-link">${t('lab.LINK')}</button></div>${r.message ? `<p class="status">${esc(r.message)}</p>` : ''}` : ''}
@@ -644,16 +667,30 @@ export function createScreens(root, onAction) {
   function boardLine(b) { const d = el.querySelector('.results .bdline'); if (d) { if (b.state === 'none') d.remove(); else d.innerHTML = boardStrip(b); fitResults(); } }   // no answer: no line, rather than one that says so
   /* THE RESULTS ALWAYS FIT, and leave the car its room: where a short screen cannot hold it all, what matters least goes first, one line at a time. The next step, the row under it, the score and the stars always stay */
   const SPARE = ['.runlabel', '.trackname', '.unlock:not(.done)', '.need', '.hero h2:not(.who)', '.duelres', '.unlock', '.bdline'];
-  const ROOM = 0.24, ROOM_TWO = [0.32, 0.5];   // the part of an screen's height kept clear for the car, and for a rival and the garage both to be offered, upright and on its side (the second goes first: a rival just earned stands before what the coins buy, that before a rival waiting)
+  const ROOM = 0.24, ROOM_ASK = [0.205, 0.24], ROOM_TWO = [0.32, 0.5];   // the part of an screen's height kept clear for the car, and for a rival and the garage both to be offered, upright and on its side (the second goes first: a rival just earned stands before what the coins buy, that before a rival waiting); and, that once, for the question with its answers out
+  /* the question's own way: its answers stand where these lines alone can make the room, less pressing than it is this once; where they cannot, it is one line. The box for words is never one line: it opens over the score, as the answers do from theirs */
+  const ASK_SPARE = ['.bdline', '.runlabel', '.trackname', '.unlock:not(.done)', '.need'];
   function fitResults() {
     const c = el.querySelector('.results .card'); if (!c) return;
-    const cards = [...c.querySelectorAll('.shopgo, .rivalgo')].reverse(), spare = cards.concat(SPARE.flatMap(q => [...c.querySelectorAll(q)])); for (const e of spare) e.style.removeProperty('display');
-    const hero = c.querySelector('.hero'), ex = c.querySelector('.extras'), foot = c.querySelector('.acts'), up = innerHeight > innerWidth;
-    const box = e => e.getBoundingClientRect();
-    const over = part => up ? Math.max(0, innerHeight * part - box(hero).top, box(foot).bottom - innerHeight) : Math.max(0, box(hero).bottom + 6 - box(foot).top, box(foot).bottom - innerHeight) + (c.querySelector('.strip').offsetParent ? Math.max(0, innerHeight * part - box(ex).top) : 0);   // a desktop's lines stand beside the car, not under it
-    if (cards.length > 1 && over(ROOM_TWO[up ? 0 : 1]) >= 1) cards[0].style.setProperty('display', 'none', 'important');
-    let was = over(ROOM);
-    for (const e of spare) { if (was < 1) break; if (e.style.display === 'none') continue; e.style.setProperty('display', 'none', 'important'); const now = over(ROOM); if (now < was) was = now; else e.style.removeProperty('display'); }
+    const lines = qs => qs.flatMap(q => [...c.querySelectorAll(q)]), cards = lines(['.shopgo, .rivalgo']).reverse(), all = cards.concat(lines(SPARE)), ask = c.querySelector('.ask');
+    const hero = c.querySelector('.hero'), ex = c.querySelector('.extras'), foot = c.querySelector('.acts'), det = c.querySelector('.detail'), up = innerHeight > innerWidth;
+    const box = e => e.getBoundingClientRect(), hide = e => e.style.setProperty('display', 'none', 'important'), phone = () => !!c.querySelector('.strip').offsetParent;
+    const over = part => up ? Math.max(0, innerHeight * part - box(hero).top, box(foot).bottom - innerHeight) : Math.max(0, box(hero).bottom + 6 - box(foot).top, box(foot).bottom - innerHeight) + (c.classList.contains('asking') ? 0 : phone() ? Math.max(0, innerHeight * part - box(ex).top) : ask && det ? Math.max(0, 8 - box(det).top) : 0);   // a desktop's lines stand beside the car, not under it
+    /* one line at a time from the list, until it fits: what is still over */
+    const fit = (list, room) => {
+      for (const e of all) e.style.removeProperty('display');
+      if (cards.length > 1 && over(ROOM_TWO[up ? 0 : 1]) >= 1) hide(cards[0]);
+      let was = over(room);
+      for (const e of list) { if (was < 1) break; if (e.style.display === 'none') continue; hide(e); const now = over(room); if (now < was) was = now; else e.style.removeProperty('display'); }
+      return was;
+    };
+    c.classList.remove('asking'); if (ask) ask.classList.remove('slim');
+    const said = !!ask && ask.classList.contains('said'), narrow = () => lines(['.ans']).some(b => b.scrollWidth > b.clientWidth);   // four across is too many for a word of this language here
+    if (!ask || (said ? fit(all, ROOM) : fit(cards.concat(lines(ASK_SPARE)), ROOM_ASK[up ? 0 : 1])) >= 1 || narrow()) {
+      if (ask && (ask.classList.contains('words') || ask.classList.contains('opened'))) c.classList.add('asking'); else if (ask && !said) ask.classList.add('slim');
+      fit(all, ROOM);
+    }
+    const x = ask && ask.querySelector('.askx'); if (x) x.classList.toggle('back', c.classList.contains('asking'));   // over the score, ESC and a pad's B shut it before they leave for the menu
     room = null;
   }
   addEventListener('resize', () => { if (current === 'results') fitResults(); });
@@ -738,7 +775,7 @@ export function createScreens(root, onAction) {
     fitResults();
   }
 
-  return { el, show, hide, title, career, rivals, park, garage, lab, results, clearRoom, board, boardLine, challenge, versus, versusResults, versusNext, how: src => hintLine(src === 'touch' ? null : { pro: false, source: src }), get current() { return current; } };
+  return { el, show, hide, title, career, rivals, park, garage, lab, results, askCard, clearRoom, board, boardLine, challenge, versus, versusResults, versusNext, how: src => hintLine(src === 'touch' ? null : { pro: false, source: src }), get current() { return current; } };
 }
 
 export { fmt };

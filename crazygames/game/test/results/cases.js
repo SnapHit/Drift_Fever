@@ -27,10 +27,12 @@ export const RACES = {
   /* a loss to a dearer car, the coins short: the longest words */
   losttip: r => ({ ...r, won: false, score: 1184, margin: -188, first: false, prize: 0, coins: 60, rival: { ...r.rival, total: 1372 }, best2: -188, tip: { text: T('tip.drives', { name: r.rival.name, car: 'Kestrel' }) + T('tip.earn'), push: false } }),
 };
-/* put one of them on the screen: evaluated in the page */
-export async function put(page, name) {
+/* THE ONE QUESTION over any of them (src/feedback/): as it comes, and after an answer, the box for a few words. The longest heading of each language is measured by check.js */
+export const ASKED = (s, a) => ({ s, answers: ['steering', 'hard', 'easy', 'lag', 'tracks', 'cars', 'broke', 'nothing'], max: 140, a: a || null, open: false, wrote: false });
+/* put one of them on the screen: evaluated in the page. ask: the question over it, or nothing */
+export async function put(page, name, ask) {
   const race = !!RACES[name], src = String((race ? RACES : CASES)[name]);
-  return page.evaluate(async ([src, race]) => {
+  return page.evaluate(async ([src, race, ask]) => {
     const { t } = await import('/src/i18n/index.js'), { CAREER } = await import('/src/loop/modes.js');
     const L = window.__loop, F = window.__feel, id = k => ('0000000000000' + k.toString(16)).slice(-14);
     const BOARD = { ok: true, total: 300, top: [], me: { rank: 287, id: id(99), name: 'Breezy Wombat 88', score: 24123, car: 'starter' }, above: { id: id(98), name: 'Crimson Quokka 27', score: 24567 } };
@@ -41,6 +43,6 @@ export async function put(page, name) {
     }
     const make = new Function('T', 'CAREER', 'LOOP', 'BOARD', 'return ' + src)(t, CAREER, L, BOARD);
     L.screens.hide(); window.__clock += 1000 / 60; F.draw = false; F.frame(window.__clock);   // the menu shut and opened again, as a run between two results does
-    const r = make(window.__real.r); L.app.results = r; L.screens.results(r); for (let i = 0; i < 60; i++) { F.draw = i > 58; window.__clock += 1000 / 60; F.frame(window.__clock); } F.draw = false; await new Promise(q => setTimeout(q, 30)); return r.score;
-  }, [src, race]);
+    const r = make(window.__real.r); if (ask) r.ask = ask; L.app.results = r; L.screens.results(r); for (let i = 0; i < 60; i++) { F.draw = i > 58; window.__clock += 1000 / 60; F.frame(window.__clock); } F.draw = false; await new Promise(q => setTimeout(q, 30)); return r.score;
+  }, [src, race, ask || null]);
 }

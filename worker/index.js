@@ -10,6 +10,8 @@
                     for a friend's room; name and look in the address)
      /live/count    POST: adds one to a few anonymous counts (below)
      /live/stats    those counts, as a page for the author
+     /live/say      the one question on the results: is it open, and an answer to it (worker/feedback.js)
+     /live/feedback the author's page of what players typed; a 404 without FEEDBACK_KEY
      /live/board    GET a leaderboard, POST a run to it (worker/boards.js)
      /live/ghost    a run on a leaderboard, to race
      /live/boards   the author's page to remove a run; a 404 without BOARD_KEY
@@ -41,6 +43,8 @@ import { COUNT, parseCount } from '../crazygames/game/src/count/events.js';
 import { statsPage } from './stats.js';
 import { board, ghost, admin, run } from './boards.js';
 import { races, RACES_ON } from './races.js';
+import { say, feedback, Said } from './feedback.js';
+import { SAY } from '../crazygames/game/src/feedback/rules.js';
 export { Boards } from './boards.js';   // a class, as every export here must be
 export { Races } from './races.js';
 import { LIVE, MSG, POSE_BYTES, REACTIONS, decodeLook, parseLook, roomCode, roomIndex } from '../crazygames/game/src/live/protocol.js';
@@ -103,6 +107,7 @@ async function join(request, env, url) {
 const COUNTING = true;   // the one line: false stops the counting, whatever the game sends
 const sydneyDay = t => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
 const done = () => new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+const counts = env => env.COUNTS.get(env.COUNTS.idFromName('counts'));
 
 async function count(request, env, url) {
   if (request.method !== 'POST') return notFound();
@@ -113,7 +118,7 @@ async function count(request, env, url) {
   if (from !== url.host || +(request.headers.get('Content-Length') || 0) > COUNT.BODY_MAX * 2) return done();
   try {
     const c = parseCount(await request.text());
-    if (c) await env.COUNTS.get(env.COUNTS.idFromName('counts')).add(sydneyDay(Date.now()), c.device, c.lang, c.events);
+    if (c) await counts(env).add(sydneyDay(Date.now()), c.device, c.lang, c.events);
   } catch (e) { /* not counted */ }
   return done();
 }
@@ -121,9 +126,9 @@ async function stats(request, env, url) {
   const key = String((env && env.STATS_KEY) || '');
   if (key && url.searchParams.get('key') !== key) return notFound();
   const today = sydneyDay(Date.now()), from = new Date(Date.parse(today + 'T00:00:00Z') - 31 * 86400000).toISOString().slice(0, 10);
-  const rows = await env.COUNTS.get(env.COUNTS.idFromName('counts')).since(from);
-  if (url.searchParams.has('json')) return json({ today, rows });
-  return new Response(statsPage(rows, today), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' } });
+  const store = counts(env), rows = await store.since(from), answers = await store.answers(from);
+  if (url.searchParams.has('json')) return json({ today, rows, answers });
+  return new Response(statsPage(rows, today, answers), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' } });
 }
 
 export default {
@@ -133,6 +138,8 @@ export default {
     if (url.pathname === '/live/join') return join(request, env, url);
     if (url.pathname === COUNT.PATH) return count(request, env, url);
     if (url.pathname === '/live/stats') return stats(request, env, url);
+    if (url.pathname === SAY.PATH) return say(request, env, url, counts(env), sydneyDay(Date.now()));
+    if (url.pathname === SAY.PAGE) return feedback(request, env, url, counts(env), sydneyDay(Date.now()));
     if (url.pathname === '/live/board') return board(request, env, url);
     if (url.pathname === '/live/ghost') return ghost(request, env, url);
     if (url.pathname === '/live/boards') return admin(request, env, url);
@@ -247,7 +254,14 @@ export class Counts extends DurableObject {
     this.sql = ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS counts (day TEXT, e TEXT, dev TEXT, lang TEXT, n INTEGER NOT NULL, PRIMARY KEY (day, e, dev, lang)) WITHOUT ROWID');
     this.day = ''; this.writes = 0;
+    this.said = new Said(ctx);   // the answers to the one question (worker/feedback.js), in tables of their own
   }
+  tapped(day, m) { return this.said.tapped(day, m); }
+  typed(day, m) { return this.said.typed(day, m); }
+  answers(from) { return this.said.answers(from); }
+  page(from, today) { return this.said.page(from, today); }
+  drop(o) { return this.said.drop(o); }
+  alarm() { return this.said.sweep(sydneyDay(Date.now())); }
   add(day, dev, lang, events) {
     if (day !== this.day) { this.day = day; this.writes = 0; }
     const each = new Map();

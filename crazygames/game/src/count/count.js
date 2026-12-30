@@ -16,12 +16,14 @@ import { TESTER } from '../reset.js';
 import { lang } from '../i18n/index.js';
 
 const KEY = 'driftfever.cg.count', SITES = ['driftfever.com', 'www.driftfever.com'];
+/* the page is the site's own, and a person has it open: the one question asks the same (src/feedback/ask.js) */
+export const onSite = () => { try { return HOST === 'web' && SITES.includes(location.hostname) && !navigator.webdriver; } catch (e) { return false; } };
 
 const target = (() => {
   try {
     if (typeof window === 'undefined') return null;
     if (window.__countTest) return String(window.__countTest);
-    if (HOST !== 'web' || !SITES.includes(location.hostname) || navigator.webdriver || TESTER) return null;
+    if (!onSite() || TESTER) return null;
     return COUNT.PATH;
   } catch (e) { return null; }
 })();
@@ -41,7 +43,7 @@ function read() { try { const o = JSON.parse(localStorage.getItem(KEY)); return 
 function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* no storage: every visit is a new one */ } }
 
 let mem = null, queue = [], timer = 0, opened = 0, seen = 0, wasNew = false;
-const device = () => { try { return matchMedia('(pointer: coarse)').matches ? 'phone' : 'desktop'; } catch (e) { return 'desktop'; } };
+export const device = () => { try { return matchMedia('(pointer: coarse)').matches ? 'phone' : 'desktop'; } catch (e) { return 'desktop'; } };
 
 function flush() {
   clearTimeout(timer); timer = 0;

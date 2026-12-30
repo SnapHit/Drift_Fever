@@ -21,7 +21,7 @@
    or a gamepad with throttle, brake and handbrake, and ?pro=a, b or c
    picks the handling (briefs/PRO-CONTROLS.md, input/mode.js). */
 import { resetDone } from './reset.js';   // first: the global reset of 6 December 2026, before anything reads storage
-import { count, countOnce, countVisit } from './count/count.js';
+import { count, countOnce, countVisit, onSite } from './count/count.js';
 import { TUNE, LOOP, FIRST, NEWPLAY, CARS2, VERSUS } from './tune.js';
 import { createWorld, STEP } from './physics/world.js';
 import { createDriver } from './physics/driver.js';
@@ -896,9 +896,28 @@ function startRun(spec, opts) {
   hud.setCount(String(Math.ceil(LOOP.COUNTDOWN)), false);
   onboard.el.classList.remove('park');
   if (teach) onboard.start(inputSource(), app.profile.controls); else if (onboard.active) onboard.stop(false);
-  if (!(opts && opts.bench)) { count('run.' + spec.mode); countOnce('first.run'); }
+  if (!(opts && opts.bench)) { count('run.' + spec.mode); countOnce('first.run'); readyAsk(); }
 }
 
+/* THE ONE QUESTION, now and then on the results (30 December 2026, by the author's word; src/feedback/ask.js says when). Its file is fetched as a visit's first race begins, so nobody waits for it before then; the races finished before it are read from the save at that moment, not after the race */
+let ask = null, askComing = false;
+function readyAsk() {
+  if (ask) { ask.ready(); return; }
+  if (askComing || !(onSite() || window.__askTest)) return;
+  askComing = true;
+  const before = Object.keys(save.state.career || {}).length + Object.keys(save.state.rivals || {}).length;
+  import('./feedback/ask.js').then(m => { ask = m.createAsk(before); ask.ready(); }, () => { askComing = false; });
+}
+function askAction(action, arg) {
+  const A = app.state === 'results' && app.results && app.results.ask;
+  if (!A || !ask) return;
+  if (action === 'say') { if (app.lockout > 0) return; ask.answer(arg); }   // a thumb still on the pedals as the results come up answers nothing
+  else if (action === 'say-open') A.open = true;
+  else if (action === 'say-skip') ask.skip();
+  else { const f = document.getElementById('sayIn'); ask.words(arg !== undefined && arg !== null ? arg : f ? f.value : ''); }
+  screens.askCard(A);
+  if (action === 'say-open' && padnav.owns()) padnav.focus('say|' + A.answers[0]);
+}
 function finishRun() {
   if (app.vs) return finishVersus();
   if (app.spec.mode === 'battle') return finishBattle();
@@ -955,6 +974,7 @@ function finishRun() {
   sound.ui('coin', 0, 0.45 + stars * 0.28);
   hud.setCount('', false); hud.setVisible(false); hud.setMissions(null); input.touch.setVisible(false);
   postResult(spec, app.results);
+  if (ask) app.results.ask = ask.finished(app.duel ? null : spec);
   screens.results(app.results);
   if (FX_ON) countCoins(0.45 + stars * 0.28);
 }
@@ -1029,6 +1049,7 @@ function finishBattle() {
   if (won) for (let i = 0; i < 3; i++) sound.ui('star', i + 1, 0.35 + i * 0.28);
   sound.ui('coin', 0, 0.45 + (won ? 3 : 0) * 0.28);
   hud.setCount('', false); hud.setVisible(false); hud.setMissions(null); input.touch.setVisible(false);
+  if (ask) app.results.ask = ask.finished(spec);
   screens.results(app.results);
   if (FX_ON) countCoins(0.45 + (won ? 3 : 0) * 0.28);
 }
@@ -1257,6 +1278,7 @@ function onAction(action, arg) {
     case 'controls': controls.toggle(inputSource()); showMenu('title'); break;   // Pro or Easy for the input in use, a preference of the device (input/mode.js)
     case 'fullscreen': app.fsMine = true; toggleFullscreen(); break;
     case 'sound': sound.setMuted(!sound.muted); soundButton(); showMenu('title'); break;
+    case 'say': case 'say-open': case 'say-skip': case 'say-send': askAction(action, arg); break;   // the one question on the results
     case 'title': menuGround(); showMenu('title'); break;
     case 'career': app.careerTab = null; showMenu('career'); break;
     case 'career-tab': app.careerTab = arg; showMenu('career'); break;   // the career's chapters are tabs (briefs/MENUS.md): Q and E, a pad's shoulders, or a touch
@@ -1526,7 +1548,7 @@ window.__loop = {
   /* the probes: the next battle's rival with a start offset, a grip share or a driving number changed (rivals/rival.js opts); null for none */
   setRivalProbe(o) { app.rivalProbe = o || null; },
   progress: () => app.progress && app.progress.state,
-  results: () => app.results,
+  results: () => app.results, ask: () => ask,
   ghostHash: () => app.ghost ? app.ghost.hash() : null,
   ghostState: () => app.ghost && app.ghost.world ? { steps: app.ghost.state.steps, done: app.ghost.state.done, x: app.ghost.world.car.x, z: app.ghost.world.car.z, yaw: app.ghost.world.car.yaw } : null,
   showMenu,

@@ -3251,3 +3251,30 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   Chromium's own slow line emulation stalls now and then with this many
   files at once: a page stuck in a probe that uses it is the tool's
   doing (48 of 48 loads came without it, and 24 of 24 of the live site).
+- 30 December 2026, **the one question on the results**
+  (`src/feedback/`, the root `worker/feedback.js`; the rules on what is
+  kept are in the root `CLAUDE.md`). By the author's word: people had
+  begun to play and had nowhere in the game to say what they thought.
+  - **When** (`ask.js`): from the third race a device has finished, on a
+    run's or a rival's results; passed by, once more on the next; then,
+    as after an answer or a skip, not for 30 days. Never after a race
+    with a person or against a recorded run. A save from before counts.
+    The site is asked first, during the race before it, whether it is
+    listening, so nothing is asked that nobody would hear; a failed send
+    is never shown. `main.js` fetches the file as a visit's first race
+    begins: the first load pays nothing for it.
+  - **Where** (`askHtml`, `askCard` and `fitResults` in `ui/screens.js`):
+    between the score and the coins, away from the next step, **which it
+    never moves by a pixel** (`results/check.js` holds it to that at
+    every size, in each language). The shop, the rival's offer and the
+    board's line give it their place that once. Where a short screen has
+    no room for the answers, or a word of the language does not fit four
+    across, it is one line that opens them over the score.
+  - The box takes the typing at once by keys; on a phone it waits for a
+    tap. ENTER sends, but not the ENTER that picks a Chinese word; ESC
+    leaves the box, then the screen. A chip answers nothing during
+    `RESULTS_LOCKOUT`, when thumbs are still on the pedals.
+  - A new answer goes in `ANSWERS` and `ANSWER_NAMES` (`rules.js`) and in
+    the three tables (`ask.a.*`, `ask.m.*`).
+  Not seen on a real phone with its keyboard up: iOS and Chrome slide the
+  page to show the box, as they do for the Lab's code and the park's name.
