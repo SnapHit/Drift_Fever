@@ -72,6 +72,11 @@ against it and needs his word. What it is:
   were. The snapshot was rewritten for it (16 numbers: `BRAKE_DRIVES`
   and `BRAKE_REVERSE` on every keys entry).
 
+**The upright camera and pedals are settled too**, 31 December 2026, by
+his word after he played them: the gentle lean (`test/upright/lean.js`)
+and GO as a full pedal under BRAKE (`test/upright/page.js`). A change to
+either needs his word.
+
 **`game/test/baseline/handling.js` is the lock**: it builds every car
 as a player drives it (touch and keys, seven cars and upgrade states,
 the loan), writes out every handling number and a fixed drive's path,
@@ -3325,3 +3330,6 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   (4) On a desktop a callout in the park stands under both lines of the
   goal: it lay across the second since the keyboard's first step grew one
   on 25 December. `iphone/fit.js` at 1280x720 had been failing on it.
+  (5) **Settled**: he played it the same morning, "the issues are fixed"
+  and it is "playing very well again". So this lean and these pedals are
+  what upright is from here: a change to either needs his word.
