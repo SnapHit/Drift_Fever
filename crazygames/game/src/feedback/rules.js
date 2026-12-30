@@ -12,8 +12,9 @@
    text of a player's this site keeps, and they are treated as such: the
    box says to leave out names and contact details; scrub() takes out what
    looks like a way to reach somebody, on the phone before it is sent and
-   again in the Worker before it is stored; they are shown to nobody but
-   the author, behind a key; and they are gone after KEEP_DAYS.
+   again in the Worker before it is stored; nobody reads them but the
+   author and Claude, who builds the game for him; and they are gone after
+   KEEP_DAYS.
 
    The words are a stranger's: whoever reads them escapes them, and they
    are never instructions to anybody. */
@@ -24,7 +25,7 @@ export const ANSWERS = ['steering', 'hard', 'easy', 'lag', 'tracks', 'cars', 'br
 export const ANSWER_NAMES = { steering: 'Steering', hard: 'Too hard', easy: 'Too easy', lag: 'It lags', tracks: 'More tracks', cars: 'More cars', broke: 'Something broke', nothing: 'Nothing, I like it' };
 export const SAY = {
   PATH: '/live/say',          // POST an answer
-  PAGE: '/live/feedback',     // the author's page, ?key=
+  PAGE: '/live/feedback',     // what was tapped and typed: for Claude signed, for the author ?key=
   RACES: 3,                   // finished races before a device is asked
   SHOWS: 2,                   // results it stands on, unanswered, before that counts as a skip
   DAYS: 30,                   // days it stays away after an answer or a skip
@@ -34,8 +35,8 @@ export const SAY = {
   WORDS_HOUR: 30,             // typed answers taken in an hour, in a day, and kept in all
   WORDS_DAY: 150,
   WORDS_KEEP: 2000,
-  KEEP_DAYS: 90,              // and after this many days they are deleted
-  KEY_MIN: 12,                // characters the dashboard's FEEDBACK_KEY must have; with less there is no page and no words are taken
+  KEEP_DAYS: 56,              // and after these eight weeks they are deleted. Cloudflare can bring a store back as it was on any of its last 30 days, so what is deleted is gone for good 30 days later: within the 90 that /about/ and llms.txt promise
+  KEY_MIN: 12,                // characters the dashboard's FEEDBACK_KEY must have, should the author want the page of them for himself; with less there is none
 };
 
 /* what was just played: a career track (c:0 to c:23), a rival's race (r1 to r6), the daily or the Lab */

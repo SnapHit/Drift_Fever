@@ -11,7 +11,7 @@
      /live/count    POST: adds one to a few anonymous counts (below)
      /live/stats    those counts, as a page for the author
      /live/say      the one question on the results: is it open, and an answer to it (worker/feedback.js)
-     /live/feedback the author's page of what players typed; a 404 without FEEDBACK_KEY
+     /live/feedback what players tapped and typed, for Claude by a signed request and for the author with his key; a 404 to anybody else
      /live/board    GET a leaderboard, POST a run to it (worker/boards.js)
      /live/ghost    a run on a leaderboard, to race
      /live/boards   the author's page to remove a run; a 404 without BOARD_KEY

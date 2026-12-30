@@ -167,11 +167,11 @@ code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/live/count")
 [ "$code" = "404" ] && ok "404   GET /live/count" || bad "$code, NOT 404   GET /live/count"
 code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST --data 'nothing' "$BASE/live/count")
 [ "$code" = "204" ] && ok "204   POST /live/count" || bad "$code, NOT 204   POST /live/count"
-# the one question on the results (worker/feedback.js, 30 December 2026): whether it is asked and whether typed words are taken (the dashboard's FEEDBACK_KEY), a made up answer adds nothing and is answered 204, the answers have their place on the counts page, and what players typed is shut without its key
+# the one question on the results (worker/feedback.js, 30 December 2026): whether it is asked and whether typed words are taken (TYPING in worker/feedback.js, or the dashboard's FEEDBACK_KEY), a made up answer adds nothing and is answered 204, the answers have their place on the counts page, and what players typed is shut without its key
 SY=$(curl -sS "$BASE/live/say")
 case "$SY" in
-  '{"ask":true,"words":true}') ok "/live/say: asking, typed words taken (FEEDBACK_KEY set)" ;;
-  '{"ask":true,"words":false}') ok "/live/say: asking, taps only (FEEDBACK_KEY unset or under 12 characters)" ;;
+  '{"ask":true,"words":true}') ok "/live/say: asking, and the box for words is on" ;;
+  '{"ask":true,"words":false}') ok "/live/say: asking, taps only (the box for words is off)" ;;
   '{"ask":false,"words":false}') ok "/live/say: asking nobody (ASKING false)" ;;
   *) bad "/live/say did not answer: $(printf '%s' "$SY" | head -c 80)" ;;
 esac
@@ -182,6 +182,8 @@ for u in /live/feedback "/live/feedback?key=" "/live/feedback?key=undefined"; do
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$u")
   [ "$code" = "404" ] && ok "404   $u, what players typed" || bad "$code, NOT 404   $u, what players typed"
 done
+code=$(curl -sS -o /dev/null -w '%{http_code}' -H "x-feedback: $(date +%s)000.$(printf 'A%.0s' $(seq 86))" "$BASE/live/feedback")
+[ "$code" = "404" ] && ok "404   /live/feedback with a made up signature" || bad "$code, NOT 404   /live/feedback with a made up signature"
 # the leaderboards (worker/boards.js, 23 December 2026): a board answers, a made up run is refused, and the author's page is shut without its key
 curl -sS "$BASE/live/board?b=c:0" | grep -q '"ok":true' && ok "/live/board answers" || bad "/live/board does not answer"
 code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H "Origin: $BASE" --data '{"r":1,"b":"c:0"}' "$BASE/live/board")
