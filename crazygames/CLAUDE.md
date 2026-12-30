@@ -3064,7 +3064,9 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   pulses for 12 s, 20 s in, and no words are said; on its side it is as
   it was (`ui/hud.js`, `ui/nudge.js`; `start/orient.js`,
   `start/nudges.js`). (2) **The camera leans into the corner, upright
-  only** (`TUNE.CAMERA.LOOK` `LEAD_*`, `camera/chase.js`, `roadAhead`
+  only** (a sixth of it since 31 December: he could not play it; and the
+  pedals of (3) resized the same day)
+  (`TUNE.CAMERA.LOOK` `LEAD_*`, `camera/chase.js`, `roadAhead`
   in `main.js`): towards the road 1.2 s ahead, part of the way round the
   car and part past it, capped so the car stays whole on the screen;
   never in the park, on its side or facing back. `FOV_PORTRAIT` 78 (was
@@ -3282,3 +3284,44 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
     the three tables (`ask.a.*`, `ask.m.*`).
   Not seen on a real phone with its keyboard up: iOS and Chrome slide the
   page to show the box, as they do for the Lab's code and the park's name.
+- 31 December 2026, **the upright camera and GO**, after the author
+  played it upright on his phone. Two findings, and one of them was a
+  fault of 23 December that its own test had passed.
+  (1) **The lean into a corner is gentle** ("I find the corner camera
+  movement really off-putting - it makes the gameplay very jerky and
+  unnatural. I think we can keep the corner camera movement but need to
+  greatly lessen it"). It was meant as a share of the angle to the road
+  ahead with a limit; nearly every corner asked for more than the limit,
+  so it was thrown from one end to the other, 22 degrees of picture each
+  way, with the car pushed 14% of the width aside in 56% of all frames.
+  Now (`LEAD_*` in `TUNE.CAMERA.LOOK`, `camera/chase.js`): up to 6
+  degrees round the car, eased up to and never reached, in and out
+  through two stages, and the car keeps its place. Half of all frames
+  turn 2.8 degrees or less (was 16.8), at most 8 degrees a second (51),
+  and the picture turns no more suddenly than with no lean (it was three
+  times as sudden). `roadAhead` in `main.js` reads between two points of
+  the centre line. **What it costs**: upright a player sees about half a
+  second less road by a corner (1.8 s, was 2.4, at 412x785; 1.7 with no
+  lean). Standing the camera further back, or a wider lens, wins back
+  little for a smaller car, and was left. `upright/lean.js` holds all of
+  it, and fails the camera he played on all four counts. **The lesson**:
+  `upright/sight.js` had asked how fast the view turned and not how
+  suddenly, nor where the car went. Measure what a player would feel.
+  (2) **GO upright is a full pedal** ("too small and is placed too far
+  down in the lower right side of the phone - it doesn't feel natural to
+  have to move my thumb that far down the screen"). It had been treated
+  as the spare pedal because steering drives; he holds it for full speed.
+  At 412x785 it is 100 px tall (was 46), its middle 89 px up (was 37),
+  level with the slider's, with BRAKE, 105 px (was 128), over it. The
+  pair is in shares of the height (`--pedF`, `--pedG`, `--pedB`, `--pedT`
+  on `body`, upright only) and ends at 68% of the way down: the car, in
+  every slide, stays above 66%. A thumb in the gap between them presses
+  the nearer, and one under GO presses GO (`PEDALS` in `input/pads.js`,
+  apart from `PADS`, which the handling lock counts). HORN stands on
+  `--pedT`. The slider, and everything on its side, are where they were.
+  `upright/page.js` by real touches, all 24 tracks with `--tracks`.
+  (3) Upright, HOW TO PLAY's prompts stand over the slider and what they
+  speak of lights itself (`padcue`): the box had come down on BRAKE.
+  (4) On a desktop a callout in the park stands under both lines of the
+  goal: it lay across the second since the keyboard's first step grew one
+  on 25 December. `iphone/fit.js` at 1280x720 had been failing on it.

@@ -208,7 +208,8 @@ function setGround(ground, carId, paintId, start, mine) {
 function roadAhead(ground) {
   const C = ground.centre || [], L = ground.length, n = C.length, loop = ground.kind === 'circuit';
   if (!n || !L || ground.kind === 'park') return null;
-  return (pose, metres) => { const i = Math.round((app.world.along + metres) / L * n); return loop ? C[((i % n) + n) % n] : C[Math.max(0, Math.min(n - 1, i))]; };
+  const p = { x: 0, z: 0 }, at = i => loop ? C[((i % n) + n) % n] : C[Math.max(0, Math.min(n - 1, i))];
+  return (pose, metres) => { const f = (app.world.along + metres) / L * n, i = Math.floor(f), a = at(i), b = at(i + 1); p.x = a.x + (b.x - a.x) * (f - i); p.z = a.z + (b.z - a.z) * (f - i); return p; };   // between two points of the line, not at the nearer: the view would step from one to the next
 }
 
 /* The camera's ceiling under a bridge: while the car is on the road

@@ -15,7 +15,7 @@
    throttle the pedal holds). A thumb that lands on the slider keeps it,
    wherever it then moves, until it lifts; a thumb on the pedals can
    slide from one to the other without lifting, as on the buttons. Every
-   tunable is in PADS below. */
+   tunable is in PADS and PEDALS below. */
 import { t, onLang } from '../i18n/index.js';
 
 export const PADS = {
@@ -36,6 +36,11 @@ export const PADS = {
      the device (AUTO_GO_KEY, never the save); on unless set off. */
   AUTO_GO:     true,
   AUTO_GO_KEY: 'driftfever.cg.autogo',
+};
+/* where a thumb presses a pedal. Not in PADS: those are how the car is driven, and test/baseline/handling.js locks every one of them */
+export const PEDALS = {
+  REACH:    12,       // px past a pedal's edge that still press it, the nearer of the two (31 December 2026: upright the thumb rests on the line between them, and in the 8 px gap neither answered)
+  FOOT:     60,       // a pedal that ends within this many px of the bottom of the screen is pressed all the way down to it (GO stood lower until that day, and a thumb that has learnt so must not find nothing there)
 };
 export const autoGoStored = () => { try { const v = window.localStorage.getItem(PADS.AUTO_GO_KEY); return v === null ? PADS.AUTO_GO : v !== '0'; } catch (e) { return PADS.AUTO_GO; } };
 
@@ -62,7 +67,17 @@ export function createPads(root, onActive, onRestart) {
   window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') show(); }, { passive: true });
 
   const inside = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-  function pedalAt(x, y) { for (const k in pedals) if (inside(pedals[k].getBoundingClientRect(), x, y)) return k; return null; }
+  /* the pedal under a thumb at x, y, else the nearest within REACH px of it: a thumb that lands between the two, a little past an edge or below GO meant a pedal */
+  function pedalAt(x, y) {
+    let best = null, near = PEDALS.REACH;
+    for (const k in pedals) {
+      const r = pedals[k].getBoundingClientRect(), H = window.innerHeight, foot = r.bottom > H - PEDALS.FOOT ? H : r.bottom;
+      const d = Math.max(0, r.left - x, x - r.right, r.top - y, y - foot);
+      if (!d) return k;
+      if (d < near) { near = d; best = k; }
+    }
+    return best;
+  }
   /* the slider's value for a thumb at x: the knob's centre follows it, the dead middle and the curve applied */
   function steerAt(x) {
     const r = slider.getBoundingClientRect(), k = knob.getBoundingClientRect(), half = Math.max(1, (r.width - k.width) / 2);

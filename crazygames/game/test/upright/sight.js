@@ -8,6 +8,10 @@
    Also: the car's share of the width, where the car's box is on the
    screen (it must stay on it, and its lowest point above the pedals),
    and how fast the camera turns.
+   Until 31 December 2026 upright had to be within 4% of the screen on its
+   side, and the lean that managed it was one the author could not play
+   (test/upright/lean.js, which holds how gentle it is). Now it is asked to
+   do better than no lean, and the distance to the side screen is reported.
    node game/test/upright/sight.js [--json '{"FOV_PORTRAIT":80}']
      --json lays numbers over TUNE.CAMERA for a trial */
 import fs from 'node:fs';
@@ -76,10 +80,10 @@ if (process.argv[1] && process.argv[1].endsWith('sight.js')) {
   const side = measure(runs, 844, 390, over); console.log('on its side 844x390:', line(side));
   for (const [name, W, H] of SCREENS) if (W < H) {
     const r = measure(runs, W, H, over), n = measure(runs, W, H, { LEAD_T: 0 }); console.log(name + ':', line(r));
-    say(r.under1 <= side.under1 + 0.04, name + ': under a second of road in ' + (r.under1 * 100).toFixed(0) + '% of frames by a corner, on its side ' + (side.under1 * 100).toFixed(0) + '% (' + (n.under1 * 100).toFixed(0) + '% without the lean)');
+    say(r.under1 <= n.under1 - 0.02, name + ': under a second of road in ' + (r.under1 * 100).toFixed(0) + '% of frames by a corner, ' + (n.under1 * 100).toFixed(0) + '% without the lean (on its side ' + (side.under1 * 100).toFixed(0) + '%)');
     say(r.side < 0, name + ': the whole car always on the screen (nearest an edge ' + (-r.side * 100).toFixed(0) + '% of the width)');
     say(r.turn <= n.turn * 1.05, name + ': the view turns no faster (' + r.turn.toFixed(0) + ' deg/s at the 99th, ' + n.turn.toFixed(0) + ' without)');
-    say(n.under1 > side.under1 + 0.04, 'known answer: without the lean it is short: ' + (n.under1 > side.under1 + 0.04 ? 'CAUGHT' : 'MISSED'));
+    const w = measure(runs, W, H, { LEAD_TURN: -0.12 }); say(w.under1 > n.under1, 'known answer: leaning the wrong way is worse than none (' + (w.under1 * 100).toFixed(0) + '%): ' + (w.under1 > n.under1 ? 'CAUGHT' : 'MISSED'));
   }
   const s0 = measure(runs, 844, 390, { LEAD_T: 0 }); say(JSON.stringify(s0) === JSON.stringify(side), 'on its side nothing leans, to the number');
   process.exit(fails ? 1 : 0);

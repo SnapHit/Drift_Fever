@@ -228,11 +228,9 @@ export const TUNE = {
       PORTRAIT_LOOK:    1.4,     // and looks further ahead (1.30)
       LEAD_T:           1.2,     // s ahead on the road the upright camera leans towards (camera/chase.js); 0 and it never leans
       LEAD_MIN:         14,      // m, the least that is
-      LEAD_TURN:        0.35,    // share of the angle to it the camera goes round the car by
-      LEAD_PAN:         0.35,    // and the share it looks past the car by
-      LEAD_MAX:         14,      // degrees, the most it goes round
-      LEAD_EDGE:        0.3,     // of the half screen, the most it looks past the car
-      LEAD_LAG:         0.35,    // s it takes to lean
+      LEAD_TURN:        0.12,    // share of the angle to it the camera goes round the car by (0.35, and as much again looking past the car, from 23 to 31 December 2026: "very jerky and unnatural")
+      LEAD_MAX:         6,       // degrees, the most it goes round, eased up to and never reached (14, and up to 8 past the car, with a hard stop)
+      LEAD_LAG:         0.25,    // s, each of the two stages it eases in and out through (one, of 0.35, which starts with a jolt)
       LEAD_LOST:        110,     // degrees off the road ahead at which it stops leaning (from 30 less)
     },
   },

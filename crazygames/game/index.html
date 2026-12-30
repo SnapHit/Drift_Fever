@@ -92,7 +92,7 @@
   @keyframes calm { 0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }   /* in place: rising, it met the score */
   @media (orientation: landscape) { body.clean #hud.battle #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 112px); } }   /* clear of the points pill (was 100, which met it by a few px) */
   @media (orientation: portrait) { body.clean #hud.battle #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 134px); } }
-  @media (orientation: landscape) and (min-height: 501px) { body.clean #hud.inpark #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 112px); } }   /* under the park's readout */
+  @media (orientation: landscape) and (min-height: 501px) { body.clean #hud.inpark #callouts { top: calc(max(10px, env(safe-area-inset-top)) + 142px); } }   /* under the park's readout, two lines of it: the keyboard's first step since 25 December 2026 (112 until the 31st, across the second) */
   @media (orientation: landscape) and (max-height: 500px) { body.clean #hud #callouts { top: auto; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 14px); } }
   @keyframes rise { 0% { opacity: 0; transform: translateY(12px) scale(0.9); } 15% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px); } }
   #readout { position: absolute; right: max(12px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; opacity: 0.85; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
@@ -715,20 +715,31 @@
   @media (orientation: portrait) { #ui:has(#onboard:not([hidden]) #skip:not([hidden])) #hud.dock #map { top: calc(var(--T) + 132px); } #ui:has(#onboard:not([hidden]) #skip:not([hidden])) #hud.dock.inpark #map { top: calc(var(--T) + 186px); } }   /* while the prompts' SKIP is up (HOW TO PLAY), the map under it, where it was */
   /* the thumbs' controls never over the car: on its side the slider ends short of it (an iPhone's inset pushed it 30 px into the car) */
   @media (orientation: landscape) { #pads .slider { width: min(44vw, 300px, calc(38vw - max(20px, env(safe-area-inset-left)))); } #pads .brake { width: min(27vw, 128px, calc(38vw - max(20px, env(safe-area-inset-right)) - min(14vw, 66px) - 10px)); } }
-  /* UPRIGHT IS A WAY TO PLAY (23 December 2026, the author plays that way): the thumbs' room is the width, so the pedals stand one on the other, BRAKE over GO (with steering driving GO is the spare one), and the slider takes all that is left beside them: 209 px at 390, was 172. BRAKE keeps its size and moves out to the edge, under the thumb */
+  /* UPRIGHT IS A WAY TO PLAY (23 December 2026, the author plays that way): the thumbs' room is the width, so the pedals stand one on the other, BRAKE over GO, and the slider takes all that is left beside them: 209 px at 390, was 172.
+     GO IS NO SPARE PEDAL (31 December 2026, the author: "the Go button is too small and is placed too far down in the lower right side of the phone - it doesn't feel natural to have to move my thumb that far down the screen"). It was a strip 46 px tall, 14 px off the bottom edge. Now it is more than twice that, its middle level with the slider's, and the line between the two pedals is where his thumb already rested, the middle of BRAKE as it was. All of it in shares of the height, so a short phone keeps the proportions. --pedF GO's foot, --pedG GO, --pedB BRAKE, --pedT the top of the pair, up from the bottom of the screen: it ends at 68% of the way down, and the car, in every slide, at 66% (test/upright/page.js), so a thumb is never on the car. HORN and the prompts stand on --pedT */
   @media (orientation: portrait) {
-    #pads { --pw: min(32vw, 136px); --gh: 46px; --bh: min(31vw, 130px); --sh: min(24vw, 100px); --pb: max(14px, env(safe-area-inset-bottom)); }
-    #pads .slider { width: min(calc(100vw - max(20px, env(safe-area-inset-left)) - max(20px, env(safe-area-inset-right)) - var(--pw) - 16px), 340px); height: var(--sh); bottom: calc(var(--pb) + (var(--gh) + 8px + var(--bh) - var(--sh)) / 3); }
+    body { --pedF: max(14px, env(safe-area-inset-bottom), min(5vh, 44px)); --pedG: min(12.7vh, 112px); --pedB: min(13.4vh, 118px); --pedT: calc(var(--pedF) + var(--pedG) + 8px + var(--pedB)); }
+    #pads { --pw: min(32vw, 136px); --sh: min(24vw, 100px); }
+    #pads .slider { width: min(calc(100vw - max(20px, env(safe-area-inset-left)) - max(20px, env(safe-area-inset-right)) - var(--pw) - 16px), 340px); height: var(--sh); bottom: calc(max(14px, env(safe-area-inset-bottom)) + (54px + min(31vw, 130px) - var(--sh)) / 3); }
     #pads .slider .knob { width: calc(var(--sh) - 14px); height: calc(var(--sh) - 14px); }
-    #pads .go { width: var(--pw); height: var(--gh); }
-    #pads .brake { right: max(20px, env(safe-area-inset-right)); bottom: calc(var(--pb) + var(--gh) + 8px); width: var(--pw); height: var(--bh); }
+    #pads .go { bottom: var(--pedF); width: var(--pw); height: var(--pedG); font-size: 22px; }
+    #pads .brake { right: max(20px, env(safe-area-inset-right)); bottom: calc(var(--pedF) + var(--pedG) + 8px); width: var(--pw); height: var(--pedB); }
   }
+  @supports (height: 1dvh) { @media (orientation: portrait) { body { --pedF: max(14px, env(safe-area-inset-bottom), min(5dvh, 44px)); --pedG: min(12.7dvh, 112px); --pedB: min(13.4dvh, 118px); } } }   /* a custom property takes any words at all, so a browser without dvh would keep them and lose the pedals: it is asked first */
   #pads .go.auto { background: rgba(93, 255, 154, 0.2); border-color: #5dff9a; }   /* GO lit while the slider drives (input/pads.js AUTO_GO) */
   #pads .brake.down { background: rgba(25, 216, 255, 0.35); border-color: var(--cyan); }
   #onboard.pads .prompt.at-left, #onboard.pads .prompt.at-right { bottom: calc(max(14px, env(safe-area-inset-bottom)) + min(34vw, 150px) + 22px); }
   #onboard.pads .prompt.at-left .arrow { left: min(22vw, 150px); }
   #onboard.pads .prompt.at-right .arrow.go { right: calc(min(20vw, 96px) / 2); }
   #onboard.pads .prompt.at-right .arrow.hb { right: calc(min(20vw, 96px) * 1.5 + 10px); }
+  /* upright HOW TO PLAY's prompts stand over the slider, beside the pedals and under the car, and what they speak of lights itself: with one pedal on the other an arrow from above can only point at BRAKE, and its box lay on it (31 December 2026) */
+  @media (orientation: portrait) {
+    #onboard.pads .prompt.at-left, #onboard.pads .prompt.at-right { left: max(20px, env(safe-area-inset-left)); right: auto; box-sizing: border-box; width: calc(100vw - max(20px, env(safe-area-inset-left)) - max(20px, env(safe-area-inset-right)) - min(32vw, 136px) - 16px); max-width: 340px; padding: 6px 10px; bottom: calc(max(14px, env(safe-area-inset-bottom)) + (54px + min(31vw, 130px) - min(24vw, 100px)) / 3 + min(24vw, 100px) + 6px); }
+    #onboard.pads .prompt b { font-size: 15px; line-height: 1.2; }
+    #onboard.pads .prompt .arrow { display: none; }
+    #ui:has(#onboard.pads:not([hidden]) .prompt.at-left:not([hidden])) #pads .slider, #ui:has(#onboard.pads:not([hidden]) .prompt.at-right:not([hidden]) .arrow.go) #pads .go, #ui:has(#onboard.pads:not([hidden]) .prompt.at-right:not([hidden]) .arrow.hb) #pads .brake { border-color: #fff; animation: padcue 0.7s ease-in-out infinite alternate; }
+  }
+  @keyframes padcue { from { box-shadow: 0 0 0 0 rgba(25, 216, 255, 0.75); } to { box-shadow: 0 0 0 7px rgba(25, 216, 255, 0.35); } }
 
   /* tune and debug */
   #tune { position: absolute; left: 0; right: 0; bottom: 0; max-height: 55%; display: flex; flex-direction: column; font-size: 12px; pointer-events: auto; }
@@ -822,7 +833,7 @@
      author: they sat across the top of the screen, too far from the button); the map steps aside while they show */
   @media (orientation: portrait) {
     /* over BRAKE, which stands on GO there: HORN and the reactions side by side (23 December 2026) */
-    #livebar { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 54px + min(31vw, 130px) + 8px); flex-direction: row; align-items: center; gap: 6px; }
+    #livebar { bottom: calc(var(--pedT) + 8px); flex-direction: row; align-items: center; gap: 6px; }
     #livebar > button { width: 54px; }   /* side by side and clear of the car on a short phone */
     #lpick { position: absolute; left: auto; top: auto; right: 0; bottom: calc(100% + 8px); width: auto; grid-template-columns: repeat(2, 52px); }
     #lpick button { height: 44px; width: 52px; }
@@ -831,7 +842,7 @@
   /* ten since the taunts (12 December 2026): two narrow columns of five (52 px), straight up from the button, clear of the car's right side; earlier, one column, never over the car (game/test/iphone/fit.js: a control may stand beside the car,
      never on it); a shorter screen takes them a little tighter, and a short one (Safari's bars on a small iPhone) has no room for six in a column, so a row of five, two deep, kept clear of the car's roof */
   @media (orientation: portrait) and (max-height: 699px) { #lpick { gap: 2px; } #lpick button { height: 40px; } }
-  @media (orientation: portrait) and (max-height: 599px) { #lpick { grid-template-columns: repeat(5, 52px); gap: 4px; bottom: calc(100% + 36px); } #lpick button { height: 44px; } }
+  @media (orientation: portrait) and (max-height: 599px) { #lpick { grid-template-columns: repeat(5, 52px); gap: 4px; bottom: calc(100% + 50px); } #lpick button { height: 44px; } }
   @media (pointer: fine) {
     #livebar { bottom: max(16px, env(safe-area-inset-bottom)); flex-direction: row; align-items: center; }
     #livebar kbd, #lpick kbd { display: inline-block; position: absolute; right: -6px; top: -8px; font: 800 12px/1 system-ui, sans-serif; padding: 2px 4px; border: 1px solid rgba(255,255,255,0.5); border-radius: 4px; background: #0b0f1e; color: #fff; }

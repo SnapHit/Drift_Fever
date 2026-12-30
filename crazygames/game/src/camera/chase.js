@@ -17,12 +17,12 @@ const ORBIT_SWING = 95 * DEG;   // how far the menu camera swings round from str
 const ORBIT_IN = 0.5;           // m it keeps inside the road's edge as it does
 
 export function createChaseCamera() {
-  const state = { yaw: 0, shake: 0, shakeT: 0, fov: TUNE.CAMERA.FOV, portrait: false, initialised: false, boostK: 0, lead: 0,
+  const state = { yaw: 0, shake: 0, shakeT: 0, fov: TUNE.CAMERA.FOV, portrait: false, initialised: false, boostK: 0, leadIn: 0, lead: 0,
     px: 0, py: 0, pz: 0, tx: 0, ty: 0, tz: 0 };
 
   function wrap(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
 
-  function reset(pose) { state.yaw = pose.yaw; state.shake = 0; state.lead = 0; state.initialised = true; }
+  function reset(pose) { state.yaw = pose.yaw; state.shake = 0; state.leadIn = 0; state.lead = 0; state.initialised = true; }
 
   function hit(speed) {
     const C = TUNE.CAMERA;
@@ -43,22 +43,30 @@ export function createChaseCamera() {
     state.yaw = wrap(state.yaw + wrap(target - state.yaw) * k);
     const dist = (C.DISTANCE + C.DISTANCE_SPEED * pose.speed) * (state.portrait ? C.PORTRAIT_DISTANCE : 1);
     const height = C.HEIGHT * (state.portrait ? C.PORTRAIT_HEIGHT : 1);
-    /* INTO THE CORNER, upright only (23 December 2026): a narrow screen
-       cannot hold a corner the car is about to turn into, so the camera
-       leans towards the road LEAD_T seconds ahead: part of the way round
-       the car (LEAD_TURN), part by looking past it (LEAD_PAN), at most
-       LEAD_MAX round it and LEAD_EDGE of the half screen past it (so the
-       car stays whole on the screen), eased in over LEAD_LAG, and not at all when the
-       road ahead is behind (a spin, the wrong way). On its side, and in
-       the park, where there is no road, nothing leans. */
+    /* INTO THE CORNER, upright only: a narrow screen cannot hold a corner
+       the car is about to turn into, so the camera goes a little way round
+       the car towards the road LEAD_T seconds ahead: by LEAD_TURN of the
+       angle to it, easing up to LEAD_MAX and never past it, and in and out
+       through two stages of LEAD_LAG, so that it neither starts nor stops
+       with a jolt; not at all when the road ahead is behind (a spin, the
+       wrong way). The car keeps its place on the screen. On its side, and
+       in the park, where there is no road, nothing leans.
+       GENTLE since 31 December 2026, by the author's word after he played
+       it ("really off-putting ... very jerky and unnatural. I think we can
+       keep the corner camera movement but need to greatly lessen it").
+       From 23 December it went up to 14 degrees round the car and looked up
+       to 8 more past it, with a hard stop at both. Most corners asked for
+       more, so it was thrown from one stop to the other, 20 degrees of
+       picture, with the car pushed 14% of the screen's width to one side in
+       more than half of all frames (test/upright/lean.js holds it now). */
     let want = 0;
     if (state.portrait && road && C.LEAD_T && pose.speed > 3) {
       const p = road(pose, Math.max(C.LEAD_MIN, pose.speed * C.LEAD_T));
       if (p) { const a = wrap(Math.atan2(-(p.x - pose.x), -(p.z - pose.z)) - state.yaw), m = Math.abs(a) / DEG; want = a * Math.max(0, Math.min(1, (C.LEAD_LOST - m) / 30)); }
     }
-    state.lead += (want - state.lead) * (1 - Math.exp(-dt / Math.max(0.001, C.LEAD_LAG || 0.2)));
-    const lim = (v, m) => Math.max(-m, Math.min(m, v)), swung = state.lead ? lim(state.lead * C.LEAD_TURN, C.LEAD_MAX * DEG) : 0;
-    const pan = state.lead ? lim(state.lead * C.LEAD_PAN, C.LEAD_EDGE * Math.atan(Math.tan(state.fov * DEG / 2) * aspect)) : 0;
+    const ek = 1 - Math.exp(-dt / Math.max(0.001, C.LEAD_LAG || 0.2));
+    state.leadIn += (want - state.leadIn) * ek; state.lead += (state.leadIn - state.lead) * ek;
+    const swung = state.lead ? C.LEAD_MAX * DEG * Math.tanh(state.lead * C.LEAD_TURN / (C.LEAD_MAX * DEG)) : 0;
     const cy = state.yaw + swung, fx = -Math.sin(cy), fz = -Math.cos(cy);
     state.px = pose.x - fx * dist; state.py = (pose.y || 0) + height; state.pz = pose.z - fz * dist;
     // the shake: a decaying sine on the look target, sideways and up
@@ -73,7 +81,6 @@ export function createChaseCamera() {
     const lx = -Math.cos(cy), lz = Math.sin(cy);
     const look = C.LOOK_AHEAD * (state.portrait ? C.PORTRAIT_LOOK : 1);
     state.tx = pose.x + fx * look + lx * sx; state.ty = (pose.y || 0) + C.LOOK_UP + sy; state.tz = pose.z + fz * look + lz * sx;
-    if (pan) { const dx = state.tx - state.px, dz = state.tz - state.pz, c = Math.cos(pan), n = Math.sin(pan); state.tx = state.px + dx * c + dz * n; state.tz = state.pz + dz * c - dx * n; }   // the camera turns where it stands, by pan to the left
     state.boostK += ((pose.boost > 0 ? 1 : 0) - state.boostK) * (1 - Math.exp(-dt / Math.max(0.01, C.BOOST_FOV_TIME)));
     state.fov = (state.portrait ? C.FOV_PORTRAIT : C.FOV) + C.FOV_SPEED * pose.speed + C.BOOST_FOV * state.boostK;
     /* the cover look (TUNE.CAMERA.LOOK, only there): a screen wider than ASPECT_MAX sees no more across than ASPECT_MAX would */

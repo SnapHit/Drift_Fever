@@ -23,8 +23,9 @@ driftfever.com before the next begins.
    in a first visit.
    **Then, by his word on 23 December: upright is a way to play.** Done
    23 December. He plays upright himself. Nothing asks a player to turn
-   the phone, the camera leans into the corner ahead, and the slider is
-   wider.
+   the phone, the camera leans a little into the corner ahead, and the
+   slider is wider. After he played it, 31 December: the lean cut to a
+   sixth ("very jerky and unnatural") and GO made a full pedal, higher up.
 3. **Competition.** Done 23 December: leaderboards on the daily track and
    all 24 career tracks, any run on them to race, generated names, and a
    link that challenges a friend to beat your run. Judged by: daily
