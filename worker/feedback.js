@@ -30,7 +30,9 @@ export const TYPING = false;   // and this one: true, and an answer is followed 
    and puts the new public half in place of the old. Whoever can push to
    main can already change all of this, so it gives nobody anything they did
    not have. It opens /live/feedback and nothing else. */
-const READERS = [];
+const READERS = [
+  'rvn9veSsSbzMJUI3pIsO5qwLRAXQI6xTL1MT3Cla1w0',   // 30 December 2026, the session that built it
+];
 export const SIGNED = 'x-feedback';   // the header: the request's time (ms), a point, and the signature
 const SKEW = 120000;                  // ms that time may be from now: a request caught on its way is no use two minutes later
 /* what is signed: every part of the request that says what is wanted */
