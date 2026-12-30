@@ -3272,7 +3272,8 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
     across, it is one line that opens them over the score.
   - **The box for words is off until the author says** (`TYPING` in the
     root `worker/feedback.js`); the site tells the game, so turning it on
-    is that one line. `read-feedback.mjs` at the root reads the answers.
+    is that one line. How the answers are read is in the root
+    `CLAUDE.md`.
   - The box takes the typing at once by keys; on a phone it waits for a
     tap. ENTER sends, but not the ENTER that picks a Chinese word; ESC
     leaves the box, then the screen. A chip answers nothing during

@@ -71,8 +71,8 @@ finished race, in the three languages. Round 4 waits on "more objective
 feedback", and this is where it comes from. The answers are counted at
 `/live/stats`; the box for a few typed words is built and off until he
 says. What players say is gathered in `claude/PLAYER-FEEDBACK.md` in the
-project. Next: the answers where any Claude conversation can read them,
-as he asked the same day, once Cloudflare is connected to Claude.
+project, which also says how any Claude conversation reads the answers
+in the site's own store, through his Cloudflare connector.
 
 **Waiting on his word after he has played it:** the rival races of the
 career have the fault he would not have here: the first home can lose on

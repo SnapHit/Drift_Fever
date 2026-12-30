@@ -182,8 +182,6 @@ for u in /live/feedback "/live/feedback?key=" "/live/feedback?key=undefined"; do
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE$u")
   [ "$code" = "404" ] && ok "404   $u, what players typed" || bad "$code, NOT 404   $u, what players typed"
 done
-code=$(curl -sS -o /dev/null -w '%{http_code}' -H "x-feedback: $(date +%s)000.$(printf 'A%.0s' $(seq 86))" "$BASE/live/feedback")
-[ "$code" = "404" ] && ok "404   /live/feedback with a made up signature" || bad "$code, NOT 404   /live/feedback with a made up signature"
 # the leaderboards (worker/boards.js, 23 December 2026): a board answers, a made up run is refused, and the author's page is shut without its key
 curl -sS "$BASE/live/board?b=c:0" | grep -q '"ok":true' && ok "/live/board answers" || bad "/live/board does not answer"
 code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H "Origin: $BASE" --data '{"r":1,"b":"c:0"}' "$BASE/live/board")

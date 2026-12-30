@@ -25,7 +25,7 @@ export const ANSWERS = ['steering', 'hard', 'easy', 'lag', 'tracks', 'cars', 'br
 export const ANSWER_NAMES = { steering: 'Steering', hard: 'Too hard', easy: 'Too easy', lag: 'It lags', tracks: 'More tracks', cars: 'More cars', broke: 'Something broke', nothing: 'Nothing, I like it' };
 export const SAY = {
   PATH: '/live/say',          // POST an answer
-  PAGE: '/live/feedback',     // what was tapped and typed: for Claude signed, for the author ?key=
+  PAGE: '/live/feedback',     // the author's page of them, should he want one, ?key=
   RACES: 3,                   // finished races before a device is asked
   SHOWS: 2,                   // results it stands on, unanswered, before that counts as a skip
   DAYS: 30,                   // days it stays away after an answer or a skip

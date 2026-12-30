@@ -9,14 +9,10 @@
      4. the public answers never hold a tester's, nor a word anybody typed;
      5. the author's page and the plain words of it, with hostile text in
         them: nothing of a player's is ever markup, and the page's policy
-        lets nothing else run; no key, a short one or a wrong one: 404;
-     6. Claude's own way in: a request signed with the key the site knows
-        reads and deletes; another key, an old request, or one changed in
-        any part after it was signed is a 404 and changes nothing.
+        lets nothing else run; no key, a short one or a wrong one: 404.
    node --no-warnings game/test/feedback/store.js   (from crazygames/) */
 import { DatabaseSync } from 'node:sqlite';
-import { generateKeyPairSync, sign } from 'node:crypto';
-import { SIGNED, Said, TYPING, feedback, plain, say, signable } from '../../../../worker/feedback.js';
+import { Said, TYPING, feedback, plain, say } from '../../../../worker/feedback.js';
 import { statsPage } from '../../../../worker/stats.js';
 import { SAY, TESTS } from '../../src/feedback/rules.js';
 let bad = 0, n = 0; const ok = (v, s, x) => { n++; if (!v) { bad++; console.log('FAIL ' + s + (x === undefined ? '' : ' ' + JSON.stringify(x).slice(0, 300))); } };
@@ -73,19 +69,4 @@ const KEY = 'correct-horse-battery', HOSTILE = ['<script>alert(1)</script>', '">
   ok((await (await say(new Request(U), {}, U, store, D)).json()).words === TYPING && (await (await say(new Request(U), { FEEDBACK_KEY: KEY }, U, store, D)).json()).words === true && (await (await say(new Request(U), { FEEDBACK_KEY: 'short' }, U, store, D)).json()).words === TYPING, 'words are offered once TYPING is on or the key is set, and not before');
   const all = []; for (const [b, h, env] of [['phone|en|c:1|1b0c698|hard'], ['phone|en|c:1|1b0c698|hard|too fast'], ['phone|en|c:1|1b0c698|hard|too fast', null, { FEEDBACK_KEY: KEY }], ['phone|en|c:1|1b0c698|hard|kid@gmail.com', null, { FEEDBACK_KEY: KEY }], ['phone|en|c:1|1b0c698|hard', { Origin: 'https://evil.example' }], ['phone|en|c:1|1b0c698|hard', {}], ['junk'], ['phone|en|c:1|1b0c698|hard|' + 'x'.repeat(5000), null, { FEEDBACK_KEY: KEY }]]) all.push((await send(b, h, env)).status);
   ok(all.every(x => x === 204) && JSON.stringify(S) === JSON.stringify([['tap', 'hard'], ...(TYPING ? [['typed', 'too fast']] : []), ['typed', 'too fast']]), 'an answer and the words kept where they are taken, all eight answered alike', [all, S]); }
-/* 6 */
-{ const w = world(), s = new Said(w.ctx), pair = () => { const k = generateKeyPairSync('ed25519').privateKey; return { k, pub: k.export({ format: 'jwk' }).x }; }, me = pair(), other = pair(), env = { FEEDBACK_READER: me.pub };
-  for (const h of HOSTILE.slice(0, 3)) await s.typed(D, M({ words: h }), T0); s.tapped(D, M()); s.tapped(D, M({ build: TESTS }));
-  /* o: what is changed between the signing and the sending */
-  const go = async (method, q, body, o = {}) => { const u = new URL('https://driftfever.com' + SAY.PAGE + q), time = String(o.time || Date.now()), sig = sign(null, Buffer.from(signable(method, u, time, body)), (o.by || me).k).toString('base64url'), v = new URL(o.url || u);
-    return feedback(new Request(v, { method: o.method || method, headers: { [SIGNED]: o.header !== undefined ? o.header : (o.sent || time) + '.' + sig }, body: (o.method || method) === 'POST' ? (o.body !== undefined ? o.body : body) : undefined }), o.env || env, v, s, D); };
-  const left = () => s.one('SELECT COUNT(*) FROM words'), a = await go('GET', '?days=7'), A = await a.json();
-  ok(a.status === 200 && A.ok && A.words.length === 3 && A.taps.length === 2 && A.from === '2027-01-04' && /json/.test(a.headers.get('content-type')) && a.headers.get('cache-control') === 'no-store', 'signed: the answers and the words, as numbers and words', A);
-  const NO = [['another key', {}, { by: other }], ['a site that knows no key', {}, { env: {} }], ['three minutes old', {}, { time: Date.now() - 180000 }], ['three minutes early', {}, { time: Date.now() + 180000 }], ['the time changed', {}, { sent: String(Date.now() + 5) }], ['no signature', {}, { header: '' }], ['nonsense', {}, { header: Date.now() + '.' + 'A'.repeat(86) }], ['asked for more days than was signed', {}, { url: 'https://driftfever.com' + SAY.PAGE + '?days=60' }], ['sent to another site', {}, { url: 'https://driftfever.example' + SAY.PAGE + '?days=7' }], ['the author\'s page key beside a bad signature', {}, { by: other, env: { FEEDBACK_KEY: KEY, FEEDBACK_READER: me.pub }, url: 'https://driftfever.com' + SAY.PAGE + '?key=' + KEY }]];
-  for (const [why, , o] of NO) { const r = await go('GET', '?days=7', '', o); ok(r.status === 404 && !/script|alert/.test(await r.text()), 'a 404: ' + why, r.status); }
-  const id = A.words[0].id, POST = JSON.stringify({ id });
-  for (const [why, o] of [['another key', { by: other }], ['a deletion turned to another', { body: JSON.stringify({ id: id - 1 }) }], ['a deletion turned to a whole day', { body: JSON.stringify({ day: D }) }], ['old', { time: Date.now() - 180000 }]]) { const r = await go('POST', '', POST, o); ok(r.status === 404 && left() === 3, 'deletes nothing: ' + why, [r.status, left()]); }
-  { const r = await go('GET', '', '', { method: 'POST', body: POST }); ok(r.status === 404 && left() === 3, 'a reading turned into a deletion deletes nothing'); }
-  const d1 = await (await go('POST', '', POST)).json(), d2 = await (await go('POST', '', POST)).json(); ok(d1.gone === 1 && d2.gone === 0 && left() === 2, 'one deleted, by its number', [d1, d2]);
-  const d3 = await (await go('POST', '', JSON.stringify({ day: D }))).json(); ok(d3.gone === 2 && left() === 0, 'a day deleted', d3); ok((await go('POST', '', '{}')).status === 400 && (await go('POST', '', 'junk')).status === 400, 'signed nonsense deletes nothing'); }
 console.log(bad ? bad + ' of ' + n + ' FAILED' : 'PASS feedback/store: ' + n + ' checks'); process.exit(bad ? 1 : 0);

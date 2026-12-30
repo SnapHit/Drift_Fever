@@ -6,11 +6,16 @@
 
      /live/say        GET: is the question open, and are typed words taken.
                       POST: one answer, or the words typed after one
-     /live/feedback   what was tapped and typed, to read, copy and delete:
-                      for Claude by a signed request (READERS), and as a
-                      page for the author, should he want one, with ?key=
-                      and the dashboard variable FEEDBACK_KEY. To anybody
-                      else it is a 404, as if it were not there
+     /live/feedback   a page of what was tapped and typed, to read, copy
+                      and delete, should the author ever want one: a 404 to
+                      everybody until the dashboard variable FEEDBACK_KEY
+                      is set, and then without ?key=
+
+   CLAUDE READS THEM IN THE STORE, not here: through the author's Cloudflare
+   connector, in any conversation, by the query in the project's
+   claude/PLAYER-FEEDBACK.md (his word, 30 December 2026: "I'm also fine
+   with any conversation having access to the player feedback"). So with no
+   FEEDBACK_KEY nothing on the web can show what a player typed.
 
    ASKING is the off switch for all of it, TYPING for the box alone. The
    sender's address and headers are never kept, stored or logged. A refused
@@ -20,41 +25,12 @@ import { ANSWERS, ANSWER_NAMES, SAY, TESTS, parseSay, placeName, scrub } from '.
 const ASKING = true;    // the one line: false, and the game asks nobody anything
 export const TYPING = false;   // and this one: true, and an answer is followed by a box for a few words. The author setting FEEDBACK_KEY turns it on too
 
-/* CLAUDE'S OWN WAY IN (30 December 2026, by the author's word: "I want you
-   to be able to directly access all of the data"), so that he has no key
-   to set and nothing to copy. Each line is the public half of an Ed25519
-   key. It is no secret, and may stand here though this repository is
-   public: with it a signature can be checked, and none can be made. The
-   private half is made by read-feedback.mjs in the workspace of the session
-   that reads, and never leaves it. A session without it makes a new pair
-   and puts the new public half in place of the old. Whoever can push to
-   main can already change all of this, so it gives nobody anything they did
-   not have. It opens /live/feedback and nothing else. */
-const READERS = [
-  'rvn9veSsSbzMJUI3pIsO5qwLRAXQI6xTL1MT3Cla1w0',   // 30 December 2026, the session that built it
-];
-export const SIGNED = 'x-feedback';   // the header: the request's time (ms), a point, and the signature
-const SKEW = 120000;                  // ms that time may be from now: a request caught on its way is no use two minutes later
-/* what is signed: every part of the request that says what is wanted */
-export const signable = (method, url, time, body) => [method, url.host, url.pathname + url.search, time, body || ''].join('\n');
-
 const LANG = { en: 'English', es: 'Spanish', zh: 'Chinese' };
 const keyOf = env => { const k = String((env && env.FEEDBACK_KEY) || ''); return k.length >= SAY.KEY_MIN ? k : ''; };
 const quiet = { 'cache-control': 'no-store' };
 const notFound = () => new Response('Not found', { status: 404, headers: quiet });
 const done = () => new Response(null, { status: 204, headers: quiet });
 const typing = env => TYPING || !!keyOf(env);
-const bytes = b64 => Uint8Array.from(atob(b64.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-/* is it signed by one of READERS, just now, for just this? (FEEDBACK_READER: the probes give a key of their own in it) */
-async function bySignature(request, env, url, body) {
-  const m = /^(\d{13})\.([\w-]{86})$/.exec(request.headers.get(SIGNED) || '');
-  if (!m || Math.abs(Date.now() - +m[1]) > SKEW) return false;
-  const what = new TextEncoder().encode(signable(request.method, url, m[1], body));
-  for (const k of READERS.concat(String((env && env.FEEDBACK_READER) || '')).filter(x => /^[\w-]{43}$/.test(x))) {
-    try { if (await crypto.subtle.verify('Ed25519', await crypto.subtle.importKey('raw', bytes(k), 'Ed25519', false, ['verify']), bytes(m[2]), what)) return true; } catch (e) { /* not a key */ }
-  }
-  return false;
-}
 /* two words compared in the same time wherever they differ */
 async function same(a, b) {
   const h = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(s)))), [x, y] = [await h(a), await h(b)];
@@ -174,18 +150,10 @@ function draw(data, o) {
     + `<h2>Typed</h2>${list || '<p>Nothing yet.</p>'}<script nonce="${nonce}">${COPY}</script></body></html>`;
 }
 
-/* the same for a signed request, as numbers and words: GET ?days=, or POST { id } or { day } to delete */
-async function read(request, url, body, store, today) {
-  const json = (o, status) => new Response(JSON.stringify(o), { status: status || 200, headers: { ...quiet, 'content-type': 'application/json; charset=utf-8', 'x-content-type-options': 'nosniff' } });
-  if (request.method === 'POST') { let o = null; try { o = JSON.parse(body); } catch (e) { o = null; } const id = Math.floor(+(o && o.id) || 0), day = String((o && o.day) || ''); return id > 0 ? json({ ok: true, gone: await store.drop({ id }) }) : /^\d{4}-\d{2}-\d{2}$/.test(day) ? json({ ok: true, gone: await store.drop({ day }) }) : json({ ok: false }, 400); }
-  const from = back(today, Math.min(SAY.KEEP_DAYS, Math.max(1, Math.floor(+url.searchParams.get('days')) || PERIODS[0])) - 1);
-  return json({ ok: true, from, today, ...await store.page(from, today) });
-}
 export async function feedback(request, env, url, store, today) {
   if (request.method !== 'GET' && request.method !== 'POST') return notFound();
   const body = request.method === 'POST' ? await short(request, 2000).catch(() => null) : '';
   if (body === null) return notFound();
-  if (request.headers.has(SIGNED)) return await bySignature(request, env, url, body) ? read(request, url, body, store, today) : notFound();
   const key = keyOf(env), q = request.method === 'POST' ? new URLSearchParams(body) : url.searchParams;
   if (!key) return notFound();
   if (!await same(q.get('key') || '', key)) return notFound();
