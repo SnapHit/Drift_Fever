@@ -65,6 +65,15 @@ the race from the first second (recommended), and four more anonymous
 counts. Then, with no decision in it: the game as one file instead of
 120, a third off the wait on a slow line.
 
+**Live since 30 December 2026, his ask: one question on the results.**
+"What would you change?", eight answers to tap, after a player's third
+finished race, in the three languages. Round 4 waits on "more objective
+feedback", and this is where it comes from. The answers are counted at
+`/live/stats`; the box for a few typed words is built and off until he
+says. What players say is gathered in `claude/PLAYER-FEEDBACK.md` in the
+project. Next: the answers where any Claude conversation can read them,
+as he asked the same day, once Cloudflare is connected to Claude.
+
 **Waiting on his word after he has played it:** the rival races of the
 career have the fault he would not have here: the first home can lose on
 points.
