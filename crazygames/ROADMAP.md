@@ -70,8 +70,8 @@ counts. Then, with no decision in it: the game as one file instead of
 "What would you change?", eight answers to tap, after a player's third
 finished race, in the three languages. Round 4 waits on "more objective
 feedback", and this is where it comes from. The answers are counted at
-`/live/stats`; the box for a few typed words is built and off until he
-says. What players say is gathered in `claude/PLAYER-FEEDBACK.md` in the
+`/live/stats`, and since 31 December, by his word, a few typed words may
+follow one. What players say is gathered in `claude/PLAYER-FEEDBACK.md` in the
 project, which also says how any Claude conversation reads the answers
 in the site's own store, through his Cloudflare connector.
 

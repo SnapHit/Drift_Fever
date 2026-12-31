@@ -538,6 +538,7 @@ export const EN = {
   'ask.m.cars': 'Thanks! What kind of car?',
   'ask.m.broke': 'Thanks! What happened?',
   'ask.m.nothing': 'Thanks! What do you like most?',
+  'ask.hint': 'A few words, if you like',
   'ask.note': 'No names or contact details, please.',
   'ask.SEND': 'SEND',
   'ask.thanks': 'Thanks for your answer!',

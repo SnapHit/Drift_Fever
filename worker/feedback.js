@@ -23,7 +23,7 @@
 import { ANSWERS, ANSWER_NAMES, SAY, TESTS, parseSay, placeName, scrub } from '../crazygames/game/src/feedback/rules.js';
 
 const ASKING = true;    // the one line: false, and the game asks nobody anything
-export const TYPING = false;   // and this one: true, and an answer is followed by a box for a few words. The author setting FEEDBACK_KEY turns it on too
+export const TYPING = true;   // and this one: an answer is followed by a box for a few words, since 31 December 2026 by the author's word ("Turn on the text box"). false, and there is none and none are taken, unless FEEDBACK_KEY is set
 
 const LANG = { en: 'English', es: 'Spanish', zh: 'Chinese' };
 const keyOf = env => { const k = String((env && env.FEEDBACK_KEY) || ''); return k.length >= SAY.KEY_MIN ? k : ''; };

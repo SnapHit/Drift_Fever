@@ -3277,10 +3277,11 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
     board's line give it their place that once. Where a short screen has
     no room for the answers, or a word of the language does not fit four
     across, it is one line that opens them over the score.
-  - **The box for words is off until the author says** (`TYPING` in the
-    root `worker/feedback.js`); the site tells the game, so turning it on
-    is that one line. How the answers are read is in the root
-    `CLAUDE.md`.
+  - **The box for words is on since 31 December, by his word** (`TYPING`
+    in the root `worker/feedback.js`); the site tells the game, so that
+    one line is the switch. Each answer has its own follow-up question
+    (`ask.m.*`), and the empty box says typing is optional (`ask.hint`).
+    How the answers are read is in the root `CLAUDE.md`.
   - The box takes the typing at once by keys; on a phone it waits for a
     tap. ENTER sends, but not the ENTER that picks a Chinese word; ESC
     leaves the box, then the screen. A chip answers nothing during
@@ -3289,6 +3290,10 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
     the three tables (`ask.a.*`, `ask.m.*`).
   Not seen on a real phone with its keyboard up: iOS and Chrome slide the
   page to show the box, as they do for the Lab's code and the park's name.
+  Measured with the keyboard's height taken away: the question, the box
+  and SEND, 98 px, stand above it together at every size but a 568 px
+  phone on its side, and what was typed and where stays when the page is
+  resized under it.
 - 31 December 2026, **the upright camera and GO**, after the author
   played it upright on his phone. Two findings, and one of them was a
   fault of 23 December that its own test had passed.

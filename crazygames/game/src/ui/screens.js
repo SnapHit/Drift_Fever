@@ -582,7 +582,7 @@ export function createScreens(root, onAction) {
     if (A.s === 'done') return `<section class="ask said"><p>${t(A.wrote ? 'ask.helped' : 'ask.thanks')}</p></section>`;
     const w = A.s === 'words', q = t(w ? 'ask.m.' + A.a : 'ask.q');
     return `<section class="ask${w ? ' words' : ''}${A.open ? ' opened' : ''}" role="group" aria-label="${q}"><header><b class="askq">${q}</b>${w ? '' : `<button type="button" class="askgo" data-action="say-open"><b>${q}</b>${ic('next')}</button>`}<button type="button" class="askx" data-action="say-skip" aria-label="${t('ask.skipAria')}">${ic('close')}</button></header>
-      ${w ? `<form class="askform" data-action="say-send"><textarea id="sayIn" rows="2" maxlength="${A.max}" enterkeyhint="send" autocomplete="off" spellcheck="false" aria-label="${q}">${esc(A.draft || '')}</textarea><button type="submit" class="mini" data-action="say-send">${t('ask.SEND')}</button></form><small class="asknote">${t('ask.note')}</small>`
+      ${w ? `<form class="askform" data-action="say-send"><textarea id="sayIn" rows="2" maxlength="${A.max}" enterkeyhint="send" autocomplete="off" spellcheck="false" placeholder="${t('ask.hint')}" aria-label="${q}">${esc(A.draft || '')}</textarea><button type="submit" class="mini" data-action="say-send">${t('ask.SEND')}</button></form><small class="asknote">${t('ask.note')}</small>`
         : `<div class="answers">${A.answers.map(a => `<button type="button" class="ans" data-action="say" data-arg="${a}">${t('ask.a.' + a)}</button>`).join('')}</div>`}</section>`;
   }
   /* the question as it now stands, in its place: nothing else is drawn again. By keys the box takes the typing at once; a touch screen's keyboard waits to be asked for */
