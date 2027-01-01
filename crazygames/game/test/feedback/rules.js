@@ -2,13 +2,17 @@
    say, and what is taken out of typed words, in the game's three languages.
    Known answer: the raw words, not scrubbed, are caught holding every one
    of the contact details.   node game/test/feedback/rules.js */
-import { ANSWERS, ANSWER_NAMES, GONE, SAY, parseSay, placeOf, placeName, scrub } from '../../src/feedback/rules.js';
+import { ANSWERS, ANSWER_NAMES, GONE, REASONS, REASON_NAMES, SAY, answerName, isReason, parseSay, placeOf, placeName, scrub } from '../../src/feedback/rules.js';
 import { CAREER } from '../../src/loop/modes.js';
 import { LOOP } from '../../src/tune.js';
 let bad = 0, n = 0; const say = (ok, s, x) => { n++; if (!ok) { bad++; console.log('FAIL ' + s + (x === undefined ? '' : ' ' + JSON.stringify(x))); } };
 
 /* the message */
 for (const a of ANSWERS) say(parseSay('phone|zh|c:4|1b0c698|' + a).a === a && !!ANSWER_NAMES[a], 'an answer parses: ' + a);
+/* a reason after an answer (1 January 2027): an answer of its own, for the answers that have them and no other */
+for (const [a, rs] of Object.entries(REASONS)) { say(ANSWERS.includes(a) && !isReason(a) && rs.length === 5, 'an answer with reasons: ' + a); for (const r of rs) { const m = parseSay('phone|zh|c:4|1b0c698|' + a + '.' + r); say(m && m.a === a + '.' + r && m.words === null && isReason(m.a) && !!REASON_NAMES[r] && answerName(m.a) === ANSWER_NAMES[a] + ', ' + REASON_NAMES[r], 'a reason parses: ' + a + '.' + r, m); } }
+say(parseSay('phone|zh|c:4|1b0c698|steering.slow|a few words').words === 'a few words' && answerName('hard') === 'Too hard', 'and may have words after it');
+for (const x of ['hard.slow', 'steering.', '.slow', 'steering.rude', 'steering.slow.hold', 'steering.length', 'constructor.slow', '__proto__.slow', 'steering slow']) say(parseSay('phone|en|c:4|1b0c698|' + x) === null, 'no reason: ' + x);
 for (let i = 0; i < CAREER.length; i++) say(!!parseSay('desktop|en|' + placeOf('career', i) + '|1b0c698|hard'), 'career track ' + (i + 1));
 for (const r of LOOP.RIVALS || []) say(placeOf('battle', 0, r.id) === r.id && /^Rival race \d$/.test(placeName(r.id)), 'rival ' + r.id);
 say(placeOf('daily') === 'daily' && placeOf('lab') === 'lab' && placeOf('versus') === '' && placeOf('career', 24) === '' && placeName('c:0') === 'Career track 1', 'places');

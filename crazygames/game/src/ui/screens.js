@@ -576,14 +576,16 @@ export function createScreens(root, onAction) {
     c.querySelector('.strip').setAttribute('aria-expanded', String(on));
   }
   /* THE ONE QUESTION (30 December 2026, by the author's word; src/feedback/): on the results now and then, "What would you change?" with its answers to tap and an X to skip it, both one tap; after an answer, where the site takes them, a box for a few words. The answers stand where there is room for them, over the coins and away from the next step; on a short screen it is one line that opens them over the score (fitResults).
-     A: { s: 'ask' | 'words' | 'done' | 'gone', answers, max, a: the answer given, open: opened from its one line, wrote, draft } (feedback/ask.js) */
+     After Steering, one more tap first: what about it (1 January 2027; feedback/rules.js REASONS), in the answers' own place and size.
+     A: { s: 'ask' | 'why' | 'words' | 'done' | 'gone', answers, reasons: that answer's or null, max, a: the answer given, 'steering' or 'steering.slow', open: opened from its one line, wrote, draft } (feedback/ask.js) */
   function askHtml(A) {
     if (!A || A.s === 'gone') return '';
     if (A.s === 'done') return `<section class="ask said"><p>${t(A.wrote ? 'ask.helped' : 'ask.thanks')}</p></section>`;
-    const w = A.s === 'words', q = t(w ? 'ask.m.' + A.a : 'ask.q');
-    return `<section class="ask${w ? ' words' : ''}${A.open ? ' opened' : ''}" role="group" aria-label="${q}"><header><b class="askq">${q}</b>${w ? '' : `<button type="button" class="askgo" data-action="say-open"><b>${q}</b>${ic('next')}</button>`}<button type="button" class="askx" data-action="say-skip" aria-label="${t('ask.skipAria')}">${ic('close')}</button></header>
+    const w = A.s === 'words', y = A.s === 'why', [a, r] = String(A.a || '').split('.'), q = t(w && r && r !== 'other' ? 'ask.more' : w || y ? 'ask.m.' + a : 'ask.q');
+    const chip = (action, arg, label) => `<button type="button" class="ans" data-action="${action}" data-arg="${arg}">${label}</button>`;
+    return `<section class="ask${w ? ' words' : ''}${y ? ' why' : ''}${A.open ? ' opened' : ''}" role="group" aria-label="${q}"><header><b class="askq">${q}</b>${w ? '' : `<button type="button" class="askgo" data-action="say-open"><b>${q}</b>${ic('next')}</button>`}<button type="button" class="askx" data-action="say-skip" aria-label="${t('ask.skipAria')}">${ic('close')}</button></header>
       ${w ? `<form class="askform" data-action="say-send"><textarea id="sayIn" rows="2" maxlength="${A.max}" enterkeyhint="send" autocomplete="off" spellcheck="false" placeholder="${t('ask.hint')}" aria-label="${q}">${esc(A.draft || '')}</textarea><button type="submit" class="mini" data-action="say-send">${t('ask.SEND')}</button></form><small class="asknote">${t('ask.note')}</small>`
-        : `<div class="answers">${A.answers.map(a => `<button type="button" class="ans" data-action="say" data-arg="${a}">${t('ask.a.' + a)}</button>`).join('')}</div>`}</section>`;
+        : `<div class="answers">${y ? A.reasons.map(x => chip('say-why', x, t('ask.w.' + x))).join('') : A.answers.map(x => chip('say', x, t('ask.a.' + x))).join('')}</div>`}</section>`;
   }
   /* the question as it now stands, in its place: nothing else is drawn again. By keys the box takes the typing at once; a touch screen's keyboard waits to be asked for */
   function askCard(A) {
@@ -687,7 +689,7 @@ export function createScreens(root, onAction) {
     c.classList.remove('asking'); if (ask) ask.classList.remove('slim');
     const said = !!ask && ask.classList.contains('said'), narrow = () => lines(['.ans']).some(b => b.scrollWidth > b.clientWidth);   // four across is too many for a word of this language here
     if (!ask || (said ? fit(all, ROOM) : fit(cards.concat(lines(ASK_SPARE)), ROOM_ASK[up ? 0 : 1])) >= 1 || narrow()) {
-      if (ask && (ask.classList.contains('words') || ask.classList.contains('opened'))) c.classList.add('asking'); else if (ask && !said) ask.classList.add('slim');
+      if (ask && ['words', 'why', 'opened'].some(x => ask.classList.contains(x))) c.classList.add('asking'); else if (ask && !said) ask.classList.add('slim');
       fit(all, ROOM);
     }
     const x = ask && ask.querySelector('.askx'); if (x) x.classList.toggle('back', c.classList.contains('asking'));   // over the score, ESC and a pad's B shut it before they leave for the menu

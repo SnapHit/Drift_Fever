@@ -28,7 +28,7 @@ export const RACES = {
   losttip: r => ({ ...r, won: false, score: 1184, margin: -188, first: false, prize: 0, coins: 60, rival: { ...r.rival, total: 1372 }, best2: -188, tip: { text: T('tip.drives', { name: r.rival.name, car: 'Kestrel' }) + T('tip.earn'), push: false } }),
 };
 /* THE ONE QUESTION over any of them (src/feedback/): as it comes, and after an answer, the box for a few words. The longest heading of each language is measured by check.js */
-export const ASKED = (s, a) => ({ s, answers: ['steering', 'hard', 'easy', 'lag', 'tracks', 'cars', 'broke', 'nothing'], max: 140, a: a || null, open: false, wrote: false });
+export const ASKED = (s, a) => ({ s, answers: ['steering', 'hard', 'easy', 'lag', 'tracks', 'cars', 'broke', 'nothing'], reasons: s === 'why' ? ['slow', 'twitchy', 'self', 'hold', 'other'] : null, max: 140, a: a || null, open: false, wrote: false });
 /* put one of them on the screen: evaluated in the page. ask: the question over it, or nothing */
 export async function put(page, name, ask) {
   const race = !!RACES[name], src = String((race ? RACES : CASES)[name]);

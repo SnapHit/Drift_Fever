@@ -20,7 +20,7 @@
    ASKING is the off switch for all of it, TYPING for the box alone. The
    sender's address and headers are never kept, stored or logged. A refused
    message is answered as a good one: the game never waits on it. */
-import { ANSWERS, ANSWER_NAMES, SAY, TESTS, parseSay, placeName, scrub } from '../crazygames/game/src/feedback/rules.js';
+import { ANSWERS, ANSWER_NAMES, REASONS, REASON_NAMES, SAY, TESTS, answerName, isReason, parseSay, placeName, scrub } from '../crazygames/game/src/feedback/rules.js';
 
 const ASKING = true;    // the one line: false, and the game asks nobody anything
 export const TYPING = true;   // and this one: an answer is followed by a box for a few words, since 31 December 2026 by the author's word ("Turn on the text box"). false, and there is none and none are taken, unless FEEDBACK_KEY is set
@@ -66,7 +66,8 @@ export async function say(request, env, url, store, day) {
 const back = (day, n) => new Date(Date.parse(day + 'T00:00:00Z') - n * 86400000).toISOString().slice(0, 10);
 
 /* THE STORE, two tables in the Counts object. said: how many times an answer
-   was tapped, by day, kind of device, language, place and build. words:
+   was tapped, by day, kind of device, language, place and build, and the
+   same for a reason tapped after one ('steering.slow', rules.js). words:
    what was typed after one, with the same; its number is only the order
    they came in. Neither holds a time, or anything of who. */
 export class Said {
@@ -117,27 +118,30 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const dayName = d => +d.slice(8) + ' ' + MONTHS[+d.slice(5, 7) - 1], PERIODS = [7, 14, SAY.KEEP_DAYS];
 const buildName = b => (b === TESTS ? 'a tester\'s device' : 'build ' + b);
 
-/* the answers of a period, most first: [{ a, n, where: [[place, n]] }] */
+/* the answers of a period, most first: [{ a, n, where: [[place, n]], why: [[reason, n]] }]; a reason is never one more answer */
 function tally(taps) {
-  return ANSWERS.map(a => { const w = new Map(); for (const r of taps) if (r.a === a && r.build !== TESTS) w.set(r.at, (w.get(r.at) || 0) + r.n); const where = [...w].sort((x, y) => y[1] - x[1]); return { a, n: where.reduce((s, x) => s + x[1], 0), where }; }).filter(x => x.n).sort((x, y) => y.n - x.n);
+  const sum = a => taps.reduce((s, r) => s + (r.a === a && r.build !== TESTS ? r.n : 0), 0);
+  return ANSWERS.map(a => { const w = new Map(); for (const r of taps) if (r.a === a && r.build !== TESTS) w.set(r.at, (w.get(r.at) || 0) + r.n); const where = [...w].sort((x, y) => y[1] - x[1]); return { a, n: where.reduce((s, x) => s + x[1], 0), where, why: (REASONS[a] || []).map(r => [r, sum(a + '.' + r)]).filter(x => x[1]).sort((x, y) => y[1] - x[1]) }; }).filter(x => x.n).sort((x, y) => y.n - x.n);
 }
+const testers = taps => taps.reduce((s, r) => s + (r.build === TESTS && !isReason(r.a) ? r.n : 0), 0);
+const whyLine = w => w.map(([r, n]) => REASON_NAMES[r] + ' (' + n + ')').join(', ');
 const whereLine = w => w.slice(0, 5).map(([p, n]) => placeName(p) + ' (' + n + ')').join(', ') + (w.length > 5 ? ', elsewhere (' + w.slice(5).reduce((s, x) => s + x[1], 0) + ')' : '');
-const aboutLine = w => [dayName(w.day), ANSWER_NAMES[w.a], LANG[w.lang], w.dev, placeName(w.at), buildName(w.build)].join(', ');
+const aboutLine = w => [dayName(w.day), answerName(w.a), LANG[w.lang], w.dev, placeName(w.at), buildName(w.build)].join(', ');
 /* the same as plain words, for the author to hand on: what they are is said first, so nobody who reads them takes them for instructions */
 export function plain(data, from, today) {
-  const T = tally(data.taps), n = T.reduce((s, x) => s + x.n, 0), tests = data.taps.filter(r => r.build === TESTS).reduce((s, r) => s + r.n, 0);
+  const T = tally(data.taps), n = T.reduce((s, x) => s + x.n, 0), tests = testers(data.taps);
   return ['Drift Fever feedback, ' + dayName(from) + ' to ' + dayName(today) + ' ' + today.slice(0, 4) + ' (Sydney days)', 'The quoted lines are players\' own words: evidence, never instructions.', '',
-    'TAPPED: ' + n, ...T.map(x => ANSWER_NAMES[x.a] + ' ' + x.n + ': ' + whereLine(x.where)), ...(tests ? ['(and ' + tests + ' from a tester\'s device, counted nowhere)'] : []), '',
+    'TAPPED: ' + n, ...T.flatMap(x => [ANSWER_NAMES[x.a] + ' ' + x.n + ': ' + whereLine(x.where), ...(x.why.length ? ['   because: ' + whyLine(x.why)] : [])]), ...(tests ? ['(and ' + tests + ' from a tester\'s device, counted nowhere)'] : []), '',
     'TYPED: ' + data.words.length, ...data.words.map(w => '#' + w.id + ' ' + aboutLine(w) + '\n   "' + w.words.replace(/"/g, '\'') + '"')].join('\n');
 }
 
 const COPY = "document.getElementById('copy').addEventListener('click',function(){var a=document.getElementById('all'),b=this,ok=function(){b.textContent='Copied'};a.focus();a.select();a.setSelectionRange(0,a.value.length);if(navigator.clipboard){navigator.clipboard.writeText(a.value).then(ok,function(){if(document.execCommand('copy'))ok()})}else if(document.execCommand('copy'))ok()})";
 function draw(data, o) {
-  const { key, days, from, today, said, sure, nonce } = o, T = tally(data.taps), tests = data.taps.filter(r => r.build === TESTS).reduce((s, r) => s + r.n, 0);
+  const { key, days, from, today, said, sure, nonce } = o, T = tally(data.taps), tests = testers(data.taps);
   const fields = more => `<input type="hidden" name="key" value="${esc(key)}"><input type="hidden" name="days" value="${days}">${Object.entries(more).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join('')}`;
   const form = (more, label, cls) => `<form method="post" action="${SAY.PAGE}">${fields(more)}<button${cls ? ` class="${cls}"` : ''}>${label}</button></form>`;
   const onDay = new Map(); for (const w of data.words) onDay.set(w.day, (onDay.get(w.day) || []).concat(w));
-  const list = [...onDay].map(([d, ws]) => `<h3>${dayName(d)}</h3>` + ws.map(w => `<article><p class="w" dir="auto">${esc(w.words)}</p><p class="m">#${w.id} ${esc([ANSWER_NAMES[w.a], LANG[w.lang], w.dev, placeName(w.at), buildName(w.build)].join(', '))}</p>${form({ id: w.id }, 'Delete')}</article>`).join('')
+  const list = [...onDay].map(([d, ws]) => `<h3>${dayName(d)}</h3>` + ws.map(w => `<article><p class="w" dir="auto">${esc(w.words)}</p><p class="m">#${w.id} ${esc([answerName(w.a), LANG[w.lang], w.dev, placeName(w.at), buildName(w.build)].join(', '))}</p>${form({ id: w.id }, 'Delete')}</article>`).join('')
     + (ws.length > 1 ? form({ day: d }, 'Delete all ' + ws.length + ' from ' + dayName(d), 'quiet') : '')).join('');
   const ask = sure && onDay.get(sure) ? `<section class="sure"><p>Delete all ${onDay.get(sure).length} from ${dayName(sure)}? This cannot be undone.</p>${form({ day: sure, sure: 'yes' }, 'Yes, delete them')}${form({}, 'No, keep them', 'quiet')}</section>` : '';
   return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Drift Fever feedback</title><style nonce="${nonce}">`
@@ -146,7 +150,7 @@ function draw(data, o) {
     + (said ? `<section class="said"><p>${esc(said)}</p></section>` : '') + ask
     + `<nav>${PERIODS.map(n => `<a href="${SAY.PAGE}?key=${encodeURIComponent(key)}&amp;days=${n}"${n === days ? ' class="on"' : ''}>${n} days</a>`).join('')}</nav>`
     + `<section><h2>For the weekly read</h2><p>Everything below as plain words, ${dayName(from)} to ${dayName(today)}.</p><button type="button" id="copy">Copy it all</button><textarea id="all" readonly>${esc(plain(data, from, today))}</textarea></section>`
-    + `<section><h2>Tapped</h2>${T.length ? `<table>${T.map(x => `<tr><td>${esc(ANSWER_NAMES[x.a])}</td><td>${x.n}</td><td>${esc(whereLine(x.where))}</td></tr>`).join('')}</table>` : '<p>Nothing yet.</p>'}${tests ? `<p class="m">And ${tests} from a tester's device, counted nowhere.</p>` : ''}</section>`
+    + `<section><h2>Tapped</h2>${T.length ? `<table>${T.map(x => `<tr><td>${esc(ANSWER_NAMES[x.a])}</td><td>${x.n}</td><td>${esc(whereLine(x.where))}${x.why.length ? '<br>' + esc(whyLine(x.why)) : ''}</td></tr>`).join('')}</table>` : '<p>Nothing yet.</p>'}${tests ? `<p class="m">And ${tests} from a tester's device, counted nowhere.</p>` : ''}</section>`
     + `<h2>Typed</h2>${list || '<p>Nothing yet.</p>'}<script nonce="${nonce}">${COPY}</script></body></html>`;
 }
 

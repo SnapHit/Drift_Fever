@@ -28,7 +28,7 @@ import { BUILD } from '../build.js';
 import { TESTER } from '../reset.js';
 import { lang } from '../i18n/index.js';
 import { onSite, device } from '../count/count.js';
-import { ANSWERS, SAY, TESTS, placeOf, scrub } from './rules.js';
+import { ANSWERS, REASONS, SAY, TESTS, placeOf, scrub } from './rules.js';
 
 const KEY = 'driftfever.cg.ask', DAY = 86400000;
 const site = (() => { try { return typeof window === 'undefined' ? null : window.__askTest ? String(window.__askTest) : onSite() ? SAY.PATH : null; } catch (e) { return null; } })();
@@ -57,16 +57,17 @@ export function createAsk(before) {
     mem.n = Math.min(mem.n + 1, 9999);
     if (!at || !open || !due(mem.n)) { write(mem); return null; }
     if (++mem.seen >= SAY.SHOWS) rest(); else write(mem);
-    return (cur = { s: 'ask', answers: ANSWERS, max: SAY.WORDS, a: null, at, open: false, wrote: false });
+    return (cur = { s: 'ask', answers: ANSWERS, reasons: null, max: SAY.WORDS, a: null, at, open: false, wrote: false });
   }
   function send(words) {
     const body = [device(), lang(), cur.at, TESTER ? TESTS : BUILD.id, cur.a].concat(words === undefined ? [] : [words]).join('|');
     try { if (navigator.sendBeacon && navigator.sendBeacon(site, body)) return; fetch(site, { method: 'POST', body, keepalive: true }).catch(() => {}); } catch (e) { /* not heard, and not said */ }
   }
-  /* an answer tapped goes at once; the box for a few words follows it where the site takes them */
-  function answer(a) { if (!cur || cur.s !== 'ask' || !ANSWERS.includes(a)) return; rest(); cur.a = a; cur.s = open.words ? 'words' : 'done'; send(); }
+  /* an answer tapped goes at once; the box for a few words follows it where the site takes them. After one that has reasons (rules.js REASONS) they come first, each a tap that goes at once as well */
+  function answer(a) { if (!cur || cur.s !== 'ask' || !ANSWERS.includes(a)) return; rest(); cur.a = a; cur.reasons = REASONS[a] || null; cur.s = cur.reasons ? 'why' : open.words ? 'words' : 'done'; send(); }
+  function why(r) { if (!cur || cur.s !== 'why' || !cur.reasons.includes(r)) return; cur.a += '.' + r; cur.s = open.words ? 'words' : 'done'; send(); }
   function words(text) { if (!cur || cur.s !== 'words') return; const w = scrub(text); cur.s = 'done'; if (w) { cur.wrote = true; send(w); } }
   function skip() { if (!cur) return; if (cur.s === 'ask') rest(); cur.s = 'gone'; }
 
-  return { ready, finished, answer, words, skip, get on() { return on; }, get open() { return open; }, mem };
+  return { ready, finished, answer, why, words, skip, get on() { return on; }, get open() { return open; }, mem };
 }

@@ -6,7 +6,9 @@
      2. typed words: so many an hour, a day and in all;
      3. they are gone after their days with nobody looking: one alarm, for
         the oldest, set again for the next, and none once there are none;
-     4. the public answers never hold a tester's, nor a word anybody typed;
+     4. the public answers never hold a tester's, nor a word anybody typed,
+        and a reason (1 January 2027) stands under its answer and is never
+        counted as one more;
      5. the author's page and the plain words of it, with hostile text in
         them: nothing of a player's is ever markup, and the page's policy
         lets nothing else run; no key, a short one or a wrong one: 404.
@@ -62,6 +64,11 @@ const KEY = 'correct-horse-battery', HOSTILE = ['<script>alert(1)</script>', '">
   /* the public page and its numbers: no typed word on them */
   const pub = statsPage([], D, s.answers('2026-12-20')); ok(pub.includes('What would you change?') && !HOSTILE.some(h => pub.includes(h.slice(0, 12))) && !pub.includes('older'), 'nothing typed is on the public page');
   const row = pub.match(/<tr><td>Too hard<\/td>(.*?)<\/tr>/)[1].replace(/<\/?td>/g, ' ').trim().split(/\s+/).join(); ok(row === '2,2,0,2,0,0', 'its row: all, phone, desktop, English, Spanish, Chinese', row); ok(!/<tr><td>Something broke<\/td><td>1/.test(pub), 'a tester\'s tap is not on it');
+  /* three who said Steering, two of whom said why, one of them in words too; and a tester */
+  { const w = world(), s = new Said(w.ctx), S = { a: 'steering', lang: 'zh', dev: 'desktop', at: 'r1' }; for (let i = 0; i < 3; i++) s.tapped(D, M(S)); s.tapped(D, M({ ...S, a: 'steering.slow' })); s.tapped(D, M({ ...S, a: 'steering.self' })); s.tapped(D, M({ ...S, a: 'steering', build: TESTS })); s.tapped(D, M({ ...S, a: 'steering.hold', build: TESTS })); await s.typed(D, M({ ...S, a: 'steering.slow', words: 'like a boat' }), T0);
+    const pub = statsPage([], D, s.answers(D)), line = n => { const m = pub.match(new RegExp('<tr><td>' + n + '</td>(.*?)</tr>')); return m && m[1].replace(/<\/?td>/g, ' ').trim().split(/\s+/).join(); };
+    ok(line('Steering') === '3,0,3,0,0,3' && line('\u2022 too slow') === '1,0,1,0,0,1' && line('\u2022 steers by itself') === '1,0,1,0,0,1' && !line('\u2022 hard to hold a slide') && line('All answers') === '3,0,3,0,0,3' && !pub.includes('boat'), 'on the public page the reasons stand under their answer, and the total is three', [line('Steering'), line('\u2022 too slow'), line('All answers')]);
+    const d = s.page(D, D), p = plain(d, D, D), h = await (await feedback(new Request(url('?key=' + KEY)), { FEEDBACK_KEY: KEY }, url('?key=' + KEY), s, D)).text(); ok(p.includes('TAPPED: 3\nSteering 3: Rival race 1 (3)\n   because: too slow (1), steers by itself (1)') && p.includes('(and 1 from a tester\'s device') && p.includes('Steering, too slow, Chinese, desktop, Rival race 1') && h.includes('Steering, too slow, Chinese, desktop, Rival race 1') && h.includes('too slow (1), steers by itself (1)'), 'and on the author\'s', p); }
   /* a body with no length given, that never ends: read no further than it may go */
   { let sent = 0; const body = new ReadableStream({ pull(c) { sent += 1000; c.enqueue(new Uint8Array(1000).fill(97)); } }), U = new URL('https://driftfever.com' + SAY.PATH), r = await say(new Request(U, { method: 'POST', body, headers: { Origin: U.origin }, duplex: 'half' }), {}, U, s, D); ok(r.status === 204 && sent < 10000, 'an endless message is dropped at once', sent); }
   /* taking an answer */

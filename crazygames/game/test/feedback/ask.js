@@ -7,6 +7,10 @@
       nothing else; the box; what looks like contact details never leaves
       the phone; the private page has it, the public one only the count
    C  a skip is one tap and sends nothing
+   W  Steering is asked why (1 January 2027): a tap more where the answers
+      stood, sent at once as its own count, then the box, whose words keep
+      the reason; something else goes to the box; the X leaves with the
+      answer kept; where no words are taken, the reasons and thanks
    D  never after a race with a person or against a recorded run; a player
       from before is not made to wait; no storage, no question
    E  no key: no box, only thanks. The line down: the player cannot tell.
@@ -86,6 +90,16 @@ try {
   r = await v.race(0); C.check('C and it stays away', !r.ask, r); await v.again(); await v.p.reload(); await v.p.waitForFunction(() => window.__loop && window.__ready && ['free', 'title'].includes(window.__loop.app.state), null, { timeout: 180000, polling: 250 }); await v.p.addStyleTag({ content: '.results *, .results *::after { animation: none !important; }' });
   r = await v.race(0); C.check('C until its days are over', r.ask === 'ask', r); r = await v.tap('.ans[data-arg="cars"]'); r = await v.tap('.askx'); C.check('C the box is left by one tap too, the answer kept', !r.ask && v.posts.length === 1, [r, v.posts]); await v.ctx.close();
 
+  console.log('\nW  why');
+  v = await open({ init: threeDone }); r = await v.race(1); const P0 = r.next; r = await v.tap('.ans[data-arg="steering"]');
+  C.check('W Steering is asked what about it, in the answers\' place', r.ask === 'ask why' && r.text === 'Thanks! What feels wrong? Too slow Too twitchy Steers by itself Hard to hold a slide Something else' && r.next === P0 && v.posts.length === 1 && v.posts[0] === 'phone|en|c:1|' + BUILD_ID + '|steering', [r, v.posts]);
+  r = await v.tap('.ans[data-arg="self"]'); C.check('W a reason goes at once, and the box comes', /^ask words/.test(r.ask) && /^Thanks! Anything to add\?/.test(r.text) && v.posts[1] === 'phone|en|c:1|' + BUILD_ID + '|steering.self' && r.next === P0, [r, v.posts]);
+  await v.p.fill('#sayIn', 'it turns right when I press left'); r = await v.tap('.askform button'); await sleep(500); S = await stats(); P = await priv(); C.check('W the words keep the reason', v.posts[2] === 'phone|en|c:1|' + BUILD_ID + '|steering.self|it turns right when I press left' && P.includes('Steering, steers by itself, English, phone, Career track 2') && r.text === 'Thanks for helping!', [v.posts, r]);
+  C.check('W counted once as an answer, once as its reason', S.find(x => x.a === 'steering').n === 1 && S.find(x => x.a === 'steering.self').n === 1 && /<td>All answers<\/td><td>3<\/td>/.test(await (await fetch(d.origin + '/live/stats')).text()), S); C.check('W no errors', !v.errors.length, v.errors); await v.ctx.close();
+  v = await open({ init: threeDone }); r = await v.race(0); await v.tap('.ans[data-arg="steering"]'); r = await v.tap('.ans[data-arg="other"]'); C.check('W something else: the box asks what', /^Thanks! What feels wrong\? SEND/.test(r.text) && v.posts[1].endsWith('|steering.other'), [r, v.posts]); await v.ctx.close();
+  v = await open({ init: threeDone }); r = await v.race(0); await v.tap('.ans[data-arg="steering"]'); r = await v.tap('.askx'); C.check('W left by one tap, the answer kept', !r.ask && v.posts.length === 1 && (await v.mem()).until > Date.now() + 29 * DAY, [r, v.posts]); await v.ctx.close();
+  v = await open({ init: threeDone, words: false }); r = await v.race(0); r = await v.tap('.ans[data-arg="steering"]'); const why1 = r.ask; r = await v.tap('.ans[data-arg="hold"]'); C.check('W where no words are taken: why, and thanks', why1 === 'ask why' && r.text === 'Thanks for your answer!' && v.posts[1].endsWith('|steering.hold'), [why1, r, v.posts]); await v.ctx.close();
+
   console.log('\nD  who');
   v = await open({ init: threeDone }); r = await v.race(0, { duel: true }); C.check('D not after a recorded run', !r.ask, r);
   await v.p.evaluate(() => { const L = window.__loop; L.screens.versusResults({ track: 'Dawn', laps: 1, won: true, name: 'Kestrow', mine: 41200, theirs: 41900, margin: 700, coins: 120, bonus: 100, kind: 'recorded', recorded: true, next: 'Dawn', stars: 1 }); }); r = await v.look(); C.check('D nor after a race with a person', !r.ask && /YOU WIN/.test(await v.p.evaluate(() => document.querySelector('.results').innerText)), r);
@@ -110,11 +124,13 @@ try {
   C.check('G the ring starts on the next step, and reaches the answers and the skip', /^(play-career|again)\|/.test(start) && [...seen].filter(x => x && x.startsWith('say|')).length >= 6, [start, [...seen]]);
   await v.p.evaluate(() => { const b = document.querySelector('.ans[data-arg="steering"]'); b.focus(); }); await v.p.evaluate(() => window.__loop.app.lockout = 0);
   for (let i = 0; i < 24 && await ring() !== 'say|steering'; i++) await key(['ArrowRight', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowLeft'][i % 6]);
-  const onIt = await ring(); await key('Enter'); r = await v.look(); C.check('G ENTER answers, and the box takes the typing at once', onIt === 'say|steering' && /^ask words/.test(r.ask) && r.focus === 'sayIn' && v.posts[0] === 'desktop|en|c:0|' + BUILD_ID + '|steering', [onIt, r, v.posts]);
+  const onIt = await ring(); await key('Enter'); r = await v.look(); C.check('G ENTER answers, and the ring is on the first reason', onIt === 'say|steering' && r.ask === 'ask why' && await ring() === 'say-why|slow' && v.posts[0] === 'desktop|en|c:0|' + BUILD_ID + '|steering', [onIt, r, await ring(), v.posts]);
+  const ringed = new Set(); for (const k of ['ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) { await key(k); ringed.add(await ring()); } C.check('G the arrows reach every reason, and come back to the first', ['twitchy', 'self', 'hold', 'other'].every(x => ringed.has('say-why|' + x)) && await ring() === 'say-why|slow', [...ringed]);
+  await key('Enter'); r = await v.look(); C.check('G ENTER says why, and the box takes the typing at once', /^ask words/.test(r.ask) && r.focus === 'sayIn' && v.posts[1] === 'desktop|en|c:0|' + BUILD_ID + '|steering.slow', [r, v.posts]);
   await v.p.keyboard.type('raw feel, wasd'); const kept = await v.p.evaluate(() => [document.getElementById('sayIn').value, window.__loop.app.state]); C.check('G letters that drive or restart are letters', kept[0] === 'raw feel, wasd' && kept[1] === 'results', kept);
-  await v.p.evaluate(() => { const f = document.getElementById('sayIn'); f.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', isComposing: true, bubbles: true, cancelable: true })); }); r = await v.look(); C.check('G ENTER that picks a Chinese word sends nothing', r.focus === 'sayIn' && v.posts.length === 1, v.posts);
+  await v.p.evaluate(() => { const f = document.getElementById('sayIn'); f.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', isComposing: true, bubbles: true, cancelable: true })); }); r = await v.look(); C.check('G ENTER that picks a Chinese word sends nothing', r.focus === 'sayIn' && v.posts.length === 2, v.posts);
   await key('Escape'); r = await v.look(); C.check('G ESC leaves the box, not the screen', r.state === 'results' && r.focus !== 'sayIn' && /^ask words/.test(r.ask), r);
-  await v.p.evaluate(() => document.getElementById('sayIn').focus()); await key('Enter'); r = await v.look(); C.check('G ENTER sends', v.posts[1] === 'desktop|en|c:0|' + BUILD_ID + '|steering|raw feel, wasd' && r.text === 'Thanks for helping!', [v.posts, r]);
+  await v.p.evaluate(() => document.getElementById('sayIn').focus()); await key('Enter'); r = await v.look(); C.check('G ENTER sends', v.posts[2] === 'desktop|en|c:0|' + BUILD_ID + '|steering.slow|raw feel, wasd' && r.text === 'Thanks for helping!', [v.posts, r]);
   C.check('G and the ring is back on the next step', (await ring()) === start, await ring()); await key('Enter'); await sleep(400); r = await v.look(); C.check('G where ENTER goes on', r.state === 'countdown' || r.state === 'drive', r); C.check('G no errors', !v.errors.length, v.errors);
   await v.p.evaluate(() => window.__loop.finishNow()); await v.ctx.close();
   v = await open({ desk: true, init: threeDone }); await v.race(0); await key('Escape'); r = await v.look(); C.check('G ESC with the question standing leaves for the menu, as it always did', r.state !== 'results', r); await v.ctx.close();

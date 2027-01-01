@@ -928,11 +928,13 @@ function askAction(action, arg) {
   const A = app.state === 'results' && app.results && app.results.ask;
   if (!A || !ask) return;
   if (action === 'say') { if (app.lockout > 0) return; ask.answer(arg); }   // a thumb still on the pedals as the results come up answers nothing
+  else if (action === 'say-why') ask.why(arg);
   else if (action === 'say-open') A.open = true;
   else if (action === 'say-skip') ask.skip();
   else { const f = document.getElementById('sayIn'); ask.words(arg !== undefined && arg !== null ? arg : f ? f.value : ''); }
   screens.askCard(A);
   if (action === 'say-open' && padnav.owns()) padnav.focus('say|' + A.answers[0]);
+  if (action === 'say' && A.s === 'why' && padnav.owns()) padnav.focus('say-why|' + A.reasons[0]);   // by keys or a pad the ring goes on to the reasons, which stand where the answers did
 }
 function finishRun() {
   if (app.vs) return finishVersus();
@@ -1294,7 +1296,7 @@ function onAction(action, arg) {
     case 'controls': controls.toggle(inputSource()); showMenu('title'); break;   // Pro or Easy for the input in use, a preference of the device (input/mode.js)
     case 'fullscreen': app.fsMine = true; toggleFullscreen(); break;
     case 'sound': sound.setMuted(!sound.muted); soundButton(); showMenu('title'); break;
-    case 'say': case 'say-open': case 'say-skip': case 'say-send': askAction(action, arg); break;   // the one question on the results
+    case 'say': case 'say-why': case 'say-open': case 'say-skip': case 'say-send': askAction(action, arg); break;   // the one question on the results
     case 'title': menuGround(); showMenu('title'); break;
     case 'career': app.careerTab = null; showMenu('career'); break;
     case 'career-tab': app.careerTab = arg; showMenu('career'); break;   // the career's chapters are tabs (briefs/MENUS.md): Q and E, a pad's shoulders, or a touch

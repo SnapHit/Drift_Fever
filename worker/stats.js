@@ -2,7 +2,7 @@
    gathers, and the answers tapped to the one question on the results
    (worker/feedback.js), drawn for a phone. Plain HTML, no script, nothing
    loaded. What players TYPE is never here: this page is open to anyone. */
-import { ANSWERS, ANSWER_NAMES } from '../crazygames/game/src/feedback/rules.js';
+import { ANSWERS, ANSWER_NAMES, REASONS, REASON_NAMES, isReason } from '../crazygames/game/src/feedback/rules.js';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pct = (a, b) => (b ? Math.round(100 * a / b) + '%' : '');
 
@@ -36,11 +36,11 @@ function card(title, s) {
     + '</table></section>';
 }
 
-/* "What would you change?": how often each answer was tapped, by device and by language. answers [{ day, a, dev, lang, n }] */
+/* "What would you change?": how often each answer was tapped, by device and by language, and under an answer the reasons tapped after it, which are no answers of their own. answers [{ day, a, dev, lang, n }] */
 const SPLITS = [['All', () => true], ['Phone', r => r.dev === 'phone'], ['Desktop', r => r.dev === 'desktop'], ['English', r => r.lang === 'en'], ['Spanish', r => r.lang === 'es'], ['Chinese', r => r.lang === 'zh']];
 function asked(title, answers) {
-  const sum = (a, f) => answers.reduce((n, r) => n + ((a === null || r.a === a) && f(r) ? r.n : 0), 0), line = (name, a) => '<tr><td>' + esc(name) + '</td>' + SPLITS.map(([, f]) => '<td>' + sum(a, f) + '</td>').join('') + '</tr>';
-  return '<h3>' + title + '</h3><table><tr><th>Answer</th>' + SPLITS.map(([n]) => '<th>' + n + '</th>').join('') + '</tr>' + ANSWERS.slice().sort((x, y) => sum(y, SPLITS[0][1]) - sum(x, SPLITS[0][1])).map(a => line(ANSWER_NAMES[a], a)).join('') + line('All answers', null) + '</table>';
+  const sum = (a, f) => answers.reduce((n, r) => n + ((a === null ? !isReason(r.a) : r.a === a) && f(r) ? r.n : 0), 0), line = (name, a) => '<tr><td>' + esc(name) + '</td>' + SPLITS.map(([, f]) => '<td>' + sum(a, f) + '</td>').join('') + '</tr>';
+  return '<h3>' + title + '</h3><table><tr><th>Answer</th>' + SPLITS.map(([n]) => '<th>' + n + '</th>').join('') + '</tr>' + ANSWERS.slice().sort((x, y) => sum(y, SPLITS[0][1]) - sum(x, SPLITS[0][1])).map(a => line(ANSWER_NAMES[a], a) + (REASONS[a] || []).filter(r => sum(a + '.' + r, SPLITS[0][1])).map(r => line('\u2022 ' + REASON_NAMES[r], a + '.' + r)).join('')).join('') + line('All answers', null) + '</table>';
 }
 
 /* today: the newest day, 'YYYY-MM-DD' (Sydney) */

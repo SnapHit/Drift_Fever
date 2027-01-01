@@ -23,6 +23,18 @@ import { DEVICES, COUNT_LANGS } from '../count/events.js';
 export const ANSWERS = ['steering', 'hard', 'easy', 'lag', 'tracks', 'cars', 'broke', 'nothing'];
 /* the author's words for them, on his own pages */
 export const ANSWER_NAMES = { steering: 'Steering', hard: 'Too hard', easy: 'Too easy', lag: 'It lags', tracks: 'More tracks', cars: 'More cars', broke: 'Something broke', nothing: 'Nothing, I like it' };
+/* WHY (1 January 2027, by the author's word): two of the first three players
+   to answer tapped Steering and typed nothing, which says what and not
+   what about it. So after that one answer comes one more tap, where the box
+   stood, and the box after it. A reason goes as an answer of its own,
+   'steering.slow', counted beside the answer it explains and never as one
+   more of them; 'other' is the way to the box for whoever has another. */
+export const REASONS = { steering: ['slow', 'twitchy', 'self', 'hold', 'other'] };
+export const REASON_NAMES = { slow: 'too slow', twitchy: 'too twitchy', self: 'steers by itself', hold: 'hard to hold a slide', other: 'something else' };
+export const isReason = a => typeof a === 'string' && a.includes('.');
+const whyOf = a => { const [x, r, more] = String(a).split('.'); return more === undefined && Array.isArray(REASONS[x]) && REASONS[x].includes(r) ? [x, r] : null; };
+/* an answer in the author's words: 'Steering', or 'Steering, too slow' */
+export const answerName = a => { const w = whyOf(a); return w ? ANSWER_NAMES[w[0]] + ', ' + REASON_NAMES[w[1]] : ANSWER_NAMES[a]; };
 export const SAY = {
   PATH: '/live/say',          // POST an answer
   PAGE: '/live/feedback',     // the author's page of them, should he want one, ?key=
@@ -47,11 +59,11 @@ export const placeName = p => p.startsWith('c:') ? 'Career track ' + (+p.slice(2
 /* a tester's device (?fresh=1, src/reset.js) says this for its build: its answers are kept apart, on the author's page only, and count as nobody's */
 export const TESTS = 'test';
 
-/* the message: 'phone|en|c:4|1b0c698|steering', and typed words after one more bar. Returns { dev, lang, at, build, a, words (null for a tap) }, or null for anything else */
+/* the message: 'phone|en|c:4|1b0c698|steering' (or 'steering.slow'), and typed words after one more bar. Returns { dev, lang, at, build, a, words (null for a tap) }, or null for anything else */
 export function parseSay(text) {
   if (typeof text !== 'string' || !text || text.length > SAY.BODY_MAX) return null;
   const p = text.split('|');
-  if (p.length < 5 || !DEVICES.includes(p[0]) || !COUNT_LANGS.includes(p[1]) || !PLACE.test(p[2]) || !BUILD_ID.test(p[3]) || !ANSWERS.includes(p[4])) return null;
+  if (p.length < 5 || !DEVICES.includes(p[0]) || !COUNT_LANGS.includes(p[1]) || !PLACE.test(p[2]) || !BUILD_ID.test(p[3]) || !(ANSWERS.includes(p[4]) || whyOf(p[4]))) return null;
   return { dev: p[0], lang: p[1], at: p[2], build: p[3], a: p[4], words: p.length > 5 ? p.slice(5).join('|') : null };
 }
 

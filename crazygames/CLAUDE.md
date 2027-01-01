@@ -3418,3 +3418,13 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   `retention/heading.js` is right again: it had looked for a line the
   results have not had since 24 December. `park2/goalfit.js` has the hold,
   the size 320x568 and today's turning.
+- 1 January 2027, the third of the four: **after "Steering", what about
+  it**. Five to tap where the eight answers stood (too slow, too twitchy,
+  steers by itself, hard to hold a slide, something else), sent at once,
+  then the box for a few words as before, under "Thanks! Anything to
+  add?". The next step does not move and the skip is still one tap. Three
+  languages; by keys and a pad the ring goes on to the reasons. What is
+  kept, and how it is counted, is in the root `CLAUDE.md` ("The one
+  question"); `/about/` and `llms.txt` say so. `feedback/rules.js`,
+  `store.js`, `ask.js` (the game and the real Worker) and
+  `results/check.js` at 28 sizes.

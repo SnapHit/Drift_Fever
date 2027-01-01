@@ -75,6 +75,18 @@ follow one. What players say is gathered in `claude/PLAYER-FEEDBACK.md` in the
 project, which also says how any Claude conversation reads the answers
 in the site's own store, through his Cloudflare connector.
 
+**What the first answers led to, live since 1 January 2027.** Two of the
+first three said "Steering". A slide held with BRAKE ignored the other
+direction; now it answers. SPACE and the arrows work through a Chinese
+input method. The game says how a slide ends, tells a keyboard player to
+let go of W before a tight corner, counts its tracks to 24 and, after
+"Steering", asks what about it. His word with it: **"don't reset any
+player's progress from now on"**, which the site's build now holds: it
+refuses an update that would (`tools/keep.js`). Judged by: what is
+tapped after "Steering" from here. **Waiting on his word:** Kestrow, the
+first rival, is hard for a beginner. Scripted newcomers beat him 4 times
+in 48, and he is offered after the first star.
+
 **Waiting on his word after he has played it:** the rival races of the
 career have the fault he would not have here: the first home can lose on
 points.
