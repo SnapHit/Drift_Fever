@@ -50,6 +50,7 @@ export function createVehicle(x, z, yaw, tune) {
     y: 0, roll: 0, pitch: 0, layer: 0,   // where the road is under the car, written by the world: height, and the body's tilt on it
     surf: null,           // the road's slope under the car, written by the world (see above)
     hb: 0,                // handbrake state, 1 locked, easing back to 0
+    hbT: 0,               // s BRAKE has held the slide it is in, for letting it go (HOLD_LET; never read without it)
     drifting: 0,          // 1 while the drift controller holds the slide
     wallHold: 0,          // s left in which a slip starts no drift, after the kind wall (WALL_NO_DRIFT)
     boost: 0,             // s of slingshot boost left
@@ -104,6 +105,7 @@ export function stepVehicle(s, input, dt) {
   /* ---- the handbrake state ---- */
   if (input.handbrake > 0) s.hb = 1;
   else if (s.hb > 0) s.hb = V.HANDBRAKE_RELEASE > 0 ? Math.max(0, s.hb - dt / V.HANDBRAKE_RELEASE) : 0;
+  s.hbT = s.hb > 0 && s.drifting ? (input.handbrake > 0 ? s.hbT + dt : s.hbT) : 0;
 
   /* ---- steering: the driver's slewed angle, then the assist ---- */
   const lockFull = V.LOCK * DEG;
@@ -387,7 +389,13 @@ export function stepVehicle(s, input, dt) {
         const held = Math.max(-1, Math.min(1, -s.steerDriver / lockDrive)) * dirUse, counter = Math.max(0, -held);
         target = Math.max(0, A.POWER_BASE + throttle * (A.POWER_ANGLE + A.POWER_STEER * Math.max(0, held)) - A.POWER_STEER * Math.pow(counter, A.POWER_CURVE || 1));
       }
-      if (s.hb > 0 && input.steer !== 0) target = Math.max(target, A.DRIFT_ANGLE);
+      /* BRAKE with any steering holds the slide at DRIFT_ANGLE or more the
+         way it is going, unless it has held it for HOLD_LET seconds and
+         the steering is firmly the other way: then it lets go, and under
+         KICK_STEER degrees the kick above takes it across (TURN in
+         tune.js; a car without HOLD_LET holds it always, as ever) */
+      const letGo = A.HOLD_LET > 0 && s.hbT > A.HOLD_LET && into < -A.HOLD_LET_STEER;
+      if (s.hb > 0 && input.steer !== 0 && !letGo) target = Math.max(target, A.DRIFT_ANGLE);
       /* Ease in: the angle the controller holds rises towards the one
          asked for at DRIFT_EASE_IN degrees a second, so a drift builds
          instead of snapping in; it falls at DRIFT_EASE_OUT. */

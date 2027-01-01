@@ -18,7 +18,8 @@
       every career car. Bars: on the slider alone, in the starter, walls
       a lap at most half of the game without it and no worse in any car;
       holding GO, no worse; nobody put back. Known answer: TURN with its
-      grip at 1 and no cruise is the game without it, number for number.
+      grip at 1, no cruise and no held slide let go (HOLD_LET) is the game
+      without it, number for number.
    3. A slide is the baseline's. slide/hold.js's thumbs and bars on every
       shipped car with TURN over it: a slide kicked on BRAKE lasts as
       long, within 0.05 s (the kick starts on grip, where the tyres
@@ -83,9 +84,9 @@ const slim = c => ({ median: c.median, worst: c.worst, mean: c.mean, putBack: c.
   const s = out.walls.starter;
   say(s.onSlider.median <= s.offSlider.median / 2, 'the starter on the slider alone: walls a lap ' + s.offSlider.median + ' (worst ' + s.offSlider.worst + ') without, ' + s.onSlider.median + ' (worst ' + s.onSlider.worst + ') with, at most half');
   say(!worse.length, 'no car is worse with it, on the slider alone or holding GO, and nobody is put back (' + (worse.join(', ') || 'none') + ')');
-  const nul = S.crowd(g, layer(S.touchCar('starter', null, true), { VEHICLE: { TURN_GRIP_MAX: 1 } }), seeds, { noGo: true }), offc = S.crowd(g, S.touchCar('starter'), seeds, { noGo: true });
+  const nul = S.crowd(g, layer(S.touchCar('starter', null, true), { VEHICLE: { TURN_GRIP_MAX: 1 }, ASSIST: { HOLD_LET: 0 } }), seeds, { noGo: true }), offc = S.crowd(g, S.touchCar('starter'), seeds, { noGo: true });
   const same = JSON.stringify(nul.runs.map(r => [r.contacts, r.seconds, r.mean])) === JSON.stringify(offc.runs.map(r => [r.contacts, r.seconds, r.mean]));
-  say(same, 'known answer: TURN with its grip at 1 and no cruise drives every stranger exactly as the game without it (' + nul.median + ' and ' + offc.median + ' a lap): ' + (same ? 'CAUGHT' : 'MISSED'));
+  say(same, 'known answer: TURN with its grip at 1, no cruise and no held slide let go (HOLD_LET, 1 January 2027) drives every stranger exactly as the game without it (' + nul.median + ' and ' + offc.median + ' a lap): ' + (same ? 'CAUGHT' : 'MISSED'));
 }
 
 /* ---- 3. a slide ---- */

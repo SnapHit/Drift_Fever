@@ -654,7 +654,25 @@ export const TURN = {
     TURN_RADIUS:   34,     // m: at speed a held steer on grip asks for a circle no wider than this (track 1's tightest corner; the baseline's held turn is 64 m at 32 m/s and 100 m at 40)
     TURN_GRIP_MAX: 2,      // the most the tyres' grip is multiplied by for it: 34 m up to 33 m/s (119 km/h), wider above, 50 m at 40 m/s
   },
-  ASSIST: {},
+  /* THE HELD SLIDE LET GO (1 January 2027, by the author's word, after two
+     of the first three answers to "What would you change?" were
+     "Steering"). BRAKE with any steering held a slide of DRIFT_ANGLE or
+     more the way it was already going, so steering left in a right hand
+     slide did nothing while BRAKE was down: the car went on round to the
+     right at 44 degrees a second for as long as both were held, on keys
+     and on the slider. Now, once BRAKE has held the slide for HOLD_LET
+     seconds, steering the other way by more than HOLD_LET_STEER lets it
+     go, and the kick (KICK_STEER) swings it across: the car turns the way
+     it is steered 0.2 s later. A tap of BRAKE, a thumb's weave and a light
+     catch hold the slide as they always did (the rivals tap it for 0.1 to
+     0.34 s). Like the two above these are not in TUNE at all, so nobody
+     else's car carries them, and rev is not raised for them: a ghost from
+     before says so itself and replays as it was driven (letgo,
+     loop/ghost.js), so nobody lost one. game/test/slide/letgo.js */
+  ASSIST: {
+    HOLD_LET:       0.45,  // s of BRAKE held in a slide before the other way lets it go; 0 or none: never
+    HOLD_LET_STEER: 0.5,   // how far the other way: more than this share of the steering (on the slider, the thumb two thirds of the way over)
+  },
   SCALE: {},
   CRUISE: {
     SPEED: 30,             // m/s (108 km/h) up to which the throttle the car holds by itself is full

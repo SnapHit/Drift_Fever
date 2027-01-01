@@ -50,12 +50,14 @@ const snap = { revisions: { first: FIRST.rev, cars2: CARS2.REV, pads: NEWPLAY.PA
 /* and the physics itself, not only its numbers: each car driven by one fixed script on a flat plane (3 s on the throttle, a slide on the
    handbrake with full lock, a catch the other way, the handbrake alone to a stop), its state written every half second to 3 places */
 const SCRIPT = t => t < 3 ? { steer: 0, throttle: 1, brake: 0, handbrake: 0 } : t < 4.5 ? { steer: 1, throttle: 1, brake: 0, handbrake: 1 } : t < 5.5 ? { steer: -0.5, throttle: 1, brake: 0, handbrake: 1 } : t < 6.5 ? { steer: 0.3, throttle: 1, brake: 0, handbrake: 0 } : { steer: 0, throttle: 0, brake: 0, handbrake: 1 };
-function drive(tune) {
+/* the held slide let go (1 January 2027, TURN's HOLD_LET, by the author's word): BRAKE held all through, full steer right, then left, then right again, then hands off with the throttle on */
+const SWING = t => t < 3 ? { steer: 0, throttle: 1, brake: 0, handbrake: 0 } : t < 4.2 ? { steer: 1, throttle: 1, brake: 0, handbrake: 1 } : t < 5.4 ? { steer: -1, throttle: 1, brake: 0, handbrake: 1 } : t < 6.6 ? { steer: 1, throttle: 1, brake: 0, handbrake: 1 } : { steer: 0, throttle: 1, brake: 0, handbrake: 0 };
+function drive(tune, script) {
   const s = createVehicle(0, 0, 0, tune), out = [], every = Math.round(0.5 / STEP);
-  for (let i = 1; i <= Math.round(8 / STEP); i++) { stepVehicle(s, SCRIPT(i * STEP), STEP); if (i % every === 0) out.push([s.x, s.z, s.yaw, s.speed].map(v => +v.toFixed(3)).join(' ') + (s.drifting ? ' D' : '')); }
+  for (let i = 1; i <= Math.round(8 / STEP); i++) { stepVehicle(s, script(i * STEP), STEP); if (i % every === 0) out.push([s.x, s.z, s.yaw, s.speed].map(v => +v.toFixed(3)).join(' ') + (s.drifting ? ' D' : '')); }
   return out;
 }
-for (const [name, mk] of Object.entries(CARS)) { const t = mk(); snap.cars[name] = flat({ VEHICLE: t.VEHICLE, ASSIST: t.ASSIST }, '', {}); snap.cars[name]['drive'] = JSON.stringify(drive(t)); }
+for (const [name, mk] of Object.entries(CARS)) { const t = mk(); snap.cars[name] = flat({ VEHICLE: t.VEHICLE, ASSIST: t.ASSIST }, '', {}); snap.cars[name]['drive'] = JSON.stringify(drive(t, SCRIPT)); snap.cars[name]['swing'] = JSON.stringify(drive(t, SWING)); }
 
 if (process.argv.includes('--write')) { fs.writeFileSync(FILE, JSON.stringify(snap, null, 1) + '\n'); console.log('wrote ' + FILE + ': ' + Object.keys(snap.cars).length + ' cars'); process.exit(0); }
 const was = JSON.parse(fs.readFileSync(FILE, 'utf8')), diffs = [];
@@ -66,4 +68,4 @@ cmp(was.controls, snap.controls, 'controls ');
 cmp(was.turn, snap.turn, 'turn ');
 for (const name of new Set([...Object.keys(was.cars), ...Object.keys(snap.cars)])) cmp(was.cars[name], snap.cars[name], name + ' ');
 if (diffs.length) { console.log(diffs.slice(0, 40).join('\n') + (diffs.length > 40 ? '\n... ' + (diffs.length - 40) + ' more' : '')); console.log('FAIL the driving differs from the baseline in ' + diffs.length + ' numbers' + (TRY ? ' (known answer: CAUGHT)' : '')); process.exit(1); }
-console.log('PASS the driving is the baseline of 7 December 2026 (the turn): ' + Object.keys(snap.cars).length + ' cars, every number the same' + (TRY ? ' (known answer: MISSED)' : ''));
+console.log('PASS the driving is the baseline of 7 December 2026 (the turn), with the held slide let go since 1 January 2027: ' + Object.keys(snap.cars).length + ' cars, every number the same' + (TRY ? ' (known answer: MISSED)' : ''));

@@ -27,6 +27,9 @@
    node build-site.js            builds crazygames/dist first, then site/
    node build-site.js --no-game  uses the crazygames/dist already there
 
+   It runs crazygames/tools/keep.js first and stops if the update would
+   reset anything a player has earned.
+
    Nothing here fetches anything or needs a package installed. */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -39,6 +42,11 @@ const site = path.join(root, 'site');
 const ORIGIN = 'https://driftfever.com';
 
 const die = msg => { console.error('BUILD FAILED: ' + msg); process.exit(1); };
+
+/* nobody's progress is reset by an update (the author's word, 1 January
+   2027): a tree that would take something from a player is not deployed.
+   What is held, and how to change it with his word, is in the file. */
+try { execFileSync(process.execPath, ['tools/keep.js'], { cwd: cg, stdio: 'inherit' }); } catch (e) { die('crazygames/tools/keep.js: this update would take something from players'); }
 
 /* the 3D game's own build. Its parity check is not run here: that guards
    the greybox, which this site does not publish, and it needs packages

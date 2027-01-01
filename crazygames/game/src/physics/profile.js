@@ -81,6 +81,14 @@ export function turnLayer(base) { return layer(base, TURN); }
 /* Is this car one the turn reaches: on round 2's handling (the starter, a paid car, or a car asked for with first, as the park's loan is), not on Pro */
 export const turned = (carId, profile, first) => roundTwo(carId, profile) || !!(first && FIRST_ON && !(profile && profile.controls === 'pro'));
 
+/* Does this car let a held slide go when it is steered the other way
+   (HOLD_LET, TURN in tune.js, 1 January 2027)? A ghost recorded on one
+   says so (letgo), and one without the word was driven before it: it
+   replays with the slide held, as it was driven (loop/ghost.js), and is
+   raced as ever. */
+export const letsGo = (carId, profile) => TURN_ON && turned(carId, profile) && TURN.ASSIST.HOLD_LET > 0;
+export const heldOn = tune => tune && tune.ASSIST.HOLD_LET > 0 ? layer(tune, { ASSIST: { HOLD_LET: 0 } }) : tune;
+
 /* The handling the physics reads for the player's car, upgrades and
    profile. Easy returns exactly carTune's answer, the same object shape
    the game always built, so nothing about an Easy run changes. */

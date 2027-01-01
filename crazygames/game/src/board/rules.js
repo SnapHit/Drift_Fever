@@ -21,7 +21,7 @@ import { isLook } from '../garage/ids.js';
 
 export const BOARD = {
   PATH: '/live/board', GHOST: '/live/ghost',
-  REV: 1,             // raise it when a track, its laps, the scoring or the handling changes enough that old runs are unfair: the career boards start again
+  REV: 1,             // one more starts the career boards again, which takes players' places away: only with the author's word at the time (1 January 2027; tools/keep.js stops the deploy). For a track, its laps, the scoring or the handling changed so much that old runs are unfair
   EVERY: 12,          // physics steps between samples: 120 a second, so ten samples
   HZ: 10,
   BYTES: 10,          // x, z, y, yaw, total, two bytes each

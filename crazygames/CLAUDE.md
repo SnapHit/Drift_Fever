@@ -72,6 +72,15 @@ against it and needs his word. What it is:
   were. The snapshot was rewritten for it (16 numbers: `BRAKE_DRIVES`
   and `BRAKE_REVERSE` on every keys entry).
 
+**One change to it, 1 January 2027, by his word** ("I agree with all of
+them, go ahead and make the fixes"): **a held slide lets go when it is
+steered the other way.** Once BRAKE has held a slide for 0.45 s, steering
+more than half way the other way swings the car across (`HOLD_LET`,
+`HOLD_LET_STEER` in `TURN.ASSIST`, `tune.js`; `game/test/slide/letgo.js`).
+Nothing else moved: the snapshot gained the two numbers and a third
+drive (`swing`), and none of the old numbers changed. 0 for `HOLD_LET` is
+the car as it was.
+
 **The upright camera and pedals are settled too**, 31 December 2026, by
 his word after he played them: the gentle lean (`test/upright/lean.js`)
 and GO as a full pedal under BRAKE (`test/upright/page.js`). A change to
@@ -105,6 +114,28 @@ back, and a wipe took their cars, stars and coins. So:
 - **Testers start clean with driftfever.com/?fresh=1**, as often as they
   like. It wipes that device, keeps its language, and marks it a
   tester's, which is never counted (`?fresh=0` takes the mark off).
+
+**Said again, and wider, on 1 January 2027: "don't reset any player's
+progress from now on."** So an update sets nothing of a player's aside
+either: not a best, a ghost, a place on a leaderboard (`BOARD.REV`), a
+recorded race (`VS.REV`), nor the ghosts of a car whose revision is
+raised. Any of them needs his word at the time.
+
+- **`tools/keep.js` holds all of it, and the site's build runs it first**
+  (`build-site.js` at the root): the wipe, the save's key, the two
+  revisions, every car's, the 24 tracks, what a player can own or win,
+  the Worker's stores, and that saves left by live builds load whole. One
+  of them changed, and nothing is deployed. More tracks, cars or paints
+  after the ones held pass.
+- **A change to the driving keeps the old ghosts by replaying them on the
+  handling they were driven with.** Put a word on the record when the new
+  one is recorded, and take a record without it as the old one (`letgo`
+  in `loop/save.js` and `loop/ghost.js`; `heldOn` in
+  `physics/profile.js`). Do not raise a revision for it.
+- **`game/test/start/keep.js`** opens those saves (`saves.json`) in the
+  game and races every ghost in them to the last digit. Before a change
+  to the driving or the save goes out, add one from the live tree
+  (`--make "the date"`).
 
 ## New direction, 29 October 2026: read DESIGN.md first
 
@@ -3338,3 +3369,29 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   (5) **Settled**: he played it the same morning, "the issues are fixed"
   and it is "playing very well again". So this lean and these pedals are
   what upright is from here: a change to either needs his word.
+- 1 January 2027, **what the first answers found**. Three taps in the game,
+  two of them "Steering" (`claude/PLAYER-FEEDBACK.md` in the project has
+  the investigation). He agreed to four fixes and asked that nobody's
+  progress be reset. They went out one at a time. The first:
+  (1) **A held slide lets go when it is steered the other way.** BRAKE with
+  any steering held a slide of 30 degrees or more the way it was already
+  going, so a player in a right hand slide who steered left with BRAKE
+  still down went on round to the right at 44 degrees a second, on keys
+  and on the slider, until he let one of them go. It is the one place
+  found where the car did not do what the hand said. Now it answers in
+  0.2 s, 0.31 s at the slowest, over 576 slides on 16 cars.
+  What it must not touch, it does not, to the last digit: a tap of BRAKE,
+  a light catch, steering into the slide, every rival (they tap it for
+  0.1 to 0.34 s), Pro and the original. Nothing spins, and swinging from
+  side to side earns no more than it did. What it costs: a player who
+  keeps BRAKE down and steers the wrong way for a second now goes that
+  way, where the hold used to carry him round.
+  (2) **Nobody loses a ghost to it**, a best or a place on a board: an old
+  ghost says by leaving `letgo` out that it was driven before, and
+  replays as it was driven. `tools/keep.js` and `start/keep.js` are new
+  with it ("Progress survives every update", above).
+  (3) **SPACE, Shift, the arrows, ENTER and R work through an input
+  method.** Chinese, Japanese and Korean typing can hand a key on as
+  'Process', or a space twice as wide: W A S D were read by where they
+  sit, and these by what they print, so they did nothing.
+  `ready/keys.js`.

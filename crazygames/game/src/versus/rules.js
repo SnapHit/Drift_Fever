@@ -42,7 +42,7 @@
    'verdict', 'home', 'again', 'next', 'end'}), POSE and REACT as sent
    (they can only be the other's), SYNC. */
 export const VS = {
-  REV: 1,                 // raise it when a track of the set, its laps, the car or the boost changes: two builds never race each other, and recorded runs from before are not raced
+  REV: 1,                 // it must go up when a track of the set, its laps, the car or the boost changes, so two builds never race each other; recorded runs from before are then not raced, so such a change needs the author's word at the time (1 January 2027; tools/keep.js stops the deploy)
   TALK: 2,                // the messages below, between a phone and the room: raise it when one is added or changed, and two builds that would misunderstand each other are told so. 2: the track is chosen (25 December 2026)
   RACE: '/live/race', FIND: '/live/find', RUN: '/live/run',
   /* a race's code: 10 of 32 letters and figures, 50 bits, made by the phone that asks for the race (so the share sheet can open in the same tap) */

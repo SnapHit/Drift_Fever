@@ -11,10 +11,11 @@
    variant's rev) and replays with that handling; a record with none is
    Easy, built exactly as every ghost before it was. */
 import { createWorld } from '../physics/world.js';
-import { handlingFor, profileOf } from '../physics/profile.js';
+import { handlingFor, profileOf, heldOn } from '../physics/profile.js';
 
 export function createGhost(track, record) {
-  const world = createWorld(track, { tune: handlingFor(record.car, record.up, profileOf(record.controls, record.variant)) });   // the car as it was when the run was recorded, upgrades, profile and all
+  const tune = handlingFor(record.car, record.up, profileOf(record.controls, record.variant));
+  const world = createWorld(track, { tune: record.letgo ? tune : heldOn(tune) });   // the car as it was when the run was recorded, upgrades, profile and all; one from before 1 January 2027 holds its slides as it did then
   const tape = record.tape;
   const g = { record, world, entry: 0, left: 0, done: false, steps: 0, prev: { x: world.car.x, y: world.car.y || 0, z: world.car.z, yaw: world.car.yaw } };
   const inp = { steer: 0, throttle: 0, brake: 0, handbrake: 0 };

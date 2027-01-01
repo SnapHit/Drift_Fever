@@ -110,6 +110,7 @@ export function validGhost(g) {
   if (steps !== g.steps) return null;
   return { score: g.score, best: isNum(g.best) ? g.best : 0, car: g.car, paint: paintIds.has(g.paint) ? g.paint : null, steps: g.steps, hash: typeof g.hash === 'string' ? g.hash : '', tape: g.tape, when: isNum(g.when) ? g.when : 0, seconds: isNum(g.seconds) ? g.seconds : 0, gen: isNum(g.gen) ? g.gen : 1, rev: isNum(g.rev) ? g.rev : 1, up: upgradeLevels(g.up), look: lookOf(g.look), ...(isNum(g.seed) ? { seed: g.seed } : {}),
     ...(g.controls === 'pro' && PROFILES.PRO_VARIANTS.includes(g.variant) ? { controls: 'pro', variant: g.variant, prorev: isNum(g.prorev) ? g.prorev : 1 } : {}),
+    ...(g.letgo ? { letgo: 1 } : {}),   // recorded since a held slide lets go (physics/profile.js letsGo); without it the ghost replays as it did before
     ...(g.controls === 'pads' ? { controls: 'pads', padsrev: isNum(g.padsrev) ? g.padsrev : 1 } : {}) };   // the slider and the pedals (briefs/NEW-PLAYER.md): its ghosts keep how they were driven
 }
 

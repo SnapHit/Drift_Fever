@@ -56,15 +56,21 @@ export function createInput(root) {
      prints, so the WASD block is ZQSD on an AZERTY keyboard with no
      rebinding (CrazyGames' quality guidelines, checked 14 November 2026).
      Arrows, space and shift are the same key everywhere. A key event with
-     no code (some remote keyboards) falls back to the letter it prints. */
-  const codeMap = { KeyA: 'left', KeyD: 'right', KeyW: 'go', KeyS: 'hb' };
+     no code (some remote keyboards) falls back to the letter it prints.
+     AN INPUT METHOD (1 January 2027): Chinese, Japanese and Korean typing
+     can hand a key on as 'Process', or a space twice as wide, whatever
+     was pressed, and then SPACE, Shift and the arrows, read by what they
+     print, did nothing while W A S D went on working. So each of them,
+     ENTER and R too, is known by where it sits as well. */
+  const SEATS = { ArrowLeft: 'left', ArrowRight: 'right', Space: 'hb', ShiftLeft: 'hb', ShiftRight: 'hb' };
+  const codeMap = { KeyA: 'left', KeyD: 'right', KeyW: 'go', KeyS: 'hb', ArrowUp: 'go', ArrowDown: 'hb', ...SEATS };
   const keyMap = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'go', ArrowDown: 'hb', ' ': 'hb', Shift: 'hb' };
   const letterMap = { a: 'left', A: 'left', d: 'right', D: 'right', w: 'go', W: 'go', s: 'hb', S: 'hb' };
   const bound = e => keyMap[e.key] || (e.code ? codeMap[e.code] : letterMap[e.key]);
   /* Pro's keys, the same keys with their own jobs, kept by the key held
      (two keys for one job, W and Up, each count until let go) */
   const pro = {
-    code: { KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down' },
+    code: { KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down', ArrowUp: 'up', ArrowDown: 'down', ...SEATS },
     key: { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', ' ': 'hb', Shift: 'hb' },
     letter: { a: 'left', A: 'left', d: 'right', D: 'right', w: 'up', W: 'up', s: 'down', S: 'down' },
   };
@@ -78,8 +84,8 @@ export function createInput(root) {
   const typing = e => e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
   window.addEventListener('keydown', e => {
     if (typing(e)) return;   // a text field (the Lab's code entry) keeps its keys
-    if (e.key === 'r' || e.key === 'R') { if (!e.repeat) { restartEdge = true; actionEdge = true; } lastKey = now; e.preventDefault(); return; }
-    if (e.key === 'Enter') { if (!e.repeat) actionEdge = true; lastKey = now; return; }
+    if (e.key === 'r' || e.key === 'R' || (e.code === 'KeyR' && !/^[a-z]$/i.test(e.key))) { if (!e.repeat) { restartEdge = true; actionEdge = true; } lastKey = now; e.preventDefault(); return; }   // R where it prints, or its seat when it prints no letter (an input method, another alphabet)
+    if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') { if (!e.repeat) actionEdge = true; lastKey = now; return; }
     const k = bound(e), p = proBound(e);
     if (p) proHeld.set(keyId(e), p);
     if (!k) return;

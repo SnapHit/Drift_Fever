@@ -33,7 +33,7 @@ import { createChaseCamera, carOnScreen } from './camera/chase.js';
 import { LOOK as TRACK_LOOK } from './tracks/mesh.js';
 import { createInput } from './input/input.js';
 import { controls } from './input/mode.js';
-import { EASY, PADS, handlingFor, ghostFields, proVariant, roundTwo, profileOf, turned } from './physics/profile.js';
+import { EASY, PADS, handlingFor, ghostFields, proVariant, roundTwo, profileOf, turned, letsGo } from './physics/profile.js';
 import { createScoring } from './scoring/drift.js';
 import { createHud } from './ui/hud.js';
 import { createScreens } from './ui/screens.js';
@@ -963,7 +963,7 @@ function finishRun() {
   const kept = !CARS2_ON && !prevGhost ? save.ghost(gkey) : null, keptCars2 = kept && kept.car !== 'starter' && kept.rev === CARS2.REV[kept.car] ? kept : null;
   let ghostSaved = false;
   if (steps >= LOOP.GHOST_MIN_STEPS && (!prevGhost || score > prevGhost.score) && !(keptCars2 && keptCars2.score >= score)) {
-    ghostSaved = save.setGhost(gkey, { score, best, car: save.state.car, paint: save.state.cars[save.state.car].paint, steps, hash: app.world.hash(), tape: compactTape(tape), when: Date.now(), seconds: app.runTime, gen: app.track.version || 1, ...(spec.mode === 'career' ? { seed: spec.seed } : {}), rev: carRev(save.state.car, app.profile), up: upgradeLevels(save.state.cars[save.state.car].up), look: lookOf(save.state.cars[save.state.car]), ...ghostFields(app.profile) });
+    ghostSaved = save.setGhost(gkey, { score, best, car: save.state.car, paint: save.state.cars[save.state.car].paint, steps, hash: app.world.hash(), tape: compactTape(tape), when: Date.now(), seconds: app.runTime, gen: app.track.version || 1, ...(spec.mode === 'career' ? { seed: spec.seed } : {}), rev: carRev(save.state.car, app.profile), up: upgradeLevels(save.state.cars[save.state.car].up), look: lookOf(save.state.cars[save.state.car]), ...ghostFields(app.profile), ...(letsGo(save.state.car, app.profile) ? { letgo: 1 } : {}) });
   }
   app.results = { ...(FIRST_ON ? { shop: shopPick() } : {}), finished: true, score, best, parts: { drift: scoring.state.drift, clean: scoring.state.clean, pace: scoring.state.pace }, cleanSectors: app.race ? app.race.state.clean + ' of ' + app.race.state.sectors : '', stars, newStars, targets: app.targets, coins, improved, mode: spec.mode, name: spec.name, seconds: app.runTime, nextIndex, laps: app.laps, kind: app.track.kind, ghostSaved, steps, hash: app.world.hash(), missions, missionTally: missionTally(save.state, CAREER.length), unlock, note, nextFresh: nextIndex !== null && !(save.state.career[nextIndex] || {}).stars, offer, label: runHead(spec) ? runHead(spec).label : '', code: spec.mode === 'lab' ? spec.code : null };
   count('end.' + spec.mode); countOnce('first.finish'); if (stars > 0) countOnce('first.star');

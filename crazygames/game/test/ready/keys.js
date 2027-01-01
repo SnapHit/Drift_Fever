@@ -8,7 +8,10 @@
    brake. A key the game takes is read by the page's default being
    stopped. Known answer: the same presses bound by the printed letter,
    as the game was until 14 November (sending no code), steer the wrong
-   way.
+   way. Since 1 January 2027 the keys as a Chinese input method may hand
+   them on ('Process', or a space twice as wide) do their jobs too;
+   known answer: with nowhere to sit (no code) they do nothing, as SPACE,
+   Shift and the arrows did until then.
    node game/test/ready/keys.js */
 import * as R from '../ladder/lib.js';
 const env = await R.start(), pg = await R.emptyPage(env, { width: 1280, height: 720 }, '');
@@ -17,7 +20,7 @@ const press = async (key, code) => pg.page.evaluate(async ([key, code]) => {
   const I = window.__feel.input || window.__loop.input;
   const ev = new KeyboardEvent('keydown', { key, code, bubbles: true, cancelable: true });
   window.dispatchEvent(ev);
-  const r = I.read(performance.now()); const out = { steer: r.steer, hb: r.handbrake, bound: ev.defaultPrevented };
+  const r = I.read(performance.now()); const out = { steer: r.steer, hb: r.handbrake, bound: ev.defaultPrevented, again: r.restart, action: r.action };
   window.dispatchEvent(new KeyboardEvent('keyup', { key, code, bubbles: true }));
   I.read(performance.now() + 1);
   return out;
@@ -36,6 +39,19 @@ const cases = [
   ['arrow left', 'ArrowLeft', 'ArrowLeft', { steer: -1, hb: 0, bound: true }],
   ['space', ' ', 'Space', { steer: 0, hb: 1, bound: true }],
   ['no code falls back to the letter', 'd', '', { steer: 1, hb: 0, bound: true }],
+  ['an input method: SPACE', 'Process', 'Space', { steer: 0, hb: 1, bound: true }],
+  ['an input method: a space twice as wide', '\u3000', 'Space', { steer: 0, hb: 1, bound: true }],
+  ['an input method: left Shift', 'Process', 'ShiftLeft', { steer: 0, hb: 1, bound: true }],
+  ['an input method: right Shift', 'Process', 'ShiftRight', { steer: 0, hb: 1, bound: true }],
+  ['an input method: arrow left', 'Process', 'ArrowLeft', { steer: -1, hb: 0, bound: true }],
+  ['an input method: arrow right', 'Process', 'ArrowRight', { steer: 1, hb: 0, bound: true }],
+  ['an input method: arrow up', 'Process', 'ArrowUp', { steer: 0, hb: 0, bound: true }],
+  ['an input method: arrow down', 'Process', 'ArrowDown', { steer: 0, hb: 1, bound: true }],
+  ['an input method: A', 'Process', 'KeyA', { steer: -1, hb: 0, bound: true }],
+  ['an input method: R goes again', 'Process', 'KeyR', { steer: 0, hb: 0, bound: true, again: true }],
+  ['an input method: ENTER', 'Process', 'Enter', { steer: 0, hb: 0, bound: false, action: true }],
+  ['DVORAK: prints p, sits at R, not taken for R', 'p', 'KeyR', { steer: 0, hb: 0, bound: false, again: false }],
+  ['known answer: a key that says neither what it prints nor where it sits', 'Process', '', { steer: 0, hb: 0, bound: false }],
 ];
 for (const [name, key, code, want] of cases) {
   const got = await press(key, code), pass = got.steer === want.steer && got.hb === want.hb && got.bound === want.bound;
