@@ -48,7 +48,7 @@ export function createInput(root) {
   const keys = new Set();
   const record = { steer: 0, throttle: 0, brake: 0, handbrake: 0, restart: false, action: false, source: 'keys', auto: false };   // auto: the throttle is held by the car itself, not by a pedal or a key (read only with ?turn=2, main.js)
   let restartEdge = false, actionEdge = false, hbWas = 0;
-  let lastKey = 0, lastPad = 0, lastTouch = 0, now = 0;
+  let lastKey = 0, lastPad = 0, lastTouch = 0, now = 0, goKey = 'w';   // goKey: which GO the keyboard last pressed, W or Up, for a line that names it
   let mode = 'easy', keyPedals = false;   // keyPedals: the keys are GO and BRAKE on the pedals' profile (newplay.js KEYS_PEDALS)
   const touch = createTouch(root, () => { lastTouch = now; }, () => { restartEdge = true; lastTouch = now; });
 
@@ -89,6 +89,7 @@ export function createInput(root) {
     const k = bound(e), p = proBound(e);
     if (p) proHeld.set(keyId(e), p);
     if (!k) return;
+    if (k === 'go') goKey = e.key === 'ArrowUp' || e.code === 'ArrowUp' ? 'up' : 'w';
     keys.add(k); lastKey = now; e.preventDefault();
   });
   window.addEventListener('keyup', e => { const k = bound(e); if (k) keys.delete(k); proHeld.delete(keyId(e)); });
@@ -197,5 +198,5 @@ export function createInput(root) {
     get ramping() { return mode === 'pro' && record.source === 'keys'; },
     setMode(m) { mode = m === 'pro' ? 'pro' : 'easy'; keyPedals = KEYS_PEDALS && m === 'pads'; }, get mode() { return mode; }, get keyPedals() { return keyPedals; },
     proBindings: pro,   // for the probes: the known answer unbinds the throttle key here
-    setStarted(v) { started = !!v; }, get started() { return started; }, get keyUsed() { return lastKey > 0; } };
+    setStarted(v) { started = !!v; }, get started() { return started; }, get keyUsed() { return lastKey > 0; }, get goKey() { return goKey; } };
 }

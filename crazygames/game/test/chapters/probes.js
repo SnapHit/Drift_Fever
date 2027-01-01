@@ -419,7 +419,7 @@ if (run('screens')) {
     const inside = hb && hb.left >= 0 && hb.top >= 0 && hb.right <= vp.width && hb.bottom <= vp.height;
     await shot(page, 'heading-pro-' + tag);
     o.heading = { head, box: hb, hits };
-    verdict(tag + ' the countdown heading names the chapter: "' + head.label + '" "' + head.name + '"', head.shown && head.state === 'countdown' && head.label === 'CAREER · PRO · TRACK 3 OF 8' && head.name === CAREER[10].name, '');
+    verdict(tag + ' the countdown heading names the chapter: "' + head.label + '" "' + head.name + '"', head.shown && head.state === 'countdown' && head.label === 'CAREER · PRO · TRACK 11 OF 24' && head.name === CAREER[10].name, '');
     verdict(tag + ' and it lies inside the view, clear of the score, the lap and clock, the speed, the pads and the exit', inside && hits.length === 0, JSON.stringify(hits));
     /* the results of a run that opens Pro: OPEN[1] - 1 Rookie stars on the first tracks, then a careful clean run on the next open one */
     for (const known of [false, true]) {

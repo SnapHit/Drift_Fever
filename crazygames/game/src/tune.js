@@ -961,6 +961,15 @@ export const LOOP = {
     OPEN:             [0, 12, 14],
     STAR_SCALE:       [1, 1.5, 1.5],   // a chapter's star targets as a multiple of the plain ones (modes.js starScale). After play on 15 November 2026: in the fastback the author won three stars on every Pro track, with double the points on some. Only the targets move: what a clean sector, the pace and a lead pay still come from the plain first star, and stars already won are kept
   },
+  /* TOO FAST FOR THE CORNER (1 January 2027, by the author's word): on a
+     keyboard W is the whole throttle, and held all the way, as the opening
+     says, it brings a clean lap to track 1's 34 m corner at 150 km/h, where
+     a held key turns a circle of 65 m; nothing said to let it go (on a phone
+     the slider holds 117 km/h by itself). Said at the wall it puts the
+     player into: the outside of a corner this tight, met this fast, W down
+     and no slide. Once a run, this many times on a device, and only while
+     the career is this young (main.js liftTip; test/newplay/lifttip.js). */
+  LIFT_TIP: { SPEED: 30, RADIUS: 60, AFTER: 25, SECONDS: 4, TIMES: 3, TRACKS: 5, KEY: 'driftfever.cg.lift' },   // m/s, m, m past the corner's end, s on the screen, times, career tracks driven
   /* FIRST-RUN ONBOARDING (briefs/RETENTION.md 1): a new player's first
      run of anything carries short prompts at the moments they apply (the
      game opens on the title since 15 November 2026). The car is never paused to explain. */

@@ -3395,3 +3395,26 @@ every push to `main` or a `crazygames-*` branch that touches this folder.
   'Process', or a space twice as wide: W A S D were read by where they
   sit, and these by what they print, so they did nothing.
   `ready/keys.js`.
+- 1 January 2027, the second of the four: **words**, in three languages.
+  (1) **How a slide ends.** HOW TO PLAY's hold step, after its three
+  seconds, says NOW LET GO TO STRAIGHTEN UP (`guide.letgo`). Nothing had
+  said it, and the slide it teaches never ended by itself.
+  (2) **W before a tight corner.** Track 1's first tight corner is 34 m
+  round, and W held flat arrives at 150 km/h, where a held key turns 65 m:
+  the car cannot make it, whatever the player does, and it reads as bad
+  steering. So at a computer, a new player who has held W into the outside
+  wall of one is told once a run, as he meets it, "Too fast to turn. Let go of
+  W before a tight corner." (`liftTip` in `main.js`, `LOOP.LIFT_TIP`:
+  three times on a device, and not once he has driven more than five
+  career tracks; the key is named as his keyboard prints it). Not in
+  a slide, not with BRAKE down, not against a person, never over HOW TO
+  PLAY's own words. `newplay/lifttip.js`.
+  (3) **The career counts its tracks to 24**: TRACK 2 OF 24, not "2 of 8"
+  by chapter, in the heading, the list and the news after a run. A player
+  on a phone had asked for more tracks after the second of 24. The daily's
+  tile says "new every day" until it has been driven that day, and the
+  Lab's "make your own" (`ti.dailyV`, `ti.labV`).
+  (4) On a desktop the prompt line keeps clear of the map, and is timed.
+  `retention/heading.js` is right again: it had looked for a line the
+  results have not had since 24 December. `park2/goalfit.js` has the hold,
+  the size 320x568 and today's turning.

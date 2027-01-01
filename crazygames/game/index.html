@@ -171,6 +171,7 @@
   /* a run's first line ("Slide close to him...") beside the map, not over it (4 December 2026, game/test/newplay/runfit.js), and the race's points pill clear of the score's POINTS line */
   @media (orientation: landscape) { #hud #vs { top: calc(max(10px, env(safe-area-inset-top)) + 66px); } #hud #prompt1 { top: calc(max(10px, env(safe-area-inset-top)) + 108px); } }
   @media (orientation: landscape) and (max-height: 500px) { #hud:has(#map:not([hidden])) #prompt1 { top: calc(max(10px, env(safe-area-inset-top)) + 142px); } }   /* under the map */
+  @media (orientation: landscape) and (min-height: 501px) and (max-width: 1080px) { #hud:has(#map:not([hidden])) #prompt1 { max-width: calc(100vw - 544px); } }   /* beside it on a small laptop: as wide as the map leaves it, both sides (the line about W ran 9 px under it at 1024x600, 1 January 2027) */
   @media (orientation: portrait) { #hud:has(#missions:not([hidden])) #map { visibility: hidden; } }   /* the countdown's heading and missions stay 2.5 s after GO, centred over the top of an upright phone: the map comes in as they go */
   @media (orientation: portrait) { #hud:has(#map:not([hidden])) #prompt1 { left: max(12px, env(safe-area-inset-left)); transform: none; --tx: 0px; text-align: left; max-width: calc(100vw - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)) - 118px); } }   /* left of the map */
   @media (orientation: landscape) and (max-height: 500px) {

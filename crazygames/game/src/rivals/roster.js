@@ -86,7 +86,7 @@ export function rivalNeeds(save, k) {
   const e = save.career[String(d.track)], prev = k > 0 ? RIVALS[k - 1] : null, pe = prev && save.rivals && save.rivals[prev.id];
   /* a track the career has not opened yet says where it is, so the player knows what stands between him and it */
   const ch = CHAPTERS[chapterOf(d.track)], shut = !(e && e.stars >= 1) && !careerUnlocked(save, d.track);
-  const out = [{ kind: 'star', text: t('rv.needStar', { track: CAREER[d.track].name }), note: shut && ch ? t('rv.needShut', { chapter: ch.name, n: d.track - ch.from + 1 }) : '', done: !!(e && e.stars >= 1), track: d.track }];
+  const out = [{ kind: 'star', text: t('rv.needStar', { track: CAREER[d.track].name }), note: shut && ch ? t('rv.needShut', { chapter: ch.name, n: d.track + 1 }) : '', done: !!(e && e.stars >= 1), track: d.track }];
   if (prev) out.push({ kind: 'win', text: t('rv.needBeat', { name: prev.name }), done: !!(pe && pe.won) && rivalOpen(save, prev.id), rival: prev.id });
   return out;
 }

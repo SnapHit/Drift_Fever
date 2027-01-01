@@ -172,7 +172,7 @@ export function createScreens(root, onAction) {
     };
     /* the main button: the career until every Rookie track has been driven, then the day's track (22 December 2026; it was the daily after a single run) */
     const lead = FIRST_ON && CAREER.slice(CHAPTERS[0].from, CHAPTERS[0].to).some((c, i) => !save.career[String(CHAPTERS[0].from + i)]) ? 'career' : 'daily';
-    const dailyRow = row({ action: 'daily', d: 'daily', cls: !info.fresh && lead === 'daily' ? 'primary' : '', icon: 'daily', label: t('ti.daily'), v: daily ? fmt(daily.best) : esc(info.dailyKind) });
+    const dailyRow = row({ action: 'daily', d: 'daily', cls: !info.fresh && lead === 'daily' ? 'primary' : '', icon: 'daily', label: t('ti.daily'), v: daily ? fmt(daily.best) : t('ti.dailyV') });   // what it is, where a phone has no detail panel to say so; the kind of track is in the detail
     const careerRow = row({ action: 'career', d: 'career', cls: lead === 'career' ? 'primary' : '', icon: 'career', label: t('ti.career'), v: total + '/' + CAREER.length * 3 + ' &#9733;' });
     /* racing a person (versus/mode.js), a row of its own right under the main one; only where it is open */
     const vsRow = info.versus ? row({ action: 'vs', d: 'vs', cls: 'vsbtn', icon: 'versus', label: t('ti.vs'), v: t('ti.vsV') }) : '';
@@ -193,7 +193,7 @@ export function createScreens(root, onAction) {
           ${info.early || info.fresh ? row({ action: 'first', d: 'first', cls: 'primary', icon: 'career', label: t('ti.career'), v: t('ti.startHereV') }) : ''}
           ${info.early ? parkRow + `<p class="more">${t('ti.more')}</p>` : (info.fresh ? vsRow : lead === 'career' ? careerRow + vsRow + dailyRow : dailyRow + vsRow + careerRow) + (info.fresh ? dailyRow : '') + (info.boards ? row({ action: 'board', d: 'board', cls: 'boardbtn', icon: 'board', label: t('ti.board') }) : '') + rivalsButton(save) + parkRow
             + (info.newCar ? row({ action: 'shop', arg: 'car:' + info.newCar.id, d: 'garage', cls: 'garagebtn', icon: 'garage', label: t('ti.garage') + '<i class="mark buy" aria-label="' + t('ti.newCarAria') + '">' + t('ti.newCar') + '</i>', v: esc(car.name) }) : row({ action: 'garage', d: 'garage', icon: 'garage', label: t('ti.garage'), v: esc(car.name) }))
-            + row({ action: 'lab', d: 'lab', icon: 'lab', label: t('ti.lab'), v: info.labCodes ? t('ti.labSavedV', { n: info.labCodes }) : '' })}
+            + row({ action: 'lab', d: 'lab', icon: 'lab', label: t('ti.lab'), v: info.labCodes ? t('ti.labSavedV', { n: info.labCodes }) : t('ti.labV') })}
         </div>
         <div class="opts${info.langOpen ? ' picking' : ''}">${info.langOpen ? langChoice() : `
           ${fs ? opt('fullscreen', 'fullscreen', fsOn ? t('ti.fsExit') : t('ti.fs'), '', desk() && !fsOn && nudgeAllowed() ? ' fsbtn nudge' : ' fsbtn') : ''}
@@ -349,11 +349,11 @@ export function createScreens(root, onAction) {
       const rows = CAREER.slice(ch.from, ch.to).map((tk, k) => {
         const i = ch.from + k, e = save.career[String(i)], playable = careerUnlocked(save, i), m = save.missions && save.missions['career:' + i];
         const nm = m ? m.filter(Boolean).length : 0;
-        D['t' + i] = det(esc(tk.name.toUpperCase()), esc(ch.name) + ' &middot; ' + t('cr.trackOf', { n: k + 1, of: size }) + ' &middot; ' + (tk.kind === 'circuit' ? t('kind.laps', { n: careerLaps(i) }) : t('kind.sprint')),
+        D['t' + i] = det(esc(tk.name.toUpperCase()), esc(ch.name) + ' &middot; ' + t('cr.trackOf', { n: i + 1, of: CAREER.length }) + ' &middot; ' + (tk.kind === 'circuit' ? t('kind.laps', { n: careerLaps(i) }) : t('kind.sprint')),
           playable ? `<p class="big">${stars(e ? e.stars : 0)}</p><p>${e && e.best ? t('ti.best', { n: fmt(e.best) }) : e ? '' : t('cr.notDriven')}</p><p>${t('cr.missions', { pips: pips(m), n: nm })}</p>` : `<p>${ic('lock')} ${t('cr.locked')}</p>`);
         const rank = !e || !e.stars ? 0 : e.stars < 3 ? 1 : 2; if (c === on && playable && rank < defRank) { def = 't' + i; defRank = rank; }   // the first open track of the chapter with no star yet, as the results' NEXT TRACK goes, else the first short of three, else its first
         return `<button type="button" class="mi row${playable ? '' : ' locked'}" data-action="play-career" data-arg="${i}" data-d="t${i}" ${playable ? '' : 'disabled'}>
-        <span class="n">${k + 1}</span>
+        <span class="n">${i + 1}</span>
         <span class="name"><b>${esc(tk.name)}</b></span>
         ${playable ? '<span class="col">' + stars(e ? e.stars : 0) + '</span>' : `<span class="lock">${ic('lock')}</span>`}
       </button>` + rivalCard(save, i);

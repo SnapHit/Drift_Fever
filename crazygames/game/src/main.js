@@ -262,6 +262,7 @@ function resetRun() {
   tape.length = 0; acc = 0; last = -1; app.runTime = 0; input.resetRamp();
   prev.x = world.car.x; prev.y = world.car.y || 0; prev.z = world.car.z; prev.yaw = world.car.yaw;
   chase.reset({ yaw: world.car.yaw });
+  app.liftWas = false; app.liftV = 0; app.liftSlid = false; app.liftDone = false;   // liftTip, once a run
   if (director) director.reset();
   if (autoDrive && app.state !== 'dev' && app.ground.centre.length) app.driver = app.rival ? createPlayer(app.ground, 'mixed', null, () => (app.rival && app.rival.solid() ? app.rival.world.car : null)) : createDriver(app.ground, { drift: '*' });
 }
@@ -480,6 +481,7 @@ function frame(t) {
       app.heardTandem = tc.calloutCount;
     }
   }
+  if (S === 'drive') liftTip(raw);
   if (S === 'free' && app.park) parkFrame(dt);
   if (onboard.active) onboard.update(dt, { driving: S === 'drive' || S === 'free', record: raw, source: inputSource(), scoring: scoring.state, cornerAhead: S === 'drive' ? cornerAhead(app.track, world.along) : Infinity, speed: world.car.speed });
   if (onboard.active && onboard.taught) save.setOnboarded();   // the three prompts are done: never again, whatever was being driven
@@ -758,10 +760,23 @@ function inputSource() {
   return src;
 }
 
+/* TOO FAST FOR THE CORNER (LOOP.LIFT_TIP): one line to a keyboard player at the wall that W held too long put him into */
+let liftSaid = (() => { try { return +localStorage.getItem(LOOP.LIFT_TIP.KEY) || 0; } catch (e) { return 0; } })();
+function liftTip(raw) {
+  const T = LOOP.LIFT_TIP, W = app.world, g = app.ground, met = W.touching && !app.liftWas, v = app.liftV;
+  const slid = app.liftSlid; app.liftWas = !!W.touching; if (!W.touching) { app.liftV = W.car.speed; app.liftSlid = scoring.state.drifting; }   // the speed he came at, and whether he was sliding, not what the wall made of it
+  if (!met || v < T.SPEED || app.liftDone || liftSaid >= T.TIMES || app.vs || onboard.visible() || raw.source !== 'keys' || !input.keyPedals || !raw.throttle || raw.handbrake || slid || Object.keys(save.state.career).length > T.TRACKS) return;
+  const into = c => { const d = W.along - c.from; return g.kind === 'circuit' && d < 0 ? d + g.length : d; };
+  if (!(g.corners || []).some(c => c.radius <= T.RADIUS && into(c) >= 0 && into(c) <= c.to - c.from + T.AFTER && (c.dir === 'right') === (W.lateral > 0))) return;
+  app.liftDone = true; liftSaid++;
+  try { localStorage.setItem(T.KEY, String(liftSaid)); } catch (e) { /* no storage: counted for this visit */ }
+  hud.prompt(tr('tip.lift', { w: input.goKey === 'up' ? '▲' : keyLabel('KeyW', 'W') }), T.SECONDS);
+}
+
 /* which run this is, over the countdown, so a new player landed in a
    run knows it is the first of a career, and a player in Pro knows it */
 function runHead(spec) {
-  if (spec.mode === 'career') { const ch = CHAPTERS[chapterOf(spec.index)]; return { label: tr('head.career', { chapter: ch.name.toUpperCase(), n: spec.index - ch.from + 1, of: ch.to - ch.from }), name: spec.name }; }
+  if (spec.mode === 'career') { const ch = CHAPTERS[chapterOf(spec.index)]; return { label: tr('head.career', { chapter: ch.name.toUpperCase(), n: spec.index + 1, of: CAREER.length }), name: spec.name }; }   // of all 24 since 1 January 2027: "track 2 of 8" was the chapter's, and a player on a phone was never told there are more
   if (spec.mode === 'daily') return { label: tr('head.daily'), name: tr('head.dailyName') };
   if (spec.mode === 'lab') return { label: tr('head.lab'), name: formatCode(spec.code) };
   if (spec.mode === 'battle') { const d = rivalById(spec.rival); return { label: tr('head.race', { name: d.name.toUpperCase() }), name: tr('head.raceName'), battle: true }; }
@@ -775,10 +790,10 @@ function runHead(spec) {
    plays. wasOpen and nextChapterWasOpen are the next track and the next
    chapter as they were before the run's result was saved. */
 function careerNews(index, wasOpen, nextChapterWasOpen) {
-  const c = chapterOf(index), ch = CHAPTERS[c], n = index + 1, size = ch.to - ch.from, up = CHAPTERS[c + 1];
+  const c = chapterOf(index), ch = CHAPTERS[c], n = index + 1, up = CHAPTERS[c + 1];
   let unlock = null, note = null, nextIndex = null;
   const trackLine = () => n < ch.to && !wasOpen
-    ? careerUnlocked(save.state, n) ? { done: true, text: tr('news.track', { n: n - ch.from + 1, of: size, name: CAREER[n].name }) } : { done: false, text: tr('news.win', { n: n - ch.from + 1, of: size }) }
+    ? careerUnlocked(save.state, n) ? { done: true, text: tr('news.track', { n: n + 1, of: CAREER.length, name: CAREER[n].name }) } : { done: false, text: tr('news.win', { n: n + 1, of: CAREER.length }) }
     : null;
   if (up && !nextChapterWasOpen && chapterOpen(save.state, c + 1)) {
     /* this run opened the next chapter: NEXT goes to its first track */
@@ -1074,7 +1089,7 @@ function garageTip(def, losses) {
    open track never finished, else the first open one short of three
    stars; null when there is neither. */
 function careerNext() {
-  const S = save.state, at = i => { const ch = CHAPTERS[chapterOf(i)]; return { index: i, name: CAREER[i].name, where: tr('where.track', { chapter: ch.name, n: i - ch.from + 1 }) }; };
+  const S = save.state, at = i => { const ch = CHAPTERS[chapterOf(i)]; return { index: i, name: CAREER[i].name, where: tr('where.track', { chapter: ch.name, n: i + 1 }) }; };
   for (let i = 0; i < CAREER.length; i++) if (careerUnlocked(S, i) && !S.career[String(i)]) return at(i);
   for (let i = 0; i < CAREER.length; i++) if (careerUnlocked(S, i) && S.career[String(i)].stars < 3) return at(i);
   return null;
@@ -1249,7 +1264,7 @@ function parkGuide(dt) {
   /* the race, one press from the readout: by the input in use, or the arch alone on a gamepad */
   const press = step.id === 'arch' ? ({ touch: 'tap', keys: 'enter' })[inputSource()] || '' : '';
   /* on a keyboard the drift needs W as well: its words alone, HOLD SPACE AND STEER, done from a standstill as they said, sent the car backwards in circles for as long as they were kept (25 December 2026; on touch the slider drives) */
-  const text = press ? tr('guide.arch.' + press) : step.id === 'slide' && KEYS_PEDALS && P.brakeWord === 'SPACE' ? tr('guide.slide.keys', { w: keyLabel('KeyW', 'W') }) : step.text;
+  const text = press ? tr('guide.arch.' + press) : step.id === 'slide' && KEYS_PEDALS && P.brakeWord === 'SPACE' ? tr('guide.slide.keys', { w: keyLabel('KeyW', 'W') }) : step.id === 'hold' && app.guideLong ? tr('guide.letgo') : step.text;   // the seconds reached: how a slide ends, which nothing said (1 January 2027)
   hud.parkGoal({ n: n + 1, of: GD.STEPS.length, word: GD.WORD, text: text.replace('{brake}', tr('bw.' + (P.brakeWord || 'BRAKE'))).replace('{s}', String(step.seconds || '')), angle, dist, held: step.id === 'hold' ? app.guideSlide : null, tap: !!press, free: step.id === 'arch' });
 }
 /* the last step's readout pressed: the race starts as if the arch had been driven through (at the next frame's start) */
